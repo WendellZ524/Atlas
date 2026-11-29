@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/Atlas/Transfer/*.cs" Link="Transfer/%(Filename)%(Extension)"/>
+    <Page Include="../../src/Atlas/Transfer/TransferView.xaml" Link="Transfer/TransferView.xaml"/>
+  </ItemGroup>
+</Project>

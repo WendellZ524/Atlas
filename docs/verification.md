@@ -1,0 +1,61 @@
+# 验证记录
+
+## 1.3 NTFS 主文件表
+
+普通权限窗口在 C、D 两块本地 NTFS 卷上通过 Windows 管理员辅助进程完成 MFT 扫描，并显示文件数、逻辑大小和前 100 个大文件。单独验证文件记录解码、分片和扩展记录、硬链接构树、双进程流式传输、用户取消、父进程退出，以及拒绝授权后明确退回普通扫描。[实盘耗时及复现命令](ntfs-mft.md)
+
+## 1.2 空间扫描
+
+Windows x64 自包含程序与 ZIP 中的程序均为 1.2.0.0，SHA-256 一致。通过桌面自动化从文件浏览页实际发起扫描、切换最大文件排行并定位回所在目录。打包后的程序同时通过原有复制、磁盘信息及标签页联测。
+
+Release 扫描检查覆盖无权限目录、循环联接、硬链接、长中文文件名、批内取消、深层字节汇总、同尺寸文件排名及并发首次打开子目录。寻道策略覆盖设备报告有惩罚、无惩罚和未知三种情况。真实 NVMe、SATA SSD、整卷测量及测试边界见[扫描性能实测](scan-performance.md)。
+
+## 1.1 发布验证
+
+已在本机使用普通账户运行自包含 x64 发布包。桌面回归通过真实控件选择 Windows Robocopy，分别提交“跳过已有文件”和“差异更新 + /Z”，独立读回文件、核对 SHA-256，验证空目录及仅在目标中的文件得到保留。已把“磁盘信息”页显示的介质、总线与型号逐行和发布程序的 JSON 输出核对，再从界面重新检测。
+
+| 检查 | 通过的项目 |
+|---|---|
+| 系统复制 | 实际退出码、有限重试、重叠和链接路径保护、取消并等待原生进程结束。60 个同目录选中文件合成一批，300 个分两批，未选文件留在来源 |
+| 可续传 | 在 128 MiB 文件已产生部分目标时取消，重新提交相同的差异更新与 `/Z` 选项，最终 SHA-256 与源相同。该检查验证恢复结果，未计量重用的字节数 |
+| 队列 | Robocopy 与 Atlas 校验任务可混合排队。各自保留引擎、冲突策略与选项，失败和取消能在窗口中查看 |
+| 磁盘清单 | C 为 NVMe SSD、D 为 SATA SSD。I 通过 USB 桥的 ATA 设备标识得到 Intel SSD 型号。Q 为由 NVMe SSD 支撑的 Storage Spaces 卷。未知型号、保留转速值、混合存储池有独立显示检查 |
+| 介质基准 | NVMe 使用相同版本和协议的既有读数，新增 SATA SSD 的 24 次正式测量和 6 次热身均通过逐文件内容比对。当前已挂载的真实数据卷均由 SSD 支撑，机械盘等待实物 |
+
+便携 ZIP 内的 Atlas.exe 与通过联测的文件 SHA-256 一致，包中未另附 Robocopy 可执行程序。[原始测量与复现](media-benchmarks.md)
+
+环境为 Windows 11 专业版 x64，系统构建 26200，.NET SDK 10.0.201。本机 C 盘使用 ZHITAI TiPlus7100s 2 TB NVMe，NTFS。性能数值只对应各自记录的介质、样本及缓存条件。
+
+## 功能覆盖
+
+| 入口 | 观察项目 |
+|---|---|
+| Windows 桌面程序 | 启动时打开传入的中文目录，在 UI 中筛选、切换标签、发起扫描、打开大文件排行榜、定位到所属目录、提交带校验的复制任务。由独立进程核对目标文件哈希，返回目录并通过命名窗口创建文件夹 |
+| 浏览控件与 Shell | 自然排序、筛选、历史、失败导航与快速切换、隐藏文件定位、真实创建和重命名、跨目录移动，同名冲突时保留源和目标。系统回收站回归仅回收带唯一名称的测试文件，按原目录与名称恢复并核对内容 |
+| 复制任务 | Unicode 名称、空目录、同名跳过与覆盖、部分失败、目录复制入自身的拦截、NTFS 硬链接、目录联接、附加数据流、已开始写入后的取消及暂存清理 |
+| 空间分析 | 已知字节总数与文件数、硬链接计数、循环目录联接、真实访问拒绝后继续读取、图形面积、下钻/返回、前 100 名、定位与取消 |
+
+剪贴板的 CF_HDROP 与 Preferred DropEffect 路径已审阅。本次保留了用户的系统剪贴板内容，未执行跨应用剪切粘贴往返。验证集中在本地 NTFS，网络共享、断电恢复及整卷性能均需单独测量。
+
+## 本次交付结果
+
+四组 Release 检查均通过。桌面联测启动的是自带运行时的发布版 `Atlas.exe`，文件创建、标签状态、空间分析定位和带校验复制均从可见控件触发。另已读取便携 ZIP 中的可执行文件，核对它与通过联测的文件 SHA-256 一致。
+
+在同一台 NVMe 的 132 MiB、513 文件混合样本上，Atlas 小文件四并发的三次中位耗时为 431 ms，同版串行为 651 ms，Robocopy 八线程为 211 ms。按这组结果将四并发作为本地固定磁盘上成批小文件的默认值。取消及重名顺序的并发回归均通过。
+
+## 在本机复现
+
+从 Atlas 目录运行。桌面联测需要可用的交互式 Windows 会话；测试会自行创建独立样本目录。
+
+```powershell
+dotnet run -c Release --project checks/Browser/BrowserChecks.csproj -- --recycle
+dotnet run -c Release --project checks/Scan/ScanChecks.csproj
+dotnet run -c Release --project checks/Transfer/TransferChecks.csproj -- --benchmark
+dotnet run -c Release --project checks/Robocopy/RobocopyChecks.csproj -- --resume
+dotnet run -c Release --project checks/RoboUI/RoboUIChecks.csproj
+dotnet run -c Release --project checks/Storage/StorageChecks.csproj
+./build.ps1
+dotnet run -c Release --project checks/Desktop/DesktopChecks.csproj -- dist/Atlas-win-x64/Atlas.exe
+```
+
+空间分析的热缓存小样本含 1,538 个文件、48 个普通子目录和一个跳过的目录联接。一次运行中 Atlas 枚举、排序及选取前 100 项用时 3.2 ms；独立 .NET 枚举与逻辑大小求和用时 29.0 ms。复制比较使用另一组 132 MiB 混合样本。具体计时边界和测量值见[扫描记录](research-scan.md)及[传输记录](research-transfer.md)。

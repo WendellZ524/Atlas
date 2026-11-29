@@ -1,0 +1,6 @@
+research/upstream/
+**/bin/
+**/obj/
+dist/
+artifacts/
+.scratch/

@@ -1,0 +1,93 @@
+<Window x:Class="Atlas.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Atlas 文件工作台"
+        Width="1240" Height="810" MinWidth="920" MinHeight="640" WindowStartupLocation="CenterScreen"
+        FontFamily="{StaticResource UiFont}" FontSize="13" Foreground="{StaticResource Ink}"
+        Background="#F7F8FA" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display"
+        Loaded="WindowLoaded" Closing="WindowClosing" PreviewKeyDown="WindowKeyDown">
+  <Window.Resources>
+    <Style x:Key="ModeTab" TargetType="RadioButton">
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Foreground" Value="#D5E5E2"/>
+      <Setter Property="Margin" Value="0,1"/><Setter Property="FontSize" Value="14"/>
+      <Setter Property="Template">
+        <Setter.Value><ControlTemplate TargetType="RadioButton">
+          <Border x:Name="Plate" Padding="14,11" CornerRadius="7" BorderThickness="1" BorderBrush="Transparent" Background="Transparent">
+            <StackPanel Orientation="Horizontal">
+              <TextBlock FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="17" Width="32" VerticalAlignment="Center" Text="{TemplateBinding Tag}"/>
+              <ContentPresenter VerticalAlignment="Center"/>
+            </StackPanel>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Plate" Property="Background" Value="#264746"/></Trigger>
+            <Trigger Property="IsChecked" Value="True"><Setter TargetName="Plate" Property="Background" Value="#285952"/><Setter Property="Foreground" Value="#EEFFFA"/><Setter Property="FontWeight" Value="SemiBold"/></Trigger>
+            <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Plate" Property="BorderBrush" Value="#9ADCCD"/></Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate></Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="SectionLabel" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="#A9BFBB"/><Setter Property="FontSize" Value="12"/>
+      <Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Margin" Value="14,18,0,6"/>
+    </Style>
+    <Style x:Key="PlaceButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/><Setter Property="Foreground" Value="#D5E5E2"/>
+      <Setter Property="BorderBrush" Value="Transparent"/><Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Padding" Value="13,7"/>
+    </Style>
+    <DataTemplate x:Key="PlaceTemplate">
+      <Button Click="PlaceClick" Tag="{Binding Path}" ToolTip="{Binding Path}" Style="{StaticResource PlaceButton}"
+              AutomationProperties.Name="{Binding Label}">
+        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="32"/><ColumnDefinition/></Grid.ColumnDefinitions>
+          <TextBlock Text="{Binding Glyph}" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" VerticalAlignment="Center" FontSize="16" Foreground="#A9CBC3"/>
+          <StackPanel Grid.Column="1" VerticalAlignment="Center">
+            <TextBlock Text="{Binding Label}" TextTrimming="CharacterEllipsis"/>
+            <ProgressBar Height="3" Margin="0,7,0,0" Background="#42605D" Foreground="#78C5B0" BorderThickness="0"
+                         AutomationProperties.Name="磁盘已用空间" Value="{Binding UsedPercent, Mode=OneWay}" Visibility="{Binding MeterVisibility}"/>
+          </StackPanel>
+        </Grid>
+      </Button>
+    </DataTemplate>
+  </Window.Resources>
+  <Grid>
+    <Grid.ColumnDefinitions><ColumnDefinition Width="210"/><ColumnDefinition/></Grid.ColumnDefinitions>
+    <Border Background="#183436" Padding="12,0">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="12,25,0,22">
+          <Border Width="39" Height="39" CornerRadius="10" Background="#80D8BE">
+            <Viewbox Margin="7"><Grid Width="32" Height="27"><Path Fill="#123B36" Data="M 0,25 L 14,1 L 21,1 L 8,25 Z"/><Path Fill="#246751" Data="M 15,15 L 21,5 L 32,25 L 21,25 Z"/></Grid></Viewbox>
+          </Border>
+          <StackPanel Margin="10,-3,0,0"><TextBlock Text="Atlas" FontSize="23" FontWeight="SemiBold" Foreground="#F0FBF7"/>
+            <TextBlock Text="文件工作台" FontSize="11" Foreground="#B9CFCA" Margin="1,-2,0,0"/></StackPanel>
+        </StackPanel>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel>
+            <TextBlock Text="工作区" Style="{StaticResource SectionLabel}" Margin="14,0,0,6"/>
+            <RadioButton x:Name="BrowserMode" GroupName="Views" Style="{StaticResource ModeTab}" Content="文件浏览" Tag="&#xE8B7;" Checked="ModeChecked" ToolTip="文件浏览 (Ctrl+1)"/>
+            <RadioButton x:Name="TransferMode" GroupName="Views" Style="{StaticResource ModeTab}" Content="传输队列" Tag="&#xE8CB;" Checked="ModeChecked" ToolTip="传输队列 (Ctrl+2)"/>
+            <RadioButton x:Name="ScanMode" GroupName="Views" Style="{StaticResource ModeTab}" Content="空间分析" Tag="&#xECA5;" Checked="ModeChecked" ToolTip="空间分析 (Ctrl+3)"/>
+            <RadioButton x:Name="StorageMode" GroupName="Views" Style="{StaticResource ModeTab}" Content="磁盘信息" Tag="&#xEDA2;" Checked="ModeChecked" ToolTip="磁盘信息 (Ctrl+4)"/>
+            <Border Height="1" Background="#385051" Margin="13,19,13,0"/>
+            <TextBlock Text="常用位置" Style="{StaticResource SectionLabel}"/>
+            <ItemsControl x:Name="Places" ItemTemplate="{StaticResource PlaceTemplate}"/>
+            <TextBlock Text="驱动器" Style="{StaticResource SectionLabel}"/>
+            <ItemsControl x:Name="Drives" ItemTemplate="{StaticResource PlaceTemplate}"/>
+            <Button x:Name="ReloadDrives" HorizontalAlignment="Left" Style="{StaticResource PlaceButton}" Foreground="#AEC6C1" FontSize="11" Content="刷新驱动器" Click="DriveRefreshClick" ToolTip="重新检测可用驱动器"/>
+          </StackPanel>
+        </ScrollViewer>
+      </DockPanel>
+    </Border>
+    <Grid Grid.Column="1">
+      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+      <Border Background="White" BorderBrush="#DEE7E5" BorderThickness="0,0,0,1" Padding="26,15,23,15">
+        <DockPanel LastChildFill="True">
+          <Button DockPanel.Dock="Right" Click="ShowKeys" VerticalAlignment="Center" Padding="10,5" ToolTip="显示快捷键" AutomationProperties.Name="快捷键">
+            <StackPanel Orientation="Horizontal"><TextBlock FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Text="&#xE765;" Margin="0,0,6,0" VerticalAlignment="Center"/><TextBlock Text="快捷键"/></StackPanel>
+          </Button>
+          <StackPanel><TextBlock x:Name="ContextLine" FontSize="12" Foreground="{StaticResource Muted}" Text="文件浏览"/>
+            <TextBlock x:Name="PageTitle" FontWeight="SemiBold" FontSize="25" TextTrimming="CharacterEllipsis" Text="文件浏览"/></StackPanel>
+        </DockPanel>
+      </Border>
+      <ContentControl Grid.Row="1" x:Name="Surface" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" Margin="21,16,21,16"/>
+    </Grid>
+  </Grid>
+</Window>

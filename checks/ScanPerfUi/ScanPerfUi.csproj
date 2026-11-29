@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <DisableWinExeOutputInference>true</DisableWinExeOutputInference>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ScanSourceDir Condition="'$(ScanSourceDir)' == ''">$(MSBuildProjectDirectory)/../../src/Atlas/Scan</ScanSourceDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(ScanSourceDir)/**/*.cs" Link="Scan/%(RecursiveDir)%(Filename)%(Extension)"/>
+    <Page Include="$(ScanSourceDir)/ScanView.xaml" Link="Scan/ScanView.xaml"/>
+  </ItemGroup>
+</Project>

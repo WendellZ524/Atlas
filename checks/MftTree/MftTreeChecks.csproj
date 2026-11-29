@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/Atlas/Scan/SpaceNode.cs" Link="SpaceNode.cs"/>
+    <Compile Include="../../src/Atlas/Scan/Mft/MftTree.cs;../../src/Atlas/Scan/Mft/MftVolume.cs;../../src/Atlas/Scan/Mft/MftReader.cs;../../src/Atlas/Scan/Mft/MftFileRecord.cs" Link="Mft/%(Filename)%(Extension)"/>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,363 @@
+{
+  "runId": "eec03881a0714c4483da7977f8790486",
+  "started": "2026-11-28T19:31:15.2986530+08:00",
+  "os": "Microsoft Windows NT 10.0.26200.0",
+  "volume": "D:\\",
+  "partition": 1,
+  "disk": 0,
+  "model": "HP SSD S700 1TB",
+  "bus": "SATA",
+  "osMedium": "SSD",
+  "declaredMedium": "",
+  "fileSystem": "NTFS",
+  "allocationUnitBytes": 4096.0,
+  "freeBytesAtStart": 690395672576,
+  "sourceAndDestination": "same volume",
+  "fcpVersion": "5.11.3",
+  "fcpSha256": "6024930A4069B4740EA1621BD608A9EB33E8092F404A97FAF3F7C552F0BDBF10",
+  "robocopyVersion": "10.0.26100.9949",
+  "fcpArguments": "/ini=atlas-bench.ini /cmd=diff /verify=FALSE /no_ui /balloon=FALSE /log=FALSE /filelog=FALSE /postproc=FALSE SOURCE /to=DEST",
+  "robocopyArguments": "SOURCE DEST /E /MT:8 /R:0 /W:0 /NJH /NJS /NFL /NDL /NP",
+  "seed": 1729,
+  "timing": "Process.Start through process exit. SHA-256 outside timed region.",
+  "cache": "Input generated and SHA-256 read before warm-up. No cache flush. Tool-specific I/O defaults.",
+  "fixture": "D:\\AtlasMediaBench-eec03881a0714c4483da7977f8790486",
+  "cleanupVerified": true,
+  "results": [
+    {
+      "dataset": "mixed",
+      "order": 0,
+      "warmup": true,
+      "engine": "F",
+      "ms": 1879.962,
+      "exit": 0,
+      "manifestEntries": 521,
+      "verified": true
+    },
+    {
+      "dataset": "mixed",
+      "order": 1,
+      "warmup": true,
+      "engine": "R",
+      "ms": 379.45,
+      "exit": 1,
+      "manifestEntries": 521,
+      "verified": true
+    },
+    {
+      "dataset": "mixed",
+      "order": 2,
+      "warmup": false,
+      "engine": "F",
+      "ms": 1129.621,
+      "exit": 0,
+      "manifestEntries": 521,
+      "verified": true
+    },
+    {
+      "dataset": "mixed",
+      "order": 3,
+      "warmup": false,
+      "engine": "R",
+      "ms": 372.732,
+      "exit": 1,
+      "manifestEntries": 521,
+      "verified": true
+    },
+    {
+      "dataset": "mixed",
+      "order": 4,
+      "warmup": false,
+      "engine": "R",
+      "ms": 121.792,
+      "exit": 1,
+      "manifestEntries": 521,
+      "verified": true
+    },
+    {
+      "dataset": "mixed",
+      "order": 5,
+      "warmup": false,
+      "engine": "F",
+      "ms": 1383.189,
+      "exit": 0,
+      "manifestEntries": 521,
+      "verified": true
+    },
+    {
+      "dataset": "mixed",
+      "order": 6,
+      "warmup": false,
+      "engine": "R",
+      "ms": 420.829,
+      "exit": 1,
+      "manifestEntries": 521,
+      "verified": true
+    },
+    {
+      "dataset": "mixed",
+      "order": 7,
+      "warmup": false,
+      "engine": "F",
+      "ms": 1295.954,
+      "exit": 0,
+      "manifestEntries": 521,
+      "verified": true
+    },
+    {
+      "dataset": "mixed",
+      "order": 8,
+      "warmup": false,
+      "engine": "F",
+      "ms": 1156.029,
+      "exit": 0,
+      "manifestEntries": 521,
+      "verified": true
+    },
+    {
+      "dataset": "mixed",
+      "order": 9,
+      "warmup": false,
+      "engine": "R",
+      "ms": 375.547,
+      "exit": 1,
+      "manifestEntries": 521,
+      "verified": true
+    },
+    {
+      "dataset": "small",
+      "order": 0,
+      "warmup": true,
+      "engine": "R",
+      "ms": 593.327,
+      "exit": 1,
+      "manifestEntries": 3121,
+      "verified": true
+    },
+    {
+      "dataset": "small",
+      "order": 1,
+      "warmup": true,
+      "engine": "F",
+      "ms": 1690.009,
+      "exit": 0,
+      "manifestEntries": 3121,
+      "verified": true
+    },
+    {
+      "dataset": "small",
+      "order": 2,
+      "warmup": false,
+      "engine": "R",
+      "ms": 555.903,
+      "exit": 1,
+      "manifestEntries": 3121,
+      "verified": true
+    },
+    {
+      "dataset": "small",
+      "order": 3,
+      "warmup": false,
+      "engine": "F",
+      "ms": 1678.626,
+      "exit": 0,
+      "manifestEntries": 3121,
+      "verified": true
+    },
+    {
+      "dataset": "small",
+      "order": 4,
+      "warmup": false,
+      "engine": "F",
+      "ms": 1572.387,
+      "exit": 0,
+      "manifestEntries": 3121,
+      "verified": true
+    },
+    {
+      "dataset": "small",
+      "order": 5,
+      "warmup": false,
+      "engine": "R",
+      "ms": 541.504,
+      "exit": 1,
+      "manifestEntries": 3121,
+      "verified": true
+    },
+    {
+      "dataset": "small",
+      "order": 6,
+      "warmup": false,
+      "engine": "F",
+      "ms": 1532.236,
+      "exit": 0,
+      "manifestEntries": 3121,
+      "verified": true
+    },
+    {
+      "dataset": "small",
+      "order": 7,
+      "warmup": false,
+      "engine": "R",
+      "ms": 572.662,
+      "exit": 1,
+      "manifestEntries": 3121,
+      "verified": true
+    },
+    {
+      "dataset": "small",
+      "order": 8,
+      "warmup": false,
+      "engine": "R",
+      "ms": 533.725,
+      "exit": 1,
+      "manifestEntries": 3121,
+      "verified": true
+    },
+    {
+      "dataset": "small",
+      "order": 9,
+      "warmup": false,
+      "engine": "F",
+      "ms": 1646.568,
+      "exit": 0,
+      "manifestEntries": 3121,
+      "verified": true
+    },
+    {
+      "dataset": "large",
+      "order": 0,
+      "warmup": true,
+      "engine": "F",
+      "ms": 3965.983,
+      "exit": 0,
+      "manifestEntries": 1,
+      "verified": true
+    },
+    {
+      "dataset": "large",
+      "order": 1,
+      "warmup": true,
+      "engine": "R",
+      "ms": 1211.92,
+      "exit": 1,
+      "manifestEntries": 1,
+      "verified": true
+    },
+    {
+      "dataset": "large",
+      "order": 2,
+      "warmup": false,
+      "engine": "F",
+      "ms": 2606.212,
+      "exit": 0,
+      "manifestEntries": 1,
+      "verified": true
+    },
+    {
+      "dataset": "large",
+      "order": 3,
+      "warmup": false,
+      "engine": "R",
+      "ms": 1348.874,
+      "exit": 1,
+      "manifestEntries": 1,
+      "verified": true
+    },
+    {
+      "dataset": "large",
+      "order": 4,
+      "warmup": false,
+      "engine": "R",
+      "ms": 188.526,
+      "exit": 1,
+      "manifestEntries": 1,
+      "verified": true
+    },
+    {
+      "dataset": "large",
+      "order": 5,
+      "warmup": false,
+      "engine": "F",
+      "ms": 3537.368,
+      "exit": 0,
+      "manifestEntries": 1,
+      "verified": true
+    },
+    {
+      "dataset": "large",
+      "order": 6,
+      "warmup": false,
+      "engine": "R",
+      "ms": 1111.162,
+      "exit": 1,
+      "manifestEntries": 1,
+      "verified": true
+    },
+    {
+      "dataset": "large",
+      "order": 7,
+      "warmup": false,
+      "engine": "F",
+      "ms": 3396.988,
+      "exit": 0,
+      "manifestEntries": 1,
+      "verified": true
+    },
+    {
+      "dataset": "large",
+      "order": 8,
+      "warmup": false,
+      "engine": "F",
+      "ms": 11261.34,
+      "exit": 0,
+      "manifestEntries": 1,
+      "verified": true
+    },
+    {
+      "dataset": "large",
+      "order": 9,
+      "warmup": false,
+      "engine": "R",
+      "ms": 1351.863,
+      "exit": 1,
+      "manifestEntries": 1,
+      "verified": true
+    }
+  ],
+  "medians": [
+    {
+      "dataset": "mixed",
+      "engine": "R",
+      "ms": 374.1395
+    },
+    {
+      "dataset": "mixed",
+      "engine": "F",
+      "ms": 1225.9915
+    },
+    {
+      "dataset": "small",
+      "engine": "R",
+      "ms": 548.7035000000001
+    },
+    {
+      "dataset": "small",
+      "engine": "F",
+      "ms": 1609.4775
+    },
+    {
+      "dataset": "large",
+      "engine": "R",
+      "ms": 1230.018
+    },
+    {
+      "dataset": "large",
+      "engine": "F",
+      "ms": 3467.178
+    }
+  ],
+  "success": true,
+  "error": null,
+  "finished": "2026-11-28T19:33:27.0036630+08:00"
+}

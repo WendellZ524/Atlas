@@ -1,0 +1,199 @@
+using Atlas;
+using System.IO;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Threading;
+
+internal static class Program
+{
+    [STAThread]
+    static int Main(string[] args)
+    {
+        var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+        var button = new Style(typeof(Button));
+        app.Resources.Add(typeof(Button), button);
+        app.Resources.Add("PrimaryButton", new Style(typeof(Button), button));
+        int code = 1;
+        app.Dispatcher.BeginInvoke(async () =>
+        {
+            try { await CheckBrowser(args.Contains("--recycle")); code = 0; }
+            catch (Exception ex) { Console.Error.WriteLine(ex); }
+            finally { app.Shutdown(); }
+        });
+        app.Run();
+        return code;
+    }
+
+    static void Require(bool value, string message)
+    {
+        if (!value) throw new InvalidOperationException(message);
+    }
+
+    static async Task CheckBrowser(bool checkRecycle)
+    {
+        string root = Directory.CreateTempSubdirectory("AtlasBrowserCheck-").FullName;
+        try
+        {
+            string source = BrowserFiles.CreateFolder(root, "来源");
+            string destination = BrowserFiles.CreateFolder(root, "目标");
+            string selected = Path.Combine(source, "file10.txt");
+            string second = Path.Combine(source, "file2.txt");
+            File.WriteAllText(selected, "十");
+            File.WriteAllText(second, "二");
+            string hidden = Path.Combine(source, "隐藏.txt");
+            File.WriteAllText(hidden, "隐藏");
+            File.SetAttributes(hidden, FileAttributes.Hidden);
+            string created = BrowserFiles.CreateFolder(source, "待更名");
+            try { BrowserFiles.CreateFolder(source, "待更名"); throw new Exception("同名目录创建未被拒绝"); }
+            catch (System.ComponentModel.Win32Exception) { }
+            foreach (var invalid in new[] { "..", "bad\\child", "con.txt", "LPT1", "a." })
+            {
+                try { BrowserFiles.ValidChild(source, invalid); throw new Exception("接受了非法名称 " + invalid); }
+                catch (ArgumentException) { }
+            }
+            var browser = new BrowserView();
+            var grid = (DataGrid)browser.FindName("FilesGrid");
+            var filter = (TextBox)browser.FindName("Search");
+            await browser.NavigateAsync(source, selected);
+            BrowserItem[] Items() => grid.Items.Cast<BrowserItem>().ToArray();
+            Require(Items().Select(x => x.Name).SequenceEqual(new[] { "待更名", "file2.txt", "file10.txt" }), "名称排序或隐藏项过滤异常");
+            Require(((BrowserItem?)grid.SelectedItem)?.FullPath == selected, "定位选择异常");
+            filter.Text = "10";
+            Require(Items().Length == 1 && Items()[0].FullPath == selected, "文件筛选异常");
+            filter.Clear();
+            var folder = Items().Single(x => x.FullPath == created);
+            string renamed = BrowserFiles.Rename(folder, "新名称");
+            Require(Directory.Exists(renamed) && !Directory.Exists(created), "目录重命名异常");
+            await browser.NavigateAsync(Path.Combine(root, "失效位置"));
+            Require(browser.CurrentDirectory == source && Items().Length == 3, "失败导航更改了已显示的位置");
+            await Task.WhenAll(browser.NavigateAsync(root), browser.NavigateAsync(destination));
+            Require(browser.CurrentDirectory == destination && Items().Length == 0, "较早的导航覆盖了最终请求");
+            await browser.NavigateAsync(source, hidden);
+            Require(((BrowserItem?)grid.SelectedItem)?.FullPath == hidden, "显式定位隐藏项失败");
+
+            Require(await BrowserShell.RunAsync([second], destination, 0), "Shell 报告中止");
+            Require(!File.Exists(second) && File.ReadAllText(Path.Combine(destination, "file2.txt")) == "二", "Shell 移动未保持内容");
+            File.WriteAllText(second, "原始");
+            try { await BrowserShell.RunAsync([second], destination, 0); throw new Exception("同名移动覆盖了目标"); }
+            catch (IOException) { }
+            Require(File.ReadAllText(second) == "原始" && File.ReadAllText(Path.Combine(destination, "file2.txt")) == "二", "冲突移动损坏了文件");
+            Console.WriteLine("PASS: create, name validation, collision, rename, natural sort, filter, selection, navigation race, failed navigation, hidden reveal, Shell move and conflict");
+            await CheckTabs(source, destination, selected);
+            await CheckTargetRefresh(root);
+            if (checkRecycle) await CheckRecycle(source);
+        }
+        finally
+        {
+            var temp = Path.GetFullPath(Path.GetTempPath());
+            if (Path.GetDirectoryName(root) == Path.TrimEndingDirectorySeparator(temp)
+                && Path.GetFileName(root).StartsWith("AtlasBrowserCheck-", StringComparison.Ordinal))
+                Directory.Delete(root, true);
+        }
+    }
+
+    static async Task CheckTabs(string source, string destination, string selected)
+    {
+        var workspace = new BrowserTabs();
+        var strip = (TabControl)workspace.FindName("Tabs");
+        BrowserView Page() => (BrowserView)((TabItem)strip.SelectedItem).Content;
+        TextBox Search() => (TextBox)Page().FindName("Search");
+        DataGrid List() => (DataGrid)Page().FindName("FilesGrid");
+        Require(strip.Items.Count == 1, "启动时标签数量异常");
+        await workspace.NavigateAsync(Path.Combine(source, "不存在的位置"));
+        Require(workspace.CurrentDirectory.Length == 0 && strip.Items.Count == 1, "首次导航失败时未保留可用标签");
+        await workspace.NavigateAsync(destination);
+        await workspace.NavigateAsync(source, selected);
+        Search().Text = "10";
+        await workspace.OpenNewTabAsync();
+        Require(strip.SelectedIndex == 1 && workspace.CurrentDirectory == source && Search().Text == "", "新标签初始化异常");
+        string other = Path.Combine(destination, "file2.txt");
+        await workspace.NavigateAsync(destination, other);
+        Search().Text = "file2";
+        strip.SelectedIndex = 0;
+        Require(workspace.CurrentDirectory == source && Search().Text == "10"
+            && ((BrowserItem?)List().SelectedItem)?.FullPath == selected, "切换标签丢失第一组选区");
+        Require(((Button)Page().FindName("Back")).IsEnabled, "切换标签丢失目录历史");
+        strip.SelectedIndex = 1;
+        Require(workspace.CurrentDirectory == destination && Search().Text == "file2"
+            && ((BrowserItem?)List().SelectedItem)?.FullPath == other, "第二个标签继承了其他标签的筛选或选区");
+        workspace.CloseActiveTab();
+        workspace.CloseActiveTab();
+        Require(strip.Items.Count == 1 && workspace.CurrentDirectory == source && Search().Text == "10"
+            && ((BrowserItem?)List().SelectedItem)?.FullPath == selected, "关闭标签未还原先前视图");
+        Console.WriteLine("PASS: tabs preserve independent locations, history, filters and selections; initial failure and final tab protected");
+    }
+
+    static async Task CheckRecycle(string source)
+    {
+        string name = $"AtlasRecycleCheck-{Guid.NewGuid():N}.txt";
+        string path = Path.Combine(source, name);
+        string content = Guid.NewGuid().ToString();
+        File.WriteAllText(path, content);
+        Require(await BrowserShell.RunAsync([path], null, 0), "回收操作中止");
+        Require(!File.Exists(path), "回收后文件仍在原处");
+        dynamic shell = Activator.CreateInstance(Type.GetTypeFromProgID("Shell.Application", true)!)!;
+        dynamic bin = shell.NameSpace(10);
+        dynamic? match = null;
+        foreach (dynamic entry in bin.Items())
+        {
+            string? from = entry.ExtendedProperty("System.Recycle.DeletedFrom") as string;
+            if (!string.Equals(from, source, StringComparison.OrdinalIgnoreCase)) continue;
+            string display = entry.Name;
+            if (display == name || display == Path.GetFileNameWithoutExtension(name))
+            {
+                Require(match is null, "回收站中有多个匹配的测试条目");
+                match = entry;
+            }
+        }
+        Require(match is not null, "在回收站中未找到本次测试文件");
+        match!.InvokeVerb("undelete");
+        for (int i = 0; i < 50 && !File.Exists(path); i++) await Task.Delay(100);
+        Require(File.Exists(path) && File.ReadAllText(path) == content, "从回收站恢复后内容不符");
+        Console.WriteLine("PASS: Recycle Bin metadata matched unique source and name; restored to original path with identical content");
+    }
+
+    static async Task CheckTargetRefresh(string root)
+    {
+        string destination = Directory.CreateDirectory(Path.Combine(root, "copy")).FullName;
+        string child = Directory.CreateDirectory(Path.Combine(destination, "inside")).FullName;
+        string sibling = Directory.CreateDirectory(Path.Combine(root, "copy-other")).FullName;
+        File.WriteAllText(Path.Combine(child, "item-a.txt"), "a");
+        File.WriteAllText(Path.Combine(child, "item-b.txt"), "b");
+        var workspace = new BrowserTabs();
+        var strip = (TabControl)workspace.FindName("Tabs");
+        await workspace.NavigateAsync(child);
+        var page = (BrowserView)((TabItem)strip.SelectedItem).Content;
+        var list = (DataGrid)page.FindName("FilesGrid");
+        var filter = (TextBox)page.FindName("Search");
+        filter.Text = "item-";
+        list.SelectAll();
+        await workspace.OpenNewTabAsync();
+        await workspace.NavigateAsync(sibling);
+        var siblingPage = (BrowserView)((TabItem)strip.SelectedItem).Content;
+        var siblingList = (DataGrid)siblingPage.FindName("FilesGrid");
+        var before = siblingList.ItemsSource;
+        File.WriteAllText(Path.Combine(child, "item-c.txt"), "c");
+        await workspace.TargetChangedAsync(destination, true);
+        Require(ReferenceEquals(before, siblingList.ItemsSource) && list.Items.Count == 2,
+            "通知刷新了名称前缀相同的其他目录，或提前刷新了后台标签");
+        strip.SelectedIndex = 0;
+        await workspace.RefreshActiveIfNeededAsync();
+        Require(list.Items.Count == 3 && list.SelectedItems.Count == 2 && filter.Text == "item-", "按需刷新丢失筛选或多选");
+        File.Delete(Path.Combine(child, "item-a.txt"));
+        await workspace.TargetChangedAsync(destination, false);
+        Require(list.Items.Count == 3, "浏览页隐藏时提前刷新");
+        await workspace.RefreshActiveIfNeededAsync();
+        Require(list.Items.Count == 2 && list.SelectedItems.Count == 1 && ((BrowserItem)list.SelectedItems[0]!).Name == "item-b.txt",
+            "返回浏览页后未更新删除项或丢失保留的选区");
+        File.WriteAllText(Path.Combine(child, "item-d.txt"), "d");
+        await workspace.TargetChangedAsync(child, true);
+        Require(list.Items.Count == 3, "可见标签未立即刷新");
+        var navigation = workspace.NavigateAsync(sibling);
+        await Task.WhenAll(navigation, workspace.TargetChangedAsync(child, true));
+        Require(workspace.CurrentDirectory == sibling, "刷新覆盖了用户导航");
+        var committed = list.ItemsSource;
+        await workspace.RefreshActiveIfNeededAsync();
+        Require(ReferenceEquals(committed, list.ItemsSource), "失效的刷新标记未清理");
+        Console.WriteLine("PASS: copy changes target only destination tabs, preserve filter and multiselection, defer hidden refresh and yield to navigation");
+    }
+}
