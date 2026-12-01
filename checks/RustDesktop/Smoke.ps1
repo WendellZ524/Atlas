@@ -13,6 +13,7 @@ if (-not ('AtlasDesktopCheck' -as [type])) {
 using System;
 using System.Runtime.InteropServices;
 using System.Text;
+using System.Threading;
 public static class AtlasDesktopCheck {
     [DllImport("user32.dll")] public static extern IntPtr GetDlgItem(IntPtr parent,int id);
     [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr hwnd);
@@ -20,6 +21,63 @@ public static class AtlasDesktopCheck {
     [DllImport("user32.dll")] public static extern bool IsClipboardFormatAvailable(uint format);
     [DllImport("user32.dll")] public static extern bool OpenClipboard(IntPtr hwnd);
     [DllImport("user32.dll")] public static extern bool CloseClipboard();
+    [DllImport("user32.dll")] public static extern uint GetClipboardSequenceNumber();
+    [DllImport("user32.dll")] static extern int CountClipboardFormats();
+    [DllImport("user32.dll",SetLastError=true)] static extern bool EmptyClipboard();
+    [DllImport("user32.dll",SetLastError=true)] static extern IntPtr SetClipboardData(uint format,IntPtr data);
+    [DllImport("user32.dll")] static extern IntPtr GetClipboardData(uint format);
+    [DllImport("kernel32.dll",SetLastError=true)] static extern IntPtr GlobalAlloc(uint flags,UIntPtr bytes);
+    [DllImport("kernel32.dll",SetLastError=true)] static extern IntPtr GlobalLock(IntPtr memory);
+    [DllImport("kernel32.dll")] static extern bool GlobalUnlock(IntPtr memory);
+    [DllImport("kernel32.dll")] static extern IntPtr GlobalFree(IntPtr memory);
+    [DllImport("kernel32.dll")] static extern UIntPtr GlobalSize(IntPtr memory);
+    [DllImport("user32.dll",CharSet=CharSet.Unicode,SetLastError=true)] static extern IntPtr CreateWindowExW(uint ex,string cls,string title,uint style,int x,int y,int w,int h,IntPtr parent,IntPtr menu,IntPtr instance,IntPtr param);
+    [DllImport("user32.dll")] static extern bool DestroyWindow(IntPtr window);
+    static void OpenWithTimeout(IntPtr owner) {
+        var wait=System.Diagnostics.Stopwatch.StartNew();
+        while(!OpenClipboard(owner)) {
+            if(wait.ElapsedMilliseconds>=1500)throw new TimeoutException("Could not acquire test clipboard within 1500 ms");
+            Thread.Sleep(10);
+        }
+    }
+    public static void WriteMarker(string marker,uint cutSequence) {
+        byte[] bytes=Encoding.Unicode.GetBytes(marker+"\0");
+        IntPtr owner=CreateWindowExW(0,"Static","Atlas clipboard test",0,0,0,0,0,IntPtr.Zero,IntPtr.Zero,IntPtr.Zero,IntPtr.Zero);
+        if(owner==IntPtr.Zero)throw new System.ComponentModel.Win32Exception();
+        IntPtr memory=IntPtr.Zero;
+        try {
+            memory=GlobalAlloc(2,(UIntPtr)bytes.Length);
+            if(memory==IntPtr.Zero)throw new System.ComponentModel.Win32Exception();
+            IntPtr buffer=GlobalLock(memory);
+            if(buffer==IntPtr.Zero)throw new System.ComponentModel.Win32Exception();
+            try{Marshal.Copy(bytes,0,buffer,bytes.Length);}finally{GlobalUnlock(memory);}
+            OpenWithTimeout(owner);
+            try {
+                if(GetClipboardSequenceNumber()!=cutSequence || !IsClipboardFormatAvailable(15))
+                    throw new InvalidOperationException("Original cut changed before test marker could be published");
+                if(!EmptyClipboard() || SetClipboardData(13,memory)==IntPtr.Zero)throw new System.ComponentModel.Win32Exception();
+                memory=IntPtr.Zero; // Windows owns the eagerly rendered data.
+            } finally { CloseClipboard(); }
+        } finally {
+            if(memory!=IntPtr.Zero)GlobalFree(memory);
+            DestroyWindow(owner);
+        }
+    }
+    public static uint VerifyMarker(string marker,string stage) {
+        OpenWithTimeout(IntPtr.Zero);
+        try {
+            uint sequence=GetClipboardSequenceNumber();
+            IntPtr data=GetClipboardData(13);
+            if(data!=IntPtr.Zero && GlobalSize(data).ToUInt64()>=(ulong)(marker.Length+1)*2) {
+                IntPtr buffer=GlobalLock(data);
+                if(buffer!=IntPtr.Zero) {
+                    try { if(Marshal.PtrToStringUni(buffer,marker.Length+1)==marker+"\0")return sequence; }
+                    finally { GlobalUnlock(data); }
+                }
+            }
+            throw new InvalidOperationException(stage+": native marker missing or different; sequence="+sequence+", formats="+CountClipboardFormats()+", Unicode="+IsClipboardFormatAvailable(13)+", fileDrop="+IsClipboardFormatAvailable(15));
+        } finally { CloseClipboard(); }
+    }
     [DllImport("user32.dll", CharSet=CharSet.Unicode)] public static extern IntPtr FindWindowExW(IntPtr parent,IntPtr after,string cls,string name);
     [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr hwnd,out uint pid);
     public static IntPtr ConfirmDialog(int pid,string title,int id=6) {
@@ -179,13 +237,16 @@ try {
         Go $retryTarget
         Wait-For { (Count-Rows 110) -eq 0 } 'second move destination'
         $marker = "Atlas-clipboard-" + [guid]::NewGuid().ToString('N')
+        $cutSequence = [AtlasDesktopCheck]::GetClipboardSequenceNumber()
         Click 115
         $deadline = [DateTime]::UtcNow.AddSeconds(5)
         while ((Read-Field 15) -notlike 'Windows 正在处理*' -and [DateTime]::UtcNow -lt $deadline) { [Threading.Thread]::Sleep(1) }
-        Set-Clipboard -Value $marker
+        [AtlasDesktopCheck]::WriteMarker($marker,$cutSequence)
+        $markerSequence = [AtlasDesktopCheck]::VerifyMarker($marker,'marker publication during Shell move')
+        if ($markerSequence -eq $cutSequence) {throw 'marker publication did not advance the native clipboard sequence'}
         if (-not [IO.Directory]::EnumerateFiles($moveSource).GetEnumerator().MoveNext()) {throw 'clipboard replacement occurred after move completion'}
         Wait-For { (Count-Rows 110) -eq 256 } 'Shell refresh after second move' 45
-        if ((Get-Clipboard -Raw) -ne $marker) {throw 'successful move erased newer external clipboard data'}
+        [void][AtlasDesktopCheck]::VerifyMarker($marker,"after completed Shell move (published at sequence $markerSequence)")
         Click 102
         Wait-For { (Read-Field 106) -eq $source -and (Count-Rows 110) -eq 2 } 'return to source tab refreshed by Shell'
     }
