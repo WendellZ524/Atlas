@@ -9,6 +9,7 @@ param(
     [ValidateRange(1,12)][int]$Rounds = 6,
     [Parameter(Mandatory)][string]$RustExe,
     [Parameter(Mandatory)][string]$Report,
+    [string]$ReleaseArchive,
     [string]$RAMMap
 )
 $ErrorActionPreference = 'Stop'
@@ -41,6 +42,19 @@ $data = [ordered]@{
         rustExeSha256 = (Get-FileHash -LiteralPath $rust).Hash
     }
     devices = [ordered]@{}; checks = [ordered]@{}; observations = $rows
+}
+if ($ReleaseArchive) {
+    $archiveFile = (Get-Item -LiteralPath $ReleaseArchive).FullName
+    $archive = [IO.Compression.ZipFile]::OpenRead($archiveFile)
+    try {
+        $entry = $archive.GetEntry('Atlas-rust-win-x64/atlas-bench.exe')
+        if (!$entry) { throw 'Benchmark executable missing from release archive.' }
+        $image = $entry.Open()
+        try { $packagedHash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($image)) }
+        finally { $image.Dispose() }
+        if ($packagedHash -ne $data.environment.rustExeSha256) { throw 'Selected runner differs from packaged runner.' }
+        $data.environment.releaseArchiveSha256 = (Get-FileHash -LiteralPath $archiveFile).Hash
+    } finally { $archive.Dispose() }
 }
 function Save-Report {
     [IO.File]::WriteAllText($reportPath, ($data | ConvertTo-Json -Depth 8))

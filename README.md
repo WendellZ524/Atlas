@@ -1,8 +1,21 @@
-# Atlas 文件工作台
+# Atlas 文件工作台 · Rust 实验分支
+
+这个分支在 Windows x64 上提供 Rust / Win32 桌面程序 `atlas-rust.exe`。可以在标签页中管理文件，运行安全复制或系统 Robocopy，用目录枚举或 NTFS 主文件表分析空间，并查看每个卷的物理设备。C# / WPF 发行版 1.3.1 是本分支的对照基线。[Rust 实现与验证](docs/rust-edition.md) · [首版语言选型依据](docs/research-language.md)
+
+在装有 Rust MSVC 工具链、Visual C++ Build Tools 和 Windows SDK 的 Windows x64 电脑上，从仓库根目录用 PowerShell 7 构建。便携包位于 `dist/Atlas-rust-win-x64.zip`。解压后双击 `atlas-rust.exe`，也可以传入目录或文件路径。运行 Rust 版无需另装 .NET。
+
+```powershell
+.\build-rust.ps1
+.\rust\target\release\atlas-rust.exe "D:\项目"
+```
+
+比较结果按用户操作给出。首屏实测从进程启动计到指定文件名可读。复制测试逐轮核验目标内容。整卷扫描把清理待机缓存后的首次扫描和立即复扫分别报告。[GUI 启动](docs/rust-startup.md) · [浏览、普通扫描与复制](docs/rust-benchmarks.md) · [管理员 MFT](docs/rust-mft-benchmarks.md)
+
+## C# 1.3.1 发行版
 
 Atlas 是独立运行的中文 Windows 文件管理器。可以在多个标签间整理文件，在后台复制目录，或从空间分布图定位到需要处理的文件。
 
-## 启动
+### 启动 C# 发行版
 
 下载便携包，解压后双击 `Atlas.exe`。包内自带 .NET 桌面运行时，适用于 Windows x64。常用时可将程序固定到任务栏。[下载 Atlas 1.3.1 · Windows x64 ZIP](https://github.com/WendellZ524/Atlas/releases/download/v1.3.1/Atlas-win-x64.zip)
 

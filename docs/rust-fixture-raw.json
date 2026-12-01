@@ -1,0 +1,1838 @@
+{
+  "started": "2026-12-02T02:13:30.4091024+08:00",
+  "complete": true,
+  "suite": "Fixture",
+  "cacheMode": "Observed",
+  "rounds": 6,
+  "volumeEngine": "Directory",
+  "order": "Odd pairs CSharp then Rust; even pairs Rust then CSharp, independently launched processes.",
+  "environment": {
+    "cpu": "AMD Ryzen 9 9950X 16-Core Processor            ",
+    "processors": 32,
+    "ram": 134912737280,
+    "os": "10.0.26200.0",
+    "elevated": false,
+    "csharpDllSha256": "76544D133EFE5603DCB7946FD607471B0A744EF558779B1964E756A2196DDC5B",
+    "rustExeSha256": "82C78966917F112609A2BCC4B8BF62B1C874C630AE4DA67366A426F9662D5D1F",
+    "releaseArchiveSha256": "6883FE7C65DEC4A7ACFD6DF708684BE26FA104C48720E22B8410B7284AC64B38"
+  },
+  "devices": {
+    "Q": {
+      "backing": [
+        "Samsung SSD 980 500GB"
+      ],
+      "bus": "Spaces",
+      "disk": "存储空间",
+      "filesystem": "NTFS"
+    },
+    "D": {
+      "bus": "SATA",
+      "disk": "HP SSD S700 1TB",
+      "filesystem": "NTFS"
+    }
+  },
+  "checks": {
+    "Q": {
+      "tree": {
+        "Files": 44544,
+        "Directories": 1891,
+        "Bytes": 90306655,
+        "Skipped": 0,
+        "Errors": 0,
+        "Digest": "8439E2D2779460163ED0DC5B7741BE6E6CFD0B51382D82D4DB23E93E0A1DF654"
+      },
+      "copy": {
+        "files": 513,
+        "bytes": 138412032
+      },
+      "sourceManifest": {
+        "digest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+        "entries": 522
+      },
+      "ranking": {
+        "rankingDigest": "87A06B62B550FB5A7723C8E183FC828CE005B90AAF1DF76B1FE1568E75AB795A",
+        "topEntries": 100
+      },
+      "listing": {
+        "bytes": 16740427.0,
+        "directories": 0,
+        "files": 8192
+      }
+    },
+    "D": {
+      "tree": {
+        "Files": 44544,
+        "Directories": 1891,
+        "Bytes": 90306655,
+        "Skipped": 0,
+        "Errors": 0,
+        "Digest": "8439E2D2779460163ED0DC5B7741BE6E6CFD0B51382D82D4DB23E93E0A1DF654"
+      },
+      "copy": {
+        "files": 513,
+        "bytes": 138412032
+      },
+      "sourceManifest": {
+        "digest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+        "entries": 522
+      },
+      "ranking": {
+        "rankingDigest": "87A06B62B550FB5A7723C8E183FC828CE005B90AAF1DF76B1FE1568E75AB795A",
+        "topEntries": 100
+      },
+      "listing": {
+        "bytes": 16740427.0,
+        "directories": 0,
+        "files": 8192
+      }
+    }
+  },
+  "observations": [
+    {
+      "drive": "Q",
+      "case": "browse",
+      "engine": "CSharp",
+      "condition": "prepared fixture",
+      "round": 1,
+      "at": "2026-12-02T02:13:37.4171822+08:00",
+      "wallMs": 169.6746,
+      "metrics": {
+        "ms": 73.1665,
+        "peak": 37052416,
+        "files": 8192,
+        "directories": 0,
+        "bytes": 16740427,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "Q",
+      "case": "browse",
+      "engine": "Rust",
+      "condition": "prepared fixture",
+      "round": 1,
+      "at": "2026-12-02T02:13:37.4530228+08:00",
+      "wallMs": 22.8165,
+      "metrics": {
+        "bytes": 16740427,
+        "directories": 0,
+        "files": 8192,
+        "ms": 4.9221,
+        "peak": 10194944
+      }
+    },
+    {
+      "drive": "Q",
+      "case": "browse",
+      "engine": "Rust",
+      "condition": "prepared fixture",
+      "round": 2,
+      "at": "2026-12-02T02:13:37.4765064+08:00",
+      "wallMs": 20.769,
+      "metrics": {
+        "bytes": 16740427,
+        "directories": 0,
+        "files": 8192,
+        "ms": 5.0076,
+        "peak": 10199040
+      }
+    },
+    {
+      "drive": "Q",
+      "case": "browse",
+      "engine": "CSharp",
+      "condition": "prepared fixture",
+      "round": 2,
+      "at": "2026-12-02T02:13:37.6442555+08:00",
+      "wallMs": 166.2216,
+      "metrics": {
+        "ms": 73.4315,
+        "peak": 37052416,
+        "files": 8192,
+        "directories": 0,
+        "bytes": 16740427,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "Q",
+      "case": "browse",
+      "engine": "CSharp",
+      "condition": "prepared fixture",
+      "round": 3,
+      "at": "2026-12-02T02:13:37.8194716+08:00",
+      "wallMs": 173.1908,
+      "metrics": {
+        "ms": 73.3623,
+        "peak": 37183488,
+        "files": 8192,
+        "directories": 0,
+        "bytes": 16740427,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "Q",
+      "case": "browse",
+      "engine": "Rust",
+      "condition": "prepared fixture",
+      "round": 3,
+      "at": "2026-12-02T02:13:37.8419474+08:00",
+      "wallMs": 20.8173,
+      "metrics": {
+        "bytes": 16740427,
+        "directories": 0,
+        "files": 8192,
+        "ms": 4.9036,
+        "peak": 10207232
+      }
+    },
+    {
+      "drive": "Q",
+      "case": "browse",
+      "engine": "Rust",
+      "condition": "prepared fixture",
+      "round": 4,
+      "at": "2026-12-02T02:13:37.8642276+08:00",
+      "wallMs": 20.5223,
+      "metrics": {
+        "bytes": 16740427,
+        "directories": 0,
+        "files": 8192,
+        "ms": 5.4177,
+        "peak": 10203136
+      }
+    },
+    {
+      "drive": "Q",
+      "case": "browse",
+      "engine": "CSharp",
+      "condition": "prepared fixture",
+      "round": 4,
+      "at": "2026-12-02T02:13:38.0383356+08:00",
+      "wallMs": 172.5658,
+      "metrics": {
+        "ms": 77.0837,
+        "peak": 37085184,
+        "files": 8192,
+        "directories": 0,
+        "bytes": 16740427,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "Q",
+      "case": "browse",
+      "engine": "CSharp",
+      "condition": "prepared fixture",
+      "round": 5,
+      "at": "2026-12-02T02:13:38.2088948+08:00",
+      "wallMs": 168.4984,
+      "metrics": {
+        "ms": 73.4454,
+        "peak": 37076992,
+        "files": 8192,
+        "directories": 0,
+        "bytes": 16740427,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "Q",
+      "case": "browse",
+      "engine": "Rust",
+      "condition": "prepared fixture",
+      "round": 5,
+      "at": "2026-12-02T02:13:38.2310024+08:00",
+      "wallMs": 20.467,
+      "metrics": {
+        "bytes": 16740427,
+        "directories": 0,
+        "files": 8192,
+        "ms": 4.8868,
+        "peak": 10203136
+      }
+    },
+    {
+      "drive": "Q",
+      "case": "browse",
+      "engine": "Rust",
+      "condition": "prepared fixture",
+      "round": 6,
+      "at": "2026-12-02T02:13:38.2527289+08:00",
+      "wallMs": 20.0295,
+      "metrics": {
+        "bytes": 16740427,
+        "directories": 0,
+        "files": 8192,
+        "ms": 5.0792,
+        "peak": 10186752
+      }
+    },
+    {
+      "drive": "Q",
+      "case": "browse",
+      "engine": "CSharp",
+      "condition": "prepared fixture",
+      "round": 6,
+      "at": "2026-12-02T02:13:38.4261578+08:00",
+      "wallMs": 171.3616,
+      "metrics": {
+        "ms": 77.6182,
+        "peak": 37113856,
+        "files": 8192,
+        "directories": 0,
+        "bytes": 16740427,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "Q",
+      "case": "scan",
+      "engine": "CSharp",
+      "condition": "prepared fixture",
+      "round": 1,
+      "at": "2026-12-02T02:13:38.5623488+08:00",
+      "wallMs": 132.4937,
+      "metrics": {
+        "ms": 35.0873,
+        "peak": 40873984,
+        "files": 44544,
+        "directories": 1891,
+        "bytes": 90306655,
+        "errors": 0,
+        "skipped": 0,
+        "topEntries": 100,
+        "rootEntries": 67,
+        "digest": null,
+        "rankingDigest": null
+      }
+    },
+    {
+      "drive": "Q",
+      "case": "scan",
+      "engine": "Rust",
+      "condition": "prepared fixture",
+      "round": 1,
+      "at": "2026-12-02T02:13:38.5923562+08:00",
+      "wallMs": 28.177,
+      "metrics": {
+        "bytes": 90306655,
+        "digest": null,
+        "directories": 1891,
+        "errors": 0,
+        "files": 44544,
+        "ms": 9.1555,
+        "peak": 15806464,
+        "rankingDigest": null,
+        "rootEntries": 67,
+        "skipped": 0,
+        "topEntries": 100
+      }
+    },
+    {
+      "drive": "Q",
+      "case": "scan",
+      "engine": "Rust",
+      "condition": "prepared fixture",
+      "round": 2,
+      "at": "2026-12-02T02:13:38.6210534+08:00",
+      "wallMs": 26.533,
+      "metrics": {
+        "bytes": 90306655,
+        "digest": null,
+        "directories": 1891,
+        "errors": 0,
+        "files": 44544,
+        "ms": 9.9425,
+        "peak": 15327232,
+        "rankingDigest": null,
+        "rootEntries": 67,
+        "skipped": 0,
+        "topEntries": 100
+      }
+    },
+    {
+      "drive": "Q",
+      "case": "scan",
+      "engine": "CSharp",
+      "condition": "prepared fixture",
+      "round": 2,
+      "at": "2026-12-02T02:13:38.7528800+08:00",
+      "wallMs": 130.2073,
+      "metrics": {
+        "ms": 35.8816,
+        "peak": 40734720,
+        "files": 44544,
+        "directories": 1891,
+        "bytes": 90306655,
+        "errors": 0,
+        "skipped": 0,
+        "topEntries": 100,
+        "rootEntries": 67,
+        "digest": null,
+        "rankingDigest": null
+      }
+    },
+    {
+      "drive": "Q",
+      "case": "scan",
+      "engine": "CSharp",
+      "condition": "prepared fixture",
+      "round": 3,
+      "at": "2026-12-02T02:13:38.8873453+08:00",
+      "wallMs": 132.1744,
+      "metrics": {
+        "ms": 37.0716,
+        "peak": 40992768,
+        "files": 44544,
+        "directories": 1891,
+        "bytes": 90306655,
+        "errors": 0,
+        "skipped": 0,
+        "topEntries": 100,
+        "rootEntries": 67,
+        "digest": null,
+        "rankingDigest": null
+      }
+    },
+    {
+      "drive": "Q",
+      "case": "scan",
+      "engine": "Rust",
+      "condition": "prepared fixture",
+      "round": 3,
+      "at": "2026-12-02T02:13:38.9178214+08:00",
+      "wallMs": 28.212,
+      "metrics": {
+        "bytes": 90306655,
+        "digest": null,
+        "directories": 1891,
+        "errors": 0,
+        "files": 44544,
+        "ms": 10.3387,
+        "peak": 15237120,
+        "rankingDigest": null,
+        "rootEntries": 67,
+        "skipped": 0,
+        "topEntries": 100
+      }
+    },
+    {
+      "drive": "Q",
+      "case": "scan",
+      "engine": "Rust",
+      "condition": "prepared fixture",
+      "round": 4,
+      "at": "2026-12-02T02:13:38.9493571+08:00",
+      "wallMs": 29.1829,
+      "metrics": {
+        "bytes": 90306655,
+        "digest": null,
+        "directories": 1891,
+        "errors": 0,
+        "files": 44544,
+        "ms": 10.164299999999999,
+        "peak": 14831616,
+        "rankingDigest": null,
+        "rootEntries": 67,
+        "skipped": 0,
+        "topEntries": 100
+      }
+    },
+    {
+      "drive": "Q",
+      "case": "scan",
+      "engine": "CSharp",
+      "condition": "prepared fixture",
+      "round": 4,
+      "at": "2026-12-02T02:13:39.0824320+08:00",
+      "wallMs": 131.4052,
+      "metrics": {
+        "ms": 36.1525,
+        "peak": 41037824,
+        "files": 44544,
+        "directories": 1891,
+        "bytes": 90306655,
+        "errors": 0,
+        "skipped": 0,
+        "topEntries": 100,
+        "rootEntries": 67,
+        "digest": null,
+        "rankingDigest": null
+      }
+    },
+    {
+      "drive": "Q",
+      "case": "scan",
+      "engine": "CSharp",
+      "condition": "prepared fixture",
+      "round": 5,
+      "at": "2026-12-02T02:13:39.2158987+08:00",
+      "wallMs": 131.5477,
+      "metrics": {
+        "ms": 36.4016,
+        "peak": 40976384,
+        "files": 44544,
+        "directories": 1891,
+        "bytes": 90306655,
+        "errors": 0,
+        "skipped": 0,
+        "topEntries": 100,
+        "rootEntries": 67,
+        "digest": null,
+        "rankingDigest": null
+      }
+    },
+    {
+      "drive": "Q",
+      "case": "scan",
+      "engine": "Rust",
+      "condition": "prepared fixture",
+      "round": 5,
+      "at": "2026-12-02T02:13:39.2456612+08:00",
+      "wallMs": 27.4769,
+      "metrics": {
+        "bytes": 90306655,
+        "digest": null,
+        "directories": 1891,
+        "errors": 0,
+        "files": 44544,
+        "ms": 9.7057,
+        "peak": 15818752,
+        "rankingDigest": null,
+        "rootEntries": 67,
+        "skipped": 0,
+        "topEntries": 100
+      }
+    },
+    {
+      "drive": "Q",
+      "case": "scan",
+      "engine": "Rust",
+      "condition": "prepared fixture",
+      "round": 6,
+      "at": "2026-12-02T02:13:39.2764429+08:00",
+      "wallMs": 28.6213,
+      "metrics": {
+        "bytes": 90306655,
+        "digest": null,
+        "directories": 1891,
+        "errors": 0,
+        "files": 44544,
+        "ms": 11.1413,
+        "peak": 16510976,
+        "rankingDigest": null,
+        "rootEntries": 67,
+        "skipped": 0,
+        "topEntries": 100
+      }
+    },
+    {
+      "drive": "Q",
+      "case": "scan",
+      "engine": "CSharp",
+      "condition": "prepared fixture",
+      "round": 6,
+      "at": "2026-12-02T02:13:39.4165950+08:00",
+      "wallMs": 138.2912,
+      "metrics": {
+        "ms": 37.5359,
+        "peak": 40865792,
+        "files": 44544,
+        "directories": 1891,
+        "bytes": 90306655,
+        "errors": 0,
+        "skipped": 0,
+        "topEntries": 100,
+        "rootEntries": 67,
+        "digest": null,
+        "rankingDigest": null
+      }
+    },
+    {
+      "drive": "Q",
+      "case": "copy",
+      "engine": "CSharp",
+      "condition": "prepared source, empty destination",
+      "round": 1,
+      "at": "2026-12-02T02:13:39.7293427+08:00",
+      "wallMs": 309.7757,
+      "metrics": {
+        "ms": 209.9968,
+        "peak": 38719488,
+        "files": 513,
+        "bytes": 138412032,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "Q",
+      "case": "copy",
+      "engine": "Rust",
+      "condition": "prepared source, empty destination",
+      "round": 1,
+      "at": "2026-12-02T02:13:41.0513271+08:00",
+      "wallMs": 537.5756,
+      "metrics": {
+        "bytes": 138412032,
+        "errors": 0,
+        "files": 513,
+        "ms": 518.9884999999999,
+        "peak": 8847360,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "Q",
+      "case": "copy",
+      "engine": "Rust",
+      "condition": "prepared source, empty destination",
+      "round": 2,
+      "at": "2026-12-02T02:13:42.1684739+08:00",
+      "wallMs": 489.2794,
+      "metrics": {
+        "bytes": 138412032,
+        "errors": 0,
+        "files": 513,
+        "ms": 471.9907,
+        "peak": 8851456,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "Q",
+      "case": "copy",
+      "engine": "CSharp",
+      "condition": "prepared source, empty destination",
+      "round": 2,
+      "at": "2026-12-02T02:13:43.0986993+08:00",
+      "wallMs": 303.7301,
+      "metrics": {
+        "ms": 206.0065,
+        "peak": 38518784,
+        "files": 513,
+        "bytes": 138412032,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "Q",
+      "case": "copy",
+      "engine": "CSharp",
+      "condition": "prepared source, empty destination",
+      "round": 3,
+      "at": "2026-12-02T02:13:44.0510815+08:00",
+      "wallMs": 304.6855,
+      "metrics": {
+        "ms": 205.8148,
+        "peak": 38408192,
+        "files": 513,
+        "bytes": 138412032,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "Q",
+      "case": "copy",
+      "engine": "Rust",
+      "condition": "prepared source, empty destination",
+      "round": 3,
+      "at": "2026-12-02T02:13:45.2504233+08:00",
+      "wallMs": 560.8028,
+      "metrics": {
+        "bytes": 138412032,
+        "errors": 0,
+        "files": 513,
+        "ms": 543.7628,
+        "peak": 8941568,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "Q",
+      "case": "copy",
+      "engine": "Rust",
+      "condition": "prepared source, empty destination",
+      "round": 4,
+      "at": "2026-12-02T02:13:46.3769424+08:00",
+      "wallMs": 465.6357,
+      "metrics": {
+        "bytes": 138412032,
+        "errors": 0,
+        "files": 513,
+        "ms": 447.4712,
+        "peak": 8851456,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "Q",
+      "case": "copy",
+      "engine": "CSharp",
+      "condition": "prepared source, empty destination",
+      "round": 4,
+      "at": "2026-12-02T02:13:47.3075810+08:00",
+      "wallMs": 298.9608,
+      "metrics": {
+        "ms": 201.8229,
+        "peak": 38481920,
+        "files": 513,
+        "bytes": 138412032,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "Q",
+      "case": "copy",
+      "engine": "CSharp",
+      "condition": "prepared source, empty destination",
+      "round": 5,
+      "at": "2026-12-02T02:13:48.2538486+08:00",
+      "wallMs": 299.7701,
+      "metrics": {
+        "ms": 204.178,
+        "peak": 38424576,
+        "files": 513,
+        "bytes": 138412032,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "Q",
+      "case": "copy",
+      "engine": "Rust",
+      "condition": "prepared source, empty destination",
+      "round": 5,
+      "at": "2026-12-02T02:13:49.4700800+08:00",
+      "wallMs": 590.2954,
+      "metrics": {
+        "bytes": 138412032,
+        "errors": 0,
+        "files": 513,
+        "ms": 573.2108999999999,
+        "peak": 8835072,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "Q",
+      "case": "copy",
+      "engine": "Rust",
+      "condition": "prepared source, empty destination",
+      "round": 6,
+      "at": "2026-12-02T02:13:50.6547620+08:00",
+      "wallMs": 534.3198,
+      "metrics": {
+        "bytes": 138412032,
+        "errors": 0,
+        "files": 513,
+        "ms": 517.2107,
+        "peak": 8851456,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "Q",
+      "case": "copy",
+      "engine": "CSharp",
+      "condition": "prepared source, empty destination",
+      "round": 6,
+      "at": "2026-12-02T02:13:51.5841372+08:00",
+      "wallMs": 301.5552,
+      "metrics": {
+        "ms": 203.1929,
+        "peak": 38981632,
+        "files": 513,
+        "bytes": 138412032,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "Q",
+      "case": "copy-verify",
+      "engine": "CSharp",
+      "condition": "prepared source, empty destination",
+      "round": 1,
+      "at": "2026-12-02T02:13:52.7921501+08:00",
+      "wallMs": 578.7487,
+      "metrics": {
+        "ms": 481.6538,
+        "peak": 43053056,
+        "files": 513,
+        "bytes": 138412032,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "Q",
+      "case": "copy-verify",
+      "engine": "Rust",
+      "condition": "prepared source, empty destination",
+      "round": 1,
+      "at": "2026-12-02T02:13:53.7016112+08:00",
+      "wallMs": 673.9973,
+      "metrics": {
+        "bytes": 138412032,
+        "errors": 0,
+        "files": 513,
+        "ms": 654.1242000000001,
+        "peak": 9416704,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "Q",
+      "case": "copy-verify",
+      "engine": "Rust",
+      "condition": "prepared source, empty destination",
+      "round": 2,
+      "at": "2026-12-02T02:13:54.6303050+08:00",
+      "wallMs": 683.3228,
+      "metrics": {
+        "bytes": 138412032,
+        "errors": 0,
+        "files": 513,
+        "ms": 665.9529,
+        "peak": 9416704,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "Q",
+      "case": "copy-verify",
+      "engine": "CSharp",
+      "condition": "prepared source, empty destination",
+      "round": 2,
+      "at": "2026-12-02T02:13:55.4508071+08:00",
+      "wallMs": 576.4638,
+      "metrics": {
+        "ms": 481.6126,
+        "peak": 42860544,
+        "files": 513,
+        "bytes": 138412032,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "Q",
+      "case": "copy-verify",
+      "engine": "CSharp",
+      "condition": "prepared source, empty destination",
+      "round": 3,
+      "at": "2026-12-02T02:13:56.3821645+08:00",
+      "wallMs": 693.4542,
+      "metrics": {
+        "ms": 596.2477,
+        "peak": 43450368,
+        "files": 513,
+        "bytes": 138412032,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "Q",
+      "case": "copy-verify",
+      "engine": "Rust",
+      "condition": "prepared source, empty destination",
+      "round": 3,
+      "at": "2026-12-02T02:13:57.4187420+08:00",
+      "wallMs": 761.3182,
+      "metrics": {
+        "bytes": 138412032,
+        "errors": 0,
+        "files": 513,
+        "ms": 743.632,
+        "peak": 9883648,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "Q",
+      "case": "copy-verify",
+      "engine": "Rust",
+      "condition": "prepared source, empty destination",
+      "round": 4,
+      "at": "2026-12-02T02:13:58.4463157+08:00",
+      "wallMs": 776.4113,
+      "metrics": {
+        "bytes": 138412032,
+        "errors": 0,
+        "files": 513,
+        "ms": 751.7382,
+        "peak": 9924608,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "Q",
+      "case": "copy-verify",
+      "engine": "CSharp",
+      "condition": "prepared source, empty destination",
+      "round": 4,
+      "at": "2026-12-02T02:13:59.2651320+08:00",
+      "wallMs": 583.6859,
+      "metrics": {
+        "ms": 487.3841,
+        "peak": 43171840,
+        "files": 513,
+        "bytes": 138412032,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "Q",
+      "case": "copy-verify",
+      "engine": "CSharp",
+      "condition": "prepared source, empty destination",
+      "round": 5,
+      "at": "2026-12-02T02:14:00.0880044+08:00",
+      "wallMs": 586.1486,
+      "metrics": {
+        "ms": 488.0888,
+        "peak": 43249664,
+        "files": 513,
+        "bytes": 138412032,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "Q",
+      "case": "copy-verify",
+      "engine": "Rust",
+      "condition": "prepared source, empty destination",
+      "round": 5,
+      "at": "2026-12-02T02:14:00.9671636+08:00",
+      "wallMs": 642.2158,
+      "metrics": {
+        "bytes": 138412032,
+        "errors": 0,
+        "files": 513,
+        "ms": 624.6812000000001,
+        "peak": 9388032,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "Q",
+      "case": "copy-verify",
+      "engine": "Rust",
+      "condition": "prepared source, empty destination",
+      "round": 6,
+      "at": "2026-12-02T02:14:01.8868665+08:00",
+      "wallMs": 683.7826,
+      "metrics": {
+        "bytes": 138412032,
+        "errors": 0,
+        "files": 513,
+        "ms": 667.6347999999999,
+        "peak": 9375744,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "Q",
+      "case": "copy-verify",
+      "engine": "CSharp",
+      "condition": "prepared source, empty destination",
+      "round": 6,
+      "at": "2026-12-02T02:14:02.7122435+08:00",
+      "wallMs": 588.7102,
+      "metrics": {
+        "ms": 492.214,
+        "peak": 42356736,
+        "files": 513,
+        "bytes": 138412032,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "D",
+      "case": "browse",
+      "engine": "CSharp",
+      "condition": "prepared fixture",
+      "round": 1,
+      "at": "2026-12-02T02:14:10.9998635+08:00",
+      "wallMs": 177.801,
+      "metrics": {
+        "ms": 79.8489,
+        "peak": 37203968,
+        "files": 8192,
+        "directories": 0,
+        "bytes": 16740427,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "D",
+      "case": "browse",
+      "engine": "Rust",
+      "condition": "prepared fixture",
+      "round": 1,
+      "at": "2026-12-02T02:14:11.0234662+08:00",
+      "wallMs": 22.168,
+      "metrics": {
+        "bytes": 16740427,
+        "directories": 0,
+        "files": 8192,
+        "ms": 4.949,
+        "peak": 10194944
+      }
+    },
+    {
+      "drive": "D",
+      "case": "browse",
+      "engine": "Rust",
+      "condition": "prepared fixture",
+      "round": 2,
+      "at": "2026-12-02T02:14:11.0454009+08:00",
+      "wallMs": 20.3222,
+      "metrics": {
+        "bytes": 16740427,
+        "directories": 0,
+        "files": 8192,
+        "ms": 4.9551,
+        "peak": 10199040
+      }
+    },
+    {
+      "drive": "D",
+      "case": "browse",
+      "engine": "CSharp",
+      "condition": "prepared fixture",
+      "round": 2,
+      "at": "2026-12-02T02:14:11.2214080+08:00",
+      "wallMs": 174.5713,
+      "metrics": {
+        "ms": 78.6916,
+        "peak": 37163008,
+        "files": 8192,
+        "directories": 0,
+        "bytes": 16740427,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "D",
+      "case": "browse",
+      "engine": "CSharp",
+      "condition": "prepared fixture",
+      "round": 3,
+      "at": "2026-12-02T02:14:11.3900624+08:00",
+      "wallMs": 166.7845,
+      "metrics": {
+        "ms": 72.9133,
+        "peak": 37130240,
+        "files": 8192,
+        "directories": 0,
+        "bytes": 16740427,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "D",
+      "case": "browse",
+      "engine": "Rust",
+      "condition": "prepared fixture",
+      "round": 3,
+      "at": "2026-12-02T02:14:11.4141151+08:00",
+      "wallMs": 21.7265,
+      "metrics": {
+        "bytes": 16740427,
+        "directories": 0,
+        "files": 8192,
+        "ms": 5.0675,
+        "peak": 10203136
+      }
+    },
+    {
+      "drive": "D",
+      "case": "browse",
+      "engine": "Rust",
+      "condition": "prepared fixture",
+      "round": 4,
+      "at": "2026-12-02T02:14:11.4386588+08:00",
+      "wallMs": 21.9725,
+      "metrics": {
+        "bytes": 16740427,
+        "directories": 0,
+        "files": 8192,
+        "ms": 4.9406,
+        "peak": 10203136
+      }
+    },
+    {
+      "drive": "D",
+      "case": "browse",
+      "engine": "CSharp",
+      "condition": "prepared fixture",
+      "round": 4,
+      "at": "2026-12-02T02:14:11.6116815+08:00",
+      "wallMs": 171.1556,
+      "metrics": {
+        "ms": 76.776,
+        "peak": 37113856,
+        "files": 8192,
+        "directories": 0,
+        "bytes": 16740427,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "D",
+      "case": "browse",
+      "engine": "CSharp",
+      "condition": "prepared fixture",
+      "round": 5,
+      "at": "2026-12-02T02:14:11.7860955+08:00",
+      "wallMs": 172.6153,
+      "metrics": {
+        "ms": 77.7652,
+        "peak": 37253120,
+        "files": 8192,
+        "directories": 0,
+        "bytes": 16740427,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "D",
+      "case": "browse",
+      "engine": "Rust",
+      "condition": "prepared fixture",
+      "round": 5,
+      "at": "2026-12-02T02:14:11.8089019+08:00",
+      "wallMs": 20.7928,
+      "metrics": {
+        "bytes": 16740427,
+        "directories": 0,
+        "files": 8192,
+        "ms": 5.0427,
+        "peak": 10203136
+      }
+    },
+    {
+      "drive": "D",
+      "case": "browse",
+      "engine": "Rust",
+      "condition": "prepared fixture",
+      "round": 6,
+      "at": "2026-12-02T02:14:11.8458886+08:00",
+      "wallMs": 21.5098,
+      "metrics": {
+        "bytes": 16740427,
+        "directories": 0,
+        "files": 8192,
+        "ms": 5.161899999999999,
+        "peak": 10203136
+      }
+    },
+    {
+      "drive": "D",
+      "case": "browse",
+      "engine": "CSharp",
+      "condition": "prepared fixture",
+      "round": 6,
+      "at": "2026-12-02T02:14:12.0168359+08:00",
+      "wallMs": 168.9838,
+      "metrics": {
+        "ms": 74.2548,
+        "peak": 37031936,
+        "files": 8192,
+        "directories": 0,
+        "bytes": 16740427,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "D",
+      "case": "scan",
+      "engine": "CSharp",
+      "condition": "prepared fixture",
+      "round": 1,
+      "at": "2026-12-02T02:14:12.1537577+08:00",
+      "wallMs": 134.9043,
+      "metrics": {
+        "ms": 37.6791,
+        "peak": 41054208,
+        "files": 44544,
+        "directories": 1891,
+        "bytes": 90306655,
+        "errors": 0,
+        "skipped": 0,
+        "topEntries": 100,
+        "rootEntries": 67,
+        "digest": null,
+        "rankingDigest": null
+      }
+    },
+    {
+      "drive": "D",
+      "case": "scan",
+      "engine": "Rust",
+      "condition": "prepared fixture",
+      "round": 1,
+      "at": "2026-12-02T02:14:12.1821867+08:00",
+      "wallMs": 26.8317,
+      "metrics": {
+        "bytes": 90306655,
+        "digest": null,
+        "directories": 1891,
+        "errors": 0,
+        "files": 44544,
+        "ms": 8.281600000000001,
+        "peak": 15269888,
+        "rankingDigest": null,
+        "rootEntries": 67,
+        "skipped": 0,
+        "topEntries": 100
+      }
+    },
+    {
+      "drive": "D",
+      "case": "scan",
+      "engine": "Rust",
+      "condition": "prepared fixture",
+      "round": 2,
+      "at": "2026-12-02T02:14:12.2101140+08:00",
+      "wallMs": 26.1849,
+      "metrics": {
+        "bytes": 90306655,
+        "digest": null,
+        "directories": 1891,
+        "errors": 0,
+        "files": 44544,
+        "ms": 9.0676,
+        "peak": 15835136,
+        "rankingDigest": null,
+        "rootEntries": 67,
+        "skipped": 0,
+        "topEntries": 100
+      }
+    },
+    {
+      "drive": "D",
+      "case": "scan",
+      "engine": "CSharp",
+      "condition": "prepared fixture",
+      "round": 2,
+      "at": "2026-12-02T02:14:12.3433591+08:00",
+      "wallMs": 131.4139,
+      "metrics": {
+        "ms": 35.4811,
+        "peak": 41037824,
+        "files": 44544,
+        "directories": 1891,
+        "bytes": 90306655,
+        "errors": 0,
+        "skipped": 0,
+        "topEntries": 100,
+        "rootEntries": 67,
+        "digest": null,
+        "rankingDigest": null
+      }
+    },
+    {
+      "drive": "D",
+      "case": "scan",
+      "engine": "CSharp",
+      "condition": "prepared fixture",
+      "round": 3,
+      "at": "2026-12-02T02:14:12.4759390+08:00",
+      "wallMs": 130.8885,
+      "metrics": {
+        "ms": 36.7356,
+        "peak": 40837120,
+        "files": 44544,
+        "directories": 1891,
+        "bytes": 90306655,
+        "errors": 0,
+        "skipped": 0,
+        "topEntries": 100,
+        "rootEntries": 67,
+        "digest": null,
+        "rankingDigest": null
+      }
+    },
+    {
+      "drive": "D",
+      "case": "scan",
+      "engine": "Rust",
+      "condition": "prepared fixture",
+      "round": 3,
+      "at": "2026-12-02T02:14:12.5044863+08:00",
+      "wallMs": 27.0265,
+      "metrics": {
+        "bytes": 90306655,
+        "digest": null,
+        "directories": 1891,
+        "errors": 0,
+        "files": 44544,
+        "ms": 9.9752,
+        "peak": 16465920,
+        "rankingDigest": null,
+        "rootEntries": 67,
+        "skipped": 0,
+        "topEntries": 100
+      }
+    },
+    {
+      "drive": "D",
+      "case": "scan",
+      "engine": "Rust",
+      "condition": "prepared fixture",
+      "round": 4,
+      "at": "2026-12-02T02:14:12.5324738+08:00",
+      "wallMs": 26.3884,
+      "metrics": {
+        "bytes": 90306655,
+        "digest": null,
+        "directories": 1891,
+        "errors": 0,
+        "files": 44544,
+        "ms": 8.6651,
+        "peak": 15265792,
+        "rankingDigest": null,
+        "rootEntries": 67,
+        "skipped": 0,
+        "topEntries": 100
+      }
+    },
+    {
+      "drive": "D",
+      "case": "scan",
+      "engine": "CSharp",
+      "condition": "prepared fixture",
+      "round": 4,
+      "at": "2026-12-02T02:14:12.6727339+08:00",
+      "wallMs": 138.2376,
+      "metrics": {
+        "ms": 39.3822,
+        "peak": 40894464,
+        "files": 44544,
+        "directories": 1891,
+        "bytes": 90306655,
+        "errors": 0,
+        "skipped": 0,
+        "topEntries": 100,
+        "rootEntries": 67,
+        "digest": null,
+        "rankingDigest": null
+      }
+    },
+    {
+      "drive": "D",
+      "case": "scan",
+      "engine": "CSharp",
+      "condition": "prepared fixture",
+      "round": 5,
+      "at": "2026-12-02T02:14:12.8094217+08:00",
+      "wallMs": 134.9826,
+      "metrics": {
+        "ms": 37.73,
+        "peak": 40931328,
+        "files": 44544,
+        "directories": 1891,
+        "bytes": 90306655,
+        "errors": 0,
+        "skipped": 0,
+        "topEntries": 100,
+        "rootEntries": 67,
+        "digest": null,
+        "rankingDigest": null
+      }
+    },
+    {
+      "drive": "D",
+      "case": "scan",
+      "engine": "Rust",
+      "condition": "prepared fixture",
+      "round": 5,
+      "at": "2026-12-02T02:14:12.8371898+08:00",
+      "wallMs": 26.241,
+      "metrics": {
+        "bytes": 90306655,
+        "digest": null,
+        "directories": 1891,
+        "errors": 0,
+        "files": 44544,
+        "ms": 8.147400000000001,
+        "peak": 14782464,
+        "rankingDigest": null,
+        "rootEntries": 67,
+        "skipped": 0,
+        "topEntries": 100
+      }
+    },
+    {
+      "drive": "D",
+      "case": "scan",
+      "engine": "Rust",
+      "condition": "prepared fixture",
+      "round": 6,
+      "at": "2026-12-02T02:14:12.8646104+08:00",
+      "wallMs": 25.7957,
+      "metrics": {
+        "bytes": 90306655,
+        "digest": null,
+        "directories": 1891,
+        "errors": 0,
+        "files": 44544,
+        "ms": 8.7084,
+        "peak": 14626816,
+        "rankingDigest": null,
+        "rootEntries": 67,
+        "skipped": 0,
+        "topEntries": 100
+      }
+    },
+    {
+      "drive": "D",
+      "case": "scan",
+      "engine": "CSharp",
+      "condition": "prepared fixture",
+      "round": 6,
+      "at": "2026-12-02T02:14:12.9998887+08:00",
+      "wallMs": 133.2264,
+      "metrics": {
+        "ms": 36.2579,
+        "peak": 40984576,
+        "files": 44544,
+        "directories": 1891,
+        "bytes": 90306655,
+        "errors": 0,
+        "skipped": 0,
+        "topEntries": 100,
+        "rootEntries": 67,
+        "digest": null,
+        "rankingDigest": null
+      }
+    },
+    {
+      "drive": "D",
+      "case": "copy",
+      "engine": "CSharp",
+      "condition": "prepared source, empty destination",
+      "round": 1,
+      "at": "2026-12-02T02:14:13.3065491+08:00",
+      "wallMs": 304.7707,
+      "metrics": {
+        "ms": 206.0873,
+        "peak": 38379520,
+        "files": 513,
+        "bytes": 138412032,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "D",
+      "case": "copy",
+      "engine": "Rust",
+      "condition": "prepared source, empty destination",
+      "round": 1,
+      "at": "2026-12-02T02:14:14.4755617+08:00",
+      "wallMs": 460.7607,
+      "metrics": {
+        "bytes": 138412032,
+        "errors": 0,
+        "files": 513,
+        "ms": 441.4134,
+        "peak": 8835072,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "D",
+      "case": "copy",
+      "engine": "Rust",
+      "condition": "prepared source, empty destination",
+      "round": 2,
+      "at": "2026-12-02T02:14:15.6386504+08:00",
+      "wallMs": 543.3566,
+      "metrics": {
+        "bytes": 138412032,
+        "errors": 0,
+        "files": 513,
+        "ms": 527.0677999999999,
+        "peak": 8843264,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "D",
+      "case": "copy",
+      "engine": "CSharp",
+      "condition": "prepared source, empty destination",
+      "round": 2,
+      "at": "2026-12-02T02:14:16.5571533+08:00",
+      "wallMs": 296.4454,
+      "metrics": {
+        "ms": 196.9033,
+        "peak": 38359040,
+        "files": 513,
+        "bytes": 138412032,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "D",
+      "case": "copy",
+      "engine": "CSharp",
+      "condition": "prepared source, empty destination",
+      "round": 3,
+      "at": "2026-12-02T02:14:17.4775722+08:00",
+      "wallMs": 292.4423,
+      "metrics": {
+        "ms": 194.3808,
+        "peak": 38445056,
+        "files": 513,
+        "bytes": 138412032,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "D",
+      "case": "copy",
+      "engine": "Rust",
+      "condition": "prepared source, empty destination",
+      "round": 3,
+      "at": "2026-12-02T02:14:18.7605450+08:00",
+      "wallMs": 661.4494,
+      "metrics": {
+        "bytes": 138412032,
+        "errors": 0,
+        "files": 513,
+        "ms": 644.5492,
+        "peak": 8851456,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "D",
+      "case": "copy",
+      "engine": "Rust",
+      "condition": "prepared source, empty destination",
+      "round": 4,
+      "at": "2026-12-02T02:14:19.9274759+08:00",
+      "wallMs": 541.7054,
+      "metrics": {
+        "bytes": 138412032,
+        "errors": 0,
+        "files": 513,
+        "ms": 524.2424,
+        "peak": 8851456,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "D",
+      "case": "copy",
+      "engine": "CSharp",
+      "condition": "prepared source, empty destination",
+      "round": 4,
+      "at": "2026-12-02T02:14:20.8465424+08:00",
+      "wallMs": 292.9163,
+      "metrics": {
+        "ms": 197.5962,
+        "peak": 38342656,
+        "files": 513,
+        "bytes": 138412032,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "D",
+      "case": "copy",
+      "engine": "CSharp",
+      "condition": "prepared source, empty destination",
+      "round": 5,
+      "at": "2026-12-02T02:14:21.7681340+08:00",
+      "wallMs": 297.4812,
+      "metrics": {
+        "ms": 201.1562,
+        "peak": 38096896,
+        "files": 513,
+        "bytes": 138412032,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "D",
+      "case": "copy",
+      "engine": "Rust",
+      "condition": "prepared source, empty destination",
+      "round": 5,
+      "at": "2026-12-02T02:14:22.9438195+08:00",
+      "wallMs": 534.2455,
+      "metrics": {
+        "bytes": 138412032,
+        "errors": 0,
+        "files": 513,
+        "ms": 517.0941,
+        "peak": 8859648,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "D",
+      "case": "copy",
+      "engine": "Rust",
+      "condition": "prepared source, empty destination",
+      "round": 6,
+      "at": "2026-12-02T02:14:24.3236568+08:00",
+      "wallMs": 759.199,
+      "metrics": {
+        "bytes": 138412032,
+        "errors": 0,
+        "files": 513,
+        "ms": 742.2404,
+        "peak": 8880128,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "D",
+      "case": "copy",
+      "engine": "CSharp",
+      "condition": "prepared source, empty destination",
+      "round": 6,
+      "at": "2026-12-02T02:14:25.2438398+08:00",
+      "wallMs": 293.7155,
+      "metrics": {
+        "ms": 194.8046,
+        "peak": 38391808,
+        "files": 513,
+        "bytes": 138412032,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "D",
+      "case": "copy-verify",
+      "engine": "CSharp",
+      "condition": "prepared source, empty destination",
+      "round": 1,
+      "at": "2026-12-02T02:14:26.4140075+08:00",
+      "wallMs": 537.1154,
+      "metrics": {
+        "ms": 439.4214,
+        "peak": 43409408,
+        "files": 513,
+        "bytes": 138412032,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "D",
+      "case": "copy-verify",
+      "engine": "Rust",
+      "condition": "prepared source, empty destination",
+      "round": 1,
+      "at": "2026-12-02T02:14:27.3291212+08:00",
+      "wallMs": 674.0273,
+      "metrics": {
+        "bytes": 138412032,
+        "errors": 0,
+        "files": 513,
+        "ms": 654.532,
+        "peak": 9736192,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "D",
+      "case": "copy-verify",
+      "engine": "Rust",
+      "condition": "prepared source, empty destination",
+      "round": 2,
+      "at": "2026-12-02T02:14:28.2623075+08:00",
+      "wallMs": 692.0818,
+      "metrics": {
+        "bytes": 138412032,
+        "errors": 0,
+        "files": 513,
+        "ms": 675.2887,
+        "peak": 9637888,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "D",
+      "case": "copy-verify",
+      "engine": "CSharp",
+      "condition": "prepared source, empty destination",
+      "round": 2,
+      "at": "2026-12-02T02:14:29.0711241+08:00",
+      "wallMs": 569.4366,
+      "metrics": {
+        "ms": 471.5051,
+        "peak": 42340352,
+        "files": 513,
+        "bytes": 138412032,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "D",
+      "case": "copy-verify",
+      "engine": "CSharp",
+      "condition": "prepared source, empty destination",
+      "round": 3,
+      "at": "2026-12-02T02:14:30.0211339+08:00",
+      "wallMs": 711.4434,
+      "metrics": {
+        "ms": 615.1495,
+        "peak": 43347968,
+        "files": 513,
+        "bytes": 138412032,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "D",
+      "case": "copy-verify",
+      "engine": "Rust",
+      "condition": "prepared source, empty destination",
+      "round": 3,
+      "at": "2026-12-02T02:14:30.9638940+08:00",
+      "wallMs": 679.083,
+      "metrics": {
+        "bytes": 138412032,
+        "errors": 0,
+        "files": 513,
+        "ms": 662.4101,
+        "peak": 9605120,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "D",
+      "case": "copy-verify",
+      "engine": "Rust",
+      "condition": "prepared source, empty destination",
+      "round": 4,
+      "at": "2026-12-02T02:14:31.9567658+08:00",
+      "wallMs": 757.0171,
+      "metrics": {
+        "bytes": 138412032,
+        "errors": 0,
+        "files": 513,
+        "ms": 740.0967,
+        "peak": 9355264,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "D",
+      "case": "copy-verify",
+      "engine": "CSharp",
+      "condition": "prepared source, empty destination",
+      "round": 4,
+      "at": "2026-12-02T02:14:32.7678659+08:00",
+      "wallMs": 571.3123,
+      "metrics": {
+        "ms": 474.8595,
+        "peak": 43147264,
+        "files": 513,
+        "bytes": 138412032,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "D",
+      "case": "copy-verify",
+      "engine": "CSharp",
+      "condition": "prepared source, empty destination",
+      "round": 5,
+      "at": "2026-12-02T02:14:33.6662499+08:00",
+      "wallMs": 647.0191,
+      "metrics": {
+        "ms": 550.8389,
+        "peak": 43175936,
+        "files": 513,
+        "bytes": 138412032,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "D",
+      "case": "copy-verify",
+      "engine": "Rust",
+      "condition": "prepared source, empty destination",
+      "round": 5,
+      "at": "2026-12-02T02:14:34.6086194+08:00",
+      "wallMs": 702.0113,
+      "metrics": {
+        "bytes": 138412032,
+        "errors": 0,
+        "files": 513,
+        "ms": 684.9068000000001,
+        "peak": 9355264,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "D",
+      "case": "copy-verify",
+      "engine": "Rust",
+      "condition": "prepared source, empty destination",
+      "round": 6,
+      "at": "2026-12-02T02:14:35.5677459+08:00",
+      "wallMs": 725.8979,
+      "metrics": {
+        "bytes": 138412032,
+        "errors": 0,
+        "files": 513,
+        "ms": 708.8445,
+        "peak": 9658368,
+        "skipped": 0
+      }
+    },
+    {
+      "drive": "D",
+      "case": "copy-verify",
+      "engine": "CSharp",
+      "condition": "prepared source, empty destination",
+      "round": 6,
+      "at": "2026-12-02T02:14:36.3804657+08:00",
+      "wallMs": 569.9725,
+      "metrics": {
+        "ms": 476.89,
+        "peak": 43503616,
+        "files": 513,
+        "bytes": 138412032,
+        "errors": 0,
+        "skipped": 0
+      }
+    }
+  ],
+  "fixtureCases": [
+    "browse",
+    "scan",
+    "copy",
+    "copy-verify"
+  ]
+}
