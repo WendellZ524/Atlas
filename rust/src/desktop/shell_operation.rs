@@ -87,9 +87,24 @@ fn check(hr: HRESULT) -> Result<(), String> {
 }
 
 fn shell_item(path: &Path) -> Result<ComPtr, String> {
+    let mut name = wide(path);
+    // SHCreateItemFromParsingName accepts long DOS/UNC paths but rejects their
+    // verbatim prefixes. filesystem_path has ruled out components that would
+    // identify a different entry when parsed using DOS naming rules.
+    if let Some(Component::Prefix(prefix)) = path.components().next() {
+        match prefix.kind() {
+            Prefix::VerbatimDisk(_) => {
+                name.drain(..4);
+            }
+            Prefix::VerbatimUNC(_, _) => {
+                name.drain(2..8);
+            }
+            _ => {}
+        }
+    }
     let mut item = null_mut();
     check(unsafe {
-        SHCreateItemFromParsingName(wide(path).as_ptr(), null_mut(), &SHELL_ITEM, &mut item)
+        SHCreateItemFromParsingName(name.as_ptr(), null_mut(), &SHELL_ITEM, &mut item)
     })
     .map_err(|e| format!("{} · {e}", path.display()))?;
     Ok(ComPtr(item))
@@ -100,7 +115,11 @@ fn filesystem_path(path: &Path) -> bool {
         && matches!(path.components().next(), Some(Component::Prefix(p)) if matches!(p.kind(),
             Prefix::Disk(_) | Prefix::VerbatimDisk(_) | Prefix::UNC(_, _) | Prefix::VerbatimUNC(_, _)))
         && !path.as_os_str().as_encoded_bytes().contains(&0)
-        && !path.components().any(|part| part == Component::ParentDir)
+        && path.components().all(|part| match part {
+            Component::Normal(name) => super::valid_file_name(name),
+            Component::ParentDir | Component::CurDir => false,
+            _ => true,
+        })
 }
 
 pub(super) fn operate(
@@ -223,5 +242,15 @@ mod tests {
         operate(0, &[verbatim_source], Some(&verbatim_target)).unwrap();
         assert!(!output.exists());
         assert_eq!(fs::read(input).unwrap(), b"long path move");
+
+        // A literal trailing dot is legal on NTFS through a verbatim path.
+        // Neither it nor its DOS spelling may be moved by this request.
+        let ambiguous = verbatim_target.join("ambiguous.");
+        let ordinary = verbatim_target.join("ambiguous");
+        fs::write(&ambiguous, b"literal").unwrap();
+        fs::write(&ordinary, b"ordinary").unwrap();
+        assert!(operate(0, std::slice::from_ref(&ambiguous), Some(&to)).is_err());
+        assert_eq!(fs::read(&ambiguous).unwrap(), b"literal");
+        assert_eq!(fs::read(&ordinary).unwrap(), b"ordinary");
     }
 }

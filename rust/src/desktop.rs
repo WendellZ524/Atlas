@@ -95,6 +95,34 @@ struct App {
     disk_busy: bool,
 }
 
+fn valid_file_name(name: &OsStr) -> bool {
+    let p = Path::new(name);
+    let text = name.to_string_lossy();
+    let stem = text
+        .split('.')
+        .next()
+        .unwrap_or_default()
+        .trim_end_matches(' ')
+        .to_ascii_uppercase();
+    let reserved = matches!(
+        stem.as_str(),
+        "CON" | "AUX" | "PRN" | "NUL" | "CONIN$" | "CONOUT$"
+    ) || stem
+        .strip_prefix("COM")
+        .or_else(|| stem.strip_prefix("LPT"))
+        .is_some_and(|n| {
+            matches!(
+                n,
+                "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" | "¹" | "²" | "³"
+            )
+        });
+    p.components().count() == 1
+        && matches!(p.components().next(), Some(Component::Normal(_)))
+        && !text.ends_with(['.', ' '])
+        && !reserved
+        && !text.chars().any(|c| c < ' ' || r#"\/:*?"<>|"#.contains(c))
+}
+
 pub fn run(initial: Option<PathBuf>) -> Result<(), String> {
     let hr = unsafe { CoInitializeEx(null(), COINIT_APARTMENTTHREADED as _) };
     if hr < 0 {
@@ -709,32 +737,7 @@ impl App {
             return;
         };
         let name = value(self.get(119));
-        let p = Path::new(&name);
-        let text = name.to_string_lossy();
-        let stem = text
-            .split('.')
-            .next()
-            .unwrap_or_default()
-            .trim_end_matches(' ')
-            .to_ascii_uppercase();
-        let reserved = matches!(
-            stem.as_str(),
-            "CON" | "AUX" | "PRN" | "NUL" | "CONIN$" | "CONOUT$"
-        ) || stem
-            .strip_prefix("COM")
-            .or_else(|| stem.strip_prefix("LPT"))
-            .is_some_and(|n| {
-                matches!(
-                    n,
-                    "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" | "¹" | "²" | "³"
-                )
-            });
-        if p.components().count() != 1
-            || !matches!(p.components().next(), Some(Component::Normal(_)))
-            || text.ends_with(['.', ' '])
-            || reserved
-            || text.chars().any(|c| c < ' ' || r#"\/:*?"<>|"#.contains(c))
-        {
+        if !valid_file_name(&name) {
             self.status("请输入有效的单个文件或目录名称。");
             return;
         }
