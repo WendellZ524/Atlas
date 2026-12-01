@@ -17,6 +17,8 @@
 
 桌面窗口使用 Windows 原生控件。空间树、NTFS 记录解析、复制和校验代码在 Rust 进程中执行。Robocopy 模式调用 Windows 自带的程序，磁盘信息复用 Atlas 的 Windows PowerShell 存储查询并补查 USB 设备。整个桌面平时以普通用户身份运行，MFT 读取单独启动只读助手。
 
+本轮性能数据覆盖 Q 盘的 NVMe SSD 与 D 盘的 SATA SSD。硬件识别将 USB 转接的 I 盘识别为 Intel SSD。本机没有确认可用的机械 HDD，因此尚缺这一类介质的横向数据。
+
 ## 构建与复现
 
 在 PowerShell 7 中执行以下命令。需要 Windows x64、Rust 的 `x86_64-pc-windows-msvc` 工具链、Visual C++ 构建工具和 Windows SDK。两种实现的对照驱动还需要 .NET 10 SDK。首次构建会按 Cargo.lock 下载依赖，已缓存的环境可向打包脚本传 `-Offline`。
