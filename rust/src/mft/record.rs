@@ -232,6 +232,45 @@ pub(super) fn parse(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn resident_record() -> [u8; 1024] {
+        let mut buf = [0; 1024];
+        buf[..4].copy_from_slice(b"FILE");
+        buf[4..6].copy_from_slice(&48u16.to_le_bytes());
+        buf[6..8].copy_from_slice(&3u16.to_le_bytes());
+        buf[16..18].copy_from_slice(&2u16.to_le_bytes());
+        buf[20..22].copy_from_slice(&56u16.to_le_bytes());
+        buf[22..24].copy_from_slice(&1u16.to_le_bytes());
+        buf[24..28].copy_from_slice(&92u32.to_le_bytes());
+        buf[28..32].copy_from_slice(&1024u32.to_le_bytes());
+        buf[44..48].copy_from_slice(&42u32.to_le_bytes());
+        for offset in [48, 510, 1022] {
+            buf[offset..offset + 2].copy_from_slice(&0xcafeu16.to_le_bytes());
+        }
+        let data = &mut buf[56..88];
+        data[..4].copy_from_slice(&0x80u32.to_le_bytes());
+        data[4..8].copy_from_slice(&32u32.to_le_bytes());
+        data[16..20].copy_from_slice(&3u32.to_le_bytes());
+        data[20..22].copy_from_slice(&24u16.to_le_bytes());
+        data[24..27].copy_from_slice(b"abc");
+        buf[88..92].copy_from_slice(&u32::MAX.to_le_bytes());
+        buf
+    }
+
+    #[test]
+    fn reads_resident_logical_size_after_validating_each_sector() {
+        let parse_fixture = |b: &mut [u8]| parse(b, 42, 512, 1, 1000, None, &mut Vec::new());
+        let rec = parse_fixture(&mut resident_record()).unwrap().unwrap();
+        assert_eq!(rec.id, (2u64 << 48) | 42);
+        assert_eq!(rec.size, Some(3));
+        let mut torn = resident_record();
+        torn[1022] = 0;
+        assert!(parse_fixture(&mut torn).unwrap_err().contains("torn"));
+        let mut truncated = resident_record();
+        truncated[72..76].copy_from_slice(&9u32.to_le_bytes());
+        assert!(parse_fixture(&mut truncated).is_err());
+    }
+
     #[test]
     fn sparse_and_out_of_volume_mft_extents_are_rejected() {
         let mut a = [0u8; 72];

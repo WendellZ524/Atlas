@@ -76,52 +76,7 @@ fn multi(paths: &[PathBuf]) -> Result<Vec<u16>, String> {
 }
 
 pub fn operate(owner: usize, paths: &[PathBuf], target: Option<&Path>) -> Result<(), String> {
-    let from = multi(paths)?;
-    let mut to = Vec::new();
-    if let Some(target) = target {
-        if !target.is_absolute() || !target.is_dir() {
-            return Err("请选择已有的目标目录。".into());
-        }
-        let actual = std::fs::canonicalize(target).map_err(|e| e.to_string())?;
-        for path in paths {
-            let source = std::fs::canonicalize(path).map_err(|e| e.to_string())?;
-            if actual.starts_with(&source)
-                || target
-                    .join(path.file_name().unwrap())
-                    .try_exists()
-                    .map_err(|e| e.to_string())?
-            {
-                return Err(format!("目标与源重叠或已有同名项目：{}", path.display()));
-            }
-        }
-        to = wide(target);
-        to.push(0);
-    }
-    unsafe {
-        let hr = CoInitializeEx(null(), COINIT_APARTMENTTHREADED as _);
-        if hr < 0 {
-            return Err(format!("Windows Shell 初始化失败（{hr:#x}）。"));
-        }
-        let mut op: SHFILEOPSTRUCTW = std::mem::zeroed();
-        op.hwnd = owner as _;
-        op.wFunc = if target.is_some() { FO_MOVE } else { FO_DELETE };
-        op.fFlags = (FOF_ALLOWUNDO | FOF_WANTNUKEWARNING) as _;
-        op.pFrom = from.as_ptr();
-        op.pTo = if target.is_some() {
-            to.as_ptr()
-        } else {
-            null()
-        };
-        let result = SHFileOperationW(&mut op);
-        CoUninitialize();
-        if result != 0 {
-            return Err(format!("Windows Shell 操作失败（{result:#x}）。"));
-        }
-        if op.fAnyOperationsAborted != 0 {
-            return Err("操作已取消。".into());
-        }
-    }
-    Ok(())
+    super::shell_operation::operate(owner, paths, target)
 }
 
 const HDROP_FORMAT: u32 = 15;
@@ -189,7 +144,27 @@ pub fn copy(hwnd: HWND, paths: &[PathBuf], cut: bool) -> Result<(), String> {
     write_block(format, &(if cut { 2u32 } else { 1u32 }).to_le_bytes())
 }
 
-pub fn paste(hwnd: HWND) -> Result<(Vec<PathBuf>, bool), String> {
+pub enum Paste {
+    Copy(Vec<PathBuf>),
+    Move(Vec<PathBuf>, u32),
+}
+
+/// Return false while the completed cut is still on a busy clipboard. Check
+/// again under the clipboard lock so newer content can never be erased.
+pub fn clear_completed_cut(hwnd: HWND, sequence: u32) -> bool {
+    unsafe {
+        if GetClipboardSequenceNumber() != sequence {
+            return true;
+        }
+        if OpenClipboard(hwnd) == 0 {
+            return false;
+        }
+        let _open = Clipboard;
+        GetClipboardSequenceNumber() != sequence || EmptyClipboard() != 0
+    }
+}
+
+pub fn paste(hwnd: HWND, completed: Option<u32>) -> Result<Paste, String> {
     let _open = Clipboard::open(hwnd)?;
     unsafe {
         let data = GetClipboardData(HDROP_FORMAT);
@@ -218,6 +193,14 @@ pub fn paste(hwnd: HWND) -> Result<(Vec<PathBuf>, bool), String> {
             }
         }
         multi(&paths)?;
-        Ok((paths, cut))
+        if cut {
+            let sequence = GetClipboardSequenceNumber();
+            if completed == Some(sequence) {
+                return Err("这份剪切选区已移动。".into());
+            }
+            Ok(Paste::Move(paths, sequence))
+        } else {
+            Ok(Paste::Copy(paths))
+        }
     }
 }

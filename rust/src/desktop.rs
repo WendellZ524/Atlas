@@ -4,6 +4,7 @@ mod browser;
 mod map;
 mod native;
 mod shell;
+mod shell_operation;
 mod workspace;
 
 use crate::{mft, scan, storage, transfer};
@@ -55,7 +56,7 @@ enum Event {
     },
     Scan(Result<(scan::ScanResult, String), String>),
     Transfer(usize, transfer::Report),
-    Shell(Result<(), String>),
+    Shell(Result<Option<u32>, String>),
     Storage(Result<Vec<storage::Volume>, String>),
 }
 struct Job {
@@ -82,6 +83,7 @@ struct App {
     jobs: Vec<Job>,
     running: Option<usize>,
     shell_busy: bool,
+    completed_cut: Option<u32>,
     closing: bool,
     scan_stop: Option<Arc<AtomicBool>>,
     result: Option<Arc<scan::ScanResult>>,
@@ -266,6 +268,7 @@ fn run_window(initial: Option<PathBuf>) -> Result<(), String> {
         jobs: vec![],
         running: None,
         shell_busy: false,
+        completed_cut: None,
         closing: false,
         scan_stop: None,
         result: None,
@@ -766,7 +769,7 @@ impl App {
             Err(e) => self.status(e),
         }
     }
-    fn shell(&mut self, paths: Vec<PathBuf>, dest: Option<PathBuf>) {
+    fn shell(&mut self, paths: Vec<PathBuf>, dest: Option<(PathBuf, u32)>) {
         if paths.is_empty() {
             self.status("请先选择文件或目录。");
             return;
@@ -788,7 +791,8 @@ impl App {
         let tx = self.tx.clone();
         let h = self.win.h as usize;
         std::thread::spawn(move || {
-            let _ = tx.send(Event::Shell(shell::operate(h, &paths, dest.as_deref())));
+            let result = shell::operate(h, &paths, dest.as_ref().map(|(p, _)| p.as_path()));
+            let _ = tx.send(Event::Shell(result.map(|()| dest.map(|(_, seq)| seq))));
         });
     }
     fn action(&mut self, a: Action) {
@@ -900,9 +904,11 @@ impl App {
             108 => self.refresh(),
             111 | 112 => self.names(id == 112),
             113 | 114 => self.copy(id == 113),
-            115 => match shell::paste(self.win.h) {
-                Ok((p, true)) => self.shell(p, Some(self.tab().path.clone())),
-                Ok((p, false)) => self.draft(p, Some(self.tab().path.clone())),
+            115 => match shell::paste(self.win.h, self.completed_cut) {
+                Ok(shell::Paste::Move(p, sequence)) => {
+                    self.shell(p, Some((self.tab().path.clone(), sequence)))
+                }
+                Ok(shell::Paste::Copy(p)) => self.draft(p, Some(self.tab().path.clone())),
                 Err(e) => self.status(e),
             },
             116 => self.shell(self.selected_paths(), None),
@@ -945,7 +951,7 @@ impl App {
                 }
             }
             306 => self.reveal(),
-            307 => {
+            307 if self.result.is_some() => {
                 self.top = !self.top;
                 self.show_scan();
             }

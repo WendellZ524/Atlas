@@ -16,6 +16,10 @@ using System.Text;
 public static class AtlasDesktopCheck {
     [DllImport("user32.dll")] public static extern IntPtr GetDlgItem(IntPtr parent,int id);
     [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr hwnd);
+    [DllImport("user32.dll")] public static extern bool IsWindowEnabled(IntPtr hwnd);
+    [DllImport("user32.dll")] public static extern bool IsClipboardFormatAvailable(uint format);
+    [DllImport("user32.dll")] public static extern bool OpenClipboard(IntPtr hwnd);
+    [DllImport("user32.dll")] public static extern bool CloseClipboard();
     [DllImport("user32.dll", CharSet=CharSet.Unicode)] public static extern IntPtr FindWindowExW(IntPtr parent,IntPtr after,string cls,string name);
     [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr hwnd,out uint pid);
     public static IntPtr ConfirmDialog(int pid,string title,int id=6) {
@@ -143,7 +147,45 @@ try {
         Go $target
         Wait-For { (Count-Rows 110) -eq 1 } 'paste destination'
         Click 115
-        Wait-For { (Test-Path -LiteralPath (Join-Path $target '已重命名')) -and -not (Test-Path -LiteralPath $renamed) } 'Windows Shell move'
+        $deadline = [DateTime]::UtcNow.AddSeconds(5)
+        while ((Read-Field 15) -notlike 'Windows 正在处理*' -and [DateTime]::UtcNow -lt $deadline) { [Threading.Thread]::Sleep(1) }
+        if (-not [AtlasDesktopCheck]::OpenClipboard([IntPtr]::Zero)) { throw 'could not hold clipboard during Shell operation' }
+        try {
+            if (-not [AtlasDesktopCheck]::IsClipboardFormatAvailable(15)) { throw 'clipboard contention test missed active cut' }
+            Wait-For { (Count-Rows 110) -eq 2 -and (Test-Path -LiteralPath (Join-Path $target '已重命名')) -and -not (Test-Path -LiteralPath $renamed) } 'successful Shell move with clipboard held'
+        } finally { [void][AtlasDesktopCheck]::CloseClipboard() }
+        Wait-For { -not [AtlasDesktopCheck]::IsClipboardFormatAvailable(15) } 'consume original cut after clipboard becomes available'
+        $retryTarget = Join-Path $fixture 'repeat-paste'
+        [void][IO.Directory]::CreateDirectory($retryTarget)
+        [IO.File]::WriteAllText($renamed,'replacement at original path')
+        Go $retryTarget
+        Wait-For { (Count-Rows 110) -eq 0 } 'empty repeat-paste target'
+        Click 115
+        Wait-For { (Read-Field 15) -like '*没有可粘贴*' } 'reject second paste of completed cut'
+        if (-not (Test-Path -LiteralPath $renamed) -or (Test-Path -LiteralPath (Join-Path $retryTarget '已重命名'))) {throw 'repeated paste moved a different object at the old source path'}
+        [IO.File]::Delete($renamed)
+        # Keep the native multi-item move in flight while another application copies text.
+        $moveSource = Join-Path $fixture 'clipboard-change'
+        [void][IO.Directory]::CreateDirectory($moveSource)
+        for ($n=0; $n -lt 256; $n++) {
+            [IO.File]::WriteAllText((Join-Path $moveSource ("item-{0:D4}.txt" -f $n)), 'test')
+        }
+        Go $moveSource
+        Wait-For { (Count-Rows 110) -eq 256 } 'replacement fixture'
+        Click 123
+        Wait-For { [AtlasDesktopCheck]::Send((Control 110),0x1032) -eq 256 } 'select replacement fixture'
+        Click 113
+        Wait-For { (Read-Field 15) -like '*已剪切*' } 'second cut'
+        Go $retryTarget
+        Wait-For { (Count-Rows 110) -eq 0 } 'second move destination'
+        $marker = "Atlas-clipboard-" + [guid]::NewGuid().ToString('N')
+        Click 115
+        $deadline = [DateTime]::UtcNow.AddSeconds(5)
+        while ((Read-Field 15) -notlike 'Windows 正在处理*' -and [DateTime]::UtcNow -lt $deadline) { [Threading.Thread]::Sleep(1) }
+        Set-Clipboard -Value $marker
+        if (-not [IO.Directory]::EnumerateFiles($moveSource).GetEnumerator().MoveNext()) {throw 'clipboard replacement occurred after move completion'}
+        Wait-For { (Count-Rows 110) -eq 256 } 'Shell refresh after second move' 45
+        if ((Get-Clipboard -Raw) -ne $marker) {throw 'successful move erased newer external clipboard data'}
         Click 102
         Wait-For { (Read-Field 106) -eq $source -and (Count-Rows 110) -eq 2 } 'return to source tab refreshed by Shell'
     }
@@ -239,13 +281,16 @@ try {
     }
     if ($ExerciseRecycle) {
         $recycledName = '回收-' + [guid]::NewGuid().ToString('N')
-        $recycled = Join-Path $sub $recycledName
+        $recycleDir = $fixture
+        while ($recycleDir.Length -le 270) { $recycleDir = Join-Path $recycleDir 'long-shell-path-component' }
+        [void][IO.Directory]::CreateDirectory($recycleDir)
+        $recycled = Join-Path $recycleDir $recycledName
         [IO.File]::WriteAllText($recycled,'Atlas Rust GUI fixture')
         Click 10
         Wait-Visible 110
         Set-Field 106 $recycled
         Click 107
-        Wait-For { (Read-Field 106) -eq $sub -and (Count-Rows 110) -eq 3 -and (Selected 110) -ge 0 } 'recycle fixture selected'
+        Wait-For { (Read-Field 106) -eq $recycleDir -and (Count-Rows 110) -eq 1 -and (Selected 110) -eq 0 } 'long-path recycle fixture selected'
         Click 116
         Wait-For { [AtlasDesktopCheck]::ConfirmDialog($script:app.Id,'Atlas 文件工作台') -ne [IntPtr]::Zero } 'confirm fixture recycle'
         [AtlasDesktopCheck]::Click([AtlasDesktopCheck]::ConfirmDialog($script:app.Id,'Atlas 文件工作台',7))
@@ -260,9 +305,25 @@ try {
         if (-not $recycledItem) {throw 'test file absent from the Recycle Bin'}
         $recycledItem.InvokeVerb('undelete')
         Wait-For { Test-Path -LiteralPath $recycled } 'restore recycled test file for fixture cleanup'
+        if ([IO.File]::ReadAllText($recycled) -cne 'Atlas Rust GUI fixture') {throw 'restored long-path file content changed'}
     }
     Click 12
     Wait-Visible 300
+    Set-Field 300 (Join-Path $fixture 'missing-scan-root')
+    Set-Choice 302 1
+    Click 303
+    Wait-For { (Read-Field 310) -like '*missing-scan-root*' -and [AtlasDesktopCheck]::IsWindowEnabled((Control 303)) -and (Count-Rows 308) -eq 0 } 'failed replacement scan clears previous ranking'
+    $scanFailure = Read-Field 310
+    foreach ($id in 305,306,307) {
+        if ([AtlasDesktopCheck]::IsWindowEnabled((Control $id))) {throw "stale scan action $id remains enabled"}
+    }
+    [AtlasDesktopCheck]::Mouse((Control 309),10,10)
+    [void][AtlasDesktopCheck]::PostMessageW($script:window,0x111,[IntPtr]306,[IntPtr]::Zero)
+    Start-Sleep -Milliseconds 180
+    if (-not [AtlasDesktopCheck]::IsWindowVisible((Control 300)) -or (Read-Field 310) -ne $scanFailure -or (Count-Rows 308) -ne 0) {throw 'stale scan action navigated or replaced the error message'}
+    Set-Field 300 $source
+    Click 303
+    Wait-For { (Read-Field 310) -like '*普通目录扫描*' -and [AtlasDesktopCheck]::IsWindowEnabled((Control 306)) -and (Count-Rows 308) -gt 0 } 'successful rescan enables fresh results'
     Set-Choice 302 2
     Click 303
     Wait-For { (Read-Field 310) -like '*本地 NTFS*' } 'explicit MFT rejects folder without elevation'

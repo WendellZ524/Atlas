@@ -203,7 +203,19 @@ impl App {
             return;
         }
         let path = PathBuf::from(value(self.get(300)));
+        self.result = None;
+        self.scan_ids = Arc::default();
+        self.scan_source.clear();
+        self.node = 0;
+        self.top = false;
+        select(self.get(308), usize::MAX, false);
+        rows(self.get(308), 0, |_, _| OsString::new());
+        map::set(self.get(309), vec![]);
+        title(self.get(307), "最大文件 · 前 100");
+        self.scan_controls();
+        self.layout();
         if !path.is_absolute() {
+            title(self.get(310), "请输入要扫描的完整目录路径。");
             self.status("请输入要扫描的完整目录路径。");
             return;
         }
@@ -231,7 +243,9 @@ impl App {
             } else {
                 Err("MFT 扫描需要本地 NTFS 驱动器的卷根。".into())
             };
-            let _ = tx.send(Event::Scan(data));
+            let _ = tx.send(Event::Scan(
+                data.map_err(|e| format!("{}    ·    {e}", path.display())),
+            ));
         });
     }
     pub(super) fn show_scan(&mut self) {
@@ -523,9 +537,12 @@ impl App {
                 }
                 Event::Shell(res) => {
                     self.shell_busy = false;
+                    if let Ok(Some(sequence)) = &res {
+                        self.completed_cut = Some(*sequence);
+                    }
                     self.refresh_tabs(None);
                     self.status(match res {
-                        Ok(()) => "文件操作完成。".into(),
+                        Ok(_) => "文件操作完成。".into(),
                         Err(e) => e,
                     });
                 }
@@ -571,6 +588,11 @@ impl App {
                     }
                 }
             }
+        }
+        if let Some(sequence) = self.completed_cut
+            && shell::clear_completed_cut(self.win.h, sequence)
+        {
+            self.completed_cut = None;
         }
         if let Some(i) = self.running {
             let j = &mut self.jobs[i];
