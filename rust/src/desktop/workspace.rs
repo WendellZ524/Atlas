@@ -1,0 +1,614 @@
+use super::*;
+use transfer::{Engine, Existing};
+
+impl App {
+    pub(super) fn draft(&mut self, sources: Vec<PathBuf>, destination: Option<PathBuf>) {
+        if sources.is_empty() {
+            self.status("请先选择要复制的项目。");
+            return;
+        }
+        self.sources = sources;
+        title(
+            self.get(200),
+            format!(
+                "来源（{} 项）   {}",
+                self.sources.len(),
+                self.sources
+                    .iter()
+                    .take(4)
+                    .map(|p| p.display().to_string())
+                    .collect::<Vec<_>>()
+                    .join("    ·    ")
+            ),
+        );
+        if let Some(p) = destination {
+            title(self.get(201), p);
+        }
+        self.page(1);
+        self.status("选择目标和同名策略，然后加入队列。");
+    }
+    pub(super) fn queue_options(&self, reset: bool) {
+        let robo = combo_index(self.get(203)) == 1;
+        if reset {
+            combo_values(
+                self.get(204),
+                if robo {
+                    &["跳过同名文件", "差异更新"]
+                } else {
+                    &["跳过同名文件", "覆盖同名文件"]
+                },
+            );
+        }
+        let can_resume = robo && combo_index(self.get(204)) == 1;
+        enabled(self.get(205), !robo);
+        enabled(self.get(206), can_resume);
+        if !can_resume {
+            send(self.get(206), BM_SETCHECK, 0, 0);
+        }
+        title(
+            self.get(211),
+            if robo {
+                "Windows Robocopy 直接写入目标。取消可能保留部分文件；差异更新可启用 /Z 并用相同选项再次入队续传。"
+            } else {
+                "Atlas 在目标目录暂存每个文件，按需校验后提交。取消会清理在途文件，已完成的文件保留。"
+            },
+        );
+    }
+    pub(super) fn enqueue(&mut self) {
+        let dest = PathBuf::from(value(self.get(201)));
+        if self.sources.is_empty() || !dest.is_absolute() || !dest.is_dir() {
+            self.status("请选择来源项目和已有目标目录的完整路径。");
+            return;
+        }
+        let robo = combo_index(self.get(203)) == 1;
+        let update = combo_index(self.get(204)) == 1;
+        let options = transfer::TransferOptions {
+            engine: if robo { Engine::Robocopy } else { Engine::Safe },
+            existing: if !update {
+                Existing::Skip
+            } else if robo {
+                Existing::Update
+            } else {
+                Existing::Overwrite
+            },
+            workers: if robo { 8 } else { 4 },
+            verify: !robo && check(self.get(205)),
+            restartable: robo && update && check(self.get(206)),
+            ..Default::default()
+        };
+        self.jobs.push(Job {
+            sources: self.sources.clone(),
+            destination: dest,
+            options,
+            cancel: Arc::new(AtomicBool::new(false)),
+            progress: Arc::new(Mutex::new(None)),
+            status: "等待中".into(),
+            detail: String::new(),
+            done: false,
+        });
+        self.start_next();
+        self.update_jobs();
+        focus_row(self.get(209), self.jobs.len() - 1);
+        self.job_detail();
+        self.status("任务已入队。");
+    }
+    fn start_next(&mut self) {
+        if self.running.is_some() || self.closing {
+            return;
+        }
+        let Some(i) = self.jobs.iter().position(|j| !j.done) else {
+            return;
+        };
+        self.running = Some(i);
+        let j = &mut self.jobs[i];
+        j.status = "运行中".into();
+        let (src, dest, opt, stop, progress, tx) = (
+            j.sources.clone(),
+            j.destination.clone(),
+            j.options.clone(),
+            j.cancel.clone(),
+            j.progress.clone(),
+            self.tx.clone(),
+        );
+        std::thread::spawn(move || {
+            let report = transfer::run(&src, &dest, &opt, &stop, |p| {
+                *progress.lock().unwrap() = Some(p);
+            });
+            let _ = tx.send(Event::Transfer(i, report));
+        });
+    }
+    pub(super) fn cancel_job(&mut self) {
+        let Some(&i) = selected(self.get(209)).first() else {
+            self.status("请在队列中选中一个任务。");
+            return;
+        };
+        if let Some(j) = self.jobs.get_mut(i) {
+            if !j.done {
+                j.cancel.store(true, Ordering::Relaxed);
+                if self.running == Some(i) {
+                    j.status = "正在取消".into()
+                } else {
+                    j.status = "已取消".into();
+                    j.done = true
+                }
+            }
+        }
+        self.update_jobs();
+    }
+    pub(super) fn update_jobs(&self) {
+        let data = self
+            .jobs
+            .iter()
+            .map(|j| {
+                [
+                    OsString::from(&j.status),
+                    j.sources
+                        .first()
+                        .map(|p| {
+                            if j.sources.len() == 1 {
+                                p.as_os_str().to_owned()
+                            } else {
+                                OsString::from(format!("{} 等 {} 项", p.display(), j.sources.len()))
+                            }
+                        })
+                        .unwrap_or_default(),
+                    j.destination.as_os_str().to_owned(),
+                    j.detail.lines().next().unwrap_or("").into(),
+                ]
+            })
+            .collect::<Vec<_>>();
+        rows(self.get(209), data.len(), move |r, c| {
+            data.get(r)
+                .and_then(|v| v.get(c as usize))
+                .cloned()
+                .unwrap_or_default()
+        });
+        self.job_detail();
+    }
+    pub(super) fn job_detail(&self) {
+        let text = selected(self.get(209))
+            .first()
+            .and_then(|i| self.jobs.get(*i))
+            .map(|j| {
+                format!(
+                    "{}\r\n{}\r\n{}\r\n{}",
+                    j.status,
+                    j.detail.replace('\n', "\r\n"),
+                    j.sources
+                        .iter()
+                        .map(|p| p.display().to_string())
+                        .collect::<Vec<_>>()
+                        .join("\r\n"),
+                    j.destination.display()
+                )
+            })
+            .unwrap_or_default();
+        if value(self.get(210)) != OsStr::new(&text) {
+            title(self.get(210), text);
+        }
+    }
+    pub(super) fn scan_controls(&self) {
+        enabled(self.get(303), self.scan_stop.is_none());
+        enabled(self.get(304), self.scan_stop.is_some());
+        enabled(
+            self.get(305),
+            self.result.is_some() && (self.node != 0 || self.top),
+        );
+        enabled(self.get(306), self.result.is_some());
+        enabled(self.get(307), self.result.is_some());
+    }
+    pub(super) fn start_scan(&mut self) {
+        if self.scan_stop.is_some() {
+            self.status("已有扫描正在运行。");
+            return;
+        }
+        let path = PathBuf::from(value(self.get(300)));
+        if !path.is_absolute() {
+            self.status("请输入要扫描的完整目录路径。");
+            return;
+        }
+        let mode = combo_index(self.get(302));
+        let stop = Arc::new(AtomicBool::new(false));
+        self.scan_stop = Some(stop.clone());
+        self.scan_controls();
+        title(self.get(310), format!("正在扫描   {}", path.display()));
+        self.status("正在扫描，可切换到其他页面。");
+        let tx = self.tx.clone();
+        std::thread::spawn(move || {
+            let directory = |source: String| scan::scan(&path, &stop).map(|r| (r, source));
+            let data = if mode == 1 {
+                directory("普通目录扫描".into())
+            } else if mft::eligible(&path) {
+                match mft::scan(&path, &stop) {
+                    Ok(r) => Ok((r, "NTFS MFT".into())),
+                    Err(err) if mode == 0 && !stop.load(Ordering::Relaxed) => {
+                        directory(format!("普通目录扫描（MFT 回退：{err}）"))
+                    }
+                    Err(err) => Err(err),
+                }
+            } else if mode == 0 {
+                directory("普通目录扫描".into())
+            } else {
+                Err("MFT 扫描需要本地 NTFS 驱动器的卷根。".into())
+            };
+            let _ = tx.send(Event::Scan(data));
+        });
+    }
+    pub(super) fn show_scan(&mut self) {
+        let Some(r) = self.result.clone() else { return };
+        let ids = Arc::new(if self.top {
+            r.largest.clone()
+        } else {
+            r.children(self.node)
+        });
+        self.scan_ids = ids.clone();
+        let current = r.full_path(self.node);
+        let text = format!(
+            "{}    ·    {}    ·    {} 个文件    ·    {} 个目录    ·    错误 {}    ·    跳过 {}\r\n{}{}",
+            self.scan_source,
+            size(r.bytes),
+            r.files,
+            r.directories,
+            r.errors,
+            r.skipped,
+            current.display(),
+            r.first_error
+                .as_ref()
+                .map(|e| format!("    ·    {e}"))
+                .unwrap_or_default()
+        );
+        title(self.get(310), text);
+        title(
+            self.get(307),
+            if self.top {
+                "返回当前目录"
+            } else {
+                "最大文件 · 前 100"
+            },
+        );
+        let h = self.get(308);
+        select(h, usize::MAX, false);
+        let model = r.clone();
+        let shown = ids.clone();
+        rows(h, ids.len(), move |i, col| {
+            let Some(&id) = shown.get(i) else {
+                return OsString::new();
+            };
+            let n = &model.nodes[id];
+            match col {
+                0 => n.name.clone(),
+                1 => size(n.bytes).into(),
+                2 => if n.read_error {
+                    "读取错误"
+                } else if n.skipped {
+                    "已跳过"
+                } else if n.is_dir {
+                    "文件夹"
+                } else {
+                    "文件"
+                }
+                .into(),
+                3 => model.full_path(id).into_os_string(),
+                _ => OsString::new(),
+            }
+        });
+        let mut tiles = vec![];
+        if !self.top {
+            let mut weighted = ids
+                .iter()
+                .copied()
+                .filter(|i| r.nodes[*i].bytes > 0)
+                .collect::<Vec<_>>();
+            weighted.sort_unstable_by_key(|i| std::cmp::Reverse(r.nodes[*i].bytes));
+            for &id in weighted.iter().take(127) {
+                tiles.push(map::Tile {
+                    id: Some(id),
+                    label: r.nodes[id].name.clone(),
+                    size: r.nodes[id].bytes,
+                });
+            }
+            if weighted.len() > 127 {
+                tiles.push(map::Tile {
+                    id: None,
+                    label: format!("其他 {} 项", weighted.len() - 127).into(),
+                    size: weighted[127..].iter().map(|i| r.nodes[*i].bytes).sum(),
+                });
+            }
+        }
+        map::set(self.get(309), tiles);
+        self.scan_controls();
+        if self.page == 2 {
+            self.layout();
+        }
+    }
+    pub(super) fn map_click(&mut self, id: usize) {
+        let Some(r) = &self.result else { return };
+        if r.nodes[id].is_dir {
+            self.node = id;
+            self.top = false;
+            self.show_scan();
+        } else if let Some(i) = self.scan_ids.iter().position(|x| *x == id) {
+            select(self.get(308), usize::MAX, false);
+            focus_row(self.get(308), i);
+            self.status(r.full_path(id));
+        }
+    }
+    pub(super) fn reveal(&mut self) {
+        let Some(r) = &self.result else { return };
+        let id = selected(self.get(308))
+            .first()
+            .and_then(|i| self.scan_ids.get(*i))
+            .copied()
+            .unwrap_or(self.node);
+        let path = r.full_path(id);
+        self.page(0);
+        let (p, sel) = match (path.parent(), path.file_name()) {
+            (Some(p), Some(name)) => (p.to_owned(), vec![name.to_owned()]),
+            _ => (path, vec![]),
+        };
+        self.tab_mut().filter = OsString::new();
+        self.navigate(p, None, sel);
+    }
+    pub(super) fn detect(&mut self) {
+        if self.disk_busy {
+            return;
+        }
+        self.disk_busy = true;
+        enabled(self.get(400), false);
+        title(self.get(403), "正在识别卷与物理设备…");
+        let tx = self.tx.clone();
+        std::thread::spawn(move || {
+            let _ = tx.send(Event::Storage(storage::volumes()));
+        });
+    }
+    pub(super) fn disk_detail(&self) {
+        let d = selected(self.get(401))
+            .first()
+            .and_then(|i| self.volumes.get(*i))
+            .map(|v| {
+                format!(
+                    "{}    {}    {}\r\n{}",
+                    v.letter,
+                    v.model,
+                    v.medium,
+                    v.details.replace('\n', "\r\n")
+                )
+            })
+            .unwrap_or_default();
+        title(self.get(402), d);
+    }
+    fn refresh_tabs(&mut self, changed: Option<&Path>) {
+        let current = self.active;
+        if self.page == 0 {
+            self.remember_selection();
+        }
+        for i in 0..self.tabs.len() {
+            let t = &self.tabs[i];
+            if t.loading.is_some() {
+                self.tabs[i].refresh_pending = true;
+                continue;
+            }
+            if t.path.as_os_str().is_empty() {
+                continue;
+            }
+            if changed.is_some_and(|p| !t.path.starts_with(p) && !p.starts_with(&t.path)) {
+                continue;
+            }
+            self.active = i;
+            self.navigate(
+                self.tab().path.clone(),
+                Some(self.tab().cursor),
+                self.tab().selection.clone(),
+            );
+        }
+        self.active = current;
+    }
+    pub(super) fn poll(&mut self) {
+        while let Ok(event) = self.rx.try_recv() {
+            match event {
+                Event::Browse {
+                    tab,
+                    generation,
+                    path,
+                    cursor,
+                    selection,
+                    file_input,
+                    order,
+                    data,
+                } => {
+                    let Some(i) = self
+                        .tabs
+                        .iter()
+                        .position(|t| t.id == tab && t.generation == generation)
+                    else {
+                        continue;
+                    };
+                    let t = &mut self.tabs[i];
+                    t.loading = None;
+                    let refresh_pending = std::mem::take(&mut t.refresh_pending);
+                    match data {
+                        Ok((listing, sorted)) => {
+                            if file_input {
+                                t.filter.clear();
+                            }
+                            if let Some(pos) = cursor {
+                                if pos < t.history.len() {
+                                    t.cursor = pos;
+                                }
+                            } else if t.history.get(t.cursor) != Some(&path) {
+                                t.history.truncate(t.cursor + 1);
+                                t.history.push(path.clone());
+                                t.cursor = t.history.len() - 1;
+                            }
+                            t.path = path;
+                            t.selection = selection;
+                            t.skipped = listing.skipped;
+                            t.entries = Arc::new(listing.entries);
+                            if order.0 == t.filter && order.1 == t.column && order.2 == t.reverse {
+                                t.visible = Arc::new(sorted);
+                            } else {
+                                t.reorder();
+                            }
+                            t.message.clear();
+                        }
+                        Err(e) => t.message = format!("无法打开 {}    ·    {e}", path.display()),
+                    }
+                    self.sync_tabs();
+                    if i == self.active && self.page == 0 {
+                        self.show_browser();
+                    }
+                    if refresh_pending && !self.tabs[i].path.as_os_str().is_empty() {
+                        let current = self.active;
+                        self.active = i;
+                        self.navigate(
+                            self.tab().path.clone(),
+                            Some(self.tab().cursor),
+                            self.tab().selection.clone(),
+                        );
+                        self.active = current;
+                    }
+                }
+                Event::Scan(data) => {
+                    self.scan_stop = None;
+                    match data {
+                        Ok((r, s)) => {
+                            self.result = Some(Arc::new(r));
+                            self.node = 0;
+                            self.top = false;
+                            self.scan_source = s;
+                            self.show_scan();
+                            self.status("扫描完成。");
+                        }
+                        Err(e) => {
+                            title(self.get(310), &e);
+                            self.status(e);
+                        }
+                    }
+                    self.scan_controls();
+                }
+                Event::Transfer(i, r) => {
+                    let j = &mut self.jobs[i];
+                    j.done = true;
+                    j.status = if r.canceled {
+                        "已取消"
+                    } else if r.errors > 0 {
+                        "部分失败"
+                    } else if r.skipped > 0 || r.no_copy_batches > 0 {
+                        "完成（含跳过）"
+                    } else {
+                        "完成"
+                    }
+                    .into();
+                    let summary = match j.options.engine {
+                        Engine::Safe => format!(
+                            "{} 个文件    ·    {}    ·    跳过 {}    ·    错误 {}",
+                            r.files,
+                            size(r.bytes),
+                            r.skipped,
+                            r.errors
+                        ),
+                        Engine::Robocopy => format!(
+                            "Robocopy 批次 {}/{}    ·    无复制 {} 批    ·    错误 {}",
+                            r.completed_batches, r.total_batches, r.no_copy_batches, r.errors
+                        ),
+                    };
+                    j.detail = format!("{summary}\n{}", r.notes.join("\n"));
+                    let dest = j.destination.clone();
+                    self.running = None;
+                    self.start_next();
+                    self.update_jobs();
+                    if r.changed {
+                        self.refresh_tabs(Some(&dest));
+                    }
+                }
+                Event::Shell(res) => {
+                    self.shell_busy = false;
+                    self.refresh_tabs(None);
+                    self.status(match res {
+                        Ok(()) => "文件操作完成。".into(),
+                        Err(e) => e,
+                    });
+                }
+                Event::Storage(res) => {
+                    self.disk_busy = false;
+                    enabled(self.get(400), true);
+                    match res {
+                        Ok(v) => {
+                            self.init_places();
+                            self.volumes = v;
+                            let data = self
+                                .volumes
+                                .iter()
+                                .map(|v| {
+                                    [
+                                        v.letter.clone(),
+                                        v.label.clone(),
+                                        v.file_system.clone(),
+                                        v.medium.clone(),
+                                        v.bus.clone(),
+                                        v.model.clone(),
+                                        size(v.size),
+                                        size(v.free),
+                                    ]
+                                })
+                                .collect::<Vec<_>>();
+                            rows(self.get(401), data.len(), move |i, c| {
+                                data.get(i)
+                                    .and_then(|r| r.get(c as usize))
+                                    .map(OsString::from)
+                                    .unwrap_or_default()
+                            });
+                            if !self.volumes.is_empty() {
+                                focus_row(self.get(401), 0);
+                            }
+                            self.disk_detail();
+                            title(self.get(403), format!("{} 个卷", self.volumes.len()));
+                        }
+                        Err(err) => {
+                            title(self.get(403), &err);
+                            self.status(err);
+                        }
+                    }
+                }
+            }
+        }
+        if let Some(i) = self.running {
+            let j = &mut self.jobs[i];
+            let progress = j.progress.lock().unwrap().take();
+            if let Some(p) = progress {
+                let amount = match j.options.engine {
+                    Engine::Robocopy => format!("{}/{} 批", p.completed_batches, p.total_batches),
+                    Engine::Safe => {
+                        let percent = if p.total_bytes > 0 {
+                            format!(
+                                "{}%    ·    ",
+                                (p.accounted_bytes as f64 / p.total_bytes as f64 * 100.).min(100.)
+                                    as u32
+                            )
+                        } else {
+                            String::new()
+                        };
+                        format!(
+                            "{percent}{}    ·    {} 个文件    ·    跳过 {}",
+                            size(p.bytes),
+                            p.files,
+                            p.skipped
+                        )
+                    }
+                };
+                j.detail = format!(
+                    "{}    {amount}    ·    错误 {}\n{}",
+                    p.phase,
+                    p.errors,
+                    p.path.display()
+                );
+                if self.page == 1 {
+                    self.update_jobs();
+                }
+            }
+        }
+        if self.closing && self.running.is_none() && self.scan_stop.is_none() {
+            self.close();
+        }
+    }
+}

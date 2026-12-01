@@ -1,0 +1,327 @@
+[CmdletBinding()]
+param(
+    [string]$Exe = (Join-Path $PSScriptRoot '../../rust/target/release/atlas-rust.exe'),
+    [switch]$ExerciseClipboard,
+    [switch]$ExerciseRecycle
+)
+# Drive the real Win32 window by control handle. Clipboard and Recycle Bin tests
+# are opt-in because both touch the interactive user's Windows shell.
+$ErrorActionPreference = 'Stop'
+$Exe = (Resolve-Path -LiteralPath $Exe).Path
+if (-not ('AtlasDesktopCheck' -as [type])) {
+    Add-Type -TypeDefinition @'
+using System;
+using System.Runtime.InteropServices;
+using System.Text;
+public static class AtlasDesktopCheck {
+    [DllImport("user32.dll")] public static extern IntPtr GetDlgItem(IntPtr parent,int id);
+    [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr hwnd);
+    [DllImport("user32.dll", CharSet=CharSet.Unicode)] public static extern IntPtr FindWindowExW(IntPtr parent,IntPtr after,string cls,string name);
+    [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr hwnd,out uint pid);
+    public static IntPtr ConfirmDialog(int pid,string title,int id=6) {
+        IntPtr h=IntPtr.Zero;
+        while ((h=FindWindowExW(IntPtr.Zero,h,"#32770",title))!=IntPtr.Zero) {
+            uint actual;GetWindowThreadProcessId(h,out actual);
+            if(actual==pid)return GetDlgItem(h,id);
+        }
+        return IntPtr.Zero;
+    }
+    [DllImport("user32.dll", CharSet=CharSet.Unicode)] public static extern IntPtr SendMessageW(IntPtr hwnd,uint msg,IntPtr w,IntPtr l);
+    [DllImport("user32.dll", CharSet=CharSet.Unicode,EntryPoint="SendMessageW")] static extern IntPtr SendString(IntPtr hwnd,uint msg,IntPtr w,string text);
+    [DllImport("user32.dll", CharSet=CharSet.Unicode,EntryPoint="SendMessageW")] static extern IntPtr ReadString(IntPtr hwnd,uint msg,IntPtr w,StringBuilder text);
+    [DllImport("user32.dll")] public static extern bool PostMessageW(IntPtr hwnd,uint msg,IntPtr w,IntPtr l);
+    [DllImport("user32.dll")] static extern bool GetClientRect(IntPtr hwnd,out Rect rect);
+    [StructLayout(LayoutKind.Sequential)] struct Rect {public int left,top,right,bottom;}
+    public static int Width(IntPtr hwnd) {Rect r;GetClientRect(hwnd,out r);return r.right;}
+    public static int Send(IntPtr hwnd,uint msg,int w=0,int l=0) {return (int)SendMessageW(hwnd,msg,(IntPtr)w,(IntPtr)l);}
+    public static void SetText(IntPtr hwnd,string value) {SendString(hwnd,12,IntPtr.Zero,value);}
+    public static string Text(IntPtr hwnd) {
+        int count=Send(hwnd,14);
+        var buf=new StringBuilder(count+1);
+        ReadString(hwnd,13,(IntPtr)buf.Capacity,buf);
+        return buf.ToString();
+    }
+    public static void Click(IntPtr hwnd) {PostMessageW(hwnd,0xF5,IntPtr.Zero,IntPtr.Zero);}
+    public static void Mouse(IntPtr hwnd,int x,int y) {
+        IntPtr pos=(IntPtr)((y<<16)|x);
+        PostMessageW(hwnd,0x201,(IntPtr)1,pos); PostMessageW(hwnd,0x202,IntPtr.Zero,pos);
+    }
+    public static void Key(IntPtr hwnd,int key) {
+        PostMessageW(hwnd,0x100,(IntPtr)key,IntPtr.Zero);PostMessageW(hwnd,0x101,(IntPtr)key,IntPtr.Zero);
+    }
+}
+'@
+}
+function Control([int]$id) { [AtlasDesktopCheck]::GetDlgItem($script:window,$id) }
+function Read-Field([int]$id) { [AtlasDesktopCheck]::Text((Control $id)) }
+function Set-Field([int]$id,[string]$value) { [AtlasDesktopCheck]::SetText((Control $id),$value) }
+function Click([int]$id) { [AtlasDesktopCheck]::Click((Control $id)) }
+function Count-Rows([int]$id) { [AtlasDesktopCheck]::Send((Control $id),0x1004) }
+function Selected([int]$id) { [AtlasDesktopCheck]::Send((Control $id),0x100c,-1,2) }
+function Set-Choice([int]$id,[int]$index) {
+    $h = Control $id
+    [void][AtlasDesktopCheck]::Send($h,0x14e,$index)
+    [void][AtlasDesktopCheck]::PostMessageW($script:window,0x111,([int]0x10000+$id),$h)
+}
+function Wait-For([scriptblock]$condition,[string]$description,[int]$seconds=15) {
+    $end = [DateTime]::UtcNow.AddSeconds($seconds)
+    do {
+        if ($script:app.HasExited) {throw "Atlas exited during $description (code $($script:app.ExitCode))"}
+        if (& $condition) {return}
+        Start-Sleep -Milliseconds 80
+    } while ([DateTime]::UtcNow -lt $end)
+    throw "Timeout: $description. Status: $(Read-Field 15). Scan: $(Read-Field 310). Queue: $(Read-Field 210)"
+}
+function Go([string]$path) {
+    [void][AtlasDesktopCheck]::SendMessageW($script:window,0x28,(Control 106),[IntPtr]1)
+    Set-Field 106 $path
+    [AtlasDesktopCheck]::Key((Control 106),13)
+    Wait-For { (Read-Field 106) -eq $path -and (Read-Field 15) -like '*个项目*' } "browse $path"
+}
+function Wait-Visible([int]$id) {
+    Wait-For { [AtlasDesktopCheck]::IsWindowVisible((Control $id)) } "visible control $id"
+}
+$fixture = Join-Path ([IO.Path]::GetTempPath()) ("atlas-rust-gui-" + [guid]::NewGuid().ToString('N'))
+$source = Join-Path $fixture '来源'
+$sub = Join-Path $source '影像'
+$target = Join-Path $fixture '目标'
+$small = Join-Path $source 'notes.txt'
+$large = Join-Path $sub '图像.bin'
+$script:window = [IntPtr]::Zero
+$script:app = $null
+try {
+    [void][IO.Directory]::CreateDirectory($sub)
+    [void][IO.Directory]::CreateDirectory($target)
+    [IO.File]::WriteAllBytes($small,[byte[]](1,2,3))
+    [IO.File]::WriteAllBytes($large,(New-Object byte[] 4096))
+    $script:app = Start-Process -FilePath $Exe -ArgumentList ('"' + $small + '"') -WindowStyle Normal -PassThru
+    Wait-For { $script:app.Refresh(); $script:window=$script:app.MainWindowHandle; $script:window -ne [IntPtr]::Zero } 'desktop window'
+    Wait-For { (Count-Rows 110) -eq 2 -and (Selected 110) -eq 1 } 'startup file selection'
+    Click 117
+    Wait-Visible 207
+    if ((Read-Field 200) -notlike "*notes.txt*") {throw 'startup selection did not reach transfer draft'}
+    Set-Field 201 $target
+    Click 205
+    Click 207
+    Wait-For { (Read-Field 210) -match '完成' -and (Test-Path -LiteralPath (Join-Path $target 'notes.txt')) } 'verified queue copy'
+    if ((Get-FileHash $small).Hash -ne (Get-FileHash (Join-Path $target 'notes.txt')).Hash) {throw 'copy content differs'}
+    Click 207
+    Wait-For { (Count-Rows 209) -eq 2 -and (Read-Field 210) -match '跳过 1' } 'existing-file skip'
+    Click 10
+    Wait-Visible 110
+    Set-Field 109 'notes'
+    Wait-For { (Count-Rows 110) -eq 1 } 'browser name filter'
+    Click 101
+    Wait-For { [AtlasDesktopCheck]::Send((Control 100),0x1304) -eq 2 -and (Count-Rows 110) -eq 2 } 'independent tab filter'
+    Go $target
+    Wait-For { (Count-Rows 110) -eq 1 } 'directory navigation'
+    Click 103
+    Wait-For { (Read-Field 106) -eq $source -and (Count-Rows 110) -eq 2 } 'tab back'
+    Click 104
+    Wait-For { (Read-Field 106) -eq $target } 'tab forward'
+    Click 102
+    Wait-For { (Read-Field 109) -eq 'notes' -and (Count-Rows 110) -eq 1 -and (Selected 110) -eq 0 } 'original tab filter and selection'
+    Set-Field 109 ''
+    Wait-For { (Count-Rows 110) -eq 2 } 'clear filter'
+    Click 111
+    Wait-Visible 119
+    Set-Field 119 '临时文件夹'
+    Click 120
+    $created = Join-Path $source '临时文件夹'
+    Wait-For { (Test-Path -LiteralPath $created) -and (Count-Rows 110) -eq 3 -and (Selected 110) -ge 0 } 'create folder'
+    Click 112
+    Wait-Visible 119
+    Set-Field 119 '已重命名'
+    Click 120
+    $renamed = Join-Path $source '已重命名'
+    Wait-For { (Test-Path -LiteralPath $renamed) -and -not (Test-Path -LiteralPath $created) -and (Read-Field 15) -like '*个项目*' } 'rename folder'
+    if ($ExerciseClipboard) {
+        Click 113
+        Wait-For { (Read-Field 15) -like '*已剪切*' } 'cut selection'
+        Click 101
+        Wait-For { [AtlasDesktopCheck]::Send((Control 100),0x1304) -eq 2 } 'destination tab'
+        Go $target
+        Wait-For { (Count-Rows 110) -eq 1 } 'paste destination'
+        Click 115
+        Wait-For { (Test-Path -LiteralPath (Join-Path $target '已重命名')) -and -not (Test-Path -LiteralPath $renamed) } 'Windows Shell move'
+        Click 102
+        Wait-For { (Read-Field 106) -eq $source -and (Count-Rows 110) -eq 2 } 'return to source tab refreshed by Shell'
+    }
+    $batch = Join-Path $fixture '批量'
+    [void][IO.Directory]::CreateDirectory($batch)
+    Click 123
+    Wait-For { [AtlasDesktopCheck]::Send((Control 110),0x1032) -ge 2 } 'multiple source entries selected'
+    if ($ExerciseClipboard) {
+        Click 114
+        Wait-For { (Read-Field 15) -like '*已复制选区*' } 'Shell file copy clipboard'
+        Click 101
+        Wait-For { [AtlasDesktopCheck]::Send((Control 100),0x1304) -eq 2 } 'batch destination tab'
+        Go $batch
+        Wait-For { (Count-Rows 110) -eq 0 } 'empty batch target'
+        Click 115
+        Wait-Visible 207
+        if ((Read-Field 201) -ne $batch) {throw 'clipboard paste did not carry destination'}
+    } else {
+        Click 117
+        Wait-Visible 207
+        Set-Field 201 $batch
+    }
+    Click 207
+    Wait-For { (Read-Field 210) -match '完成' -and (Test-Path -LiteralPath (Join-Path $batch '影像/图像.bin')) } 'multi-source transfer'
+    if ((Get-FileHash (Join-Path $batch '影像/图像.bin')).Hash -ne (Get-FileHash $large).Hash -or -not (Test-Path -LiteralPath (Join-Path $batch 'notes.txt'))) {throw 'multi-source copy content differs'}
+    Click 10
+    Wait-Visible 110
+    if ($ExerciseClipboard) { Click 102; Wait-For { (Read-Field 106) -eq $source } 'restore source tab after clipboard copy' }
+    Click 118
+    Wait-Visible 309
+    Wait-For { (Read-Field 310) -match '普通目录扫描' -and (Read-Field 310) -match '2 个文件' } 'automatic directory scan'
+    [AtlasDesktopCheck]::Mouse((Control 309),10,10)
+    Wait-For { (Count-Rows 308) -eq 1 -and (Read-Field 310) -like "*$sub*" } 'treemap drill'
+    Click 305
+    Wait-For { (Count-Rows 308) -ge 2 } 'treemap parent'
+    Click 307
+    Wait-For { (Count-Rows 308) -eq 2 -and -not [AtlasDesktopCheck]::IsWindowVisible((Control 309)) } 'largest files'
+    [AtlasDesktopCheck]::Key((Control 308),0x24)
+    Wait-For { (Selected 308) -eq 0 } 'select largest file'
+    Click 306
+    Wait-For { (Read-Field 106) -eq $sub -and (Selected 110) -eq 0 } 'reveal largest file'
+    Click 117
+    Wait-Visible 209
+    if ((Read-Field 200) -notlike "*图像.bin*") {throw 'revealed file did not reach transfer draft'}
+    Set-Choice 203 1
+    Wait-For { (Read-Field 211) -like '*Robocopy*' } 'Robocopy policy'
+    Set-Field 201 $target
+    Click 207
+    Wait-For { (Read-Field 210) -match '完成' -and (Test-Path -LiteralPath (Join-Path $target '图像.bin')) } 'Robocopy via queue' 45
+    if ((Get-FileHash $large).Hash -ne (Get-FileHash (Join-Path $target '图像.bin')).Hash) {throw 'Robocopy content differs'}
+    Click 10
+    Wait-Visible 110
+    Go $target
+    Wait-For { (Count-Rows 110) -ge 2 -and (Selected 110) -lt 0 } 'sort test destination'
+    $header = [AtlasDesktopCheck]::SendMessageW((Control 110),0x101f,[IntPtr]::Zero,[IntPtr]::Zero)
+    # Sort the size column descending. Directories stay first.
+    $headerX = 15 + [AtlasDesktopCheck]::Send((Control 110),0x101d,0) + [AtlasDesktopCheck]::Send((Control 110),0x101d,1)
+    [AtlasDesktopCheck]::Mouse($header,$headerX,8)
+    [AtlasDesktopCheck]::Mouse($header,$headerX,8)
+    Start-Sleep -Milliseconds 180
+    [AtlasDesktopCheck]::Key((Control 110),0x23)
+    Wait-For { (Selected 110) -eq ((Count-Rows 110)-1) } 'last row after sorting'
+    Click 117
+    Wait-Visible 207
+    if ((Read-Field 200) -notlike '*notes.txt*') {throw 'descending numeric size sort did not put the smallest file last'}
+    $locked = Join-Path $sub 'locked.bin'
+    $stream = [IO.File]::Open($locked,'CreateNew','ReadWrite','None')
+    try {
+        $stream.WriteByte(3)
+        Click 10
+        Wait-Visible 110
+        Set-Field 106 $locked
+        Click 107
+        Wait-For { (Read-Field 106) -eq $sub -and (Count-Rows 110) -eq 2 -and (Selected 110) -ge 0 } 'locked test-file selection'
+        Click 117
+        Wait-Visible 207
+        if ((Read-Field 200) -notlike '*locked.bin*') {throw 'unexpected source in cancel test'}
+        Set-Field 201 $target
+        Click 207
+        Wait-For { (Read-Field 210) -match '运行中' } 'running transfer'
+        Click 207
+        Wait-For { (Read-Field 210) -match '等待中' } 'second job queued while first runs'
+        Click 208
+        Wait-For { (Read-Field 210) -match '已取消' } 'cancel pending transfer'
+        [AtlasDesktopCheck]::Key((Control 209),0x23)
+        [AtlasDesktopCheck]::Key((Control 209),0x26)
+        Wait-For { (Read-Field 210) -match '运行中' } 'select running transfer'
+        Click 208
+        Wait-For { (Read-Field 210) -match '已取消' } 'cancel active native transfer'
+        if (Test-Path -LiteralPath (Join-Path $target 'locked.bin')) {throw 'blocked source unexpectedly copied'}
+    } finally {
+        $stream.Dispose()
+    }
+    if ($ExerciseRecycle) {
+        $recycledName = '回收-' + [guid]::NewGuid().ToString('N')
+        $recycled = Join-Path $sub $recycledName
+        [IO.File]::WriteAllText($recycled,'Atlas Rust GUI fixture')
+        Click 10
+        Wait-Visible 110
+        Set-Field 106 $recycled
+        Click 107
+        Wait-For { (Read-Field 106) -eq $sub -and (Count-Rows 110) -eq 3 -and (Selected 110) -ge 0 } 'recycle fixture selected'
+        Click 116
+        Wait-For { [AtlasDesktopCheck]::ConfirmDialog($script:app.Id,'Atlas 文件工作台') -ne [IntPtr]::Zero } 'confirm fixture recycle'
+        [AtlasDesktopCheck]::Click([AtlasDesktopCheck]::ConfirmDialog($script:app.Id,'Atlas 文件工作台',7))
+        Wait-For { [AtlasDesktopCheck]::ConfirmDialog($script:app.Id,'Atlas 文件工作台') -eq [IntPtr]::Zero } 'decline recycle'
+        if (([IO.File]::ReadAllText($recycled)) -ne 'Atlas Rust GUI fixture') {throw 'declining recycle modified the fixture'}
+        Click 116
+        Wait-For { [AtlasDesktopCheck]::ConfirmDialog($script:app.Id,'Atlas 文件工作台') -ne [IntPtr]::Zero } 'confirm recycle again'
+        [AtlasDesktopCheck]::Click([AtlasDesktopCheck]::ConfirmDialog($script:app.Id,'Atlas 文件工作台'))
+        Wait-For { -not (Test-Path -LiteralPath $recycled) } 'shell recycle completed'
+        $bin = (New-Object -ComObject Shell.Application).Namespace(10)
+        $recycledItem = @($bin.Items() | Where-Object Name -eq $recycledName) | Select-Object -First 1
+        if (-not $recycledItem) {throw 'test file absent from the Recycle Bin'}
+        $recycledItem.InvokeVerb('undelete')
+        Wait-For { Test-Path -LiteralPath $recycled } 'restore recycled test file for fixture cleanup'
+    }
+    Click 12
+    Wait-Visible 300
+    Set-Choice 302 2
+    Click 303
+    Wait-For { (Read-Field 310) -like '*本地 NTFS*' } 'explicit MFT rejects folder without elevation'
+    Click 13
+    Wait-Visible 401
+    Wait-For { (Count-Rows 401) -gt 0 -and (Read-Field 402) -match '磁盘' } 'drive inventory and physical detail' 60
+    $view = Join-Path $fixture 'visibility'
+    [void][IO.Directory]::CreateDirectory($view)
+    $hiddenFile = Join-Path $view 'hidden.txt'
+    [IO.File]::WriteAllText($hiddenFile,'private fixture')
+    [IO.File]::SetAttributes($hiddenFile,[IO.FileAttributes]::Hidden)
+    Click 10
+    Wait-Visible 110
+    Go $view
+    Wait-For { (Count-Rows 110) -eq 0 -and (Read-Field 106) -eq $view } 'hidden file omitted'
+    Click 124
+    Wait-For { (Count-Rows 110) -eq 1 } 'show hidden files'
+    Click 124
+    Wait-For { (Count-Rows 110) -eq 0 } 'hide files again'
+    Set-Field 109 'nomatch'
+    Set-Field 106 (Join-Path $view 'HIDDEN.TXT')
+    Click 107
+    Wait-For { (Count-Rows 110) -eq 1 -and (Selected 110) -eq 0 } 'explicit hidden file reveal'
+    Set-Field 106 (Join-Path $fixture 'not-present')
+    Click 107
+    Wait-For { (Read-Field 15) -like '无法打开*' } 'navigation failure'
+    if ((Read-Field 106) -ne $view -or (Selected 110) -ne 0) {throw 'failed navigation discarded valid tab state'}
+    $stream = [IO.File]::Open($locked,'Open','ReadWrite','None')
+    try {
+        Set-Field 106 $locked
+        Click 107
+        Wait-For { (Read-Field 106) -eq $sub -and (Selected 110) -ge 0 } 'close-test source selection'
+        Click 117
+        Wait-Visible 207
+        Set-Field 201 $target
+        Click 207
+        Wait-For { (Read-Field 210) -like '运行中*' } 'transfer running at close'
+        [void][AtlasDesktopCheck]::PostMessageW($script:window,0x10,[IntPtr]::Zero,[IntPtr]::Zero)
+        Wait-For { [AtlasDesktopCheck]::ConfirmDialog($script:app.Id,'Atlas 文件工作台',7) -ne [IntPtr]::Zero } 'close confirmation'
+        [AtlasDesktopCheck]::Click([AtlasDesktopCheck]::ConfirmDialog($script:app.Id,'Atlas 文件工作台',7))
+        Wait-For { [AtlasDesktopCheck]::ConfirmDialog($script:app.Id,'Atlas 文件工作台',7) -eq [IntPtr]::Zero } 'continue transfer without closing'
+        [void][AtlasDesktopCheck]::PostMessageW($script:window,0x10,[IntPtr]::Zero,[IntPtr]::Zero)
+        Wait-For { [AtlasDesktopCheck]::ConfirmDialog($script:app.Id,'Atlas 文件工作台') -ne [IntPtr]::Zero } 'cancel and exit confirmation'
+        [AtlasDesktopCheck]::Click([AtlasDesktopCheck]::ConfirmDialog($script:app.Id,'Atlas 文件工作台'))
+        if (-not $script:app.WaitForExit(10000) -or $script:app.ExitCode -ne 0) {throw 'cancel and exit failed to join active work'}
+        if (Test-Path -LiteralPath (Join-Path $target 'locked.bin')) {throw 'locked source copied during shutdown'}
+    } finally {
+        $stream.Dispose()
+    }
+    Write-Output "PASS Rust native desktop: file reveal, hidden files, failed navigation, verified multi-source copy, skip, independent tabs, keyboard navigation, history, filter, size sort, create/rename, treemap drill, Top 100 reveal, Robocopy, pending/active/close cancellation, MFT availability, disk inventory. Clipboard=$ExerciseClipboard; recycle=$ExerciseRecycle."
+} finally {
+    if ($script:app -and -not $script:app.HasExited) {
+        if ($script:window -ne [IntPtr]::Zero) {
+            [void][AtlasDesktopCheck]::PostMessageW($script:window,0x10,[IntPtr]::Zero,[IntPtr]::Zero)
+        }
+        if (-not $script:app.WaitForExit(5000)) {$script:app.Kill(); $script:app.WaitForExit()}
+    }
+    $resolved = [IO.Path]::GetFullPath($fixture)
+    if ((Split-Path -Parent $resolved) -eq ([IO.Path]::GetTempPath().TrimEnd('\')) -and (Split-Path -Leaf $resolved) -match '^atlas-rust-gui-[0-9a-f]{32}$' -and (Test-Path -LiteralPath $resolved)) {
+        Remove-Item -LiteralPath $resolved -Recurse -Force
+    }
+}
