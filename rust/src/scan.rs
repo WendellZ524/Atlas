@@ -6,6 +6,8 @@ use std::sync::atomic::{AtomicBool, Ordering as AtomicOrdering};
 #[cfg(windows)]
 #[path = "scan/native.rs"]
 mod native;
+#[cfg(all(windows, feature = "sibling-copy-lab"))]
+pub(crate) use native::local_ntfs;
 #[cfg(windows)]
 #[path = "scan/walk.rs"]
 mod walk;

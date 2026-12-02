@@ -1,0 +1,5130 @@
+{
+  "started": "2026-12-02T23:47:44.7290296+08:00",
+  "complete": false,
+  "rounds": 10,
+  "workload": "mixed",
+  "cache": "Resident worker shared by both engines. Warm OS cache; no purge. Source hashed before first run. One discarded warm-up per engine/drive/verification setting; empty output on each run. Independent checks and cleanup outside the timer.",
+  "binaries": {
+    "BaselineDll": "F10DFF59188DB11C5C2AF59F83230C5029C4F846EB162354BB1F61CD487D306C",
+    "Native": "A2735DDE6923666A9E2B970A10BABFB26C3EE02C03BE848B4F5BA775B3585FA8",
+    "Sibling": "A2735DDE6923666A9E2B970A10BABFB26C3EE02C03BE848B4F5BA775B3585FA8"
+  },
+  "sourceManifest": {
+    "Q": {
+      "digest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "entries": 522
+    },
+    "D": {
+      "digest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "entries": 522
+    }
+  },
+  "observations": [
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 1,
+      "position": 1,
+      "engine": "Native",
+      "coreMs": 382.50780000000003,
+      "wallMs": 382.717,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 0,
+      "nativeFiles": 513,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": [
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134407000715488847
+          },
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234567,
+            "actual": 134407000715498608
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234568,
+            "actual": 134407000715113649
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234568,
+            "actual": 134407000715124251
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234569,
+            "actual": 134407000714696524
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234569,
+            "actual": 134407000714721833
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234570,
+            "actual": 134407000714247465
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234570,
+            "actual": 134407000714257271
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234571,
+            "actual": 134407000713842097
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234571,
+            "actual": 134407000713851903
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234572,
+            "actual": 134407000713475307
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234572,
+            "actual": 134407000713490626
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234573,
+            "actual": 134407000713002084
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234573,
+            "actual": 134407000713022703
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234574,
+            "actual": 134407000712599131
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234574,
+            "actual": 134407000712614299
+          }
+        ]
+      }
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 1,
+      "position": 2,
+      "engine": "Sibling",
+      "coreMs": 345.419,
+      "wallMs": 345.6292,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 513,
+      "nativeFiles": 0,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": []
+      }
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 2,
+      "position": 1,
+      "engine": "Sibling",
+      "coreMs": 321.3361,
+      "wallMs": 321.5875,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 513,
+      "nativeFiles": 0,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": []
+      }
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 2,
+      "position": 2,
+      "engine": "Native",
+      "coreMs": 367.4776,
+      "wallMs": 367.6825,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 0,
+      "nativeFiles": 513,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": [
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134407000745092162
+          },
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234567,
+            "actual": 134407000745101906
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234568,
+            "actual": 134407000744686762
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234568,
+            "actual": 134407000744696531
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234569,
+            "actual": 134407000744331609
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234569,
+            "actual": 134407000744341384
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234570,
+            "actual": 134407000743961531
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234570,
+            "actual": 134407000743981121
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234571,
+            "actual": 134407000743587081
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234571,
+            "actual": 134407000743597132
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234572,
+            "actual": 134407000743222248
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234572,
+            "actual": 134407000743222248
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234573,
+            "actual": 134407000742759855
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234573,
+            "actual": 134407000742769663
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234574,
+            "actual": 134407000742362311
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234574,
+            "actual": 134407000742381905
+          }
+        ]
+      }
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 3,
+      "position": 1,
+      "engine": "Sibling",
+      "coreMs": 334.5115,
+      "wallMs": 334.7861,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 513,
+      "nativeFiles": 0,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": []
+      }
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 3,
+      "position": 2,
+      "engine": "Native",
+      "coreMs": 421.2475,
+      "wallMs": 421.5291,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 0,
+      "nativeFiles": 513,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": [
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134407000767724191
+          },
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234567,
+            "actual": 134407000767735353
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234568,
+            "actual": 134407000767332351
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234568,
+            "actual": 134407000767342116
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234569,
+            "actual": 134407000766891897
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234569,
+            "actual": 134407000766901663
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234570,
+            "actual": 134407000766296904
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234570,
+            "actual": 134407000766317975
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234571,
+            "actual": 134407000765876889
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234571,
+            "actual": 134407000765886698
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234572,
+            "actual": 134407000765416692
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234572,
+            "actual": 134407000765437758
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234573,
+            "actual": 134407000765029684
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234573,
+            "actual": 134407000765045956
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234574,
+            "actual": 134407000764557099
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234574,
+            "actual": 134407000764579669
+          }
+        ]
+      }
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 4,
+      "position": 1,
+      "engine": "Native",
+      "coreMs": 384.8947,
+      "wallMs": 385.0994,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 0,
+      "nativeFiles": 513,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": [
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134407000783667253
+          },
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234567,
+            "actual": 134407000783677304
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234568,
+            "actual": 134407000783200123
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234568,
+            "actual": 134407000783217389
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234569,
+            "actual": 134407000782795080
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234569,
+            "actual": 134407000782800742
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234570,
+            "actual": 134407000782397043
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234570,
+            "actual": 134407000782413181
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234571,
+            "actual": 134407000781974958
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234571,
+            "actual": 134407000781994860
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234572,
+            "actual": 134407000781636990
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234572,
+            "actual": 134407000781646820
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234573,
+            "actual": 134407000781233092
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234573,
+            "actual": 134407000781248054
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234574,
+            "actual": 134407000780799024
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234574,
+            "actual": 134407000780799024
+          }
+        ]
+      }
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 4,
+      "position": 2,
+      "engine": "Sibling",
+      "coreMs": 329.1501,
+      "wallMs": 329.3553,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 513,
+      "nativeFiles": 0,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": []
+      }
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 5,
+      "position": 1,
+      "engine": "Native",
+      "coreMs": 399.7535,
+      "wallMs": 399.9538,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 0,
+      "nativeFiles": 513,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": [
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134407000803000328
+          },
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234567,
+            "actual": 134407000803023588
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234568,
+            "actual": 134407000802612063
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234568,
+            "actual": 134407000802627109
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234569,
+            "actual": 134407000802097976
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234569,
+            "actual": 134407000802118498
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234570,
+            "actual": 134407000801641554
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234570,
+            "actual": 134407000801661140
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234571,
+            "actual": 134407000801155964
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234571,
+            "actual": 134407000801161313
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234572,
+            "actual": 134407000800744202
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234572,
+            "actual": 134407000800759572
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234573,
+            "actual": 134407000800337222
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234573,
+            "actual": 134407000800346992
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234574,
+            "actual": 134407000799897123
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234574,
+            "actual": 134407000799897123
+          }
+        ]
+      }
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 5,
+      "position": 2,
+      "engine": "Sibling",
+      "coreMs": 331.8846,
+      "wallMs": 332.1538,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 513,
+      "nativeFiles": 0,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": []
+      }
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 6,
+      "position": 1,
+      "engine": "Sibling",
+      "coreMs": 309.8049,
+      "wallMs": 310.0075,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 513,
+      "nativeFiles": 0,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": []
+      }
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 6,
+      "position": 2,
+      "engine": "Native",
+      "coreMs": 415.4908,
+      "wallMs": 415.7019,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 0,
+      "nativeFiles": 513,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": [
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134407000832521188
+          },
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234567,
+            "actual": 134407000832536227
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234568,
+            "actual": 134407000832147267
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234568,
+            "actual": 134407000832157307
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234569,
+            "actual": 134407000831637839
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234569,
+            "actual": 134407000831657465
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234570,
+            "actual": 134407000831180620
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234570,
+            "actual": 134407000831180620
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234571,
+            "actual": 134407000830691111
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234571,
+            "actual": 134407000830700869
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234572,
+            "actual": 134407000830324855
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234572,
+            "actual": 134407000830334665
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234573,
+            "actual": 134407000829925563
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234573,
+            "actual": 134407000829945156
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234574,
+            "actual": 134407000829477585
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234574,
+            "actual": 134407000829487414
+          }
+        ]
+      }
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 7,
+      "position": 1,
+      "engine": "Sibling",
+      "coreMs": 349.0663,
+      "wallMs": 349.2442,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 513,
+      "nativeFiles": 0,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": []
+      }
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 7,
+      "position": 2,
+      "engine": "Native",
+      "coreMs": 365.0813,
+      "wallMs": 365.2899,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 0,
+      "nativeFiles": 513,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": [
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134407000855286767
+          },
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234567,
+            "actual": 134407000855296545
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234568,
+            "actual": 134407000854928816
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234568,
+            "actual": 134407000854938633
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234569,
+            "actual": 134407000854527580
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234569,
+            "actual": 134407000854537406
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234570,
+            "actual": 134407000854038869
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234570,
+            "actual": 134407000854048685
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234571,
+            "actual": 134407000853746958
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234571,
+            "actual": 134407000853756993
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234572,
+            "actual": 134407000853327082
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234572,
+            "actual": 134407000853346657
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234573,
+            "actual": 134407000853040828
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234573,
+            "actual": 134407000853050637
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234574,
+            "actual": 134407000852618056
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234574,
+            "actual": 134407000852628094
+          }
+        ]
+      }
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 8,
+      "position": 1,
+      "engine": "Native",
+      "coreMs": 363.57469999999995,
+      "wallMs": 363.7629,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 0,
+      "nativeFiles": 513,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": [
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134407000870888938
+          },
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234567,
+            "actual": 134407000870898704
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234568,
+            "actual": 134407000870496736
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234568,
+            "actual": 134407000870496736
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234569,
+            "actual": 134407000870080725
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234569,
+            "actual": 134407000870100308
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234570,
+            "actual": 134407000869719047
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234570,
+            "actual": 134407000869729221
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234571,
+            "actual": 134407000869353936
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234571,
+            "actual": 134407000869359556
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234572,
+            "actual": 134407000869029285
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234572,
+            "actual": 134407000869039887
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234573,
+            "actual": 134407000868659026
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234573,
+            "actual": 134407000868659026
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234574,
+            "actual": 134407000868247659
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234574,
+            "actual": 134407000868267193
+          }
+        ]
+      }
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 8,
+      "position": 2,
+      "engine": "Sibling",
+      "coreMs": 344.7991,
+      "wallMs": 344.9947,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 513,
+      "nativeFiles": 0,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": []
+      }
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 9,
+      "position": 1,
+      "engine": "Native",
+      "coreMs": 467.4706,
+      "wallMs": 467.6387,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 0,
+      "nativeFiles": 513,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": [
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134407000890971747
+          },
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234567,
+            "actual": 134407000890981516
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234568,
+            "actual": 134407000890571281
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234568,
+            "actual": 134407000890581062
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234569,
+            "actual": 134407000890160832
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234569,
+            "actual": 134407000890180406
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234570,
+            "actual": 134407000889612845
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234570,
+            "actual": 134407000889627914
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234571,
+            "actual": 134407000888978969
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234571,
+            "actual": 134407000888994011
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234572,
+            "actual": 134407000888570537
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234572,
+            "actual": 134407000888580338
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234573,
+            "actual": 134407000888171192
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234573,
+            "actual": 134407000888180966
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234574,
+            "actual": 134407000887769905
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234574,
+            "actual": 134407000887779649
+          }
+        ]
+      }
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 9,
+      "position": 2,
+      "engine": "Sibling",
+      "coreMs": 344.71750000000003,
+      "wallMs": 344.9866,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 513,
+      "nativeFiles": 0,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": []
+      }
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 10,
+      "position": 1,
+      "engine": "Sibling",
+      "coreMs": 334.16400000000004,
+      "wallMs": 334.3762,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 513,
+      "nativeFiles": 0,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": []
+      }
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 10,
+      "position": 2,
+      "engine": "Native",
+      "coreMs": 390.7484,
+      "wallMs": 390.9223,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 0,
+      "nativeFiles": 513,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": [
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134407000920891984
+          },
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234567,
+            "actual": 134407000920901759
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234568,
+            "actual": 134407000920578369
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234568,
+            "actual": 134407000920599037
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234569,
+            "actual": 134407000920121549
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234569,
+            "actual": 134407000920131934
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234570,
+            "actual": 134407000919738917
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234570,
+            "actual": 134407000919765233
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234571,
+            "actual": 134407000919378765
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234571,
+            "actual": 134407000919393809
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234572,
+            "actual": 134407000918771676
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234572,
+            "actual": 134407000918781447
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234573,
+            "actual": 134407000918377154
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234573,
+            "actual": 134407000918396981
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234574,
+            "actual": 134407000918081902
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234574,
+            "actual": 134407000918091715
+          }
+        ]
+      }
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 1,
+      "position": 1,
+      "engine": "Native",
+      "coreMs": 809.1904,
+      "wallMs": 809.4436,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 0,
+      "nativeFiles": 513,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": [
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134407000958080695
+          },
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234567,
+            "actual": 134407000958116080
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234568,
+            "actual": 134407000957462102
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234568,
+            "actual": 134407000957496719
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234569,
+            "actual": 134407000956422709
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234569,
+            "actual": 134407000956497084
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234570,
+            "actual": 134407000955725106
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234570,
+            "actual": 134407000955761328
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234571,
+            "actual": 134407000955067311
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234571,
+            "actual": 134407000955153551
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234572,
+            "actual": 134407000954258927
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234572,
+            "actual": 134407000954340155
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234573,
+            "actual": 134407000953476838
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234573,
+            "actual": 134407000953501740
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234574,
+            "actual": 134407000952793115
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234574,
+            "actual": 134407000952818550
+          }
+        ]
+      }
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 1,
+      "position": 2,
+      "engine": "Sibling",
+      "coreMs": 451.473,
+      "wallMs": 451.7021,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 513,
+      "nativeFiles": 0,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": []
+      }
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 2,
+      "position": 1,
+      "engine": "Sibling",
+      "coreMs": 445.4373,
+      "wallMs": 445.6484,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 513,
+      "nativeFiles": 0,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": []
+      }
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 2,
+      "position": 2,
+      "engine": "Native",
+      "coreMs": 754.6117,
+      "wallMs": 754.9864,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 0,
+      "nativeFiles": 513,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": [
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134407000984732914
+          },
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234567,
+            "actual": 134407000984767596
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234568,
+            "actual": 134407000984066984
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234568,
+            "actual": 134407000984096648
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234569,
+            "actual": 134407000983418128
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234569,
+            "actual": 134407000983498277
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234570,
+            "actual": 134407000982730857
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234570,
+            "actual": 134407000982771220
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234571,
+            "actual": 134407000982040773
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234571,
+            "actual": 134407000982121263
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234572,
+            "actual": 134407000981437705
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234572,
+            "actual": 134407000981506447
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234573,
+            "actual": 134407000980741865
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234573,
+            "actual": 134407000980776465
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234574,
+            "actual": 134407000980031944
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234574,
+            "actual": 134407000980056963
+          }
+        ]
+      }
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 3,
+      "position": 1,
+      "engine": "Sibling",
+      "coreMs": 484.4909,
+      "wallMs": 484.7254,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 513,
+      "nativeFiles": 0,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": []
+      }
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 3,
+      "position": 2,
+      "engine": "Native",
+      "coreMs": 750.7618,
+      "wallMs": 750.9345,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 0,
+      "nativeFiles": 513,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": [
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134407001004076321
+          },
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234567,
+            "actual": 134407001004101529
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234568,
+            "actual": 134407001003460800
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234568,
+            "actual": 134407001003491148
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234569,
+            "actual": 134407001002767158
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234569,
+            "actual": 134407001002847338
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234570,
+            "actual": 134407001002087228
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234570,
+            "actual": 134407001002122110
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234571,
+            "actual": 134407001001438832
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234571,
+            "actual": 134407001001518973
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234572,
+            "actual": 134407001000882089
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234572,
+            "actual": 134407001000957398
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234573,
+            "actual": 134407001000181240
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234573,
+            "actual": 134407001000219148
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234574,
+            "actual": 134407000999467419
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234574,
+            "actual": 134407000999497061
+          }
+        ]
+      }
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 4,
+      "position": 1,
+      "engine": "Native",
+      "coreMs": 720.9812,
+      "wallMs": 721.3365,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 0,
+      "nativeFiles": 513,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": [
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134407001015137640
+          },
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234567,
+            "actual": 134407001015167299
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234568,
+            "actual": 134407001014597096
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234568,
+            "actual": 134407001014616965
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234569,
+            "actual": 134407001013819561
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234569,
+            "actual": 134407001013850438
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234570,
+            "actual": 134407001013202209
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234570,
+            "actual": 134407001013247508
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234571,
+            "actual": 134407001012631950
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234571,
+            "actual": 134407001012706556
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234572,
+            "actual": 134407001012000702
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234572,
+            "actual": 134407001012091829
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234573,
+            "actual": 134407001011344383
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234573,
+            "actual": 134407001011370051
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234574,
+            "actual": 134407001010720954
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234574,
+            "actual": 134407001010756125
+          }
+        ]
+      }
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 4,
+      "position": 2,
+      "engine": "Sibling",
+      "coreMs": 514.5223,
+      "wallMs": 514.7702,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 513,
+      "nativeFiles": 0,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": []
+      }
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 5,
+      "position": 1,
+      "engine": "Native",
+      "coreMs": 886.3126,
+      "wallMs": 887.1665,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 0,
+      "nativeFiles": 513,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": [
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134407001037289996
+          },
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234567,
+            "actual": 134407001037345575
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234568,
+            "actual": 134407001036631811
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234568,
+            "actual": 134407001036682231
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234569,
+            "actual": 134407001035777160
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234569,
+            "actual": 134407001035881828
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234570,
+            "actual": 134407001034960197
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234570,
+            "actual": 134407001035001019
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234571,
+            "actual": 134407001034276900
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234571,
+            "actual": 134407001034386961
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234572,
+            "actual": 134407001033487471
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234572,
+            "actual": 134407001033597042
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234573,
+            "actual": 134407001032621504
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234573,
+            "actual": 134407001032657282
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234574,
+            "actual": 134407001031746036
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234574,
+            "actual": 134407001031796506
+          }
+        ]
+      }
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 5,
+      "position": 2,
+      "engine": "Sibling",
+      "coreMs": 542.9982,
+      "wallMs": 543.2876,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 513,
+      "nativeFiles": 0,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": []
+      }
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 6,
+      "position": 1,
+      "engine": "Sibling",
+      "coreMs": 499.3093,
+      "wallMs": 499.5788,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 513,
+      "nativeFiles": 0,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": []
+      }
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 6,
+      "position": 2,
+      "engine": "Native",
+      "coreMs": 914.0073,
+      "wallMs": 914.175,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 0,
+      "nativeFiles": 513,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": [
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134407001069436717
+          },
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234567,
+            "actual": 134407001069461827
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234568,
+            "actual": 134407001068758105
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234568,
+            "actual": 134407001068797491
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234569,
+            "actual": 134407001067976696
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234569,
+            "actual": 134407001068067465
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234570,
+            "actual": 134407001067080570
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234570,
+            "actual": 134407001067120817
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234571,
+            "actual": 134407001065961330
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234571,
+            "actual": 134407001066207837
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234572,
+            "actual": 134407001065167444
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234572,
+            "actual": 134407001065258495
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234573,
+            "actual": 134407001064177024
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234573,
+            "actual": 134407001064227727
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234574,
+            "actual": 134407001063437011
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234574,
+            "actual": 134407001063476403
+          }
+        ]
+      }
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 7,
+      "position": 1,
+      "engine": "Sibling",
+      "coreMs": 485.55310000000003,
+      "wallMs": 485.7399,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 513,
+      "nativeFiles": 0,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": []
+      }
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 7,
+      "position": 2,
+      "engine": "Native",
+      "coreMs": 825.9853,
+      "wallMs": 826.2014,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 0,
+      "nativeFiles": 513,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": [
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134407001090666616
+          },
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234567,
+            "actual": 134407001090691954
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234568,
+            "actual": 134407001090058130
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234568,
+            "actual": 134407001090088521
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234569,
+            "actual": 134407001089322160
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234569,
+            "actual": 134407001089406810
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234570,
+            "actual": 134407001088527488
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234570,
+            "actual": 134407001088557417
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234571,
+            "actual": 134407001087826840
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234571,
+            "actual": 134407001087922584
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234572,
+            "actual": 134407001087176948
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234572,
+            "actual": 134407001087267015
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234573,
+            "actual": 134407001086488877
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234573,
+            "actual": 134407001086534622
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234574,
+            "actual": 134407001085781862
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234574,
+            "actual": 134407001085826673
+          }
+        ]
+      }
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 8,
+      "position": 1,
+      "engine": "Native",
+      "coreMs": 708.4572999999999,
+      "wallMs": 708.6573,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 0,
+      "nativeFiles": 513,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": [
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134407001102058974
+          },
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234567,
+            "actual": 134407001102089697
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234568,
+            "actual": 134407001101506299
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234568,
+            "actual": 134407001101537275
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234569,
+            "actual": 134407001101002440
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234569,
+            "actual": 134407001101037587
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234570,
+            "actual": 134407001100481488
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234570,
+            "actual": 134407001100516151
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234571,
+            "actual": 134407001099898369
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234571,
+            "actual": 134407001099978809
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234572,
+            "actual": 134407001099291729
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234572,
+            "actual": 134407001099376777
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234573,
+            "actual": 134407001098619370
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234573,
+            "actual": 134407001098659739
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234574,
+            "actual": 134407001097980840
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234574,
+            "actual": 134407001098018770
+          }
+        ]
+      }
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 8,
+      "position": 2,
+      "engine": "Sibling",
+      "coreMs": 537.3009,
+      "wallMs": 537.5273,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 513,
+      "nativeFiles": 0,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": []
+      }
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 9,
+      "position": 1,
+      "engine": "Native",
+      "coreMs": 855.0743,
+      "wallMs": 855.2881,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 0,
+      "nativeFiles": 513,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": [
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134407001123701515
+          },
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234567,
+            "actual": 134407001123747389
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234568,
+            "actual": 134407001122986314
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234568,
+            "actual": 134407001123016960
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234569,
+            "actual": 134407001122135925
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234569,
+            "actual": 134407001122232515
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234570,
+            "actual": 134407001121501901
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234570,
+            "actual": 134407001121536827
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234571,
+            "actual": 134407001120919922
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234571,
+            "actual": 134407001121000790
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234572,
+            "actual": 134407001120137196
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234572,
+            "actual": 134407001120217445
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234573,
+            "actual": 134407001119279569
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234573,
+            "actual": 134407001119319906
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234574,
+            "actual": 134407001118261732
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234574,
+            "actual": 134407001118292169
+          }
+        ]
+      }
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 9,
+      "position": 2,
+      "engine": "Sibling",
+      "coreMs": 473.47159999999997,
+      "wallMs": 473.6831,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 513,
+      "nativeFiles": 0,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": []
+      }
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 10,
+      "position": 1,
+      "engine": "Sibling",
+      "coreMs": 456.2685,
+      "wallMs": 456.4688,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 513,
+      "nativeFiles": 0,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": []
+      }
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 10,
+      "position": 2,
+      "engine": "Native",
+      "coreMs": 786.1204,
+      "wallMs": 786.333,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 0,
+      "nativeFiles": 513,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": [
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134407001151369150
+          },
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234567,
+            "actual": 134407001151399488
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234568,
+            "actual": 134407001150786636
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234568,
+            "actual": 134407001150802589
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234569,
+            "actual": 134407001150066658
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234569,
+            "actual": 134407001150146685
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234570,
+            "actual": 134407001149189226
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234570,
+            "actual": 134407001149215266
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234571,
+            "actual": 134407001148417239
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234571,
+            "actual": 134407001148501720
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234572,
+            "actual": 134407001147851947
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234572,
+            "actual": 134407001147926835
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234573,
+            "actual": 134407001147202071
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234573,
+            "actual": 134407001147232349
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234574,
+            "actual": 134407001146402514
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234574,
+            "actual": 134407001146441633
+          }
+        ]
+      }
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 1,
+      "position": 1,
+      "engine": "Native",
+      "coreMs": 359.0254,
+      "wallMs": 359.2271,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 0,
+      "nativeFiles": 513,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": [
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134407001194215900
+          },
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234567,
+            "actual": 134407001194225698
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234568,
+            "actual": 134407001193858998
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234568,
+            "actual": 134407001193879550
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234569,
+            "actual": 134407001193440156
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234569,
+            "actual": 134407001193459740
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234570,
+            "actual": 134407001193129605
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234570,
+            "actual": 134407001193139712
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234571,
+            "actual": 134407001192666785
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234571,
+            "actual": 134407001192682144
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234572,
+            "actual": 134407001192319375
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234572,
+            "actual": 134407001192329202
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234573,
+            "actual": 134407001191980238
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234573,
+            "actual": 134407001192001010
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234574,
+            "actual": 134407001191576695
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234574,
+            "actual": 134407001191596502
+          }
+        ]
+      }
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 1,
+      "position": 2,
+      "engine": "Sibling",
+      "coreMs": 369.3591,
+      "wallMs": 369.5781,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 513,
+      "nativeFiles": 0,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": []
+      }
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 2,
+      "position": 1,
+      "engine": "Sibling",
+      "coreMs": 456.9271,
+      "wallMs": 457.2244,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 513,
+      "nativeFiles": 0,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": []
+      }
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 2,
+      "position": 2,
+      "engine": "Native",
+      "coreMs": 374.76480000000004,
+      "wallMs": 374.9414,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 0,
+      "nativeFiles": 513,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": [
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134407001227226661
+          },
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234567,
+            "actual": 134407001227242136
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234568,
+            "actual": 134407001226889634
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234568,
+            "actual": 134407001226899395
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234569,
+            "actual": 134407001226541432
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234569,
+            "actual": 134407001226556745
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234570,
+            "actual": 134407001226116896
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234570,
+            "actual": 134407001226126718
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234571,
+            "actual": 134407001225757452
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234571,
+            "actual": 134407001225777091
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234572,
+            "actual": 134407001225252188
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234572,
+            "actual": 134407001225263460
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234573,
+            "actual": 134407001224854138
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234573,
+            "actual": 134407001224863964
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234574,
+            "actual": 134407001224331219
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234574,
+            "actual": 134407001224341257
+          }
+        ]
+      }
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 3,
+      "position": 1,
+      "engine": "Sibling",
+      "coreMs": 337.84,
+      "wallMs": 338.0629,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 513,
+      "nativeFiles": 0,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": []
+      }
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 3,
+      "position": 2,
+      "engine": "Native",
+      "coreMs": 377.83480000000003,
+      "wallMs": 378.0344,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 0,
+      "nativeFiles": 513,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": [
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134407001249837434
+          },
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234567,
+            "actual": 134407001249842922
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234568,
+            "actual": 134407001249521976
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234568,
+            "actual": 134407001249531790
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234569,
+            "actual": 134407001248986500
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234569,
+            "actual": 134407001248996546
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234570,
+            "actual": 134407001248402241
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234570,
+            "actual": 134407001248418929
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234571,
+            "actual": 134407001248027213
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234571,
+            "actual": 134407001248042593
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234572,
+            "actual": 134407001247650591
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234572,
+            "actual": 134407001247660361
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234573,
+            "actual": 134407001247289569
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234573,
+            "actual": 134407001247299346
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234574,
+            "actual": 134407001246929130
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234574,
+            "actual": 134407001246939184
+          }
+        ]
+      }
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 4,
+      "position": 1,
+      "engine": "Native",
+      "coreMs": 414.1378,
+      "wallMs": 414.302,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 0,
+      "nativeFiles": 513,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": [
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134407001265972282
+          },
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234567,
+            "actual": 134407001265982039
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234568,
+            "actual": 134407001265520918
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234568,
+            "actual": 134407001265530747
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234569,
+            "actual": 134407001265098866
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234569,
+            "actual": 134407001265119248
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234570,
+            "actual": 134407001264776693
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234570,
+            "actual": 134407001264786446
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234571,
+            "actual": 134407001264360408
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234571,
+            "actual": 134407001264375627
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234572,
+            "actual": 134407001263956066
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234572,
+            "actual": 134407001263961542
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234573,
+            "actual": 134407001263640934
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234573,
+            "actual": 134407001263650745
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234574,
+            "actual": 134407001263263604
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234574,
+            "actual": 134407001263278968
+          }
+        ]
+      }
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 4,
+      "position": 2,
+      "engine": "Sibling",
+      "coreMs": 317.6904,
+      "wallMs": 317.9261,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 513,
+      "nativeFiles": 0,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": []
+      }
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 5,
+      "position": 1,
+      "engine": "Native",
+      "coreMs": 398.6786,
+      "wallMs": 398.8564,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 0,
+      "nativeFiles": 513,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": [
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134407001285064790
+          },
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234567,
+            "actual": 134407001285080867
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234568,
+            "actual": 134407001284620503
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234568,
+            "actual": 134407001284635553
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234569,
+            "actual": 134407001284226724
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234569,
+            "actual": 134407001284242843
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234570,
+            "actual": 134407001283853137
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234570,
+            "actual": 134407001283862949
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234571,
+            "actual": 134407001283475066
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234571,
+            "actual": 134407001283490329
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234572,
+            "actual": 134407001283079274
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234572,
+            "actual": 134407001283089093
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234573,
+            "actual": 134407001282757107
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234573,
+            "actual": 134407001282766926
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234574,
+            "actual": 134407001281971442
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234574,
+            "actual": 134407001281981194
+          }
+        ]
+      }
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 5,
+      "position": 2,
+      "engine": "Sibling",
+      "coreMs": 325.00329999999997,
+      "wallMs": 325.2106,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 513,
+      "nativeFiles": 0,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": []
+      }
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 6,
+      "position": 1,
+      "engine": "Sibling",
+      "coreMs": 328.74039999999997,
+      "wallMs": 328.9193,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 513,
+      "nativeFiles": 0,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": []
+      }
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 6,
+      "position": 2,
+      "engine": "Native",
+      "coreMs": 365.3927,
+      "wallMs": 365.6606,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 0,
+      "nativeFiles": 513,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": [
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134407001313942609
+          },
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234567,
+            "actual": 134407001313958057
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234568,
+            "actual": 134407001313569727
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234568,
+            "actual": 134407001313579482
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234569,
+            "actual": 134407001313177580
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234569,
+            "actual": 134407001313197382
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234570,
+            "actual": 134407001312761274
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234570,
+            "actual": 134407001312771101
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234571,
+            "actual": 134407001312395135
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234571,
+            "actual": 134407001312400665
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234572,
+            "actual": 134407001311878952
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234572,
+            "actual": 134407001311888760
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234573,
+            "actual": 134407001311526975
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234573,
+            "actual": 134407001311526975
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234574,
+            "actual": 134407001311141394
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234574,
+            "actual": 134407001311156641
+          }
+        ]
+      }
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 7,
+      "position": 1,
+      "engine": "Sibling",
+      "coreMs": 323.6369,
+      "wallMs": 323.8407,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 513,
+      "nativeFiles": 0,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": []
+      }
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 7,
+      "position": 2,
+      "engine": "Native",
+      "coreMs": 369.7485,
+      "wallMs": 369.9634,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 0,
+      "nativeFiles": 513,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": [
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134407001337128946
+          },
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234567,
+            "actual": 134407001337143987
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234568,
+            "actual": 134407001336706557
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234568,
+            "actual": 134407001336721971
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234569,
+            "actual": 134407001336306268
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234569,
+            "actual": 134407001336321693
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234570,
+            "actual": 134407001335917011
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234570,
+            "actual": 134407001335926840
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234571,
+            "actual": 134407001335542427
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234571,
+            "actual": 134407001335557860
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234572,
+            "actual": 134407001335132078
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234572,
+            "actual": 134407001335157654
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234573,
+            "actual": 134407001334655386
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234573,
+            "actual": 134407001334665137
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234574,
+            "actual": 134407001334245008
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234574,
+            "actual": 134407001334254825
+          }
+        ]
+      }
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 8,
+      "position": 1,
+      "engine": "Native",
+      "coreMs": 435.9737,
+      "wallMs": 436.1599,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 0,
+      "nativeFiles": 513,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": [
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134407001353220517
+          },
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234567,
+            "actual": 134407001353241145
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234568,
+            "actual": 134407001352620488
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234568,
+            "actual": 134407001352640981
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234569,
+            "actual": 134407001351701918
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234569,
+            "actual": 134407001351716974
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234570,
+            "actual": 134407001351315999
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234570,
+            "actual": 134407001351331123
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234571,
+            "actual": 134407001350986413
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234571,
+            "actual": 134407001350996456
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234572,
+            "actual": 134407001350536528
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234572,
+            "actual": 134407001350546557
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234573,
+            "actual": 134407001350195300
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234573,
+            "actual": 134407001350200838
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234574,
+            "actual": 134407001349675724
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234574,
+            "actual": 134407001349690915
+          }
+        ]
+      }
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 8,
+      "position": 2,
+      "engine": "Sibling",
+      "coreMs": 335.2509,
+      "wallMs": 335.4574,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 513,
+      "nativeFiles": 0,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": []
+      }
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 9,
+      "position": 1,
+      "engine": "Native",
+      "coreMs": 368.4623,
+      "wallMs": 368.6283,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 0,
+      "nativeFiles": 513,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": [
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134407001372448516
+          },
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234567,
+            "actual": 134407001372458338
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234568,
+            "actual": 134407001371982016
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234568,
+            "actual": 134407001371997052
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234569,
+            "actual": 134407001371555544
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234569,
+            "actual": 134407001371570901
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234570,
+            "actual": 134407001371201695
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234570,
+            "actual": 134407001371216860
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234571,
+            "actual": 134407001370847385
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234571,
+            "actual": 134407001370866983
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234572,
+            "actual": 134407001370438308
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234572,
+            "actual": 134407001370448811
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234573,
+            "actual": 134407001370058273
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234573,
+            "actual": 134407001370073344
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234574,
+            "actual": 134407001369626814
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234574,
+            "actual": 134407001369642165
+          }
+        ]
+      }
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 9,
+      "position": 2,
+      "engine": "Sibling",
+      "coreMs": 324.3844,
+      "wallMs": 324.5397,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 513,
+      "nativeFiles": 0,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": []
+      }
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 10,
+      "position": 1,
+      "engine": "Sibling",
+      "coreMs": 298.8125,
+      "wallMs": 299.0322,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 513,
+      "nativeFiles": 0,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": []
+      }
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 10,
+      "position": 2,
+      "engine": "Native",
+      "coreMs": 353.7747,
+      "wallMs": 353.9466,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 0,
+      "nativeFiles": 513,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": [
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134407001400837037
+          },
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234567,
+            "actual": 134407001400847460
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234568,
+            "actual": 134407001400546575
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234568,
+            "actual": 134407001400567291
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234569,
+            "actual": 134407001400179163
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234569,
+            "actual": 134407001400199575
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234570,
+            "actual": 134407001399757316
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234570,
+            "actual": 134407001399767131
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234571,
+            "actual": 134407001399379225
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234571,
+            "actual": 134407001399394281
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234572,
+            "actual": 134407001398981527
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234572,
+            "actual": 134407001399002151
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234573,
+            "actual": 134407001398621029
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234573,
+            "actual": 134407001398641480
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234574,
+            "actual": 134407001398244623
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234574,
+            "actual": 134407001398254431
+          }
+        ]
+      }
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 1,
+      "position": 1,
+      "engine": "Native",
+      "coreMs": 858.0249,
+      "wallMs": 858.1939,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "siblingFiles": 0,
+      "nativeFiles": 513,
+      "files": 513,
+      "bytes": 138412032,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": [
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134407001437884573
+          },
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234567,
+            "actual": 134407001437905319
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234568,
+            "actual": 134407001437299449
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234568,
+            "actual": 134407001437329751
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234569,
+            "actual": 134407001435381240
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234569,
+            "actual": 134407001435449815
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234570,
+            "actual": 134407001434586843
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234570,
+            "actual": 134407001434616759
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234571,
+            "actual": 134407001433946583
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234571,
+            "actual": 134407001434020438
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234572,
+            "actual": 134407001433401942
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234572,
+            "actual": 134407001433477382
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234573,
+            "actual": 134407001432748962
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234573,
+            "actual": 134407001432779017
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234574,
+            "actual": 134407001431993756
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234574,
+            "actual": 134407001432015442
+          }
+        ]
+      }
+    }
+  ],
+  "os": "Microsoft Windows NT 10.0.26200.0",
+  "logicalProcessors": 32,
+  "workersPerJob": 4,
+  "gitBase": "4f86c36d0cedbcd2eeac15df127ed0ee77ec1c7e",
+  "engineSources": {
+    "commands.rs": "F3F770B922BDAE54724F557A91032EAAD1FA62543A006D5F5082D1C5857E65E4",
+    "desktop\\browser.rs": "37A02758F486F55662F31D3227AF2B34595F50D493D6DA73E24AF1DBD0C532E5",
+    "desktop\\shell.rs": "819640D5C46529FCED09F4576DBCC491B63181FE66068BDF03DF7F2ABA1449E2",
+    "main.rs": "B555A317212BEB13BE644A6AB6BF00F3A42A80AB66E3316D5019ED92B27241B9",
+    "transfer\\sibling.rs": "8A4C88E2A5D35C70DA2C3C03693757A0016B04A188606275491B2F0BA210B76C",
+    "transfer\\sibling\\metadata.rs": "FE2FE0FA5008D84EB4A7A3C2B4C461A1064026048B04E7BF79FEF9BF7E52B4A9",
+    "desktop\\workspace.rs": "9A9B00A4B49F7C0AC06085D5AA7C15A6188E509F00E10C7DBCDC03F3C8248508",
+    "mft\\volume.rs": "EDE017874EC373C4474AE66A20A8F654C137E8D50B717026A2C2A949E0246B6E",
+    "storage.rs": "1F0C9670A4F2B5E3694D3B347B8FFE9E755DA57ED1B276E7D4C6DBC239239849",
+    "mft\\tree.rs": "DDCECD5BA3CB334031AF66E92AF6683EEB93291AA19F9400AD84DE208140CEB2",
+    "transfer\\sibling\\stage.rs": "C1A8644D5BCA1ABB5BCACC2C305FE2CFC03CE5FAC8141C8EC25EA0E46412101E",
+    "transfer\\robo.rs": "5A11D81F0133AC543ACA0E193D063EE8C0D07B58A146661FD2E0659C3B427E1C",
+    "scan.rs": "C88964761825D1407E49F2165E3F381A11F85BA2EDC04EAC855B25A0EA450978",
+    "scan\\tests.rs": "624AD96624161A3F1CC5E827CAB458F0F94BF8F9F5C01EFABFD7338C3353B0D6",
+    "scan\\native.rs": "07BE3638868098299EFE396DC6582F4B6372D10771BD2B5431989ACF51D598EE",
+    "transfer\\native.rs": "1072D85E570C5058FBDD6649A9D0DC0CCADD8698E07D95A122BF43E2A5A840B1",
+    "desktop\\native.rs": "11AD75A7E963660965EBC7B7F4044EF23A5B10D848081F617B3C8A03D6398B6A",
+    "transfer\\sibling\\metadata_tests.rs": "1F4478E8C7AF142B293F413C867855E37494B537EA0EAE50F694B0234A36D56B",
+    "lib.rs": "9A4A84E2A01DDFF0A38D66EC9316D92C8435943E3AFC5B246CEC39DF463CB0FA",
+    "mft\\mod.rs": "6D10752DDA8A98376E183BB651F2F6377A2705698FCDD45936076EE7B38D46F6",
+    "desktop.rs": "B7DB66C26DE3D0913660D656C074F0FDD901533BD0749CA5E7936DB11CDCC52B",
+    "scan\\walk.rs": "8ED6FB4040D288E22F98B90AE43A0EF7DD97073280E21CAFCC45B8C4A7BE7A0A",
+    "desktop\\map.rs": "D4743CD8A1AF81285AD5047B17E248A881A7E69ACB0220323508F90328321079",
+    "transfer\\sibling\\check.rs": "AB4C1320D51B918B10DF0E9CD62BDF9345527447DBDE2FD68C0BE061ECCA1413",
+    "transfer\\safe.rs": "DA57AF6A0EB7AADBD8B010DD6405FEB1F6C4379FCB5D0232E82601C8814DE065",
+    "mft\\record.rs": "7A6DA1D923B689D4DD2B2AE5FCA63B1578AE7E98CD2EDA334BF84B5C11F20B00",
+    "mft\\broker.rs": "5B4DF7543DAC85B01AC2871D18AAAEE895616B954D43EF8D6605A3FBD40B4B1B",
+    "bin\\atlas-bench.rs": "C5A31C5FB514404FBDDFF26AB81778338F2FADFC7093A43230FC4238C6EEE815",
+    "transfer.rs": "F295DE6D2F9516CD074838E33B8BEE489B7277C5E9F7C6766521543288C6E8A6",
+    "desktop\\shell_operation.rs": "4FF63A6D324189D4E4AA4324AB26D06D95F3EA2DE022BB3BB5C8DA45D27E2757",
+    "transfer\\tests.rs": "5E18F8C3D3CE4D32C7322776A32FD3E89A3E97E54AB3C79D82376EF46A25694A"
+  },
+  "volumes": {
+    "Q": {
+      "fs": "NTFS",
+      "freeBytes": 194012860416,
+      "allocationUnitBytes": 4096,
+      "disk": "存储空间",
+      "bus": "Spaces",
+      "members": [
+        {
+          "model": "Samsung SSD 980 500GB",
+          "bus": "NVMe",
+          "media": "SSD"
+        }
+      ]
+    },
+    "D": {
+      "fs": "NTFS",
+      "freeBytes": 689786826752,
+      "allocationUnitBytes": 4096,
+      "disk": "HP SSD S700 1TB",
+      "bus": "SATA",
+      "members": [
+        {
+          "model": "HP SSD S700 1TB",
+          "bus": "SATA",
+          "media": "SSD"
+        }
+      ]
+    }
+  },
+  "streamFixtures": {
+    "Q": [
+      {
+        "path": "资料-00\\资料 00.dat",
+        "attributes": 34,
+        "created": 132330349211234567,
+        "written": 132331213211234567,
+        "accessed": 132332077211234567,
+        "streams": [
+          {
+            "name": "索引",
+            "bytes": 32768,
+            "sha256": "A9C7F7BE1E679E5D1D0EAF9096A71814DA078D1A1C165BA0FA748641C70A8CD5"
+          },
+          {
+            "name": "Empty",
+            "bytes": 0,
+            "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+          },
+          {
+            "name": "Zone.Identifier",
+            "bytes": 26,
+            "sha256": "EACD09517CE90D34BA562171D15AC40D302F0E691B439F91BE1B6406E25F5913"
+          }
+        ]
+      },
+      {
+        "path": "资料-01\\资料 00.dat",
+        "attributes": 34,
+        "created": 132330349211234568,
+        "written": 132331213211234568,
+        "accessed": 132332077211234568,
+        "streams": [
+          {
+            "name": "索引",
+            "bytes": 32768,
+            "sha256": "A9C7F7BE1E679E5D1D0EAF9096A71814DA078D1A1C165BA0FA748641C70A8CD5"
+          },
+          {
+            "name": "Empty",
+            "bytes": 0,
+            "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+          },
+          {
+            "name": "Zone.Identifier",
+            "bytes": 26,
+            "sha256": "EACD09517CE90D34BA562171D15AC40D302F0E691B439F91BE1B6406E25F5913"
+          }
+        ]
+      },
+      {
+        "path": "资料-02\\资料 00.dat",
+        "attributes": 34,
+        "created": 132330349211234569,
+        "written": 132331213211234569,
+        "accessed": 132332077211234569,
+        "streams": [
+          {
+            "name": "索引",
+            "bytes": 32768,
+            "sha256": "A9C7F7BE1E679E5D1D0EAF9096A71814DA078D1A1C165BA0FA748641C70A8CD5"
+          },
+          {
+            "name": "Empty",
+            "bytes": 0,
+            "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+          },
+          {
+            "name": "Zone.Identifier",
+            "bytes": 26,
+            "sha256": "EACD09517CE90D34BA562171D15AC40D302F0E691B439F91BE1B6406E25F5913"
+          }
+        ]
+      },
+      {
+        "path": "资料-03\\资料 00.dat",
+        "attributes": 34,
+        "created": 132330349211234570,
+        "written": 132331213211234570,
+        "accessed": 132332077211234570,
+        "streams": [
+          {
+            "name": "索引",
+            "bytes": 32768,
+            "sha256": "A9C7F7BE1E679E5D1D0EAF9096A71814DA078D1A1C165BA0FA748641C70A8CD5"
+          },
+          {
+            "name": "Empty",
+            "bytes": 0,
+            "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+          },
+          {
+            "name": "Zone.Identifier",
+            "bytes": 26,
+            "sha256": "EACD09517CE90D34BA562171D15AC40D302F0E691B439F91BE1B6406E25F5913"
+          }
+        ]
+      },
+      {
+        "path": "资料-04\\资料 00.dat",
+        "attributes": 34,
+        "created": 132330349211234571,
+        "written": 132331213211234571,
+        "accessed": 132332077211234571,
+        "streams": [
+          {
+            "name": "索引",
+            "bytes": 32768,
+            "sha256": "A9C7F7BE1E679E5D1D0EAF9096A71814DA078D1A1C165BA0FA748641C70A8CD5"
+          },
+          {
+            "name": "Empty",
+            "bytes": 0,
+            "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+          },
+          {
+            "name": "Zone.Identifier",
+            "bytes": 26,
+            "sha256": "EACD09517CE90D34BA562171D15AC40D302F0E691B439F91BE1B6406E25F5913"
+          }
+        ]
+      },
+      {
+        "path": "资料-05\\资料 00.dat",
+        "attributes": 34,
+        "created": 132330349211234572,
+        "written": 132331213211234572,
+        "accessed": 132332077211234572,
+        "streams": [
+          {
+            "name": "索引",
+            "bytes": 32768,
+            "sha256": "A9C7F7BE1E679E5D1D0EAF9096A71814DA078D1A1C165BA0FA748641C70A8CD5"
+          },
+          {
+            "name": "Empty",
+            "bytes": 0,
+            "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+          },
+          {
+            "name": "Zone.Identifier",
+            "bytes": 26,
+            "sha256": "EACD09517CE90D34BA562171D15AC40D302F0E691B439F91BE1B6406E25F5913"
+          }
+        ]
+      },
+      {
+        "path": "资料-06\\资料 00.dat",
+        "attributes": 34,
+        "created": 132330349211234573,
+        "written": 132331213211234573,
+        "accessed": 132332077211234573,
+        "streams": [
+          {
+            "name": "索引",
+            "bytes": 32768,
+            "sha256": "A9C7F7BE1E679E5D1D0EAF9096A71814DA078D1A1C165BA0FA748641C70A8CD5"
+          },
+          {
+            "name": "Empty",
+            "bytes": 0,
+            "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+          },
+          {
+            "name": "Zone.Identifier",
+            "bytes": 26,
+            "sha256": "EACD09517CE90D34BA562171D15AC40D302F0E691B439F91BE1B6406E25F5913"
+          }
+        ]
+      },
+      {
+        "path": "资料-07\\资料 00.dat",
+        "attributes": 34,
+        "created": 132330349211234574,
+        "written": 132331213211234574,
+        "accessed": 132332077211234574,
+        "streams": [
+          {
+            "name": "索引",
+            "bytes": 32768,
+            "sha256": "A9C7F7BE1E679E5D1D0EAF9096A71814DA078D1A1C165BA0FA748641C70A8CD5"
+          },
+          {
+            "name": "Empty",
+            "bytes": 0,
+            "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+          },
+          {
+            "name": "Zone.Identifier",
+            "bytes": 26,
+            "sha256": "EACD09517CE90D34BA562171D15AC40D302F0E691B439F91BE1B6406E25F5913"
+          }
+        ]
+      }
+    ],
+    "D": [
+      {
+        "path": "资料-00\\资料 00.dat",
+        "attributes": 34,
+        "created": 132330349211234567,
+        "written": 132331213211234567,
+        "accessed": 132332077211234567,
+        "streams": [
+          {
+            "name": "索引",
+            "bytes": 32768,
+            "sha256": "A9C7F7BE1E679E5D1D0EAF9096A71814DA078D1A1C165BA0FA748641C70A8CD5"
+          },
+          {
+            "name": "Empty",
+            "bytes": 0,
+            "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+          },
+          {
+            "name": "Zone.Identifier",
+            "bytes": 26,
+            "sha256": "EACD09517CE90D34BA562171D15AC40D302F0E691B439F91BE1B6406E25F5913"
+          }
+        ]
+      },
+      {
+        "path": "资料-01\\资料 00.dat",
+        "attributes": 34,
+        "created": 132330349211234568,
+        "written": 132331213211234568,
+        "accessed": 132332077211234568,
+        "streams": [
+          {
+            "name": "索引",
+            "bytes": 32768,
+            "sha256": "A9C7F7BE1E679E5D1D0EAF9096A71814DA078D1A1C165BA0FA748641C70A8CD5"
+          },
+          {
+            "name": "Empty",
+            "bytes": 0,
+            "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+          },
+          {
+            "name": "Zone.Identifier",
+            "bytes": 26,
+            "sha256": "EACD09517CE90D34BA562171D15AC40D302F0E691B439F91BE1B6406E25F5913"
+          }
+        ]
+      },
+      {
+        "path": "资料-02\\资料 00.dat",
+        "attributes": 34,
+        "created": 132330349211234569,
+        "written": 132331213211234569,
+        "accessed": 132332077211234569,
+        "streams": [
+          {
+            "name": "索引",
+            "bytes": 32768,
+            "sha256": "A9C7F7BE1E679E5D1D0EAF9096A71814DA078D1A1C165BA0FA748641C70A8CD5"
+          },
+          {
+            "name": "Empty",
+            "bytes": 0,
+            "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+          },
+          {
+            "name": "Zone.Identifier",
+            "bytes": 26,
+            "sha256": "EACD09517CE90D34BA562171D15AC40D302F0E691B439F91BE1B6406E25F5913"
+          }
+        ]
+      },
+      {
+        "path": "资料-03\\资料 00.dat",
+        "attributes": 34,
+        "created": 132330349211234570,
+        "written": 132331213211234570,
+        "accessed": 132332077211234570,
+        "streams": [
+          {
+            "name": "索引",
+            "bytes": 32768,
+            "sha256": "A9C7F7BE1E679E5D1D0EAF9096A71814DA078D1A1C165BA0FA748641C70A8CD5"
+          },
+          {
+            "name": "Empty",
+            "bytes": 0,
+            "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+          },
+          {
+            "name": "Zone.Identifier",
+            "bytes": 26,
+            "sha256": "EACD09517CE90D34BA562171D15AC40D302F0E691B439F91BE1B6406E25F5913"
+          }
+        ]
+      },
+      {
+        "path": "资料-04\\资料 00.dat",
+        "attributes": 34,
+        "created": 132330349211234571,
+        "written": 132331213211234571,
+        "accessed": 132332077211234571,
+        "streams": [
+          {
+            "name": "索引",
+            "bytes": 32768,
+            "sha256": "A9C7F7BE1E679E5D1D0EAF9096A71814DA078D1A1C165BA0FA748641C70A8CD5"
+          },
+          {
+            "name": "Empty",
+            "bytes": 0,
+            "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+          },
+          {
+            "name": "Zone.Identifier",
+            "bytes": 26,
+            "sha256": "EACD09517CE90D34BA562171D15AC40D302F0E691B439F91BE1B6406E25F5913"
+          }
+        ]
+      },
+      {
+        "path": "资料-05\\资料 00.dat",
+        "attributes": 34,
+        "created": 132330349211234572,
+        "written": 132331213211234572,
+        "accessed": 132332077211234572,
+        "streams": [
+          {
+            "name": "索引",
+            "bytes": 32768,
+            "sha256": "A9C7F7BE1E679E5D1D0EAF9096A71814DA078D1A1C165BA0FA748641C70A8CD5"
+          },
+          {
+            "name": "Empty",
+            "bytes": 0,
+            "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+          },
+          {
+            "name": "Zone.Identifier",
+            "bytes": 26,
+            "sha256": "EACD09517CE90D34BA562171D15AC40D302F0E691B439F91BE1B6406E25F5913"
+          }
+        ]
+      },
+      {
+        "path": "资料-06\\资料 00.dat",
+        "attributes": 34,
+        "created": 132330349211234573,
+        "written": 132331213211234573,
+        "accessed": 132332077211234573,
+        "streams": [
+          {
+            "name": "索引",
+            "bytes": 32768,
+            "sha256": "A9C7F7BE1E679E5D1D0EAF9096A71814DA078D1A1C165BA0FA748641C70A8CD5"
+          },
+          {
+            "name": "Empty",
+            "bytes": 0,
+            "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+          },
+          {
+            "name": "Zone.Identifier",
+            "bytes": 26,
+            "sha256": "EACD09517CE90D34BA562171D15AC40D302F0E691B439F91BE1B6406E25F5913"
+          }
+        ]
+      },
+      {
+        "path": "资料-07\\资料 00.dat",
+        "attributes": 34,
+        "created": 132330349211234574,
+        "written": 132331213211234574,
+        "accessed": 132332077211234574,
+        "streams": [
+          {
+            "name": "索引",
+            "bytes": 32768,
+            "sha256": "A9C7F7BE1E679E5D1D0EAF9096A71814DA078D1A1C165BA0FA748641C70A8CD5"
+          },
+          {
+            "name": "Empty",
+            "bytes": 0,
+            "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+          },
+          {
+            "name": "Zone.Identifier",
+            "bytes": 26,
+            "sha256": "EACD09517CE90D34BA562171D15AC40D302F0E691B439F91BE1B6406E25F5913"
+          }
+        ]
+      }
+    ]
+  },
+  "warmups": [
+    {
+      "drive": "Q",
+      "verify": false,
+      "engine": "Native",
+      "coreMs": 352.1884,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": [
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134407000686492129
+          },
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234567,
+            "actual": 134407000686501897
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234568,
+            "actual": 134407000686060806
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234568,
+            "actual": 134407000686081578
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234569,
+            "actual": 134407000685666252
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234569,
+            "actual": 134407000685681681
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234570,
+            "actual": 134407000685291663
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234570,
+            "actual": 134407000685311451
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234571,
+            "actual": 134407000684922783
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234571,
+            "actual": 134407000684932592
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234572,
+            "actual": 134407000684579270
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234572,
+            "actual": 134407000684594347
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234573,
+            "actual": 134407000684266843
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234573,
+            "actual": 134407000684276897
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234574,
+            "actual": 134407000683901793
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234574,
+            "actual": 134407000683901793
+          }
+        ]
+      }
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "engine": "Sibling",
+      "coreMs": 355.7179,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": []
+      }
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "engine": "Native",
+      "coreMs": 669.8031,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": [
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134407000938602326
+          },
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234567,
+            "actual": 134407000938638192
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234568,
+            "actual": 134407000938084176
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234568,
+            "actual": 134407000938119069
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234569,
+            "actual": 134407000937521977
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234569,
+            "actual": 134407000937558847
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234570,
+            "actual": 134407000936836309
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234570,
+            "actual": 134407000936861120
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234571,
+            "actual": 134407000936329792
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234571,
+            "actual": 134407000936415595
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234572,
+            "actual": 134407000935717116
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234572,
+            "actual": 134407000935758407
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234573,
+            "actual": 134407000935197182
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234573,
+            "actual": 134407000935218630
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234574,
+            "actual": 134407000934637992
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234574,
+            "actual": 134407000934663931
+          }
+        ]
+      }
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "engine": "Sibling",
+      "coreMs": 456.5838,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": []
+      }
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "engine": "Native",
+      "coreMs": 381.8934,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": [
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134407001173858571
+          },
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234567,
+            "actual": 134407001173873607
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234568,
+            "actual": 134407001173418371
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234568,
+            "actual": 134407001173418371
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234569,
+            "actual": 134407001173016994
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234569,
+            "actual": 134407001173026875
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234570,
+            "actual": 134407001172601891
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234570,
+            "actual": 134407001172617827
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234571,
+            "actual": 134407001172089262
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234571,
+            "actual": 134407001172099026
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234572,
+            "actual": 134407001171761639
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234572,
+            "actual": 134407001171781216
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234573,
+            "actual": 134407001171361015
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234573,
+            "actual": 134407001171380625
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234574,
+            "actual": 134407001170977001
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234574,
+            "actual": 134407001171002383
+          }
+        ]
+      }
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "engine": "Sibling",
+      "coreMs": 317.8476,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": []
+      }
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "engine": "Native",
+      "coreMs": 659.6900999999999,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": [
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134407001417821081
+          },
+          {
+            "path": "资料-00\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234567,
+            "actual": 134407001417846767
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234568,
+            "actual": 134407001417296784
+          },
+          {
+            "path": "资料-01\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234568,
+            "actual": 134407001417331640
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234569,
+            "actual": 134407001416707025
+          },
+          {
+            "path": "资料-02\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234569,
+            "actual": 134407001416736666
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234570,
+            "actual": 134407001416087073
+          },
+          {
+            "path": "资料-03\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234570,
+            "actual": 134407001416122030
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234571,
+            "actual": 134407001415457675
+          },
+          {
+            "path": "资料-04\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234571,
+            "actual": 134407001415557444
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234572,
+            "actual": 134407001414938916
+          },
+          {
+            "path": "资料-05\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234572,
+            "actual": 134407001414959324
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234573,
+            "actual": 134407001414379772
+          },
+          {
+            "path": "资料-06\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234573,
+            "actual": 134407001414415523
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "created",
+            "expected": 132330349211234574,
+            "actual": 134407001413906613
+          },
+          {
+            "path": "资料-07\\资料 00.dat",
+            "field": "accessed",
+            "expected": 132332077211234574,
+            "actual": 134407001413931875
+          }
+        ]
+      }
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "engine": "Sibling",
+      "coreMs": 452.4285,
+      "check": {
+        "filesChecked": 8,
+        "namedStreamsChecked": 24,
+        "metadataDifferences": []
+      }
+    }
+  ],
+  "workerReadyMs": {
+    "Protected": 73.315
+  },
+  "failure": "Sibling metadata mismatch: {\"path\":\"资料-02\\\\资料 00.dat\",\"field\":\"accessed\",\"expected\":132332077211234569,\"actual\":134407001445587135}",
+  "failedAt": "2026-12-02T23:49:04.9203612+08:00"
+}

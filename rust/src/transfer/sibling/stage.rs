@@ -19,7 +19,7 @@ use windows_sys::Win32::Storage::FileSystem::{
 pub(super) struct OwnedStage {
     // Some only while the private object is eligible for discard.
     file: Option<File>,
-    parent: PathBuf,
+    path: PathBuf,
     _directories: Vec<File>,
 }
 
@@ -58,12 +58,12 @@ impl OwnedStage {
                 .share_mode(0)
                 .create_new(true)
                 .custom_flags(FILE_FLAG_OPEN_REPARSE_POINT)
-                .open(path)
+                .open(&path)
             {
                 Ok(file) => {
                     return Ok(Self {
                         file: Some(file),
-                        parent,
+                        path,
                         _directories: directories,
                     });
                 }
@@ -79,12 +79,22 @@ impl OwnedStage {
         self.file.as_mut().expect("stage has already finished")
     }
 
-    pub(super) fn publish(&mut self, leaf: &OsStr) -> io::Result<()> {
+    pub(super) fn open_stream(&self, stream: &super::metadata::Stream) -> io::Result<File> {
+        let owner = self.file.as_ref().ok_or(io::ErrorKind::InvalidInput)?;
+        stream.create(&self.path, owner)
+    }
+
+    pub(super) fn publish(
+        &mut self,
+        leaf: &OsStr,
+        streams: Vec<File>,
+        basic: &windows_sys::Win32::Storage::FileSystem::FILE_BASIC_INFO,
+    ) -> io::Result<()> {
         let file = self.file.as_ref().ok_or(io::ErrorKind::InvalidInput)?;
         if Path::new(leaf).file_name() != Some(leaf) || leaf.encode_wide().count() > 255 {
             return Err(io::ErrorKind::InvalidInput.into());
         }
-        let target = self.parent.join(leaf);
+        let target = self.path.with_file_name(leaf);
         native::check_path(&target)?;
         let name: Vec<u16> = target.as_os_str().encode_wide().chain(Some(0)).collect();
         let name_bytes = size_of_val(name.as_slice());
@@ -112,6 +122,11 @@ impl OwnedStage {
         if ok == 0 {
             return Err(io::Error::last_os_error());
         }
+        // NTFS rename queues an Archive bit update on close. Reassert the
+        // source values after the rename, with the owned base handle still
+        // exclusive. Finalization errors go through by-handle discard.
+        drop(streams);
+        super::metadata::restore_basic(file, basic)?;
         self.file.take();
         Ok(())
     }
@@ -120,7 +135,23 @@ impl OwnedStage {
         let Some(file) = self.file.as_ref() else {
             return Ok(());
         };
-        mark_for_deletion(file)?;
+        if let Err(error) = mark_for_deletion(file) {
+            let mut basic = super::metadata::basic(file)?;
+            if basic.FileAttributes
+                & windows_sys::Win32::Storage::FileSystem::FILE_ATTRIBUTE_READONLY
+                == 0
+            {
+                return Err(error);
+            }
+            basic.FileAttributes &=
+                !windows_sys::Win32::Storage::FileSystem::FILE_ATTRIBUTE_READONLY;
+            if basic.FileAttributes == 0 {
+                basic.FileAttributes =
+                    windows_sys::Win32::Storage::FileSystem::FILE_ATTRIBUTE_NORMAL;
+            }
+            super::metadata::set_basic(file, &basic)?;
+            mark_for_deletion(file)?;
+        }
         self.file.take();
         Ok(())
     }
@@ -156,6 +187,32 @@ mod tests {
     use std::io::Write;
 
     #[test]
+    fn failed_metadata_finalization_discards_the_renamed_object() -> io::Result<()> {
+        let id = RandomState::new().hash_one(std::process::id());
+        let root = std::env::temp_dir().join(format!("atlas-finalization-test-{id:016x}"));
+        fs::create_dir(&root)?;
+        let mut stage = OwnedStage::create(&root)?;
+        stage.file().write_all(b"private")?;
+        let initial_name = stage.path.clone();
+        let mut basic = super::super::metadata::basic(stage.file())?;
+        // Zero asks NTFS to keep the old timestamp, so the equality check
+        // inside publish must fail after FileRenameInfo succeeds.
+        basic.CreationTime = 0;
+        let error = stage
+            .publish(OsStr::new("final.bin"), Vec::new(), &basic)
+            .unwrap_err();
+        assert_eq!(error.kind(), io::ErrorKind::InvalidData);
+        assert!(root.join("final.bin").exists());
+        fs::write(&initial_name, b"independent")?;
+        stage.discard()?;
+        drop(stage);
+        assert!(!root.join("final.bin").exists());
+        assert_eq!(fs::read(&initial_name)?, b"independent");
+        fs::remove_file(initial_name)?;
+        fs::remove_dir(root)
+    }
+
+    #[test]
     fn sibling_stage_terminal_operations_preserve_published_file() -> io::Result<()> {
         let id = RandomState::new().hash_one(std::process::id());
         let root = std::env::temp_dir().join(format!("atlas-owned-stage-test-{id:016x}"));
@@ -163,14 +220,23 @@ mod tests {
         let leaf = OsStr::new("已发布.txt");
         let mut published = OwnedStage::create(&root)?;
         published.file().write_all(b"published")?;
-        published.publish(leaf)?;
+        let basic = super::super::metadata::basic(published.file())?;
+        published.publish(leaf, Vec::new(), &basic)?;
         published.discard()?;
-        assert!(published.publish(OsStr::new("again.txt")).is_err());
+        assert!(
+            published
+                .publish(OsStr::new("again.txt"), Vec::new(), &basic)
+                .is_err()
+        );
         drop(published);
         let mut discarded = OwnedStage::create(&root)?;
         discarded.discard()?;
         discarded.discard()?;
-        assert!(discarded.publish(OsStr::new("again.txt")).is_err());
+        assert!(
+            discarded
+                .publish(OsStr::new("again.txt"), Vec::new(), &basic)
+                .is_err()
+        );
         drop(discarded);
         assert_eq!(fs::read(root.join(leaf))?, b"published");
         assert_eq!(fs::read_dir(&root)?.count(), 1);

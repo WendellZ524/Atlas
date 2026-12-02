@@ -16,6 +16,8 @@ struct Request {
     destination: PathBuf,
     #[serde(default)]
     verify: bool,
+    #[serde(default)]
+    sibling: bool,
 }
 
 fn copy(line: &[u8]) -> Result<Value, Box<dyn Error>> {
@@ -29,12 +31,20 @@ fn copy(line: &[u8]) -> Result<Value, Box<dyn Error>> {
     };
     let cancel = AtomicBool::new(false);
     let start = Instant::now();
-    let report = transfer::run(&sources, &destination, &options, &cancel, |_| {});
+    let report = if job.sibling {
+        #[cfg(not(feature = "protected-bench"))]
+        return Err("rebuild the worker with --features protected-bench".into());
+        #[cfg(feature = "protected-bench")]
+        transfer::run_with_sibling(&sources, &destination, &options, &cancel, |_| {})
+    } else {
+        transfer::run(&sources, &destination, &options, &cancel, |_| {})
+    };
     let ms = start.elapsed().as_secs_f64() * 1000.;
     Ok(json!({
         "ms": ms, "requestMs": request_start.elapsed().as_secs_f64() * 1000.,
         "files": report.files, "bytes": report.bytes, "errors": report.errors,
-        "skipped": report.skipped, "canceled": report.canceled
+        "skipped": report.skipped, "canceled": report.canceled, "notes": report.notes,
+        "siblingFiles": report.sibling_files, "nativeFiles": report.native_files
     }))
 }
 

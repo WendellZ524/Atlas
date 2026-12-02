@@ -1,0 +1,2038 @@
+{
+  "started": "2026-12-02T23:47:13.5823634+08:00",
+  "complete": true,
+  "engineSha256": "9115ADC17ED7A235AF04CB64C8541817ACE1E659A8138D76853E88EB54A0957D",
+  "timestampUnit": "Windows FILETIME, 100 ns",
+  "changeTime": "NTFS metadata-change timestamp, compared after publication and handle close",
+  "observations": [
+    {
+      "round": 1,
+      "drive": "Q",
+      "verify": true,
+      "job": {
+        "bytes": 72504,
+        "errors": 0,
+        "files": 3,
+        "ms": 11.709000000000001,
+        "nativeFiles": 0,
+        "notes": [],
+        "peak": 8392704,
+        "siblingFiles": 3,
+        "skipped": 0
+      },
+      "files": {
+        "README.md": {
+          "sourceBasic": {
+            "CreationTime": 132223104001234568,
+            "LastAccessTime": 132274944007654322,
+            "LastWriteTime": 132249024003579136,
+            "ChangeTime": 132300864009753198,
+            "FileAttributes": 35
+          },
+          "sourceBasicAfterCopy": {
+            "CreationTime": 132223104001234568,
+            "LastAccessTime": 134407000337547002,
+            "LastWriteTime": 132249024003579136,
+            "ChangeTime": 132300864009753198,
+            "FileAttributes": 35
+          },
+          "destinationBasic": {
+            "CreationTime": 132223104001234568,
+            "LastAccessTime": 132274944007654322,
+            "LastWriteTime": 132249024003579136,
+            "ChangeTime": 132300864009753198,
+            "FileAttributes": 35
+          },
+          "changeTimeMatched": true,
+          "sourceStreams": {
+            ":$DATA": {
+              "length": 6968,
+              "sha256": "4BA7CE223F73E86B69A19ACAF3975D05D0A503C1A3B0EAA5E81E2029CF53A132"
+            },
+            "empty": {
+              "length": 0,
+              "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+            },
+            "Zone.Identifier": {
+              "length": 26,
+              "sha256": "EACD09517CE90D34BA562171D15AC40D302F0E691B439F91BE1B6406E25F5913"
+            }
+          },
+          "destinationStreams": {
+            ":$DATA": {
+              "length": 6968,
+              "sha256": "4BA7CE223F73E86B69A19ACAF3975D05D0A503C1A3B0EAA5E81E2029CF53A132"
+            },
+            "empty": {
+              "length": 0,
+              "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+            },
+            "Zone.Identifier": {
+              "length": 26,
+              "sha256": "EACD09517CE90D34BA562171D15AC40D302F0E691B439F91BE1B6406E25F5913"
+            }
+          }
+        },
+        "where.exe": {
+          "sourceBasic": {
+            "CreationTime": 132223104001234569,
+            "LastAccessTime": 132274944007654323,
+            "LastWriteTime": 132249024003579137,
+            "ChangeTime": 132300864009753199,
+            "FileAttributes": 8484
+          },
+          "sourceBasicAfterCopy": {
+            "CreationTime": 132223104001234569,
+            "LastAccessTime": 134407000337457040,
+            "LastWriteTime": 132249024003579137,
+            "ChangeTime": 132300864009753199,
+            "FileAttributes": 8484
+          },
+          "destinationBasic": {
+            "CreationTime": 132223104001234569,
+            "LastAccessTime": 132274944007654323,
+            "LastWriteTime": 132249024003579137,
+            "ChangeTime": 132300864009753199,
+            "FileAttributes": 8484
+          },
+          "changeTimeMatched": true,
+          "sourceStreams": {
+            ":$DATA": {
+              "length": 65536,
+              "sha256": "F51FAB8041E5023D7290B540A2106F051EF0BD2BC3443C9DAF318628B560FA29"
+            },
+            "资料-β": {
+              "length": 270337,
+              "sha256": "1206E775845C60E1BB762B0751D79A9F8CD7A1AD8A5C565C46E251DAAA96C56A"
+            },
+            "binary": {
+              "length": 6,
+              "sha256": "330C52390528A59B730F6CBCA9CAB371960EA92EB7B1AC2CE1AC9325606FDCE9"
+            }
+          },
+          "destinationStreams": {
+            ":$DATA": {
+              "length": 65536,
+              "sha256": "F51FAB8041E5023D7290B540A2106F051EF0BD2BC3443C9DAF318628B560FA29"
+            },
+            "资料-β": {
+              "length": 270337,
+              "sha256": "1206E775845C60E1BB762B0751D79A9F8CD7A1AD8A5C565C46E251DAAA96C56A"
+            },
+            "binary": {
+              "length": 6,
+              "sha256": "330C52390528A59B730F6CBCA9CAB371960EA92EB7B1AC2CE1AC9325606FDCE9"
+            }
+          }
+        },
+        "empty.dat": {
+          "sourceBasic": {
+            "CreationTime": 132223104001234570,
+            "LastAccessTime": 132274944007654324,
+            "LastWriteTime": 132249024003579138,
+            "ChangeTime": 132300864009753200,
+            "FileAttributes": 128
+          },
+          "sourceBasicAfterCopy": {
+            "CreationTime": 132223104001234570,
+            "LastAccessTime": 134407000337557029,
+            "LastWriteTime": 132249024003579138,
+            "ChangeTime": 132300864009753200,
+            "FileAttributes": 128
+          },
+          "destinationBasic": {
+            "CreationTime": 132223104001234570,
+            "LastAccessTime": 132274944007654324,
+            "LastWriteTime": 132249024003579138,
+            "ChangeTime": 132300864009753200,
+            "FileAttributes": 128
+          },
+          "changeTimeMatched": true,
+          "sourceStreams": {
+            ":$DATA": {
+              "length": 0,
+              "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+            },
+            "payload": {
+              "length": 4,
+              "sha256": "EE17D4C8A4D8B8CF0D95D272F64BC38E360F9B93E648CD2AF1F038D4B2E919B3"
+            }
+          },
+          "destinationStreams": {
+            ":$DATA": {
+              "length": 0,
+              "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+            },
+            "payload": {
+              "length": 4,
+              "sha256": "EE17D4C8A4D8B8CF0D95D272F64BC38E360F9B93E648CD2AF1F038D4B2E919B3"
+            }
+          }
+        }
+      },
+      "launched": 134407000337256806,
+      "returned": 134407000337618724,
+      "captured": 134407000337643803
+    },
+    {
+      "round": 1,
+      "drive": "Q",
+      "verify": false,
+      "job": {
+        "bytes": 72504,
+        "errors": 0,
+        "files": 3,
+        "ms": 13.7163,
+        "nativeFiles": 0,
+        "notes": [],
+        "peak": 8372224,
+        "siblingFiles": 3,
+        "skipped": 0
+      },
+      "files": {
+        "README.md": {
+          "sourceBasic": {
+            "CreationTime": 132223104001234568,
+            "LastAccessTime": 132274944007654322,
+            "LastWriteTime": 132249024003579136,
+            "ChangeTime": 132300864009753198,
+            "FileAttributes": 35
+          },
+          "sourceBasicAfterCopy": {
+            "CreationTime": 132223104001234568,
+            "LastAccessTime": 134407000338696687,
+            "LastWriteTime": 132249024003579136,
+            "ChangeTime": 132300864009753198,
+            "FileAttributes": 35
+          },
+          "destinationBasic": {
+            "CreationTime": 132223104001234568,
+            "LastAccessTime": 132274944007654322,
+            "LastWriteTime": 132249024003579136,
+            "ChangeTime": 132300864009753198,
+            "FileAttributes": 35
+          },
+          "changeTimeMatched": true,
+          "sourceStreams": {
+            ":$DATA": {
+              "length": 6968,
+              "sha256": "4BA7CE223F73E86B69A19ACAF3975D05D0A503C1A3B0EAA5E81E2029CF53A132"
+            },
+            "empty": {
+              "length": 0,
+              "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+            },
+            "Zone.Identifier": {
+              "length": 26,
+              "sha256": "EACD09517CE90D34BA562171D15AC40D302F0E691B439F91BE1B6406E25F5913"
+            }
+          },
+          "destinationStreams": {
+            ":$DATA": {
+              "length": 6968,
+              "sha256": "4BA7CE223F73E86B69A19ACAF3975D05D0A503C1A3B0EAA5E81E2029CF53A132"
+            },
+            "empty": {
+              "length": 0,
+              "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+            },
+            "Zone.Identifier": {
+              "length": 26,
+              "sha256": "EACD09517CE90D34BA562171D15AC40D302F0E691B439F91BE1B6406E25F5913"
+            }
+          }
+        },
+        "where.exe": {
+          "sourceBasic": {
+            "CreationTime": 132223104001234569,
+            "LastAccessTime": 132274944007654323,
+            "LastWriteTime": 132249024003579137,
+            "ChangeTime": 132300864009753199,
+            "FileAttributes": 8484
+          },
+          "sourceBasicAfterCopy": {
+            "CreationTime": 132223104001234569,
+            "LastAccessTime": 134407000338602290,
+            "LastWriteTime": 132249024003579137,
+            "ChangeTime": 132300864009753199,
+            "FileAttributes": 8484
+          },
+          "destinationBasic": {
+            "CreationTime": 132223104001234569,
+            "LastAccessTime": 132274944007654323,
+            "LastWriteTime": 132249024003579137,
+            "ChangeTime": 132300864009753199,
+            "FileAttributes": 8484
+          },
+          "changeTimeMatched": true,
+          "sourceStreams": {
+            ":$DATA": {
+              "length": 65536,
+              "sha256": "F51FAB8041E5023D7290B540A2106F051EF0BD2BC3443C9DAF318628B560FA29"
+            },
+            "资料-β": {
+              "length": 270337,
+              "sha256": "1206E775845C60E1BB762B0751D79A9F8CD7A1AD8A5C565C46E251DAAA96C56A"
+            },
+            "binary": {
+              "length": 6,
+              "sha256": "330C52390528A59B730F6CBCA9CAB371960EA92EB7B1AC2CE1AC9325606FDCE9"
+            }
+          },
+          "destinationStreams": {
+            ":$DATA": {
+              "length": 65536,
+              "sha256": "F51FAB8041E5023D7290B540A2106F051EF0BD2BC3443C9DAF318628B560FA29"
+            },
+            "资料-β": {
+              "length": 270337,
+              "sha256": "1206E775845C60E1BB762B0751D79A9F8CD7A1AD8A5C565C46E251DAAA96C56A"
+            },
+            "binary": {
+              "length": 6,
+              "sha256": "330C52390528A59B730F6CBCA9CAB371960EA92EB7B1AC2CE1AC9325606FDCE9"
+            }
+          }
+        },
+        "empty.dat": {
+          "sourceBasic": {
+            "CreationTime": 132223104001234570,
+            "LastAccessTime": 132274944007654324,
+            "LastWriteTime": 132249024003579138,
+            "ChangeTime": 132300864009753200,
+            "FileAttributes": 128
+          },
+          "sourceBasicAfterCopy": {
+            "CreationTime": 132223104001234570,
+            "LastAccessTime": 134407000338717409,
+            "LastWriteTime": 132249024003579138,
+            "ChangeTime": 132300864009753200,
+            "FileAttributes": 128
+          },
+          "destinationBasic": {
+            "CreationTime": 132223104001234570,
+            "LastAccessTime": 132274944007654324,
+            "LastWriteTime": 132249024003579138,
+            "ChangeTime": 132300864009753200,
+            "FileAttributes": 128
+          },
+          "changeTimeMatched": true,
+          "sourceStreams": {
+            ":$DATA": {
+              "length": 0,
+              "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+            },
+            "payload": {
+              "length": 4,
+              "sha256": "EE17D4C8A4D8B8CF0D95D272F64BC38E360F9B93E648CD2AF1F038D4B2E919B3"
+            }
+          },
+          "destinationStreams": {
+            ":$DATA": {
+              "length": 0,
+              "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+            },
+            "payload": {
+              "length": 4,
+              "sha256": "EE17D4C8A4D8B8CF0D95D272F64BC38E360F9B93E648CD2AF1F038D4B2E919B3"
+            }
+          }
+        }
+      },
+      "launched": 134407000338469564,
+      "returned": 134407000338759077,
+      "captured": 134407000338761244
+    },
+    {
+      "round": 1,
+      "drive": "D",
+      "verify": true,
+      "job": {
+        "bytes": 72504,
+        "errors": 0,
+        "files": 3,
+        "ms": 12.3701,
+        "nativeFiles": 0,
+        "notes": [],
+        "peak": 8392704,
+        "siblingFiles": 3,
+        "skipped": 0
+      },
+      "files": {
+        "README.md": {
+          "sourceBasic": {
+            "CreationTime": 132223104001234568,
+            "LastAccessTime": 132274944007654322,
+            "LastWriteTime": 132249024003579136,
+            "ChangeTime": 132300864009753198,
+            "FileAttributes": 35
+          },
+          "sourceBasicAfterCopy": {
+            "CreationTime": 132223104001234568,
+            "LastAccessTime": 134407000339656559,
+            "LastWriteTime": 132249024003579136,
+            "ChangeTime": 132300864009753198,
+            "FileAttributes": 35
+          },
+          "destinationBasic": {
+            "CreationTime": 132223104001234568,
+            "LastAccessTime": 132274944007654322,
+            "LastWriteTime": 132249024003579136,
+            "ChangeTime": 132300864009753198,
+            "FileAttributes": 35
+          },
+          "changeTimeMatched": true,
+          "sourceStreams": {
+            ":$DATA": {
+              "length": 6968,
+              "sha256": "4BA7CE223F73E86B69A19ACAF3975D05D0A503C1A3B0EAA5E81E2029CF53A132"
+            },
+            "empty": {
+              "length": 0,
+              "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+            },
+            "Zone.Identifier": {
+              "length": 26,
+              "sha256": "EACD09517CE90D34BA562171D15AC40D302F0E691B439F91BE1B6406E25F5913"
+            }
+          },
+          "destinationStreams": {
+            ":$DATA": {
+              "length": 6968,
+              "sha256": "4BA7CE223F73E86B69A19ACAF3975D05D0A503C1A3B0EAA5E81E2029CF53A132"
+            },
+            "empty": {
+              "length": 0,
+              "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+            },
+            "Zone.Identifier": {
+              "length": 26,
+              "sha256": "EACD09517CE90D34BA562171D15AC40D302F0E691B439F91BE1B6406E25F5913"
+            }
+          }
+        },
+        "where.exe": {
+          "sourceBasic": {
+            "CreationTime": 132223104001234569,
+            "LastAccessTime": 132274944007654323,
+            "LastWriteTime": 132249024003579137,
+            "ChangeTime": 132300864009753199,
+            "FileAttributes": 8484
+          },
+          "sourceBasicAfterCopy": {
+            "CreationTime": 132223104001234569,
+            "LastAccessTime": 134407000339566804,
+            "LastWriteTime": 132249024003579137,
+            "ChangeTime": 132300864009753199,
+            "FileAttributes": 8484
+          },
+          "destinationBasic": {
+            "CreationTime": 132223104001234569,
+            "LastAccessTime": 132274944007654323,
+            "LastWriteTime": 132249024003579137,
+            "ChangeTime": 132300864009753199,
+            "FileAttributes": 8484
+          },
+          "changeTimeMatched": true,
+          "sourceStreams": {
+            ":$DATA": {
+              "length": 65536,
+              "sha256": "F51FAB8041E5023D7290B540A2106F051EF0BD2BC3443C9DAF318628B560FA29"
+            },
+            "资料-β": {
+              "length": 270337,
+              "sha256": "1206E775845C60E1BB762B0751D79A9F8CD7A1AD8A5C565C46E251DAAA96C56A"
+            },
+            "binary": {
+              "length": 6,
+              "sha256": "330C52390528A59B730F6CBCA9CAB371960EA92EB7B1AC2CE1AC9325606FDCE9"
+            }
+          },
+          "destinationStreams": {
+            ":$DATA": {
+              "length": 65536,
+              "sha256": "F51FAB8041E5023D7290B540A2106F051EF0BD2BC3443C9DAF318628B560FA29"
+            },
+            "资料-β": {
+              "length": 270337,
+              "sha256": "1206E775845C60E1BB762B0751D79A9F8CD7A1AD8A5C565C46E251DAAA96C56A"
+            },
+            "binary": {
+              "length": 6,
+              "sha256": "330C52390528A59B730F6CBCA9CAB371960EA92EB7B1AC2CE1AC9325606FDCE9"
+            }
+          }
+        },
+        "empty.dat": {
+          "sourceBasic": {
+            "CreationTime": 132223104001234570,
+            "LastAccessTime": 132274944007654324,
+            "LastWriteTime": 132249024003579138,
+            "ChangeTime": 132300864009753200,
+            "FileAttributes": 128
+          },
+          "sourceBasicAfterCopy": {
+            "CreationTime": 132223104001234570,
+            "LastAccessTime": 134407000339676345,
+            "LastWriteTime": 132249024003579138,
+            "ChangeTime": 132300864009753200,
+            "FileAttributes": 128
+          },
+          "destinationBasic": {
+            "CreationTime": 132223104001234570,
+            "LastAccessTime": 132274944007654324,
+            "LastWriteTime": 132249024003579138,
+            "ChangeTime": 132300864009753200,
+            "FileAttributes": 128
+          },
+          "changeTimeMatched": true,
+          "sourceStreams": {
+            ":$DATA": {
+              "length": 0,
+              "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+            },
+            "payload": {
+              "length": 4,
+              "sha256": "EE17D4C8A4D8B8CF0D95D272F64BC38E360F9B93E648CD2AF1F038D4B2E919B3"
+            }
+          },
+          "destinationStreams": {
+            ":$DATA": {
+              "length": 0,
+              "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+            },
+            "payload": {
+              "length": 4,
+              "sha256": "EE17D4C8A4D8B8CF0D95D272F64BC38E360F9B93E648CD2AF1F038D4B2E919B3"
+            }
+          }
+        }
+      },
+      "launched": 134407000339440411,
+      "returned": 134407000339731731,
+      "captured": 134407000339734436
+    },
+    {
+      "round": 1,
+      "drive": "D",
+      "verify": false,
+      "job": {
+        "bytes": 72504,
+        "errors": 0,
+        "files": 3,
+        "ms": 11.4444,
+        "nativeFiles": 0,
+        "notes": [],
+        "peak": 8372224,
+        "siblingFiles": 3,
+        "skipped": 0
+      },
+      "files": {
+        "README.md": {
+          "sourceBasic": {
+            "CreationTime": 132223104001234568,
+            "LastAccessTime": 132274944007654322,
+            "LastWriteTime": 132249024003579136,
+            "ChangeTime": 132300864009753198,
+            "FileAttributes": 35
+          },
+          "sourceBasicAfterCopy": {
+            "CreationTime": 132223104001234568,
+            "LastAccessTime": 134407000340859716,
+            "LastWriteTime": 132249024003579136,
+            "ChangeTime": 132300864009753198,
+            "FileAttributes": 35
+          },
+          "destinationBasic": {
+            "CreationTime": 132223104001234568,
+            "LastAccessTime": 132274944007654322,
+            "LastWriteTime": 132249024003579136,
+            "ChangeTime": 132300864009753198,
+            "FileAttributes": 35
+          },
+          "changeTimeMatched": true,
+          "sourceStreams": {
+            ":$DATA": {
+              "length": 6968,
+              "sha256": "4BA7CE223F73E86B69A19ACAF3975D05D0A503C1A3B0EAA5E81E2029CF53A132"
+            },
+            "empty": {
+              "length": 0,
+              "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+            },
+            "Zone.Identifier": {
+              "length": 26,
+              "sha256": "EACD09517CE90D34BA562171D15AC40D302F0E691B439F91BE1B6406E25F5913"
+            }
+          },
+          "destinationStreams": {
+            ":$DATA": {
+              "length": 6968,
+              "sha256": "4BA7CE223F73E86B69A19ACAF3975D05D0A503C1A3B0EAA5E81E2029CF53A132"
+            },
+            "empty": {
+              "length": 0,
+              "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+            },
+            "Zone.Identifier": {
+              "length": 26,
+              "sha256": "EACD09517CE90D34BA562171D15AC40D302F0E691B439F91BE1B6406E25F5913"
+            }
+          }
+        },
+        "where.exe": {
+          "sourceBasic": {
+            "CreationTime": 132223104001234569,
+            "LastAccessTime": 132274944007654323,
+            "LastWriteTime": 132249024003579137,
+            "ChangeTime": 132300864009753199,
+            "FileAttributes": 8484
+          },
+          "sourceBasicAfterCopy": {
+            "CreationTime": 132223104001234569,
+            "LastAccessTime": 134407000340779144,
+            "LastWriteTime": 132249024003579137,
+            "ChangeTime": 132300864009753199,
+            "FileAttributes": 8484
+          },
+          "destinationBasic": {
+            "CreationTime": 132223104001234569,
+            "LastAccessTime": 132274944007654323,
+            "LastWriteTime": 132249024003579137,
+            "ChangeTime": 132300864009753199,
+            "FileAttributes": 8484
+          },
+          "changeTimeMatched": true,
+          "sourceStreams": {
+            ":$DATA": {
+              "length": 65536,
+              "sha256": "F51FAB8041E5023D7290B540A2106F051EF0BD2BC3443C9DAF318628B560FA29"
+            },
+            "资料-β": {
+              "length": 270337,
+              "sha256": "1206E775845C60E1BB762B0751D79A9F8CD7A1AD8A5C565C46E251DAAA96C56A"
+            },
+            "binary": {
+              "length": 6,
+              "sha256": "330C52390528A59B730F6CBCA9CAB371960EA92EB7B1AC2CE1AC9325606FDCE9"
+            }
+          },
+          "destinationStreams": {
+            ":$DATA": {
+              "length": 65536,
+              "sha256": "F51FAB8041E5023D7290B540A2106F051EF0BD2BC3443C9DAF318628B560FA29"
+            },
+            "资料-β": {
+              "length": 270337,
+              "sha256": "1206E775845C60E1BB762B0751D79A9F8CD7A1AD8A5C565C46E251DAAA96C56A"
+            },
+            "binary": {
+              "length": 6,
+              "sha256": "330C52390528A59B730F6CBCA9CAB371960EA92EB7B1AC2CE1AC9325606FDCE9"
+            }
+          }
+        },
+        "empty.dat": {
+          "sourceBasic": {
+            "CreationTime": 132223104001234570,
+            "LastAccessTime": 132274944007654324,
+            "LastWriteTime": 132249024003579138,
+            "ChangeTime": 132300864009753200,
+            "FileAttributes": 128
+          },
+          "sourceBasicAfterCopy": {
+            "CreationTime": 132223104001234570,
+            "LastAccessTime": 134407000340874765,
+            "LastWriteTime": 132249024003579138,
+            "ChangeTime": 132300864009753200,
+            "FileAttributes": 128
+          },
+          "destinationBasic": {
+            "CreationTime": 132223104001234570,
+            "LastAccessTime": 132274944007654324,
+            "LastWriteTime": 132249024003579138,
+            "ChangeTime": 132300864009753200,
+            "FileAttributes": 128
+          },
+          "changeTimeMatched": true,
+          "sourceStreams": {
+            ":$DATA": {
+              "length": 0,
+              "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+            },
+            "payload": {
+              "length": 4,
+              "sha256": "EE17D4C8A4D8B8CF0D95D272F64BC38E360F9B93E648CD2AF1F038D4B2E919B3"
+            }
+          },
+          "destinationStreams": {
+            ":$DATA": {
+              "length": 0,
+              "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+            },
+            "payload": {
+              "length": 4,
+              "sha256": "EE17D4C8A4D8B8CF0D95D272F64BC38E360F9B93E648CD2AF1F038D4B2E919B3"
+            }
+          }
+        }
+      },
+      "launched": 134407000340640788,
+      "returned": 134407000340927076,
+      "captured": 134407000340929675
+    },
+    {
+      "round": 2,
+      "drive": "Q",
+      "verify": true,
+      "job": {
+        "bytes": 72504,
+        "errors": 0,
+        "files": 3,
+        "ms": 27.2152,
+        "nativeFiles": 0,
+        "notes": [],
+        "peak": 8396800,
+        "siblingFiles": 3,
+        "skipped": 0
+      },
+      "files": {
+        "README.md": {
+          "sourceBasic": {
+            "CreationTime": 132223104001234568,
+            "LastAccessTime": 132274944007654322,
+            "LastWriteTime": 132249024003579136,
+            "ChangeTime": 132300864009753198,
+            "FileAttributes": 35
+          },
+          "sourceBasicAfterCopy": {
+            "CreationTime": 132223104001234568,
+            "LastAccessTime": 134407000341839253,
+            "LastWriteTime": 132249024003579136,
+            "ChangeTime": 132300864009753198,
+            "FileAttributes": 35
+          },
+          "destinationBasic": {
+            "CreationTime": 132223104001234568,
+            "LastAccessTime": 132274944007654322,
+            "LastWriteTime": 132249024003579136,
+            "ChangeTime": 132300864009753198,
+            "FileAttributes": 35
+          },
+          "changeTimeMatched": true,
+          "sourceStreams": {
+            ":$DATA": {
+              "length": 6968,
+              "sha256": "4BA7CE223F73E86B69A19ACAF3975D05D0A503C1A3B0EAA5E81E2029CF53A132"
+            },
+            "empty": {
+              "length": 0,
+              "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+            },
+            "Zone.Identifier": {
+              "length": 26,
+              "sha256": "EACD09517CE90D34BA562171D15AC40D302F0E691B439F91BE1B6406E25F5913"
+            }
+          },
+          "destinationStreams": {
+            ":$DATA": {
+              "length": 6968,
+              "sha256": "4BA7CE223F73E86B69A19ACAF3975D05D0A503C1A3B0EAA5E81E2029CF53A132"
+            },
+            "empty": {
+              "length": 0,
+              "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+            },
+            "Zone.Identifier": {
+              "length": 26,
+              "sha256": "EACD09517CE90D34BA562171D15AC40D302F0E691B439F91BE1B6406E25F5913"
+            }
+          }
+        },
+        "where.exe": {
+          "sourceBasic": {
+            "CreationTime": 132223104001234569,
+            "LastAccessTime": 132274944007654323,
+            "LastWriteTime": 132249024003579137,
+            "ChangeTime": 132300864009753199,
+            "FileAttributes": 8484
+          },
+          "sourceBasicAfterCopy": {
+            "CreationTime": 132223104001234569,
+            "LastAccessTime": 134407000341736989,
+            "LastWriteTime": 132249024003579137,
+            "ChangeTime": 132300864009753199,
+            "FileAttributes": 8484
+          },
+          "destinationBasic": {
+            "CreationTime": 132223104001234569,
+            "LastAccessTime": 132274944007654323,
+            "LastWriteTime": 132249024003579137,
+            "ChangeTime": 132300864009753199,
+            "FileAttributes": 8484
+          },
+          "changeTimeMatched": true,
+          "sourceStreams": {
+            ":$DATA": {
+              "length": 65536,
+              "sha256": "F51FAB8041E5023D7290B540A2106F051EF0BD2BC3443C9DAF318628B560FA29"
+            },
+            "资料-β": {
+              "length": 270337,
+              "sha256": "1206E775845C60E1BB762B0751D79A9F8CD7A1AD8A5C565C46E251DAAA96C56A"
+            },
+            "binary": {
+              "length": 6,
+              "sha256": "330C52390528A59B730F6CBCA9CAB371960EA92EB7B1AC2CE1AC9325606FDCE9"
+            }
+          },
+          "destinationStreams": {
+            ":$DATA": {
+              "length": 65536,
+              "sha256": "F51FAB8041E5023D7290B540A2106F051EF0BD2BC3443C9DAF318628B560FA29"
+            },
+            "资料-β": {
+              "length": 270337,
+              "sha256": "1206E775845C60E1BB762B0751D79A9F8CD7A1AD8A5C565C46E251DAAA96C56A"
+            },
+            "binary": {
+              "length": 6,
+              "sha256": "330C52390528A59B730F6CBCA9CAB371960EA92EB7B1AC2CE1AC9325606FDCE9"
+            }
+          }
+        },
+        "empty.dat": {
+          "sourceBasic": {
+            "CreationTime": 132223104001234570,
+            "LastAccessTime": 132274944007654324,
+            "LastWriteTime": 132249024003579138,
+            "ChangeTime": 132300864009753200,
+            "FileAttributes": 128
+          },
+          "sourceBasicAfterCopy": {
+            "CreationTime": 132223104001234570,
+            "LastAccessTime": 134407000341980184,
+            "LastWriteTime": 132249024003579138,
+            "ChangeTime": 132300864009753200,
+            "FileAttributes": 128
+          },
+          "destinationBasic": {
+            "CreationTime": 132223104001234570,
+            "LastAccessTime": 132274944007654324,
+            "LastWriteTime": 132249024003579138,
+            "ChangeTime": 132300864009753200,
+            "FileAttributes": 128
+          },
+          "changeTimeMatched": true,
+          "sourceStreams": {
+            ":$DATA": {
+              "length": 0,
+              "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+            },
+            "payload": {
+              "length": 4,
+              "sha256": "EE17D4C8A4D8B8CF0D95D272F64BC38E360F9B93E648CD2AF1F038D4B2E919B3"
+            }
+          },
+          "destinationStreams": {
+            ":$DATA": {
+              "length": 0,
+              "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+            },
+            "payload": {
+              "length": 4,
+              "sha256": "EE17D4C8A4D8B8CF0D95D272F64BC38E360F9B93E648CD2AF1F038D4B2E919B3"
+            }
+          }
+        }
+      },
+      "launched": 134407000341590160,
+      "returned": 134407000342031093,
+      "captured": 134407000342034891
+    },
+    {
+      "round": 2,
+      "drive": "Q",
+      "verify": false,
+      "job": {
+        "bytes": 72504,
+        "errors": 0,
+        "files": 3,
+        "ms": 11.165899999999999,
+        "nativeFiles": 0,
+        "notes": [],
+        "peak": 8368128,
+        "siblingFiles": 3,
+        "skipped": 0
+      },
+      "files": {
+        "README.md": {
+          "sourceBasic": {
+            "CreationTime": 132223104001234568,
+            "LastAccessTime": 132274944007654322,
+            "LastWriteTime": 132249024003579136,
+            "ChangeTime": 132300864009753198,
+            "FileAttributes": 35
+          },
+          "sourceBasicAfterCopy": {
+            "CreationTime": 132223104001234568,
+            "LastAccessTime": 134407000342796351,
+            "LastWriteTime": 132249024003579136,
+            "ChangeTime": 132300864009753198,
+            "FileAttributes": 35
+          },
+          "destinationBasic": {
+            "CreationTime": 132223104001234568,
+            "LastAccessTime": 132274944007654322,
+            "LastWriteTime": 132249024003579136,
+            "ChangeTime": 132300864009753198,
+            "FileAttributes": 35
+          },
+          "changeTimeMatched": true,
+          "sourceStreams": {
+            ":$DATA": {
+              "length": 6968,
+              "sha256": "4BA7CE223F73E86B69A19ACAF3975D05D0A503C1A3B0EAA5E81E2029CF53A132"
+            },
+            "empty": {
+              "length": 0,
+              "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+            },
+            "Zone.Identifier": {
+              "length": 26,
+              "sha256": "EACD09517CE90D34BA562171D15AC40D302F0E691B439F91BE1B6406E25F5913"
+            }
+          },
+          "destinationStreams": {
+            ":$DATA": {
+              "length": 6968,
+              "sha256": "4BA7CE223F73E86B69A19ACAF3975D05D0A503C1A3B0EAA5E81E2029CF53A132"
+            },
+            "empty": {
+              "length": 0,
+              "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+            },
+            "Zone.Identifier": {
+              "length": 26,
+              "sha256": "EACD09517CE90D34BA562171D15AC40D302F0E691B439F91BE1B6406E25F5913"
+            }
+          }
+        },
+        "where.exe": {
+          "sourceBasic": {
+            "CreationTime": 132223104001234569,
+            "LastAccessTime": 132274944007654323,
+            "LastWriteTime": 132249024003579137,
+            "ChangeTime": 132300864009753199,
+            "FileAttributes": 8484
+          },
+          "sourceBasicAfterCopy": {
+            "CreationTime": 132223104001234569,
+            "LastAccessTime": 134407000342721457,
+            "LastWriteTime": 132249024003579137,
+            "ChangeTime": 132300864009753199,
+            "FileAttributes": 8484
+          },
+          "destinationBasic": {
+            "CreationTime": 132223104001234569,
+            "LastAccessTime": 132274944007654323,
+            "LastWriteTime": 132249024003579137,
+            "ChangeTime": 132300864009753199,
+            "FileAttributes": 8484
+          },
+          "changeTimeMatched": true,
+          "sourceStreams": {
+            ":$DATA": {
+              "length": 65536,
+              "sha256": "F51FAB8041E5023D7290B540A2106F051EF0BD2BC3443C9DAF318628B560FA29"
+            },
+            "资料-β": {
+              "length": 270337,
+              "sha256": "1206E775845C60E1BB762B0751D79A9F8CD7A1AD8A5C565C46E251DAAA96C56A"
+            },
+            "binary": {
+              "length": 6,
+              "sha256": "330C52390528A59B730F6CBCA9CAB371960EA92EB7B1AC2CE1AC9325606FDCE9"
+            }
+          },
+          "destinationStreams": {
+            ":$DATA": {
+              "length": 65536,
+              "sha256": "F51FAB8041E5023D7290B540A2106F051EF0BD2BC3443C9DAF318628B560FA29"
+            },
+            "资料-β": {
+              "length": 270337,
+              "sha256": "1206E775845C60E1BB762B0751D79A9F8CD7A1AD8A5C565C46E251DAAA96C56A"
+            },
+            "binary": {
+              "length": 6,
+              "sha256": "330C52390528A59B730F6CBCA9CAB371960EA92EB7B1AC2CE1AC9325606FDCE9"
+            }
+          }
+        },
+        "empty.dat": {
+          "sourceBasic": {
+            "CreationTime": 132223104001234570,
+            "LastAccessTime": 132274944007654324,
+            "LastWriteTime": 132249024003579138,
+            "ChangeTime": 132300864009753200,
+            "FileAttributes": 128
+          },
+          "sourceBasicAfterCopy": {
+            "CreationTime": 132223104001234570,
+            "LastAccessTime": 134407000342812183,
+            "LastWriteTime": 132249024003579138,
+            "ChangeTime": 132300864009753200,
+            "FileAttributes": 128
+          },
+          "destinationBasic": {
+            "CreationTime": 132223104001234570,
+            "LastAccessTime": 132274944007654324,
+            "LastWriteTime": 132249024003579138,
+            "ChangeTime": 132300864009753200,
+            "FileAttributes": 128
+          },
+          "changeTimeMatched": true,
+          "sourceStreams": {
+            ":$DATA": {
+              "length": 0,
+              "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+            },
+            "payload": {
+              "length": 4,
+              "sha256": "EE17D4C8A4D8B8CF0D95D272F64BC38E360F9B93E648CD2AF1F038D4B2E919B3"
+            }
+          },
+          "destinationStreams": {
+            ":$DATA": {
+              "length": 0,
+              "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+            },
+            "payload": {
+              "length": 4,
+              "sha256": "EE17D4C8A4D8B8CF0D95D272F64BC38E360F9B93E648CD2AF1F038D4B2E919B3"
+            }
+          }
+        }
+      },
+      "launched": 134407000342568433,
+      "returned": 134407000342854902,
+      "captured": 134407000342857564
+    },
+    {
+      "round": 2,
+      "drive": "D",
+      "verify": true,
+      "job": {
+        "bytes": 72504,
+        "errors": 0,
+        "files": 3,
+        "ms": 13.9778,
+        "nativeFiles": 0,
+        "notes": [],
+        "peak": 8392704,
+        "siblingFiles": 3,
+        "skipped": 0
+      },
+      "files": {
+        "README.md": {
+          "sourceBasic": {
+            "CreationTime": 132223104001234568,
+            "LastAccessTime": 132274944007654322,
+            "LastWriteTime": 132249024003579136,
+            "ChangeTime": 132300864009753198,
+            "FileAttributes": 35
+          },
+          "sourceBasicAfterCopy": {
+            "CreationTime": 132223104001234568,
+            "LastAccessTime": 134407000343786712,
+            "LastWriteTime": 132249024003579136,
+            "ChangeTime": 132300864009753198,
+            "FileAttributes": 35
+          },
+          "destinationBasic": {
+            "CreationTime": 132223104001234568,
+            "LastAccessTime": 132274944007654322,
+            "LastWriteTime": 132249024003579136,
+            "ChangeTime": 132300864009753198,
+            "FileAttributes": 35
+          },
+          "changeTimeMatched": true,
+          "sourceStreams": {
+            ":$DATA": {
+              "length": 6968,
+              "sha256": "4BA7CE223F73E86B69A19ACAF3975D05D0A503C1A3B0EAA5E81E2029CF53A132"
+            },
+            "empty": {
+              "length": 0,
+              "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+            },
+            "Zone.Identifier": {
+              "length": 26,
+              "sha256": "EACD09517CE90D34BA562171D15AC40D302F0E691B439F91BE1B6406E25F5913"
+            }
+          },
+          "destinationStreams": {
+            ":$DATA": {
+              "length": 6968,
+              "sha256": "4BA7CE223F73E86B69A19ACAF3975D05D0A503C1A3B0EAA5E81E2029CF53A132"
+            },
+            "empty": {
+              "length": 0,
+              "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+            },
+            "Zone.Identifier": {
+              "length": 26,
+              "sha256": "EACD09517CE90D34BA562171D15AC40D302F0E691B439F91BE1B6406E25F5913"
+            }
+          }
+        },
+        "where.exe": {
+          "sourceBasic": {
+            "CreationTime": 132223104001234569,
+            "LastAccessTime": 132274944007654323,
+            "LastWriteTime": 132249024003579137,
+            "ChangeTime": 132300864009753199,
+            "FileAttributes": 8484
+          },
+          "sourceBasicAfterCopy": {
+            "CreationTime": 132223104001234569,
+            "LastAccessTime": 134407000343691828,
+            "LastWriteTime": 132249024003579137,
+            "ChangeTime": 132300864009753199,
+            "FileAttributes": 8484
+          },
+          "destinationBasic": {
+            "CreationTime": 132223104001234569,
+            "LastAccessTime": 132274944007654323,
+            "LastWriteTime": 132249024003579137,
+            "ChangeTime": 132300864009753199,
+            "FileAttributes": 8484
+          },
+          "changeTimeMatched": true,
+          "sourceStreams": {
+            ":$DATA": {
+              "length": 65536,
+              "sha256": "F51FAB8041E5023D7290B540A2106F051EF0BD2BC3443C9DAF318628B560FA29"
+            },
+            "资料-β": {
+              "length": 270337,
+              "sha256": "1206E775845C60E1BB762B0751D79A9F8CD7A1AD8A5C565C46E251DAAA96C56A"
+            },
+            "binary": {
+              "length": 6,
+              "sha256": "330C52390528A59B730F6CBCA9CAB371960EA92EB7B1AC2CE1AC9325606FDCE9"
+            }
+          },
+          "destinationStreams": {
+            ":$DATA": {
+              "length": 65536,
+              "sha256": "F51FAB8041E5023D7290B540A2106F051EF0BD2BC3443C9DAF318628B560FA29"
+            },
+            "资料-β": {
+              "length": 270337,
+              "sha256": "1206E775845C60E1BB762B0751D79A9F8CD7A1AD8A5C565C46E251DAAA96C56A"
+            },
+            "binary": {
+              "length": 6,
+              "sha256": "330C52390528A59B730F6CBCA9CAB371960EA92EB7B1AC2CE1AC9325606FDCE9"
+            }
+          }
+        },
+        "empty.dat": {
+          "sourceBasic": {
+            "CreationTime": 132223104001234570,
+            "LastAccessTime": 132274944007654324,
+            "LastWriteTime": 132249024003579138,
+            "ChangeTime": 132300864009753200,
+            "FileAttributes": 128
+          },
+          "sourceBasicAfterCopy": {
+            "CreationTime": 132223104001234570,
+            "LastAccessTime": 134407000343801977,
+            "LastWriteTime": 132249024003579138,
+            "ChangeTime": 132300864009753200,
+            "FileAttributes": 128
+          },
+          "destinationBasic": {
+            "CreationTime": 132223104001234570,
+            "LastAccessTime": 132274944007654324,
+            "LastWriteTime": 132249024003579138,
+            "ChangeTime": 132300864009753200,
+            "FileAttributes": 128
+          },
+          "changeTimeMatched": true,
+          "sourceStreams": {
+            ":$DATA": {
+              "length": 0,
+              "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+            },
+            "payload": {
+              "length": 4,
+              "sha256": "EE17D4C8A4D8B8CF0D95D272F64BC38E360F9B93E648CD2AF1F038D4B2E919B3"
+            }
+          },
+          "destinationStreams": {
+            ":$DATA": {
+              "length": 0,
+              "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+            },
+            "payload": {
+              "length": 4,
+              "sha256": "EE17D4C8A4D8B8CF0D95D272F64BC38E360F9B93E648CD2AF1F038D4B2E919B3"
+            }
+          }
+        }
+      },
+      "launched": 134407000343537755,
+      "returned": 134407000343858954,
+      "captured": 134407000343861960
+    },
+    {
+      "round": 2,
+      "drive": "D",
+      "verify": false,
+      "job": {
+        "bytes": 72504,
+        "errors": 0,
+        "files": 3,
+        "ms": 10.6027,
+        "nativeFiles": 0,
+        "notes": [],
+        "peak": 8376320,
+        "siblingFiles": 3,
+        "skipped": 0
+      },
+      "files": {
+        "README.md": {
+          "sourceBasic": {
+            "CreationTime": 132223104001234568,
+            "LastAccessTime": 132274944007654322,
+            "LastWriteTime": 132249024003579136,
+            "ChangeTime": 132300864009753198,
+            "FileAttributes": 35
+          },
+          "sourceBasicAfterCopy": {
+            "CreationTime": 132223104001234568,
+            "LastAccessTime": 134407000344897769,
+            "LastWriteTime": 132249024003579136,
+            "ChangeTime": 132300864009753198,
+            "FileAttributes": 35
+          },
+          "destinationBasic": {
+            "CreationTime": 132223104001234568,
+            "LastAccessTime": 132274944007654322,
+            "LastWriteTime": 132249024003579136,
+            "ChangeTime": 132300864009753198,
+            "FileAttributes": 35
+          },
+          "changeTimeMatched": true,
+          "sourceStreams": {
+            ":$DATA": {
+              "length": 6968,
+              "sha256": "4BA7CE223F73E86B69A19ACAF3975D05D0A503C1A3B0EAA5E81E2029CF53A132"
+            },
+            "empty": {
+              "length": 0,
+              "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+            },
+            "Zone.Identifier": {
+              "length": 26,
+              "sha256": "EACD09517CE90D34BA562171D15AC40D302F0E691B439F91BE1B6406E25F5913"
+            }
+          },
+          "destinationStreams": {
+            ":$DATA": {
+              "length": 6968,
+              "sha256": "4BA7CE223F73E86B69A19ACAF3975D05D0A503C1A3B0EAA5E81E2029CF53A132"
+            },
+            "empty": {
+              "length": 0,
+              "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+            },
+            "Zone.Identifier": {
+              "length": 26,
+              "sha256": "EACD09517CE90D34BA562171D15AC40D302F0E691B439F91BE1B6406E25F5913"
+            }
+          }
+        },
+        "where.exe": {
+          "sourceBasic": {
+            "CreationTime": 132223104001234569,
+            "LastAccessTime": 132274944007654323,
+            "LastWriteTime": 132249024003579137,
+            "ChangeTime": 132300864009753199,
+            "FileAttributes": 8484
+          },
+          "sourceBasicAfterCopy": {
+            "CreationTime": 132223104001234569,
+            "LastAccessTime": 134407000344820445,
+            "LastWriteTime": 132249024003579137,
+            "ChangeTime": 132300864009753199,
+            "FileAttributes": 8484
+          },
+          "destinationBasic": {
+            "CreationTime": 132223104001234569,
+            "LastAccessTime": 132274944007654323,
+            "LastWriteTime": 132249024003579137,
+            "ChangeTime": 132300864009753199,
+            "FileAttributes": 8484
+          },
+          "changeTimeMatched": true,
+          "sourceStreams": {
+            ":$DATA": {
+              "length": 65536,
+              "sha256": "F51FAB8041E5023D7290B540A2106F051EF0BD2BC3443C9DAF318628B560FA29"
+            },
+            "资料-β": {
+              "length": 270337,
+              "sha256": "1206E775845C60E1BB762B0751D79A9F8CD7A1AD8A5C565C46E251DAAA96C56A"
+            },
+            "binary": {
+              "length": 6,
+              "sha256": "330C52390528A59B730F6CBCA9CAB371960EA92EB7B1AC2CE1AC9325606FDCE9"
+            }
+          },
+          "destinationStreams": {
+            ":$DATA": {
+              "length": 65536,
+              "sha256": "F51FAB8041E5023D7290B540A2106F051EF0BD2BC3443C9DAF318628B560FA29"
+            },
+            "资料-β": {
+              "length": 270337,
+              "sha256": "1206E775845C60E1BB762B0751D79A9F8CD7A1AD8A5C565C46E251DAAA96C56A"
+            },
+            "binary": {
+              "length": 6,
+              "sha256": "330C52390528A59B730F6CBCA9CAB371960EA92EB7B1AC2CE1AC9325606FDCE9"
+            }
+          }
+        },
+        "empty.dat": {
+          "sourceBasic": {
+            "CreationTime": 132223104001234570,
+            "LastAccessTime": 132274944007654324,
+            "LastWriteTime": 132249024003579138,
+            "ChangeTime": 132300864009753200,
+            "FileAttributes": 128
+          },
+          "sourceBasicAfterCopy": {
+            "CreationTime": 132223104001234570,
+            "LastAccessTime": 134407000344913423,
+            "LastWriteTime": 132249024003579138,
+            "ChangeTime": 132300864009753200,
+            "FileAttributes": 128
+          },
+          "destinationBasic": {
+            "CreationTime": 132223104001234570,
+            "LastAccessTime": 132274944007654324,
+            "LastWriteTime": 132249024003579138,
+            "ChangeTime": 132300864009753200,
+            "FileAttributes": 128
+          },
+          "changeTimeMatched": true,
+          "sourceStreams": {
+            ":$DATA": {
+              "length": 0,
+              "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+            },
+            "payload": {
+              "length": 4,
+              "sha256": "EE17D4C8A4D8B8CF0D95D272F64BC38E360F9B93E648CD2AF1F038D4B2E919B3"
+            }
+          },
+          "destinationStreams": {
+            ":$DATA": {
+              "length": 0,
+              "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+            },
+            "payload": {
+              "length": 4,
+              "sha256": "EE17D4C8A4D8B8CF0D95D272F64BC38E360F9B93E648CD2AF1F038D4B2E919B3"
+            }
+          }
+        }
+      },
+      "launched": 134407000344695614,
+      "returned": 134407000344958611,
+      "captured": 134407000344961566
+    },
+    {
+      "round": 3,
+      "drive": "Q",
+      "verify": true,
+      "job": {
+        "bytes": 72504,
+        "errors": 0,
+        "files": 3,
+        "ms": 12.8852,
+        "nativeFiles": 0,
+        "notes": [],
+        "peak": 8400896,
+        "siblingFiles": 3,
+        "skipped": 0
+      },
+      "files": {
+        "README.md": {
+          "sourceBasic": {
+            "CreationTime": 132223104001234568,
+            "LastAccessTime": 132274944007654322,
+            "LastWriteTime": 132249024003579136,
+            "ChangeTime": 132300864009753198,
+            "FileAttributes": 35
+          },
+          "sourceBasicAfterCopy": {
+            "CreationTime": 132223104001234568,
+            "LastAccessTime": 134407000345967150,
+            "LastWriteTime": 132249024003579136,
+            "ChangeTime": 132300864009753198,
+            "FileAttributes": 35
+          },
+          "destinationBasic": {
+            "CreationTime": 132223104001234568,
+            "LastAccessTime": 132274944007654322,
+            "LastWriteTime": 132249024003579136,
+            "ChangeTime": 132300864009753198,
+            "FileAttributes": 35
+          },
+          "changeTimeMatched": true,
+          "sourceStreams": {
+            ":$DATA": {
+              "length": 6968,
+              "sha256": "4BA7CE223F73E86B69A19ACAF3975D05D0A503C1A3B0EAA5E81E2029CF53A132"
+            },
+            "empty": {
+              "length": 0,
+              "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+            },
+            "Zone.Identifier": {
+              "length": 26,
+              "sha256": "EACD09517CE90D34BA562171D15AC40D302F0E691B439F91BE1B6406E25F5913"
+            }
+          },
+          "destinationStreams": {
+            ":$DATA": {
+              "length": 6968,
+              "sha256": "4BA7CE223F73E86B69A19ACAF3975D05D0A503C1A3B0EAA5E81E2029CF53A132"
+            },
+            "empty": {
+              "length": 0,
+              "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+            },
+            "Zone.Identifier": {
+              "length": 26,
+              "sha256": "EACD09517CE90D34BA562171D15AC40D302F0E691B439F91BE1B6406E25F5913"
+            }
+          }
+        },
+        "where.exe": {
+          "sourceBasic": {
+            "CreationTime": 132223104001234569,
+            "LastAccessTime": 132274944007654323,
+            "LastWriteTime": 132249024003579137,
+            "ChangeTime": 132300864009753199,
+            "FileAttributes": 8484
+          },
+          "sourceBasicAfterCopy": {
+            "CreationTime": 132223104001234569,
+            "LastAccessTime": 134407000345881769,
+            "LastWriteTime": 132249024003579137,
+            "ChangeTime": 132300864009753199,
+            "FileAttributes": 8484
+          },
+          "destinationBasic": {
+            "CreationTime": 132223104001234569,
+            "LastAccessTime": 132274944007654323,
+            "LastWriteTime": 132249024003579137,
+            "ChangeTime": 132300864009753199,
+            "FileAttributes": 8484
+          },
+          "changeTimeMatched": true,
+          "sourceStreams": {
+            ":$DATA": {
+              "length": 65536,
+              "sha256": "F51FAB8041E5023D7290B540A2106F051EF0BD2BC3443C9DAF318628B560FA29"
+            },
+            "资料-β": {
+              "length": 270337,
+              "sha256": "1206E775845C60E1BB762B0751D79A9F8CD7A1AD8A5C565C46E251DAAA96C56A"
+            },
+            "binary": {
+              "length": 6,
+              "sha256": "330C52390528A59B730F6CBCA9CAB371960EA92EB7B1AC2CE1AC9325606FDCE9"
+            }
+          },
+          "destinationStreams": {
+            ":$DATA": {
+              "length": 65536,
+              "sha256": "F51FAB8041E5023D7290B540A2106F051EF0BD2BC3443C9DAF318628B560FA29"
+            },
+            "资料-β": {
+              "length": 270337,
+              "sha256": "1206E775845C60E1BB762B0751D79A9F8CD7A1AD8A5C565C46E251DAAA96C56A"
+            },
+            "binary": {
+              "length": 6,
+              "sha256": "330C52390528A59B730F6CBCA9CAB371960EA92EB7B1AC2CE1AC9325606FDCE9"
+            }
+          }
+        },
+        "empty.dat": {
+          "sourceBasic": {
+            "CreationTime": 132223104001234570,
+            "LastAccessTime": 132274944007654324,
+            "LastWriteTime": 132249024003579138,
+            "ChangeTime": 132300864009753200,
+            "FileAttributes": 128
+          },
+          "sourceBasicAfterCopy": {
+            "CreationTime": 132223104001234570,
+            "LastAccessTime": 134407000345986696,
+            "LastWriteTime": 132249024003579138,
+            "ChangeTime": 132300864009753200,
+            "FileAttributes": 128
+          },
+          "destinationBasic": {
+            "CreationTime": 132223104001234570,
+            "LastAccessTime": 132274944007654324,
+            "LastWriteTime": 132249024003579138,
+            "ChangeTime": 132300864009753200,
+            "FileAttributes": 128
+          },
+          "changeTimeMatched": true,
+          "sourceStreams": {
+            ":$DATA": {
+              "length": 0,
+              "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+            },
+            "payload": {
+              "length": 4,
+              "sha256": "EE17D4C8A4D8B8CF0D95D272F64BC38E360F9B93E648CD2AF1F038D4B2E919B3"
+            }
+          },
+          "destinationStreams": {
+            ":$DATA": {
+              "length": 0,
+              "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+            },
+            "payload": {
+              "length": 4,
+              "sha256": "EE17D4C8A4D8B8CF0D95D272F64BC38E360F9B93E648CD2AF1F038D4B2E919B3"
+            }
+          }
+        }
+      },
+      "launched": 134407000345715807,
+      "returned": 134407000346040043,
+      "captured": 134407000346043048
+    },
+    {
+      "round": 3,
+      "drive": "Q",
+      "verify": false,
+      "job": {
+        "bytes": 72504,
+        "errors": 0,
+        "files": 3,
+        "ms": 12.2548,
+        "nativeFiles": 0,
+        "notes": [],
+        "peak": 8376320,
+        "siblingFiles": 3,
+        "skipped": 0
+      },
+      "files": {
+        "README.md": {
+          "sourceBasic": {
+            "CreationTime": 132223104001234568,
+            "LastAccessTime": 132274944007654322,
+            "LastWriteTime": 132249024003579136,
+            "ChangeTime": 132300864009753198,
+            "FileAttributes": 35
+          },
+          "sourceBasicAfterCopy": {
+            "CreationTime": 132223104001234568,
+            "LastAccessTime": 134407000346946297,
+            "LastWriteTime": 132249024003579136,
+            "ChangeTime": 132300864009753198,
+            "FileAttributes": 35
+          },
+          "destinationBasic": {
+            "CreationTime": 132223104001234568,
+            "LastAccessTime": 132274944007654322,
+            "LastWriteTime": 132249024003579136,
+            "ChangeTime": 132300864009753198,
+            "FileAttributes": 35
+          },
+          "changeTimeMatched": true,
+          "sourceStreams": {
+            ":$DATA": {
+              "length": 6968,
+              "sha256": "4BA7CE223F73E86B69A19ACAF3975D05D0A503C1A3B0EAA5E81E2029CF53A132"
+            },
+            "empty": {
+              "length": 0,
+              "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+            },
+            "Zone.Identifier": {
+              "length": 26,
+              "sha256": "EACD09517CE90D34BA562171D15AC40D302F0E691B439F91BE1B6406E25F5913"
+            }
+          },
+          "destinationStreams": {
+            ":$DATA": {
+              "length": 6968,
+              "sha256": "4BA7CE223F73E86B69A19ACAF3975D05D0A503C1A3B0EAA5E81E2029CF53A132"
+            },
+            "empty": {
+              "length": 0,
+              "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+            },
+            "Zone.Identifier": {
+              "length": 26,
+              "sha256": "EACD09517CE90D34BA562171D15AC40D302F0E691B439F91BE1B6406E25F5913"
+            }
+          }
+        },
+        "where.exe": {
+          "sourceBasic": {
+            "CreationTime": 132223104001234569,
+            "LastAccessTime": 132274944007654323,
+            "LastWriteTime": 132249024003579137,
+            "ChangeTime": 132300864009753199,
+            "FileAttributes": 8484
+          },
+          "sourceBasicAfterCopy": {
+            "CreationTime": 132223104001234569,
+            "LastAccessTime": 134407000346856784,
+            "LastWriteTime": 132249024003579137,
+            "ChangeTime": 132300864009753199,
+            "FileAttributes": 8484
+          },
+          "destinationBasic": {
+            "CreationTime": 132223104001234569,
+            "LastAccessTime": 132274944007654323,
+            "LastWriteTime": 132249024003579137,
+            "ChangeTime": 132300864009753199,
+            "FileAttributes": 8484
+          },
+          "changeTimeMatched": true,
+          "sourceStreams": {
+            ":$DATA": {
+              "length": 65536,
+              "sha256": "F51FAB8041E5023D7290B540A2106F051EF0BD2BC3443C9DAF318628B560FA29"
+            },
+            "资料-β": {
+              "length": 270337,
+              "sha256": "1206E775845C60E1BB762B0751D79A9F8CD7A1AD8A5C565C46E251DAAA96C56A"
+            },
+            "binary": {
+              "length": 6,
+              "sha256": "330C52390528A59B730F6CBCA9CAB371960EA92EB7B1AC2CE1AC9325606FDCE9"
+            }
+          },
+          "destinationStreams": {
+            ":$DATA": {
+              "length": 65536,
+              "sha256": "F51FAB8041E5023D7290B540A2106F051EF0BD2BC3443C9DAF318628B560FA29"
+            },
+            "资料-β": {
+              "length": 270337,
+              "sha256": "1206E775845C60E1BB762B0751D79A9F8CD7A1AD8A5C565C46E251DAAA96C56A"
+            },
+            "binary": {
+              "length": 6,
+              "sha256": "330C52390528A59B730F6CBCA9CAB371960EA92EB7B1AC2CE1AC9325606FDCE9"
+            }
+          }
+        },
+        "empty.dat": {
+          "sourceBasic": {
+            "CreationTime": 132223104001234570,
+            "LastAccessTime": 132274944007654324,
+            "LastWriteTime": 132249024003579138,
+            "ChangeTime": 132300864009753200,
+            "FileAttributes": 128
+          },
+          "sourceBasicAfterCopy": {
+            "CreationTime": 132223104001234570,
+            "LastAccessTime": 134407000346961654,
+            "LastWriteTime": 132249024003579138,
+            "ChangeTime": 132300864009753200,
+            "FileAttributes": 128
+          },
+          "destinationBasic": {
+            "CreationTime": 132223104001234570,
+            "LastAccessTime": 132274944007654324,
+            "LastWriteTime": 132249024003579138,
+            "ChangeTime": 132300864009753200,
+            "FileAttributes": 128
+          },
+          "changeTimeMatched": true,
+          "sourceStreams": {
+            ":$DATA": {
+              "length": 0,
+              "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+            },
+            "payload": {
+              "length": 4,
+              "sha256": "EE17D4C8A4D8B8CF0D95D272F64BC38E360F9B93E648CD2AF1F038D4B2E919B3"
+            }
+          },
+          "destinationStreams": {
+            ":$DATA": {
+              "length": 0,
+              "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+            },
+            "payload": {
+              "length": 4,
+              "sha256": "EE17D4C8A4D8B8CF0D95D272F64BC38E360F9B93E648CD2AF1F038D4B2E919B3"
+            }
+          }
+        }
+      },
+      "launched": 134407000346719539,
+      "returned": 134407000347013397,
+      "captured": 134407000347017054
+    },
+    {
+      "round": 3,
+      "drive": "D",
+      "verify": true,
+      "job": {
+        "bytes": 72504,
+        "errors": 0,
+        "files": 3,
+        "ms": 11.1418,
+        "nativeFiles": 0,
+        "notes": [],
+        "peak": 8388608,
+        "siblingFiles": 3,
+        "skipped": 0
+      },
+      "files": {
+        "README.md": {
+          "sourceBasic": {
+            "CreationTime": 132223104001234568,
+            "LastAccessTime": 132274944007654322,
+            "LastWriteTime": 132249024003579136,
+            "ChangeTime": 132300864009753198,
+            "FileAttributes": 35
+          },
+          "sourceBasicAfterCopy": {
+            "CreationTime": 132223104001234568,
+            "LastAccessTime": 134407000347961939,
+            "LastWriteTime": 132249024003579136,
+            "ChangeTime": 132300864009753198,
+            "FileAttributes": 35
+          },
+          "destinationBasic": {
+            "CreationTime": 132223104001234568,
+            "LastAccessTime": 132274944007654322,
+            "LastWriteTime": 132249024003579136,
+            "ChangeTime": 132300864009753198,
+            "FileAttributes": 35
+          },
+          "changeTimeMatched": true,
+          "sourceStreams": {
+            ":$DATA": {
+              "length": 6968,
+              "sha256": "4BA7CE223F73E86B69A19ACAF3975D05D0A503C1A3B0EAA5E81E2029CF53A132"
+            },
+            "empty": {
+              "length": 0,
+              "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+            },
+            "Zone.Identifier": {
+              "length": 26,
+              "sha256": "EACD09517CE90D34BA562171D15AC40D302F0E691B439F91BE1B6406E25F5913"
+            }
+          },
+          "destinationStreams": {
+            ":$DATA": {
+              "length": 6968,
+              "sha256": "4BA7CE223F73E86B69A19ACAF3975D05D0A503C1A3B0EAA5E81E2029CF53A132"
+            },
+            "empty": {
+              "length": 0,
+              "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+            },
+            "Zone.Identifier": {
+              "length": 26,
+              "sha256": "EACD09517CE90D34BA562171D15AC40D302F0E691B439F91BE1B6406E25F5913"
+            }
+          }
+        },
+        "where.exe": {
+          "sourceBasic": {
+            "CreationTime": 132223104001234569,
+            "LastAccessTime": 132274944007654323,
+            "LastWriteTime": 132249024003579137,
+            "ChangeTime": 132300864009753199,
+            "FileAttributes": 8484
+          },
+          "sourceBasicAfterCopy": {
+            "CreationTime": 132223104001234569,
+            "LastAccessTime": 134407000347877001,
+            "LastWriteTime": 132249024003579137,
+            "ChangeTime": 132300864009753199,
+            "FileAttributes": 8484
+          },
+          "destinationBasic": {
+            "CreationTime": 132223104001234569,
+            "LastAccessTime": 132274944007654323,
+            "LastWriteTime": 132249024003579137,
+            "ChangeTime": 132300864009753199,
+            "FileAttributes": 8484
+          },
+          "changeTimeMatched": true,
+          "sourceStreams": {
+            ":$DATA": {
+              "length": 65536,
+              "sha256": "F51FAB8041E5023D7290B540A2106F051EF0BD2BC3443C9DAF318628B560FA29"
+            },
+            "资料-β": {
+              "length": 270337,
+              "sha256": "1206E775845C60E1BB762B0751D79A9F8CD7A1AD8A5C565C46E251DAAA96C56A"
+            },
+            "binary": {
+              "length": 6,
+              "sha256": "330C52390528A59B730F6CBCA9CAB371960EA92EB7B1AC2CE1AC9325606FDCE9"
+            }
+          },
+          "destinationStreams": {
+            ":$DATA": {
+              "length": 65536,
+              "sha256": "F51FAB8041E5023D7290B540A2106F051EF0BD2BC3443C9DAF318628B560FA29"
+            },
+            "资料-β": {
+              "length": 270337,
+              "sha256": "1206E775845C60E1BB762B0751D79A9F8CD7A1AD8A5C565C46E251DAAA96C56A"
+            },
+            "binary": {
+              "length": 6,
+              "sha256": "330C52390528A59B730F6CBCA9CAB371960EA92EB7B1AC2CE1AC9325606FDCE9"
+            }
+          }
+        },
+        "empty.dat": {
+          "sourceBasic": {
+            "CreationTime": 132223104001234570,
+            "LastAccessTime": 132274944007654324,
+            "LastWriteTime": 132249024003579138,
+            "ChangeTime": 132300864009753200,
+            "FileAttributes": 128
+          },
+          "sourceBasicAfterCopy": {
+            "CreationTime": 132223104001234570,
+            "LastAccessTime": 134407000347971772,
+            "LastWriteTime": 132249024003579138,
+            "ChangeTime": 132300864009753200,
+            "FileAttributes": 128
+          },
+          "destinationBasic": {
+            "CreationTime": 132223104001234570,
+            "LastAccessTime": 132274944007654324,
+            "LastWriteTime": 132249024003579138,
+            "ChangeTime": 132300864009753200,
+            "FileAttributes": 128
+          },
+          "changeTimeMatched": true,
+          "sourceStreams": {
+            ":$DATA": {
+              "length": 0,
+              "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+            },
+            "payload": {
+              "length": 4,
+              "sha256": "EE17D4C8A4D8B8CF0D95D272F64BC38E360F9B93E648CD2AF1F038D4B2E919B3"
+            }
+          },
+          "destinationStreams": {
+            ":$DATA": {
+              "length": 0,
+              "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+            },
+            "payload": {
+              "length": 4,
+              "sha256": "EE17D4C8A4D8B8CF0D95D272F64BC38E360F9B93E648CD2AF1F038D4B2E919B3"
+            }
+          }
+        }
+      },
+      "launched": 134407000347727384,
+      "returned": 134407000348032719,
+      "captured": 134407000348035168
+    },
+    {
+      "round": 3,
+      "drive": "D",
+      "verify": false,
+      "job": {
+        "bytes": 72504,
+        "errors": 0,
+        "files": 3,
+        "ms": 12.059800000000001,
+        "nativeFiles": 0,
+        "notes": [],
+        "peak": 8380416,
+        "siblingFiles": 3,
+        "skipped": 0
+      },
+      "files": {
+        "README.md": {
+          "sourceBasic": {
+            "CreationTime": 132223104001234568,
+            "LastAccessTime": 132274944007654322,
+            "LastWriteTime": 132249024003579136,
+            "ChangeTime": 132300864009753198,
+            "FileAttributes": 35
+          },
+          "sourceBasicAfterCopy": {
+            "CreationTime": 132223104001234568,
+            "LastAccessTime": 134407000348956879,
+            "LastWriteTime": 132249024003579136,
+            "ChangeTime": 132300864009753198,
+            "FileAttributes": 35
+          },
+          "destinationBasic": {
+            "CreationTime": 132223104001234568,
+            "LastAccessTime": 132274944007654322,
+            "LastWriteTime": 132249024003579136,
+            "ChangeTime": 132300864009753198,
+            "FileAttributes": 35
+          },
+          "changeTimeMatched": true,
+          "sourceStreams": {
+            ":$DATA": {
+              "length": 6968,
+              "sha256": "4BA7CE223F73E86B69A19ACAF3975D05D0A503C1A3B0EAA5E81E2029CF53A132"
+            },
+            "empty": {
+              "length": 0,
+              "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+            },
+            "Zone.Identifier": {
+              "length": 26,
+              "sha256": "EACD09517CE90D34BA562171D15AC40D302F0E691B439F91BE1B6406E25F5913"
+            }
+          },
+          "destinationStreams": {
+            ":$DATA": {
+              "length": 6968,
+              "sha256": "4BA7CE223F73E86B69A19ACAF3975D05D0A503C1A3B0EAA5E81E2029CF53A132"
+            },
+            "empty": {
+              "length": 0,
+              "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+            },
+            "Zone.Identifier": {
+              "length": 26,
+              "sha256": "EACD09517CE90D34BA562171D15AC40D302F0E691B439F91BE1B6406E25F5913"
+            }
+          }
+        },
+        "where.exe": {
+          "sourceBasic": {
+            "CreationTime": 132223104001234569,
+            "LastAccessTime": 132274944007654323,
+            "LastWriteTime": 132249024003579137,
+            "ChangeTime": 132300864009753199,
+            "FileAttributes": 8484
+          },
+          "sourceBasicAfterCopy": {
+            "CreationTime": 132223104001234569,
+            "LastAccessTime": 134407000348866807,
+            "LastWriteTime": 132249024003579137,
+            "ChangeTime": 132300864009753199,
+            "FileAttributes": 8484
+          },
+          "destinationBasic": {
+            "CreationTime": 132223104001234569,
+            "LastAccessTime": 132274944007654323,
+            "LastWriteTime": 132249024003579137,
+            "ChangeTime": 132300864009753199,
+            "FileAttributes": 8484
+          },
+          "changeTimeMatched": true,
+          "sourceStreams": {
+            ":$DATA": {
+              "length": 65536,
+              "sha256": "F51FAB8041E5023D7290B540A2106F051EF0BD2BC3443C9DAF318628B560FA29"
+            },
+            "资料-β": {
+              "length": 270337,
+              "sha256": "1206E775845C60E1BB762B0751D79A9F8CD7A1AD8A5C565C46E251DAAA96C56A"
+            },
+            "binary": {
+              "length": 6,
+              "sha256": "330C52390528A59B730F6CBCA9CAB371960EA92EB7B1AC2CE1AC9325606FDCE9"
+            }
+          },
+          "destinationStreams": {
+            ":$DATA": {
+              "length": 65536,
+              "sha256": "F51FAB8041E5023D7290B540A2106F051EF0BD2BC3443C9DAF318628B560FA29"
+            },
+            "资料-β": {
+              "length": 270337,
+              "sha256": "1206E775845C60E1BB762B0751D79A9F8CD7A1AD8A5C565C46E251DAAA96C56A"
+            },
+            "binary": {
+              "length": 6,
+              "sha256": "330C52390528A59B730F6CBCA9CAB371960EA92EB7B1AC2CE1AC9325606FDCE9"
+            }
+          }
+        },
+        "empty.dat": {
+          "sourceBasic": {
+            "CreationTime": 132223104001234570,
+            "LastAccessTime": 132274944007654324,
+            "LastWriteTime": 132249024003579138,
+            "ChangeTime": 132300864009753200,
+            "FileAttributes": 128
+          },
+          "sourceBasicAfterCopy": {
+            "CreationTime": 132223104001234570,
+            "LastAccessTime": 134407000348972121,
+            "LastWriteTime": 132249024003579138,
+            "ChangeTime": 132300864009753200,
+            "FileAttributes": 128
+          },
+          "destinationBasic": {
+            "CreationTime": 132223104001234570,
+            "LastAccessTime": 132274944007654324,
+            "LastWriteTime": 132249024003579138,
+            "ChangeTime": 132300864009753200,
+            "FileAttributes": 128
+          },
+          "changeTimeMatched": true,
+          "sourceStreams": {
+            ":$DATA": {
+              "length": 0,
+              "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+            },
+            "payload": {
+              "length": 4,
+              "sha256": "EE17D4C8A4D8B8CF0D95D272F64BC38E360F9B93E648CD2AF1F038D4B2E919B3"
+            }
+          },
+          "destinationStreams": {
+            ":$DATA": {
+              "length": 0,
+              "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+            },
+            "payload": {
+              "length": 4,
+              "sha256": "EE17D4C8A4D8B8CF0D95D272F64BC38E360F9B93E648CD2AF1F038D4B2E919B3"
+            }
+          }
+        }
+      },
+      "launched": 134407000348726393,
+      "returned": 134407000349021529,
+      "captured": 134407000349030872
+    }
+  ],
+  "failures": []
+}

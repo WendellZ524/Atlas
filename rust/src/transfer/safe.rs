@@ -1,4 +1,4 @@
-use super::{Existing, Job, Root, existing, invalid, native};
+use super::{Existing, Job, Root, Staging, existing, invalid, native};
 use native::{Anchor, Key};
 use sha2::{Digest, Sha256};
 use std::collections::{BTreeSet, HashMap};
@@ -93,7 +93,38 @@ impl FileProgress {
     }
 }
 
-fn copy_file(job: &Job<'_>, entry: &Entry, progress: &mut FileProgress) -> io::Result<()> {
+fn finish_file(
+    job: &Job<'_>,
+    entry: &Entry,
+    length: u64,
+    staging: Staging,
+    result: io::Result<()>,
+) -> io::Result<()> {
+    if let Err(e) = result {
+        if job.options.existing == Existing::Skip && e.kind() == io::ErrorKind::AlreadyExists {
+            job.note(&entry.target, "已跳过同名文件", false, true);
+            return Ok(());
+        }
+        return Err(e);
+    }
+    let mut s = job.status.lock().unwrap();
+    match staging {
+        Staging::Native => s.report.native_files += 1,
+        #[cfg(feature = "sibling-copy-lab")]
+        Staging::Sibling => s.report.sibling_files += 1,
+    }
+    s.report.files += 1;
+    s.report.bytes += length;
+    s.report.changed = true;
+    Ok(())
+}
+
+fn copy_file(
+    job: &Job<'_>,
+    entry: &Entry,
+    progress: &mut FileProgress,
+    _staging: Staging,
+) -> io::Result<()> {
     job.check()?;
     let target = existing(&entry.target)?;
     if let Some(target) = &target {
@@ -131,6 +162,33 @@ fn copy_file(job: &Job<'_>, entry: &Entry, progress: &mut FileProgress) -> io::R
             return Ok(());
         }
     }
+    #[cfg(feature = "sibling-copy-lab")]
+    if matches!(_staging, Staging::Sibling) && !replace {
+        use super::sibling::{CopyPhase, try_copy_file};
+        let copied = try_copy_file(
+            &entry.source,
+            &mut source,
+            &entry.target,
+            job.options.verify,
+            job.cancel,
+            |phase, n| match phase {
+                CopyPhase::Copying => {
+                    progress.sent(n, job);
+                    job.pulse("复制中", &entry.source, false);
+                }
+                CopyPhase::Verifying => job.pulse("校验中", &entry.source, false),
+                _ => {}
+            },
+        );
+        match copied {
+            Ok(Some(bytes)) => {
+                progress.sent(length, job);
+                return finish_file(job, entry, bytes, Staging::Sibling, Ok(()));
+            }
+            Ok(None) => {} // No stage was created. Continue with native copying.
+            Err(e) => return finish_file(job, entry, length, Staging::Sibling, Err(e)),
+        }
+    }
     let stage = native::Stage::new(entry.target.parent().unwrap())?;
     native::copy(&entry.source, &stage.data, |n| {
         progress.sent(n, job);
@@ -154,18 +212,13 @@ fn copy_file(job: &Job<'_>, entry: &Entry, progress: &mut FileProgress) -> io::R
     }
     job.check()?;
     // Never clobber a newly appeared destination after an absent-target check.
-    if let Err(e) = native::publish(&stage.data, &entry.target, replace) {
-        if job.options.existing == Existing::Skip && e.kind() == io::ErrorKind::AlreadyExists {
-            job.note(&entry.target, "已跳过同名文件", false, true);
-            return Ok(());
-        }
-        return Err(e);
-    }
-    let mut s = job.status.lock().unwrap();
-    s.report.files += 1;
-    s.report.bytes += length;
-    s.report.changed = true;
-    Ok(())
+    finish_file(
+        job,
+        entry,
+        length,
+        Staging::Native,
+        native::publish(&stage.data, &entry.target, replace),
+    )
 }
 
 fn directory(job: &Job<'_>, path: &Path) -> io::Result<bool> {
@@ -215,13 +268,13 @@ fn small(e: &Entry) -> bool {
             .contains('~')
 }
 
-fn copy_batch(job: &Job<'_>, batch: &[Entry]) {
+fn copy_batch(job: &Job<'_>, batch: &[Entry], staging: Staging) {
     let one = |entry: &Entry| {
         let mut progress = FileProgress {
             length: entry.length,
             sent: 0,
         };
-        if let Err(e) = copy_file(job, entry, &mut progress) {
+        if let Err(e) = copy_file(job, entry, &mut progress, staging) {
             job.problem(&entry.source, e);
         }
         if job.check().is_ok() {
@@ -302,7 +355,21 @@ pub(super) fn run(job: &Job<'_>, roots: &[Root]) -> io::Result<()> {
                 end += 1;
             }
         }
-        copy_batch(job, &entries[i..end]);
+        let staging = match job.staging {
+            Staging::Native => Staging::Native,
+            #[cfg(feature = "sibling-copy-lab")]
+            Staging::Sibling => {
+                // All parent chains were checked for mount points/reparse points above.
+                let same_root =
+                    source_parent.ancestors().last() == target_parent.ancestors().last();
+                if same_root && fixed(source_parent) && target_anchor.local_ntfs() {
+                    Staging::Sibling
+                } else {
+                    Staging::Native
+                }
+            }
+        };
+        copy_batch(job, &entries[i..end], staging);
         i = end;
     }
     Ok(())

@@ -120,7 +120,11 @@ pub fn run(args: Vec<OsString>, gui: bool) -> Result<(), String> {
             _ => Err("Atlas-Rust.exe [路径] | --disk-info".into()),
         };
     }
-    let usage = "atlas-bench browse PATH | scan PATH [--digest] | mft DRIVE | copy SOURCE DEST [--verify] | --disk-info";
+    let usage = if cfg!(feature = "sibling-copy-lab") {
+        "atlas-bench browse PATH | scan PATH [--digest] | mft DRIVE | copy SOURCE DEST [--verify] [--sibling] | --disk-info"
+    } else {
+        "atlas-bench browse PATH | scan PATH [--digest] | mft DRIVE | copy SOURCE DEST [--verify] | --disk-info"
+    };
     let path = args.get(1).map(Path::new).ok_or(usage)?;
     let cancel = AtomicBool::new(false);
     let start = Instant::now();
@@ -151,19 +155,41 @@ pub fn run(args: Vec<OsString>, gui: bool) -> Result<(), String> {
             let (f, d, b) = desktop::browse_metrics(path)?;
             json!({"ms":ms(),"peak":peak(),"files":f,"directories":d,"bytes":b})
         }
-        "copy" if args.len() == 3 || (args.len() == 4 && args[3] == "--verify") => {
+        "copy" if args.len() >= 3 => {
+            let mut verify = false;
+            let mut sibling = false;
+            for flag in &args[3..] {
+                match flag.to_str() {
+                    Some("--verify") if !verify => verify = true,
+                    Some("--sibling") if !sibling && cfg!(feature = "sibling-copy-lab") => {
+                        sibling = true
+                    }
+                    Some("--sibling") if !cfg!(feature = "sibling-copy-lab") => {
+                        return Err("--sibling requires the sibling-copy-lab build feature".into());
+                    }
+                    _ => return Err(usage.into()),
+                }
+            }
             let options = transfer::TransferOptions {
-                verify: args.len() == 4,
+                verify,
                 ..Default::default()
             };
-            let r = transfer::run(
+            let runner = transfer::run;
+            #[cfg(feature = "sibling-copy-lab")]
+            let runner: fn(_, _, _, _, fn(transfer::Progress)) -> _ = if sibling {
+                transfer::run_with_sibling
+            } else {
+                runner
+            };
+            let r = runner(
                 &[path.to_owned()],
                 Path::new(&args[2]),
                 &options,
                 &cancel,
                 |_| {},
             );
-            json!({"ms":ms(),"peak":peak(),"files":r.files,"bytes":r.bytes,"errors":r.errors,"skipped":r.skipped})
+            json!({"ms":ms(),"peak":peak(),"files":r.files,"bytes":r.bytes,"errors":r.errors,"skipped":r.skipped,
+                "nativeFiles":r.native_files,"siblingFiles":r.sibling_files,"notes":r.notes})
         }
         _ => return Err(usage.into()),
     };

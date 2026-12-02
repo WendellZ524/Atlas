@@ -32,3 +32,22 @@ foreach ($load in 'mixed','tiny','bulk') {
 同目录暂存变体模拟 C# 的暂存文件布局，限制为本地测试脚本创建的夹具。本组对照只使用新目标，混合宿主只支持单来源、跳过同名、可选 SHA-256。两者都是比较用入口。[实测与限制](../../docs/safe-copy-hybrid.md)
 
 执行 `.\checks\CopyPerf\Summarize.ps1 .scratch/resident-mixed.json` 可从逐轮数据重算中位数。报告中的 Candidate、Alternative 分别对应该命令所传的候选程序。engine 对照的 Candidate 是按句柄改名；layout 对照的 Candidate 是同目录暂存，Alternative 是共享暂存目录；tiny、bulk 新进程对照的 Candidate 也是同目录暂存。报告保留各程序 SHA-256。
+
+## 完整保护下的 NTFS 批量复制
+
+从仓库根目录构建同一份常驻 Release 程序。它在每条请求中选择原有子目录暂存或同目录候选路径，两种模式均经过正式的任务规划和四线程复制队列。
+
+```powershell
+dotnet build checks/RustBench/Baseline.csproj -c Release
+cargo build --manifest-path checks/HybridCopy/ResidentRust/Cargo.toml --release --locked --features protected-bench --target-dir checks/HybridCopy/obj/protected
+$baseline = 'checks/RustBench/bin/Release/net10.0-windows/Baseline.exe'
+$worker = 'checks/HybridCopy/obj/protected/release/atlas-warm-rust.exe'
+.\checks\CopyPerf\Measure.ps1 -Baseline $baseline -ProtectedResident $worker -Drives Q,D -Rounds 10 -Report protected-bulk.json
+.\checks\CopyPerf\Summarize.ps1 protected-bulk.json -Paired
+```
+
+混合负载有 512 个 8 KiB 小文件和一个 128 MiB 文件。每组小文件中选一个，设置隐藏和存档属性、精确到 100 ns 的三种时间，写入二进制中文名流、空流和 Zone.Identifier。每次提交作业前，通过 Windows 句柄读取八个源文件的原始时间和属性。收到作业结果后，先读完八个目标文件的时间和属性，再读取源文件的当前状态，然后独立核对全部主数据及目录清单和这八个文件的全部命名流。
+
+命名流、主流、文件数或实际路由错误都会中止测量。时间和属性的差异记录在各轮的 `metadataDifferences` 中，同时保留源文件的复制前后值，给出作业返回时的差异。脚本跑完每一对样本，报告分别汇总候选路径在正式轮次和预热中的差异数。检查正确性时同时读取 `complete` 和 `candidateMetadataMatched`。
+
+每种磁盘和校验设置下，每种引擎先预热一次。正式轮次成对测量，两种引擎先运行的次数相同。每轮的 `wallMs` 从宿主提交请求计到收到结果，`coreMs` 是任务函数耗时。独立校验、预热和删除夹具不计入耗时。配对改进率取各轮 `100 × (原生耗时 − 候选耗时) / 原生耗时` 的中位数。报告以主数据字节数计作业大小，命名流的字节数另见 `streamFixtures`。

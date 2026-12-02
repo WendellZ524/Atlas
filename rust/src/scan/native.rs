@@ -154,7 +154,7 @@ pub(super) fn check_directory(file: &File) -> Result<(), u32> {
     }
 }
 
-pub(super) fn local_ntfs(file: &File) -> bool {
+pub(crate) fn local_ntfs(file: &File) -> bool {
     let mut ios = IoStatus::default();
     let mut device = [0u32; 2];
     let mut fs_name = [0u16; 32];

@@ -139,6 +139,135 @@ fn safe_verified_copy_streams_empty_dirs_and_conflicts() {
     assert_eq!(fs::read_to_string(&out).unwrap(), "updated");
 }
 
+#[cfg(feature = "sibling-copy-lab")]
+#[test]
+fn sibling_job_counts_only_published_files_and_uses_native_for_replacement() {
+    let f = Fixture::new();
+    let new_file = f.source.join("new.txt");
+    let replaced = f.source.join("already-here.txt");
+    fs::write(&new_file, "new").unwrap();
+    fs::write(&replaced, "replacement").unwrap();
+    fs::write(f.target.join("already-here.txt"), "old").unwrap();
+    let sources = [new_file, replaced];
+    let mut options = TransferOptions {
+        verify: true,
+        existing: Existing::Overwrite,
+        ..Default::default()
+    };
+    let copy = |options: &TransferOptions| {
+        run_with_sibling(
+            &sources,
+            &f.target,
+            options,
+            &AtomicBool::new(false),
+            |_| {},
+        )
+    };
+    let report = copy(&options);
+    assert_eq!(
+        (
+            report.sibling_files,
+            report.native_files,
+            report.files,
+            report.errors,
+            report.bytes
+        ),
+        (1, 1, 2, 0, 14),
+        "{report:?}"
+    );
+    assert_eq!(
+        fs::read(f.target.join("already-here.txt")).unwrap(),
+        b"replacement"
+    );
+    options.existing = Existing::Skip;
+    let skipped = copy(&options);
+    assert_eq!(
+        (
+            skipped.skipped,
+            skipped.sibling_files,
+            skipped.native_files,
+            skipped.errors
+        ),
+        (2, 0, 0, 0),
+        "{skipped:?}"
+    );
+}
+
+#[cfg(feature = "sibling-copy-lab")]
+#[test]
+fn sibling_job_cancellation_during_verify_cleans_staged_file() {
+    let f = Fixture::new();
+    let source = f.source.join("data.bin");
+    fs::write(&source, vec![17; 512 * 1024]).unwrap();
+    let stop = AtomicBool::new(false);
+    let options = TransferOptions {
+        verify: true,
+        ..Default::default()
+    };
+    let report = run_with_sibling(&[source], &f.target, &options, &stop, |p| {
+        if p.phase == "校验中" {
+            stop.store(true, Ordering::Relaxed);
+        }
+    });
+    assert!(report.canceled, "{report:?}");
+    assert_eq!(
+        (
+            report.files,
+            report.sibling_files,
+            report.native_files,
+            report.bytes,
+            report.errors
+        ),
+        (0, 0, 0, 0, 0)
+    );
+    assert!(!report.changed);
+    assert_eq!(fs::read_dir(&f.target).unwrap().count(), 0);
+}
+
+#[cfg(feature = "sibling-copy-lab")]
+#[test]
+fn sibling_job_routes_a_sparse_named_stream_to_native_copy() {
+    let f = Fixture::new();
+    let path = f.source.join("with-sparse-stream");
+    fs::write(&path, b"ordinary default stream").unwrap();
+    let named = stream(&path);
+    fs::write(&named, b"payload").unwrap();
+    let status = std::process::Command::new(
+        native::robocopy_path()
+            .unwrap()
+            .with_file_name("fsutil.exe"),
+    )
+    .args(["sparse", "setflag"])
+    .arg(&named)
+    .output()
+    .unwrap();
+    assert!(
+        status.status.success(),
+        "{}",
+        String::from_utf8_lossy(&status.stdout)
+    );
+    let options = TransferOptions {
+        verify: true,
+        ..Default::default()
+    };
+    let r = run_with_sibling(
+        &[path],
+        &f.target,
+        &options,
+        &AtomicBool::new(false),
+        |_| {},
+    );
+    assert_eq!(
+        (r.files, r.native_files, r.sibling_files, r.errors),
+        (1, 1, 0, 0),
+        "{r:?}"
+    );
+    assert_eq!(
+        fs::read(stream(&f.target.join("with-sparse-stream"))).unwrap(),
+        b"payload"
+    );
+}
+
 #[test]
 fn safe_cancellation_at_verification_keeps_previous_target() {
     let f = Fixture::new();

@@ -57,6 +57,8 @@ impl Default for TransferOptions {
 #[derive(Clone, Debug, Default, Serialize)]
 pub struct Report {
     pub files: u64,
+    pub sibling_files: u64,
+    pub native_files: u64,
     pub skipped: u64,
     pub errors: u64,
     pub bytes: u64,
@@ -94,8 +96,16 @@ struct Status {
     phase: String,
 }
 
+#[derive(Clone, Copy)]
+enum Staging {
+    Native,
+    #[cfg(feature = "sibling-copy-lab")]
+    Sibling,
+}
+
 struct Job<'a> {
     options: &'a TransferOptions,
+    staging: Staging,
     cancel: &'a AtomicBool,
     progress: &'a (dyn Fn(Progress) + Sync),
     status: Mutex<Status>,
@@ -273,8 +283,46 @@ pub fn run(
     cancel: &AtomicBool,
     progress: impl Fn(Progress) + Sync,
 ) -> Report {
+    run_inner(
+        sources,
+        destination,
+        options,
+        cancel,
+        progress,
+        Staging::Native,
+    )
+}
+
+/// Opt in to the experimental same-directory staging path for eligible new files.
+#[cfg(feature = "sibling-copy-lab")]
+pub fn run_with_sibling(
+    sources: &[PathBuf],
+    destination: &Path,
+    options: &TransferOptions,
+    cancel: &AtomicBool,
+    progress: impl Fn(Progress) + Sync,
+) -> Report {
+    run_inner(
+        sources,
+        destination,
+        options,
+        cancel,
+        progress,
+        Staging::Sibling,
+    )
+}
+
+fn run_inner(
+    sources: &[PathBuf],
+    destination: &Path,
+    options: &TransferOptions,
+    cancel: &AtomicBool,
+    progress: impl Fn(Progress) + Sync,
+    staging: Staging,
+) -> Report {
     let job = Job {
         options,
+        staging,
         cancel,
         progress: &progress,
         status: Mutex::new(Status::default()),

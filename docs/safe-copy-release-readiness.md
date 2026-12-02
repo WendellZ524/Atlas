@@ -1,5 +1,7 @@
 # 同目录暂存的 Rust 安全复制离发布还差什么
 
+后续实测已完成同目录所有权、普通 NTFS 文件的流与元数据验收，以及 Q、D 两盘各十对的完整作业对照。开启 SHA-256 时，候选的配对耗时分别降低 39.88% 和 38.59%。[实测结果与原始记录](protected-copy-results.md)
+
 **截至 2026-12-02，建议保留当前 Rust 默认引擎。同目录改名值得继续，但现有补丁只适合跑基准。** 最先要证明的是，从创建临时文件到提交或放弃，程序始终只操作自己创建的那个文件。补丁在开始复制前就放开了预约，并且在成功改名后仍会按旧文件名清理。两块 SSD 上已有充分的性能信号，下一次计时应测解决这两个问题后的候选。[实验补丁](../checks/CopyPerf/variants/sibling-benchmark-only.patch) · [逐轮性能记录](copy-layout-observations.json)
 
 本次按 Matt Pocock 的 `ask-matt` 选择 `research`，核查对象为 `d7f0c64` 的正式传输入口和基于 `79ee7ff` 构建的同目录实验补丁。本文把首次可发布范围定为本地 NTFS、同卷且运行时能识别的已验证 SSD。发布到更广设备范围另列验收条件。[研究方法版本](../research/README.md) · [同目录变体的构建入口](../checks/CopyPerf/BuildVariants.ps1)

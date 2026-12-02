@@ -4,6 +4,9 @@ version = "0.1.0"
 edition = "2024"
 publish = false
 
+[features]
+protected-bench = ["atlas-rust/sibling-copy-lab"]
+
 [dependencies]
 atlas-rust = { path = "../../../rust" }
 serde = { version = "1", features = ["derive"] }

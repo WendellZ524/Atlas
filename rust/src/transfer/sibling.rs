@@ -1,5 +1,8 @@
-//! Experimental checks for same-directory staging on generated NTFS fixtures.
+//! Opt-in handle-owned same-directory staging on local NTFS.
 mod check;
+mod metadata;
+#[cfg(test)]
+mod metadata_tests;
 mod stage;
 
 use super::native;
@@ -23,10 +26,29 @@ pub(super) fn copy_fixture_file(
     target: &Path,
     verify: bool,
     cancel: &AtomicBool,
-    mut observe: impl FnMut(CopyPhase, u64),
+    observe: impl FnMut(CopyPhase, u64),
 ) -> io::Result<u64> {
+    let mut file = native::lock_source(source)?;
+    try_copy_file(source, &mut file, target, verify, cancel, observe)?.ok_or_else(|| {
+        io::Error::new(
+            io::ErrorKind::Unsupported,
+            "fixture outside NTFS copy scope",
+        )
+    })
+}
+
+/// A fallback is returned only during preflight, before creating any stage or
+/// consuming the locked default data stream. The job reports default data bytes.
+pub(super) fn try_copy_file(
+    source_path: &Path,
+    source: &mut File,
+    target: &Path,
+    verify: bool,
+    cancel: &AtomicBool,
+    mut observe: impl FnMut(CopyPhase, u64),
+) -> io::Result<Option<u64>> {
     check_cancel(cancel)?;
-    native::check_path(source)?;
+    native::check_path(source_path)?;
     native::check_path(target)?;
     let leaf = target.file_name().ok_or(io::ErrorKind::InvalidInput)?;
     let parent = target.parent().ok_or(io::ErrorKind::InvalidInput)?;
@@ -35,46 +57,82 @@ pub(super) fn copy_fixture_file(
         Err(error) if error.kind() == io::ErrorKind::NotFound => {}
         Err(error) => return Err(error),
     }
-    let mut source = native::lock_source(source)?;
+    let basic = metadata::basic(source)?;
+    if !metadata::eligible(source, &basic)? {
+        return Ok(None);
+    }
+    let Some(streams) = metadata::streams(source)? else {
+        return Ok(None);
+    };
+    let mut locked_streams = Vec::with_capacity(streams.len());
+    for stream in &streams {
+        check_cancel(cancel)?;
+        let handle = stream.lock(source_path, source)?;
+        if !metadata::stream_is_ordinary(&handle)? {
+            return Ok(None);
+        }
+        locked_streams.push(handle);
+    }
     let mut stage = stage::OwnedStage::create(parent)?;
     let result = (|| {
-        let mut digest = verify.then(Sha256::new);
+        let suppress = windows_sys::Win32::Storage::FileSystem::FILE_BASIC_INFO {
+            CreationTime: 0,
+            LastAccessTime: -1,
+            LastWriteTime: -1,
+            ChangeTime: -1,
+            FileAttributes: 0,
+        };
+        metadata::set_basic(stage.file(), &suppress)?;
+        let mut output_streams = Vec::with_capacity(streams.len());
         let mut buffer = vec![0; 128 * 1024];
-        observe(CopyPhase::Copying, 0);
-        let bytes = read_chunks(&mut source, &mut buffer, cancel, |chunk, copied| {
-            stage.file().write_all(chunk)?;
-            if let Some(hash) = &mut digest {
-                hash.update(chunk);
-            }
-            observe(CopyPhase::Copying, copied);
-            Ok(())
-        })?;
-        if let Some(expected) = digest {
-            observe(CopyPhase::Verifying, 0);
-            let staged = stage.file();
-            staged.rewind()?;
-            let mut actual = Sha256::new();
-            read_chunks(staged, &mut buffer, cancel, |chunk, verified| {
-                actual.update(chunk);
-                observe(CopyPhase::Verifying, verified);
-                Ok(())
-            })?;
-            if actual.finalize() != expected.finalize() {
+        let bytes = copy_stream(
+            source,
+            stage.file(),
+            &mut buffer,
+            verify,
+            cancel,
+            &mut observe,
+        )?;
+        for (stream, input) in streams.iter().zip(&mut locked_streams) {
+            check_cancel(cancel)?;
+            let mut output = stage.open_stream(stream)?;
+            metadata::set_basic(&output, &suppress)?;
+            // The transfer job's byte total is the default stream length. Named
+            // streams have the same cancellation and digest checks.
+            if copy_stream(
+                input,
+                &mut output,
+                &mut buffer,
+                verify,
+                cancel,
+                &mut |phase, _| observe(phase, bytes),
+            )? != stream.len
+            {
                 return Err(io::Error::new(
                     io::ErrorKind::InvalidData,
-                    "SHA-256 校验失败",
+                    "命名流字节数不匹配",
                 ));
             }
+            output_streams.push(output);
         }
+        if metadata::streams(source)?.as_ref() != Some(&streams)
+            || metadata::streams(stage.file())?.as_ref() != Some(&streams)
+        {
+            return Err(io::Error::new(
+                io::ErrorKind::InvalidData,
+                "来源或暂存文件的数据流清单发生变化",
+            ));
+        }
+        metadata::restore_basic(stage.file(), &basic)?;
         observe(CopyPhase::BeforePublish, bytes);
         check_cancel(cancel)?;
-        stage.publish(leaf)?;
+        stage.publish(leaf, output_streams, &basic)?;
         Ok(bytes)
     })();
     match result {
         Ok(bytes) => {
             observe(CopyPhase::Published, bytes);
-            Ok(bytes)
+            Ok(Some(bytes))
         }
         Err(primary) => match stage.discard() {
             Ok(()) => Err(primary),
@@ -84,6 +142,43 @@ pub(super) fn copy_fixture_file(
             )),
         },
     }
+}
+
+fn copy_stream(
+    source: &mut File,
+    destination: &mut File,
+    buffer: &mut [u8],
+    verify: bool,
+    cancel: &AtomicBool,
+    observe: &mut impl FnMut(CopyPhase, u64),
+) -> io::Result<u64> {
+    let mut expected = verify.then(Sha256::new);
+    observe(CopyPhase::Copying, 0);
+    let bytes = read_chunks(source, buffer, cancel, |chunk, copied| {
+        destination.write_all(chunk)?;
+        if let Some(hash) = &mut expected {
+            hash.update(chunk);
+        }
+        observe(CopyPhase::Copying, copied);
+        Ok(())
+    })?;
+    if let Some(expected) = expected {
+        observe(CopyPhase::Verifying, 0);
+        destination.rewind()?;
+        let mut actual = Sha256::new();
+        read_chunks(destination, buffer, cancel, |chunk, verified| {
+            actual.update(chunk);
+            observe(CopyPhase::Verifying, verified);
+            Ok(())
+        })?;
+        if actual.finalize() != expected.finalize() {
+            return Err(io::Error::new(
+                io::ErrorKind::InvalidData,
+                "SHA-256 校验失败",
+            ));
+        }
+    }
+    Ok(bytes)
 }
 
 fn check_cancel(cancel: &AtomicBool) -> io::Result<()> {

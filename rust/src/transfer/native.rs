@@ -165,6 +165,13 @@ pub(super) fn lock_source(p: &Path) -> io::Result<File> {
 #[derive(Default)]
 pub(super) struct Anchor(Vec<(PathBuf, File)>);
 impl Anchor {
+    #[cfg(feature = "sibling-copy-lab")]
+    pub fn local_ntfs(&self) -> bool {
+        self.0
+            .last()
+            .is_some_and(|(_, handle)| crate::scan::local_ntfs(handle))
+    }
+
     pub fn hold(&mut self, dir: &Path) -> io::Result<()> {
         if self.0.last().is_some_and(|(p, _)| p == dir) {
             return Ok(());
