@@ -23,7 +23,7 @@ pub(super) fn copy_fixture_file(
     target: &Path,
     verify: bool,
     cancel: &AtomicBool,
-    mut observe: impl FnMut(CopyPhase),
+    mut observe: impl FnMut(CopyPhase, u64),
 ) -> io::Result<u64> {
     check_cancel(cancel)?;
     native::check_path(source)?;
@@ -40,21 +40,23 @@ pub(super) fn copy_fixture_file(
     let result = (|| {
         let mut digest = verify.then(Sha256::new);
         let mut buffer = vec![0; 128 * 1024];
-        observe(CopyPhase::Copying);
-        let bytes = read_chunks(&mut source, &mut buffer, cancel, |chunk| {
+        observe(CopyPhase::Copying, 0);
+        let bytes = read_chunks(&mut source, &mut buffer, cancel, |chunk, copied| {
             stage.file().write_all(chunk)?;
             if let Some(hash) = &mut digest {
                 hash.update(chunk);
             }
+            observe(CopyPhase::Copying, copied);
             Ok(())
         })?;
         if let Some(expected) = digest {
-            observe(CopyPhase::Verifying);
+            observe(CopyPhase::Verifying, 0);
             let staged = stage.file();
             staged.rewind()?;
             let mut actual = Sha256::new();
-            read_chunks(staged, &mut buffer, cancel, |chunk| {
+            read_chunks(staged, &mut buffer, cancel, |chunk, verified| {
                 actual.update(chunk);
+                observe(CopyPhase::Verifying, verified);
                 Ok(())
             })?;
             if actual.finalize() != expected.finalize() {
@@ -64,14 +66,14 @@ pub(super) fn copy_fixture_file(
                 ));
             }
         }
-        observe(CopyPhase::BeforePublish);
+        observe(CopyPhase::BeforePublish, bytes);
         check_cancel(cancel)?;
         stage.publish(leaf)?;
         Ok(bytes)
     })();
     match result {
         Ok(bytes) => {
-            observe(CopyPhase::Published);
+            observe(CopyPhase::Published, bytes);
             Ok(bytes)
         }
         Err(primary) => match stage.discard() {
@@ -95,7 +97,7 @@ fn read_chunks(
     file: &mut File,
     buffer: &mut [u8],
     cancel: &AtomicBool,
-    mut consume: impl FnMut(&[u8]) -> io::Result<()>,
+    mut consume: impl FnMut(&[u8], u64) -> io::Result<()>,
 ) -> io::Result<u64> {
     let mut bytes = 0;
     loop {
@@ -104,7 +106,7 @@ fn read_chunks(
         if read == 0 {
             return Ok(bytes);
         }
-        consume(&buffer[..read])?;
         bytes += read as u64;
+        consume(&buffer[..read], bytes)?;
     }
 }

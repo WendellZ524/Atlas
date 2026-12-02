@@ -27,11 +27,20 @@
 cargo run --release --locked --manifest-path rust/Cargo.toml --features sibling-copy-lab --example sibling_copy_check -- Q:\
 ```
 
-2026-12-02，以普通用户身份在 Q 盘（NVMe）和 D 盘（SATA SSD）各跑完七个场景。关闭或开启 SHA-256 都得到完整内容；分别在开始复制、开始校验、提交前发出取消，目录只剩原始源文件；提交前新出现的目标保留原内容；提交成功后在旧暂存名创建的文件也保留原内容。每轮都核对目录项和文件内容。计时基准仍是前一轮的独立实验。[场景和断言](../rust/src/transfer/sibling/check.rs)
+2026-12-02，以普通用户身份在 Q 盘（NVMe）和 D 盘（SATA SSD）各验证九个场景。每个场景核对目录项，对成功提交和需要保留的文件逐字节检查，最后核对源文件内容。以下是这次实验的观察结果。[场景和断言](../rust/src/transfer/sibling/check.rs)
+
+| 操作 | 实现使用的权限或行为 | 两块盘上的结果 |
+|---|---|---|
+| 新建暂存并复制，关闭或开启校验 | `CREATE_NEW`，读、写及删除权限，共享模式为 0。对同一文件句柄写入，需要校验时回到开头读取并计算 SHA-256 | 两种设置各成功提交 1,048,593 字节，内容与独立保存的夹具一致 |
+| 取消尚未提交的文件 | 在复制或校验已经处理 0 或 131,072 字节时取消，另测所有字节完成后的提交前取消。通过暂存句柄设置 `FileDispositionInfo` 并关闭 | 五种取消均返回 `Interrupted`，没有成品或暂存残留 |
+| 提交前已有人创建目标 | 通过原句柄调用 `FileRenameInfo`，禁止替换 | Windows 返回 183（目标已存在），同名文件保留测试内容 |
+| 成功提交后重用旧暂存名 | 成功提交时结束清理责任，在返回调用者前创建另一个占用旧名的文件 | 成品和另一个文件都保持各自内容 |
+
+两盘使用同一个 Release 示例程序，SHA-256 为 `138D51DAEEBEDCE609A131B9EA7C41244479C06EE96386C1B795508628BB2476`。同一工作树的 Release 回归在默认配置通过 23 项，开启实验功能通过 27 项，其中包含空文件在提交成功后收到取消仍然保留的用例。以上为正确性验收，新的性能数据待测。
 
 实验通过同一个排他新建的读写及删除权限句柄写入、回读、改名或标记删除；成功改名即释放清理责任。本机首次用目录句柄和相对叶名调用 `SetFileInformationByHandle(FileRenameInfo)` 时返回错误 87。通过的版本从卷根开始持有目录句柄，逐级拒绝重解析点并禁止删除共享，再以完整目标路径通过暂存文件的原句柄改名，禁止覆盖。逐级打开目录的成本进入后续性能对照。[暂存文件实现](../rust/src/transfer/sibling/stage.rs) · [SetFileInformationByHandle](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-setfileinformationbyhandle) · [FILE_RENAME_INFO](https://learn.microsoft.com/en-us/windows/win32/api/winbase/ns-winbase-file_rename_info)
 
-示例自己生成源文件，复制默认数据流。要把这条路径接到真实文件，下一项实现应核对多个 NTFS 命名数据流、时间、属性及其他受支持的元数据，并验证对暂不支持的输入在写入之前选择现有原生复制引擎。取消、权限错误、冲突和校验失败仍应向调用者报告。完成这些检查后，再测带完整保护的常驻 Rust 引擎。[原生复制的元数据行为](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-copyfileexw) · [现有双引擎语义](../README.md#文件和大小的口径)
+示例自己生成源文件，复制默认数据流。要把这条路径接到真实文件，下一项实现应核对多个 NTFS 命名数据流、时间、属性及其他受支持的元数据，并验证对暂不支持的输入在写入之前选择现有原生复制引擎。若复制已开始，只有明确知道未提交且成功清理自有暂存，才允许重新执行。取消、权限错误、冲突和校验失败仍应向调用者报告。完成这些检查后，再测带完整保护的常驻 Rust 引擎。[原生复制的元数据行为](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-copyfileexw) · [现有双引擎语义](../README.md#文件和大小的口径)
 
 ## 正确性验收
 

@@ -1,20 +1,19 @@
 //! A filesystem check with generated inputs. On failure, leave the fixture for inspection.
-use super::{CopyPhase, copy_fixture_file};
+use super::{CopyPhase, copy_fixture_file, stage::mark_for_deletion};
 use crate::transfer::native::{self, Anchor};
 use std::collections::BTreeSet;
 use std::fs::{self, File, OpenOptions};
 use std::io::{self, Read, Write};
 use std::os::windows::ffi::OsStrExt;
 use std::os::windows::fs::OpenOptionsExt;
-use std::os::windows::io::AsRawHandle;
 use std::path::{Path, PathBuf};
 use std::ptr::null_mut;
 use std::sync::atomic::{AtomicBool, Ordering};
 use windows_sys::Win32::Foundation::GENERIC_READ;
 use windows_sys::Win32::Storage::FileSystem::{
-    DELETE, FILE_DISPOSITION_INFO, FILE_FLAG_BACKUP_SEMANTICS, FILE_FLAG_OPEN_REPARSE_POINT,
-    FILE_LIST_DIRECTORY, FILE_SHARE_READ, FILE_SHARE_WRITE, FileDispositionInfo, GetDriveTypeW,
-    GetVolumeInformationW, GetVolumePathNameW, SetFileInformationByHandle,
+    DELETE, FILE_FLAG_BACKUP_SEMANTICS, FILE_FLAG_OPEN_REPARSE_POINT, FILE_LIST_DIRECTORY,
+    FILE_SHARE_DELETE, FILE_SHARE_READ, FILE_SHARE_WRITE, GetDriveTypeW, GetVolumeInformationW,
+    GetVolumePathNameW,
 };
 use windows_sys::Win32::System::Com::CoCreateGuid;
 use windows_sys::core::GUID;
@@ -84,19 +83,20 @@ fn check_and_remove(path: &Path, expected: &[u8]) -> io::Result<()> {
     let mut bytes = Vec::with_capacity(expected.len());
     (&file).read_to_end(&mut bytes)?;
     require(bytes == expected, "unexpected fixture file contents")?;
-    let disposition = FILE_DISPOSITION_INFO { DeleteFile: 1 };
-    if unsafe {
-        SetFileInformationByHandle(
-            file.as_raw_handle(),
-            FileDispositionInfo,
-            std::ptr::from_ref(&disposition).cast(),
-            size_of::<FILE_DISPOSITION_INFO>() as u32,
-        )
-    } == 0
-    {
-        return Err(io::Error::last_os_error());
-    }
-    Ok(())
+    mark_for_deletion(&file)
+}
+
+fn remove_same_directory(path: &Path, identity: &File) -> io::Result<()> {
+    let cleanup = OpenOptions::new()
+        .access_mode(DELETE)
+        .share_mode(0)
+        .custom_flags(FILE_FLAG_BACKUP_SEMANTICS | FILE_FLAG_OPEN_REPARSE_POINT)
+        .open(path)?;
+    require(
+        native::same(identity, &cleanup)?,
+        "fixture directory was replaced",
+    )?;
+    mark_for_deletion(&cleanup)
 }
 
 struct Fixture {
@@ -126,14 +126,14 @@ impl Fixture {
         Ok(())
     }
 
-    fn success(&self, verify: bool) -> io::Result<()> {
+    fn success(&self, verify: bool) -> io::Result<u64> {
         let mut verified = false;
         let bytes = copy_fixture_file(
             &self.source,
             &self.target,
             verify,
             &AtomicBool::new(false),
-            |phase| verified |= phase == CopyPhase::Verifying,
+            |phase, _| verified |= phase == CopyPhase::Verifying,
         )?;
         self.expect_entries(&[&self.target])?;
         require(
@@ -144,43 +144,55 @@ impl Fixture {
             verified == verify,
             "verification phase did not match request",
         )?;
-        check_and_remove(&self.target, &self.payload)
+        check_and_remove(&self.target, &self.payload)?;
+        Ok(bytes)
     }
 
-    fn cancellation(&self, at: CopyPhase) -> io::Result<()> {
+    fn cancellation(&self, at: CopyPhase, partial: bool) -> io::Result<u64> {
         let cancel = AtomicBool::new(false);
-        let result = copy_fixture_file(&self.source, &self.target, true, &cancel, |phase| {
-            if phase == at {
-                cancel.store(true, Ordering::Relaxed);
-            }
-        });
+        let mut stopped_at = None;
+        let total = self.payload.len() as u64;
+        let result =
+            copy_fixture_file(&self.source, &self.target, true, &cancel, |phase, bytes| {
+                let ready = if partial {
+                    (1..total).contains(&bytes)
+                } else {
+                    bytes == 0 || at == CopyPhase::BeforePublish
+                };
+                if phase == at && ready && stopped_at.is_none() {
+                    stopped_at = Some(bytes);
+                    cancel.store(true, Ordering::Relaxed);
+                }
+            });
         require(
             matches!(result, Err(ref e) if e.kind() == io::ErrorKind::Interrupted),
             &format!("cancellation at {at:?} returned {result:?}"),
         )?;
-        self.expect_entries(&[])
+        self.expect_entries(&[])?;
+        stopped_at.ok_or_else(|| io::Error::other("missing cancellation checkpoint"))
     }
 
-    fn late_target(&self) -> io::Result<()> {
+    fn late_target(&self) -> io::Result<io::Error> {
         let mut created = None;
         let result = copy_fixture_file(
             &self.source,
             &self.target,
             false,
             &AtomicBool::new(false),
-            |phase| {
+            |phase, _| {
                 if phase == CopyPhase::BeforePublish {
                     created = Some(write_new(&self.target, SENTINEL));
                 }
             },
         );
         created.ok_or_else(|| io::Error::other("missing BeforePublish phase"))??;
-        require(
-            matches!(result, Err(ref e) if e.kind() == io::ErrorKind::AlreadyExists),
-            &format!("late target returned {result:?}"),
-        )?;
+        let error = match result {
+            Err(error) if error.kind() == io::ErrorKind::AlreadyExists => error,
+            result => return Err(io::Error::other(format!("late target returned {result:?}"))),
+        };
         self.expect_entries(&[&self.target])?;
-        check_and_remove(&self.target, SENTINEL)
+        check_and_remove(&self.target, SENTINEL)?;
+        Ok(error)
     }
 
     fn staged_name(&self) -> io::Result<PathBuf> {
@@ -200,7 +212,7 @@ impl Fixture {
             &self.target,
             true,
             &AtomicBool::new(false),
-            |phase| match phase {
+            |phase, _| match phase {
                 CopyPhase::BeforePublish => stage = Some(self.staged_name()),
                 CopyPhase::Published => {
                     if let Some(Ok(path)) = &stage {
@@ -224,19 +236,21 @@ impl Fixture {
     fn run(&self) -> io::Result<()> {
         write_new(&self.source, &self.payload)?;
         for verify in [false, true] {
-            self.success(verify)?;
-            println!("PASS copy (verify={verify})");
+            let bytes = self.success(verify)?;
+            println!("PASS copy (verify={verify}, {bytes} bytes)");
         }
-        for phase in [
-            CopyPhase::Copying,
-            CopyPhase::Verifying,
-            CopyPhase::BeforePublish,
+        for (phase, partial) in [
+            (CopyPhase::Copying, false),
+            (CopyPhase::Copying, true),
+            (CopyPhase::Verifying, false),
+            (CopyPhase::Verifying, true),
+            (CopyPhase::BeforePublish, false),
         ] {
-            self.cancellation(phase)?;
-            println!("PASS cancel at {phase:?}");
+            let bytes = self.cancellation(phase, partial)?;
+            println!("PASS cancel at {phase:?} ({bytes} bytes)");
         }
-        self.late_target()?;
-        println!("PASS late target survives collision");
+        let collision = self.late_target()?;
+        println!("PASS late target survives collision ({collision})");
         self.reuse_name()?;
         println!("PASS old staging name reused after publication");
         self.expect_entries(&[])?;
@@ -281,8 +295,17 @@ pub fn run_check(parent: &Path) -> io::Result<()> {
             "unexpected fixture directory",
         )?;
         fixture.run()?;
+        // The reference keeps the NTFS identity live across the change in sharing mode.
+        let identity = native::entry_handle(
+            &fixture.dir,
+            FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
+        )?;
+        require(
+            native::same(&guard, &identity)?,
+            "fixture directory identity changed",
+        )?;
         drop(guard);
-        fs::remove_dir(&fixture.dir)
+        remove_same_directory(&fixture.dir, &identity)
     })();
     result.map_err(|e| io::Error::new(e.kind(), format!("fixture {}: {e}", fixture.dir.display())))
 }

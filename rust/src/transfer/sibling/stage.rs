@@ -120,21 +120,26 @@ impl OwnedStage {
         let Some(file) = self.file.as_ref() else {
             return Ok(());
         };
-        let disposition = FILE_DISPOSITION_INFO { DeleteFile: 1 };
-        let ok = unsafe {
-            SetFileInformationByHandle(
-                file.as_raw_handle(),
-                FileDispositionInfo,
-                ptr::from_ref(&disposition).cast(),
-                size_of::<FILE_DISPOSITION_INFO>() as u32,
-            )
-        };
-        if ok == 0 {
-            return Err(io::Error::last_os_error());
-        }
+        mark_for_deletion(file)?;
         self.file.take();
         Ok(())
     }
+}
+
+pub(super) fn mark_for_deletion(file: &File) -> io::Result<()> {
+    let disposition = FILE_DISPOSITION_INFO { DeleteFile: 1 };
+    let ok = unsafe {
+        SetFileInformationByHandle(
+            file.as_raw_handle(),
+            FileDispositionInfo,
+            ptr::from_ref(&disposition).cast(),
+            size_of::<FILE_DISPOSITION_INFO>() as u32,
+        )
+    };
+    if ok == 0 {
+        return Err(io::Error::last_os_error());
+    }
+    Ok(())
 }
 
 impl Drop for OwnedStage {

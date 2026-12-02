@@ -69,11 +69,31 @@ fn sibling_verified_copy_publishes_complete_contents() {
     let bytes: Vec<u8> = (0..600_000).map(|i| (i % 251) as u8).collect();
     fs::write(&source, &bytes).unwrap();
     let copied =
-        sibling::copy_fixture_file(&source, &target, true, &AtomicBool::new(false), |_| {})
+        sibling::copy_fixture_file(&source, &target, true, &AtomicBool::new(false), |_, _| {})
             .unwrap();
     assert_eq!(copied, bytes.len() as u64);
     assert_eq!(fs::read(target).unwrap(), bytes);
     assert_eq!(fs::read_dir(fixture.target.as_path()).unwrap().count(), 1);
+}
+
+#[cfg(feature = "sibling-copy-lab")]
+#[test]
+fn sibling_cancel_after_publish_keeps_the_empty_file_and_its_count() {
+    let fixture = Fixture::new();
+    let source = fixture.source.join("empty.txt");
+    let target = fixture.target.join("empty.txt");
+    fs::File::create_new(&source).unwrap();
+    let cancel = AtomicBool::new(false);
+    let copied = sibling::copy_fixture_file(&source, &target, true, &cancel, |phase, _| {
+        if phase == sibling::CopyPhase::Published {
+            cancel.store(true, Ordering::Relaxed);
+        }
+    })
+    .unwrap();
+    assert!(cancel.load(Ordering::Relaxed));
+    assert_eq!(copied, 0);
+    assert_eq!(fs::read(&target).unwrap(), b"");
+    assert_eq!(fs::read_dir(&fixture.target).unwrap().count(), 1);
 }
 
 #[test]
