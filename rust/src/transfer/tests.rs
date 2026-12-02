@@ -60,6 +60,22 @@ fn stream(path: &Path) -> PathBuf {
     p.into()
 }
 
+#[cfg(feature = "sibling-copy-lab")]
+#[test]
+fn sibling_verified_copy_publishes_complete_contents() {
+    let fixture = Fixture::new();
+    let source = fixture.source.join("来源.bin");
+    let target = fixture.target.join("已提交.bin");
+    let bytes: Vec<u8> = (0..600_000).map(|i| (i % 251) as u8).collect();
+    fs::write(&source, &bytes).unwrap();
+    let copied =
+        sibling::copy_fixture_file(&source, &target, true, &AtomicBool::new(false), |_| {})
+            .unwrap();
+    assert_eq!(copied, bytes.len() as u64);
+    assert_eq!(fs::read(target).unwrap(), bytes);
+    assert_eq!(fs::read_dir(fixture.target.as_path()).unwrap().count(), 1);
+}
+
 #[test]
 fn safe_verified_copy_streams_empty_dirs_and_conflicts() {
     let f = Fixture::new();

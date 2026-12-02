@@ -21,9 +21,17 @@
 
 ## 最小可验证实验
 
-先在隔离的本地 NTFS 目录，以一个普通小文件、一个线程、目标原本不存在为范围，验证一条完整路径。以排他新建得到的读写及删除权限句柄接收数据，校验时从同一对象回读，以该句柄执行同目录改名或失败清理。用普通用户运行，记录每步权限、共享方式及返回值。按句柄重命名已有实验代码可参考，但该补丁在提交前才打开句柄，只覆盖生命周期的最后一步。Windows 提供按句柄改名、设置基本信息及标记删除的接口。[句柄改名对照](../checks/CopyPerf/variants/rename-handle.patch) · [SetFileInformationByHandle](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-setfileinformationbyhandle) · [FILE_RENAME_INFO](https://learn.microsoft.com/en-us/windows/win32/api/winbase/ns-winbase-file_rename_info)
+本分支提供 Cargo 示例 `sibling_copy_check`，用于验证单个自建普通文件。在仓库根目录运行下面的命令，参数为已有的本地 NTFS 目录。省略参数时使用系统临时目录。示例在指定位置新建自己的测试目录，只向其中写入合成文件。[示例入口](../rust/examples/sibling_copy_check.rs) · [复制和主数据流校验](../rust/src/transfer/sibling.rs)
 
-先验证同一对象能否完成提交，以及取消时能否准确清理。若走自行读写数据的路线，必须另证与现有复制语义等价。尤其要证明能在写入前可靠识别其支持的文件、流、属性和卷。某类文件的元数据若无法完整判断，继续使用当前子目录和原生复制。回退应在提交前决定，且只在自有暂存清理成功、提交结果明确时重新执行。权限错误、冲突、取消、校验失败都应保留各自结果。系统 Robocopy 的续传与取消语义不同，不适合作为安全复制的自动回退。[原生复制的元数据行为](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-copyfileexw) · [现有双引擎语义](../README.md#文件和大小的口径)
+```powershell
+cargo run --release --locked --manifest-path rust/Cargo.toml --features sibling-copy-lab --example sibling_copy_check -- Q:\
+```
+
+2026-12-02，以普通用户身份在 Q 盘（NVMe）和 D 盘（SATA SSD）各跑完七个场景。关闭或开启 SHA-256 都得到完整内容；分别在开始复制、开始校验、提交前发出取消，目录只剩原始源文件；提交前新出现的目标保留原内容；提交成功后在旧暂存名创建的文件也保留原内容。每轮都核对目录项和文件内容。计时基准仍是前一轮的独立实验。[场景和断言](../rust/src/transfer/sibling/check.rs)
+
+实验通过同一个排他新建的读写及删除权限句柄写入、回读、改名或标记删除；成功改名即释放清理责任。本机首次用目录句柄和相对叶名调用 `SetFileInformationByHandle(FileRenameInfo)` 时返回错误 87。通过的版本从卷根开始持有目录句柄，逐级拒绝重解析点并禁止删除共享，再以完整目标路径通过暂存文件的原句柄改名，禁止覆盖。逐级打开目录的成本进入后续性能对照。[暂存文件实现](../rust/src/transfer/sibling/stage.rs) · [SetFileInformationByHandle](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-setfileinformationbyhandle) · [FILE_RENAME_INFO](https://learn.microsoft.com/en-us/windows/win32/api/winbase/ns-winbase-file_rename_info)
+
+示例自己生成源文件，复制默认数据流。要把这条路径接到真实文件，下一项实现应核对多个 NTFS 命名数据流、时间、属性及其他受支持的元数据，并验证对暂不支持的输入在写入之前选择现有原生复制引擎。取消、权限错误、冲突和校验失败仍应向调用者报告。完成这些检查后，再测带完整保护的常驻 Rust 引擎。[原生复制的元数据行为](https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-copyfileexw) · [现有双引擎语义](../README.md#文件和大小的口径)
 
 ## 正确性验收
 

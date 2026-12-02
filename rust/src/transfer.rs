@@ -3,6 +3,8 @@
 mod native;
 mod robo;
 mod safe;
+#[cfg(feature = "sibling-copy-lab")]
+pub mod sibling;
 
 use native::{Anchor, Key};
 use serde::Serialize;
