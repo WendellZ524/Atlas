@@ -1,0 +1,533 @@
+{
+  "started": "2026-12-02T09:35:44.5260778+08:00",
+  "complete": true,
+  "rounds": 6,
+  "workload": "tiny",
+  "cache": "Prepared source, ordinary OS cache, new empty destination. Independent verification after every run.",
+  "binaries": {
+    "HybridWorkerDll": "01BB883A4B9437A0A40D3980360D1634F80765EBF2AB33F5AF6BAF24BF4F3055",
+    "BaselineDll": "76544D133EFE5603DCB7946FD607471B0A744EF558779B1964E756A2196DDC5B",
+    "HybridWarm": "5387AAC160E7DC4DBF8C64F6A65A21D73CB3FEB27AF00C37F9F2BF85B665C820",
+    "RustWarm": "02AC0B3157705C42222C71235D8A2FC0B5B4E18920505A331A73F46779EB2383"
+  },
+  "sourceManifest": {
+    "Q": {
+      "digest": "C960D24BF1E1DCD2E775DAE00AEED2971644CB0F9D668FF192AC14D1346E4E06",
+      "entries": 1
+    },
+    "D": {
+      "digest": "C960D24BF1E1DCD2E775DAE00AEED2971644CB0F9D668FF192AC14D1346E4E06",
+      "entries": 1
+    }
+  },
+  "observations": [
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 1,
+      "position": 1,
+      "engine": "RustWarm",
+      "coreMs": 0.9843000000000001,
+      "wallMs": 1.0709,
+      "manifest": "C960D24BF1E1DCD2E775DAE00AEED2971644CB0F9D668FF192AC14D1346E4E06"
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 1,
+      "position": 2,
+      "engine": "HybridWarm",
+      "coreMs": 1.339,
+      "wallMs": 1.6808,
+      "manifest": "C960D24BF1E1DCD2E775DAE00AEED2971644CB0F9D668FF192AC14D1346E4E06",
+      "hostRequestMs": 1.6103
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 2,
+      "position": 1,
+      "engine": "HybridWarm",
+      "coreMs": 1.1236,
+      "wallMs": 1.3957,
+      "manifest": "C960D24BF1E1DCD2E775DAE00AEED2971644CB0F9D668FF192AC14D1346E4E06",
+      "hostRequestMs": 1.2936
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 2,
+      "position": 2,
+      "engine": "RustWarm",
+      "coreMs": 0.8775000000000001,
+      "wallMs": 0.9664,
+      "manifest": "C960D24BF1E1DCD2E775DAE00AEED2971644CB0F9D668FF192AC14D1346E4E06"
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 3,
+      "position": 1,
+      "engine": "HybridWarm",
+      "coreMs": 1.1267,
+      "wallMs": 1.3815,
+      "manifest": "C960D24BF1E1DCD2E775DAE00AEED2971644CB0F9D668FF192AC14D1346E4E06",
+      "hostRequestMs": 1.3043
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 3,
+      "position": 2,
+      "engine": "RustWarm",
+      "coreMs": 0.9652999999999999,
+      "wallMs": 1.0556,
+      "manifest": "C960D24BF1E1DCD2E775DAE00AEED2971644CB0F9D668FF192AC14D1346E4E06"
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 4,
+      "position": 1,
+      "engine": "RustWarm",
+      "coreMs": 0.9328,
+      "wallMs": 1.0166,
+      "manifest": "C960D24BF1E1DCD2E775DAE00AEED2971644CB0F9D668FF192AC14D1346E4E06"
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 4,
+      "position": 2,
+      "engine": "HybridWarm",
+      "coreMs": 1.3437,
+      "wallMs": 1.6352,
+      "manifest": "C960D24BF1E1DCD2E775DAE00AEED2971644CB0F9D668FF192AC14D1346E4E06",
+      "hostRequestMs": 1.4974
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 5,
+      "position": 1,
+      "engine": "RustWarm",
+      "coreMs": 0.9438,
+      "wallMs": 1.0307,
+      "manifest": "C960D24BF1E1DCD2E775DAE00AEED2971644CB0F9D668FF192AC14D1346E4E06"
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 5,
+      "position": 2,
+      "engine": "HybridWarm",
+      "coreMs": 1.0941,
+      "wallMs": 1.3246,
+      "manifest": "C960D24BF1E1DCD2E775DAE00AEED2971644CB0F9D668FF192AC14D1346E4E06",
+      "hostRequestMs": 1.2516
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 6,
+      "position": 1,
+      "engine": "HybridWarm",
+      "coreMs": 1.149,
+      "wallMs": 1.3862,
+      "manifest": "C960D24BF1E1DCD2E775DAE00AEED2971644CB0F9D668FF192AC14D1346E4E06",
+      "hostRequestMs": 1.3051
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 6,
+      "position": 2,
+      "engine": "RustWarm",
+      "coreMs": 1.0527,
+      "wallMs": 1.1528,
+      "manifest": "C960D24BF1E1DCD2E775DAE00AEED2971644CB0F9D668FF192AC14D1346E4E06"
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 1,
+      "position": 1,
+      "engine": "RustWarm",
+      "coreMs": 2.2497,
+      "wallMs": 2.3377,
+      "manifest": "C960D24BF1E1DCD2E775DAE00AEED2971644CB0F9D668FF192AC14D1346E4E06"
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 1,
+      "position": 2,
+      "engine": "HybridWarm",
+      "coreMs": 2.6044,
+      "wallMs": 2.8311,
+      "manifest": "C960D24BF1E1DCD2E775DAE00AEED2971644CB0F9D668FF192AC14D1346E4E06",
+      "hostRequestMs": 2.7548
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 2,
+      "position": 1,
+      "engine": "HybridWarm",
+      "coreMs": 2.3743,
+      "wallMs": 2.59,
+      "manifest": "C960D24BF1E1DCD2E775DAE00AEED2971644CB0F9D668FF192AC14D1346E4E06",
+      "hostRequestMs": 2.5093
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 2,
+      "position": 2,
+      "engine": "RustWarm",
+      "coreMs": 2.1262,
+      "wallMs": 2.2245,
+      "manifest": "C960D24BF1E1DCD2E775DAE00AEED2971644CB0F9D668FF192AC14D1346E4E06"
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 3,
+      "position": 1,
+      "engine": "HybridWarm",
+      "coreMs": 2.1383,
+      "wallMs": 2.3919,
+      "manifest": "C960D24BF1E1DCD2E775DAE00AEED2971644CB0F9D668FF192AC14D1346E4E06",
+      "hostRequestMs": 2.3177
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 3,
+      "position": 2,
+      "engine": "RustWarm",
+      "coreMs": 2.0271,
+      "wallMs": 2.1213,
+      "manifest": "C960D24BF1E1DCD2E775DAE00AEED2971644CB0F9D668FF192AC14D1346E4E06"
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 4,
+      "position": 1,
+      "engine": "RustWarm",
+      "coreMs": 2.0088,
+      "wallMs": 2.1008,
+      "manifest": "C960D24BF1E1DCD2E775DAE00AEED2971644CB0F9D668FF192AC14D1346E4E06"
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 4,
+      "position": 2,
+      "engine": "HybridWarm",
+      "coreMs": 2.1901,
+      "wallMs": 2.4076,
+      "manifest": "C960D24BF1E1DCD2E775DAE00AEED2971644CB0F9D668FF192AC14D1346E4E06",
+      "hostRequestMs": 2.3301
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 5,
+      "position": 1,
+      "engine": "RustWarm",
+      "coreMs": 2.1031,
+      "wallMs": 2.2013,
+      "manifest": "C960D24BF1E1DCD2E775DAE00AEED2971644CB0F9D668FF192AC14D1346E4E06"
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 5,
+      "position": 2,
+      "engine": "HybridWarm",
+      "coreMs": 2.3239,
+      "wallMs": 2.5383,
+      "manifest": "C960D24BF1E1DCD2E775DAE00AEED2971644CB0F9D668FF192AC14D1346E4E06",
+      "hostRequestMs": 2.4633
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 6,
+      "position": 1,
+      "engine": "HybridWarm",
+      "coreMs": 2.1172,
+      "wallMs": 2.3199,
+      "manifest": "C960D24BF1E1DCD2E775DAE00AEED2971644CB0F9D668FF192AC14D1346E4E06",
+      "hostRequestMs": 2.2444
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 6,
+      "position": 2,
+      "engine": "RustWarm",
+      "coreMs": 2.0999,
+      "wallMs": 2.1925,
+      "manifest": "C960D24BF1E1DCD2E775DAE00AEED2971644CB0F9D668FF192AC14D1346E4E06"
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 1,
+      "position": 1,
+      "engine": "RustWarm",
+      "coreMs": 0.9627,
+      "wallMs": 1.0673,
+      "manifest": "C960D24BF1E1DCD2E775DAE00AEED2971644CB0F9D668FF192AC14D1346E4E06"
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 1,
+      "position": 2,
+      "engine": "HybridWarm",
+      "coreMs": 1.6391,
+      "wallMs": 1.9719,
+      "manifest": "C960D24BF1E1DCD2E775DAE00AEED2971644CB0F9D668FF192AC14D1346E4E06",
+      "hostRequestMs": 1.8372
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 2,
+      "position": 1,
+      "engine": "HybridWarm",
+      "coreMs": 1.0196,
+      "wallMs": 1.2411,
+      "manifest": "C960D24BF1E1DCD2E775DAE00AEED2971644CB0F9D668FF192AC14D1346E4E06",
+      "hostRequestMs": 1.1685
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 2,
+      "position": 2,
+      "engine": "RustWarm",
+      "coreMs": 0.9128,
+      "wallMs": 0.9982,
+      "manifest": "C960D24BF1E1DCD2E775DAE00AEED2971644CB0F9D668FF192AC14D1346E4E06"
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 3,
+      "position": 1,
+      "engine": "HybridWarm",
+      "coreMs": 1.0346,
+      "wallMs": 1.2375,
+      "manifest": "C960D24BF1E1DCD2E775DAE00AEED2971644CB0F9D668FF192AC14D1346E4E06",
+      "hostRequestMs": 1.1659000000000002
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 3,
+      "position": 2,
+      "engine": "RustWarm",
+      "coreMs": 0.9319000000000001,
+      "wallMs": 1.0251,
+      "manifest": "C960D24BF1E1DCD2E775DAE00AEED2971644CB0F9D668FF192AC14D1346E4E06"
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 4,
+      "position": 1,
+      "engine": "RustWarm",
+      "coreMs": 0.9464,
+      "wallMs": 1.0366,
+      "manifest": "C960D24BF1E1DCD2E775DAE00AEED2971644CB0F9D668FF192AC14D1346E4E06"
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 4,
+      "position": 2,
+      "engine": "HybridWarm",
+      "coreMs": 1.013,
+      "wallMs": 1.2365,
+      "manifest": "C960D24BF1E1DCD2E775DAE00AEED2971644CB0F9D668FF192AC14D1346E4E06",
+      "hostRequestMs": 1.1341
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 5,
+      "position": 1,
+      "engine": "RustWarm",
+      "coreMs": 0.9584,
+      "wallMs": 1.0517,
+      "manifest": "C960D24BF1E1DCD2E775DAE00AEED2971644CB0F9D668FF192AC14D1346E4E06"
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 5,
+      "position": 2,
+      "engine": "HybridWarm",
+      "coreMs": 1.0248,
+      "wallMs": 1.2527,
+      "manifest": "C960D24BF1E1DCD2E775DAE00AEED2971644CB0F9D668FF192AC14D1346E4E06",
+      "hostRequestMs": 1.1757
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 6,
+      "position": 1,
+      "engine": "HybridWarm",
+      "coreMs": 0.9946,
+      "wallMs": 1.2427,
+      "manifest": "C960D24BF1E1DCD2E775DAE00AEED2971644CB0F9D668FF192AC14D1346E4E06",
+      "hostRequestMs": 1.1595
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 6,
+      "position": 2,
+      "engine": "RustWarm",
+      "coreMs": 0.9394,
+      "wallMs": 1.0275,
+      "manifest": "C960D24BF1E1DCD2E775DAE00AEED2971644CB0F9D668FF192AC14D1346E4E06"
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 1,
+      "position": 1,
+      "engine": "RustWarm",
+      "coreMs": 2.1559,
+      "wallMs": 2.2554,
+      "manifest": "C960D24BF1E1DCD2E775DAE00AEED2971644CB0F9D668FF192AC14D1346E4E06"
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 1,
+      "position": 2,
+      "engine": "HybridWarm",
+      "coreMs": 2.2541,
+      "wallMs": 2.5044,
+      "manifest": "C960D24BF1E1DCD2E775DAE00AEED2971644CB0F9D668FF192AC14D1346E4E06",
+      "hostRequestMs": 2.3704
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 2,
+      "position": 1,
+      "engine": "HybridWarm",
+      "coreMs": 2.0994,
+      "wallMs": 2.3054,
+      "manifest": "C960D24BF1E1DCD2E775DAE00AEED2971644CB0F9D668FF192AC14D1346E4E06",
+      "hostRequestMs": 2.2260999999999997
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 2,
+      "position": 2,
+      "engine": "RustWarm",
+      "coreMs": 2.2321,
+      "wallMs": 2.3239,
+      "manifest": "C960D24BF1E1DCD2E775DAE00AEED2971644CB0F9D668FF192AC14D1346E4E06"
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 3,
+      "position": 1,
+      "engine": "HybridWarm",
+      "coreMs": 2.0124,
+      "wallMs": 2.2256,
+      "manifest": "C960D24BF1E1DCD2E775DAE00AEED2971644CB0F9D668FF192AC14D1346E4E06",
+      "hostRequestMs": 2.1427
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 3,
+      "position": 2,
+      "engine": "RustWarm",
+      "coreMs": 1.9594,
+      "wallMs": 2.0537,
+      "manifest": "C960D24BF1E1DCD2E775DAE00AEED2971644CB0F9D668FF192AC14D1346E4E06"
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 4,
+      "position": 1,
+      "engine": "RustWarm",
+      "coreMs": 2.0325,
+      "wallMs": 2.1213,
+      "manifest": "C960D24BF1E1DCD2E775DAE00AEED2971644CB0F9D668FF192AC14D1346E4E06"
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 4,
+      "position": 2,
+      "engine": "HybridWarm",
+      "coreMs": 2.1223,
+      "wallMs": 2.3303,
+      "manifest": "C960D24BF1E1DCD2E775DAE00AEED2971644CB0F9D668FF192AC14D1346E4E06",
+      "hostRequestMs": 2.2475
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 5,
+      "position": 1,
+      "engine": "RustWarm",
+      "coreMs": 1.9876,
+      "wallMs": 2.0763,
+      "manifest": "C960D24BF1E1DCD2E775DAE00AEED2971644CB0F9D668FF192AC14D1346E4E06"
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 5,
+      "position": 2,
+      "engine": "HybridWarm",
+      "coreMs": 2.0556,
+      "wallMs": 2.2622,
+      "manifest": "C960D24BF1E1DCD2E775DAE00AEED2971644CB0F9D668FF192AC14D1346E4E06",
+      "hostRequestMs": 2.1741
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 6,
+      "position": 1,
+      "engine": "HybridWarm",
+      "coreMs": 2.562,
+      "wallMs": 2.7873,
+      "manifest": "C960D24BF1E1DCD2E775DAE00AEED2971644CB0F9D668FF192AC14D1346E4E06",
+      "hostRequestMs": 2.7070000000000003
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 6,
+      "position": 2,
+      "engine": "RustWarm",
+      "coreMs": 2.0389000000000004,
+      "wallMs": 2.1318,
+      "manifest": "C960D24BF1E1DCD2E775DAE00AEED2971644CB0F9D668FF192AC14D1346E4E06"
+    }
+  ],
+  "workerReadyMs": {
+    "HybridWarm": 48.2989,
+    "RustWarm": 14.5421
+  }
+}

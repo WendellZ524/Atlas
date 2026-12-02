@@ -1,0 +1,726 @@
+{
+  "started": "2026-12-02T09:21:23.3446144+08:00",
+  "complete": true,
+  "rounds": 4,
+  "cache": "Prepared source, ordinary OS cache, new empty destination. Independent verification after every run.",
+  "binaries": {
+    "BaselineDll": "76544D133EFE5603DCB7946FD607471B0A744EF558779B1964E756A2196DDC5B",
+    "Profile": "FEC77E4418090875C598EE77B1961C5C611B7AC5A87CA616A6A97B5EEDBF86AC"
+  },
+  "sourceManifest": {
+    "D": {
+      "digest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "entries": 522
+    },
+    "Q": {
+      "digest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "entries": 522
+    }
+  },
+  "observations": [
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 1,
+      "position": 1,
+      "engine": "Profile",
+      "coreMs": 519.5645,
+      "wallMs": 578.6727,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "phases": {
+        "hash_both": {
+          "calls": 0,
+          "workerMs": 0.0
+        },
+        "native_copy": {
+          "calls": 513,
+          "workerMs": 147.0207
+        },
+        "plan": {
+          "calls": 1,
+          "workerMs": 6.4258
+        },
+        "publish": {
+          "calls": 513,
+          "workerMs": 1085.0386
+        },
+        "source_lock": {
+          "calls": 513,
+          "workerMs": 8.394
+        },
+        "stage_create": {
+          "calls": 513,
+          "workerMs": 37.1718
+        },
+        "stage_drop": {
+          "calls": 513,
+          "workerMs": 27.499
+        },
+        "target_lookup": {
+          "calls": 513,
+          "workerMs": 6.492
+        }
+      }
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 2,
+      "position": 1,
+      "engine": "Profile",
+      "coreMs": 507.56239999999997,
+      "wallMs": 525.0118,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "phases": {
+        "hash_both": {
+          "calls": 0,
+          "workerMs": 0.0
+        },
+        "native_copy": {
+          "calls": 513,
+          "workerMs": 155.0821
+        },
+        "plan": {
+          "calls": 1,
+          "workerMs": 6.1132
+        },
+        "publish": {
+          "calls": 513,
+          "workerMs": 1093.0057
+        },
+        "source_lock": {
+          "calls": 513,
+          "workerMs": 8.9487
+        },
+        "stage_create": {
+          "calls": 513,
+          "workerMs": 38.8403
+        },
+        "stage_drop": {
+          "calls": 513,
+          "workerMs": 30.0335
+        },
+        "target_lookup": {
+          "calls": 513,
+          "workerMs": 7.3643
+        }
+      }
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 3,
+      "position": 1,
+      "engine": "Profile",
+      "coreMs": 580.5698,
+      "wallMs": 597.9945,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "phases": {
+        "hash_both": {
+          "calls": 0,
+          "workerMs": 0.0
+        },
+        "native_copy": {
+          "calls": 513,
+          "workerMs": 232.7178
+        },
+        "plan": {
+          "calls": 1,
+          "workerMs": 6.225
+        },
+        "publish": {
+          "calls": 513,
+          "workerMs": 1212.9172
+        },
+        "source_lock": {
+          "calls": 513,
+          "workerMs": 8.5581
+        },
+        "stage_create": {
+          "calls": 513,
+          "workerMs": 36.4169
+        },
+        "stage_drop": {
+          "calls": 513,
+          "workerMs": 30.3453
+        },
+        "target_lookup": {
+          "calls": 513,
+          "workerMs": 6.268
+        }
+      }
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 4,
+      "position": 1,
+      "engine": "Profile",
+      "coreMs": 508.2902,
+      "wallMs": 525.6656,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "phases": {
+        "hash_both": {
+          "calls": 0,
+          "workerMs": 0.0
+        },
+        "native_copy": {
+          "calls": 513,
+          "workerMs": 147.1991
+        },
+        "plan": {
+          "calls": 1,
+          "workerMs": 6.3948
+        },
+        "publish": {
+          "calls": 513,
+          "workerMs": 1046.7369
+        },
+        "source_lock": {
+          "calls": 513,
+          "workerMs": 8.4293
+        },
+        "stage_create": {
+          "calls": 513,
+          "workerMs": 37.373
+        },
+        "stage_drop": {
+          "calls": 513,
+          "workerMs": 28.0242
+        },
+        "target_lookup": {
+          "calls": 513,
+          "workerMs": 6.9046
+        }
+      }
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 1,
+      "position": 1,
+      "engine": "Profile",
+      "coreMs": 623.6809,
+      "wallMs": 642.126,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "phases": {
+        "hash_both": {
+          "calls": 513,
+          "workerMs": 139.2566
+        },
+        "native_copy": {
+          "calls": 513,
+          "workerMs": 152.807
+        },
+        "plan": {
+          "calls": 1,
+          "workerMs": 6.1948
+        },
+        "publish": {
+          "calls": 513,
+          "workerMs": 790.44
+        },
+        "source_lock": {
+          "calls": 513,
+          "workerMs": 8.6677
+        },
+        "stage_create": {
+          "calls": 513,
+          "workerMs": 37.5868
+        },
+        "stage_drop": {
+          "calls": 513,
+          "workerMs": 27.8678
+        },
+        "target_lookup": {
+          "calls": 513,
+          "workerMs": 6.8425
+        }
+      }
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 2,
+      "position": 1,
+      "engine": "Profile",
+      "coreMs": 730.8826,
+      "wallMs": 749.5293,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "phases": {
+        "hash_both": {
+          "calls": 513,
+          "workerMs": 139.9008
+        },
+        "native_copy": {
+          "calls": 513,
+          "workerMs": 153.6678
+        },
+        "plan": {
+          "calls": 1,
+          "workerMs": 6.4321
+        },
+        "publish": {
+          "calls": 513,
+          "workerMs": 951.6843
+        },
+        "source_lock": {
+          "calls": 513,
+          "workerMs": 8.8212
+        },
+        "stage_create": {
+          "calls": 513,
+          "workerMs": 37.6276
+        },
+        "stage_drop": {
+          "calls": 513,
+          "workerMs": 28.7505
+        },
+        "target_lookup": {
+          "calls": 513,
+          "workerMs": 7.4992
+        }
+      }
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 3,
+      "position": 1,
+      "engine": "Profile",
+      "coreMs": 733.9440000000001,
+      "wallMs": 751.932,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "phases": {
+        "hash_both": {
+          "calls": 513,
+          "workerMs": 137.1496
+        },
+        "native_copy": {
+          "calls": 513,
+          "workerMs": 221.2608
+        },
+        "plan": {
+          "calls": 1,
+          "workerMs": 6.2279
+        },
+        "publish": {
+          "calls": 513,
+          "workerMs": 927.2153
+        },
+        "source_lock": {
+          "calls": 513,
+          "workerMs": 8.6485
+        },
+        "stage_create": {
+          "calls": 513,
+          "workerMs": 49.7188
+        },
+        "stage_drop": {
+          "calls": 513,
+          "workerMs": 28.4314
+        },
+        "target_lookup": {
+          "calls": 513,
+          "workerMs": 6.6267
+        }
+      }
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 4,
+      "position": 1,
+      "engine": "Profile",
+      "coreMs": 711.0906,
+      "wallMs": 728.6464,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "phases": {
+        "hash_both": {
+          "calls": 513,
+          "workerMs": 137.5231
+        },
+        "native_copy": {
+          "calls": 513,
+          "workerMs": 154.0162
+        },
+        "plan": {
+          "calls": 1,
+          "workerMs": 6.3211
+        },
+        "publish": {
+          "calls": 513,
+          "workerMs": 945.8293
+        },
+        "source_lock": {
+          "calls": 513,
+          "workerMs": 8.6902
+        },
+        "stage_create": {
+          "calls": 513,
+          "workerMs": 36.9516
+        },
+        "stage_drop": {
+          "calls": 513,
+          "workerMs": 28.0792
+        },
+        "target_lookup": {
+          "calls": 513,
+          "workerMs": 7.1545
+        }
+      }
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 1,
+      "position": 1,
+      "engine": "Profile",
+      "coreMs": 529.6083,
+      "wallMs": 548.3649,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "phases": {
+        "hash_both": {
+          "calls": 0,
+          "workerMs": 0.0
+        },
+        "native_copy": {
+          "calls": 513,
+          "workerMs": 149.5448
+        },
+        "plan": {
+          "calls": 1,
+          "workerMs": 6.1872
+        },
+        "publish": {
+          "calls": 513,
+          "workerMs": 1103.0744
+        },
+        "source_lock": {
+          "calls": 513,
+          "workerMs": 8.6469
+        },
+        "stage_create": {
+          "calls": 513,
+          "workerMs": 37.3042
+        },
+        "stage_drop": {
+          "calls": 513,
+          "workerMs": 27.7773
+        },
+        "target_lookup": {
+          "calls": 513,
+          "workerMs": 6.8787
+        }
+      }
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 2,
+      "position": 1,
+      "engine": "Profile",
+      "coreMs": 499.28299999999996,
+      "wallMs": 516.3018,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "phases": {
+        "hash_both": {
+          "calls": 0,
+          "workerMs": 0.0
+        },
+        "native_copy": {
+          "calls": 513,
+          "workerMs": 153.2561
+        },
+        "plan": {
+          "calls": 1,
+          "workerMs": 6.2231
+        },
+        "publish": {
+          "calls": 513,
+          "workerMs": 1031.7891
+        },
+        "source_lock": {
+          "calls": 513,
+          "workerMs": 8.6453
+        },
+        "stage_create": {
+          "calls": 513,
+          "workerMs": 39.9915
+        },
+        "stage_drop": {
+          "calls": 513,
+          "workerMs": 28.2206
+        },
+        "target_lookup": {
+          "calls": 513,
+          "workerMs": 6.877
+        }
+      }
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 3,
+      "position": 1,
+      "engine": "Profile",
+      "coreMs": 525.9683,
+      "wallMs": 543.5848,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "phases": {
+        "hash_both": {
+          "calls": 0,
+          "workerMs": 0.0
+        },
+        "native_copy": {
+          "calls": 513,
+          "workerMs": 151.4069
+        },
+        "plan": {
+          "calls": 1,
+          "workerMs": 6.3611
+        },
+        "publish": {
+          "calls": 513,
+          "workerMs": 1094.6357
+        },
+        "source_lock": {
+          "calls": 513,
+          "workerMs": 8.569
+        },
+        "stage_create": {
+          "calls": 513,
+          "workerMs": 35.3491
+        },
+        "stage_drop": {
+          "calls": 513,
+          "workerMs": 26.5417
+        },
+        "target_lookup": {
+          "calls": 513,
+          "workerMs": 6.3078
+        }
+      }
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 4,
+      "position": 1,
+      "engine": "Profile",
+      "coreMs": 573.1745000000001,
+      "wallMs": 590.3739,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "phases": {
+        "hash_both": {
+          "calls": 0,
+          "workerMs": 0.0
+        },
+        "native_copy": {
+          "calls": 513,
+          "workerMs": 219.8565
+        },
+        "plan": {
+          "calls": 1,
+          "workerMs": 6.7557
+        },
+        "publish": {
+          "calls": 513,
+          "workerMs": 1232.8487
+        },
+        "source_lock": {
+          "calls": 513,
+          "workerMs": 8.3633
+        },
+        "stage_create": {
+          "calls": 513,
+          "workerMs": 37.6747
+        },
+        "stage_drop": {
+          "calls": 513,
+          "workerMs": 28.1436
+        },
+        "target_lookup": {
+          "calls": 513,
+          "workerMs": 6.6709
+        }
+      }
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 1,
+      "position": 1,
+      "engine": "Profile",
+      "coreMs": 717.9806,
+      "wallMs": 736.5785,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "phases": {
+        "hash_both": {
+          "calls": 513,
+          "workerMs": 146.3473
+        },
+        "native_copy": {
+          "calls": 513,
+          "workerMs": 157.4046
+        },
+        "plan": {
+          "calls": 1,
+          "workerMs": 6.2282
+        },
+        "publish": {
+          "calls": 513,
+          "workerMs": 966.6553
+        },
+        "source_lock": {
+          "calls": 513,
+          "workerMs": 8.8214
+        },
+        "stage_create": {
+          "calls": 513,
+          "workerMs": 39.4053
+        },
+        "stage_drop": {
+          "calls": 513,
+          "workerMs": 28.586
+        },
+        "target_lookup": {
+          "calls": 513,
+          "workerMs": 7.247
+        }
+      }
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 2,
+      "position": 1,
+      "engine": "Profile",
+      "coreMs": 694.5237,
+      "wallMs": 712.2555,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "phases": {
+        "hash_both": {
+          "calls": 513,
+          "workerMs": 138.1723
+        },
+        "native_copy": {
+          "calls": 513,
+          "workerMs": 156.466
+        },
+        "plan": {
+          "calls": 1,
+          "workerMs": 6.6486
+        },
+        "publish": {
+          "calls": 513,
+          "workerMs": 784.4202
+        },
+        "source_lock": {
+          "calls": 513,
+          "workerMs": 8.7384
+        },
+        "stage_create": {
+          "calls": 513,
+          "workerMs": 40.2393
+        },
+        "stage_drop": {
+          "calls": 513,
+          "workerMs": 34.8714
+        },
+        "target_lookup": {
+          "calls": 513,
+          "workerMs": 7.1159
+        }
+      }
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 3,
+      "position": 1,
+      "engine": "Profile",
+      "coreMs": 662.7514,
+      "wallMs": 687.4029,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "phases": {
+        "hash_both": {
+          "calls": 513,
+          "workerMs": 139.514
+        },
+        "native_copy": {
+          "calls": 513,
+          "workerMs": 161.2289
+        },
+        "plan": {
+          "calls": 1,
+          "workerMs": 6.3644
+        },
+        "publish": {
+          "calls": 513,
+          "workerMs": 749.0725
+        },
+        "source_lock": {
+          "calls": 513,
+          "workerMs": 8.4542
+        },
+        "stage_create": {
+          "calls": 513,
+          "workerMs": 38.8851
+        },
+        "stage_drop": {
+          "calls": 513,
+          "workerMs": 30.0016
+        },
+        "target_lookup": {
+          "calls": 513,
+          "workerMs": 7.2231
+        }
+      }
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 4,
+      "position": 1,
+      "engine": "Profile",
+      "coreMs": 708.7829,
+      "wallMs": 727.3397,
+      "manifest": "6F60707ACBB0128CEA08835637AA5334ABE348B6429CF0D92FC64C64A7074560",
+      "phases": {
+        "hash_both": {
+          "calls": 513,
+          "workerMs": 136.7854
+        },
+        "native_copy": {
+          "calls": 513,
+          "workerMs": 155.1853
+        },
+        "plan": {
+          "calls": 1,
+          "workerMs": 6.427
+        },
+        "publish": {
+          "calls": 513,
+          "workerMs": 883.2884
+        },
+        "source_lock": {
+          "calls": 513,
+          "workerMs": 8.1932
+        },
+        "stage_create": {
+          "calls": 513,
+          "workerMs": 39.3187
+        },
+        "stage_drop": {
+          "calls": 513,
+          "workerMs": 27.7493
+        },
+        "target_lookup": {
+          "calls": 513,
+          "workerMs": 6.8432
+        }
+      }
+    }
+  ]
+}

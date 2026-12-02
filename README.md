@@ -1,5 +1,7 @@
 # Atlas 文件工作台 · Rust 实验分支
 
+本分支包含安全复制的分段计时、目录改名实验及 Rust 调用 C# 复制引擎的可运行原型。实测覆盖 NVMe 和 SATA SSD，并单独比较已启动的两个引擎。[安全复制耗时与混合架构实测](docs/safe-copy-hybrid.md)
+
 这个分支在 Windows x64 上提供 Rust / Win32 桌面程序 `atlas-rust.exe`。可以在标签页中管理文件，运行安全复制或系统 Robocopy，用目录枚举或 NTFS 主文件表分析空间，并查看每个卷的物理设备。C# / WPF 发行版 1.3.1 是本分支的对照基线。[Rust 实现与验证](docs/rust-edition.md) · [首版语言选型依据](docs/research-language.md)
 
 在装有 Rust MSVC 工具链、Visual C++ Build Tools 和 Windows SDK 的 Windows x64 电脑上，从仓库根目录用 PowerShell 7 构建。便携包位于 `dist/Atlas-rust-win-x64.zip`。解压后双击 `atlas-rust.exe`，也可以传入目录或文件路径。运行 Rust 版无需另装 .NET。

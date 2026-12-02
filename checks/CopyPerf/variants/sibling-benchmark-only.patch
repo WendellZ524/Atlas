@@ -1,0 +1,88 @@
+diff --git a/rust/src/transfer/native.rs b/rust/src/transfer/native.rs
+index cf8d4bf..b7ffe1f 100644
+--- a/rust/src/transfer/native.rs
++++ b/rust/src/transfer/native.rs
+@@ -247 +247 @@ pub(super) fn copy(
+-            1, /* FAIL_IF_EXISTS */
++            0, /* overwrite the exclusively reserved sibling in this benchmark */
+@@ -263,2 +263,2 @@ pub(super) fn publish(from: &Path, to: &Path, replace: bool) -> io::Result<()> {
+-// Reserve the staging name atomically as a directory. Even when CopyFileEx fails before creating
+-// output we only clean up our own directory. The final move stays on the destination volume.
++// Comparison only. An unrelated writer with access to the test directory could alter
++// the reserved name between create_new and CopyFileEx. Never use for product input.
+@@ -266 +265,0 @@ pub(super) struct Stage {
+-    path: PathBuf,
+@@ -268 +266,0 @@ pub(super) struct Stage {
+-    handle: Option<File>,
+@@ -278,13 +276,8 @@ impl Stage {
+-            match fs::create_dir(&path) {
+-                Ok(()) => {
+-                    let mut stage = Self {
+-                        data: path.join("data"),
+-                        path,
+-                        handle: None,
+-                    };
+-                    let h = entry_handle(&stage.path, 1)?;
+-                    if linked(&h.metadata()?) {
+-                        return Err(invalid("暂存目录已变为链接"));
+-                    }
+-                    stage.handle = Some(h);
+-                    return Ok(stage);
++            match OpenOptions::new()
++                .create_new(true)
++                .write(true)
++                .share_mode(0)
++                .open(&path)
++            {
++                Ok(_reserved) => {
++                    return Ok(Self { data: path });
+@@ -300,8 +293,5 @@ impl Drop for Stage {
+-        if self.handle.is_some() {
+-            if let Ok(meta) = fs::symlink_metadata(&self.data) {
+-                let mut permissions = meta.permissions();
+-                if permissions.readonly() && !linked(&meta) {
+-                    permissions.set_readonly(false);
+-                    let _ = fs::set_permissions(&self.data, permissions);
+-                }
+-                let _ = fs::remove_file(&self.data);
++        if let Ok(meta) = fs::symlink_metadata(&self.data) {
++            let mut permissions = meta.permissions();
++            if permissions.readonly() && !linked(&meta) {
++                permissions.set_readonly(false);
++                let _ = fs::set_permissions(&self.data, permissions);
+@@ -308,0 +299 @@ impl Drop for Stage {
++            let _ = fs::remove_file(&self.data);
+@@ -310,2 +300,0 @@ impl Drop for Stage {
+-        self.handle.take();
+-        let _ = fs::remove_dir(&self.path);
+diff --git a/rust/src/transfer/safe.rs b/rust/src/transfer/safe.rs
+index c8a8206..b450f19 100644
+--- a/rust/src/transfer/safe.rs
++++ b/rust/src/transfer/safe.rs
+@@ -255,0 +256,26 @@ pub(super) fn run(job: &Job<'_>, roots: &[Root]) -> io::Result<()> {
++    // This C# staging comparison is restricted to the disposable benchmark fixture.
++    #[cfg(not(test))]
++    {
++        let allowed = roots.len() == 1 && {
++            let root = &roots[0];
++            let parent = root
++                .source
++                .parent()
++                .ok_or_else(|| invalid("benchmark fixture required"))?;
++            parent
++                .file_name()
++                .and_then(|name| name.to_str())
++                .and_then(|name| name.strip_prefix("AtlasCopyPerf-"))
++                .is_some_and(|id| id.len() == 32 && id.bytes().all(|b| b.is_ascii_hexdigit()))
++                && parent.parent().is_some_and(|path| path.parent().is_none())
++                && root.source == parent.join("mixed")
++                && root.target == parent.join("output/mixed")
++                && root.directory
++                && !root.target.try_exists()?
++        };
++        if !allowed {
++            return Err(invalid(
++                "comparison restricted to a fresh AtlasCopyPerf mixed fixture",
++            ));
++        }
++    }
