@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atlas · 桌面工作区演练</title>
+<style>
+:root{color-scheme:light;--ink:#1e2c2b;--muted:#4e6561;--rule:#d8e1dc;--paper:#ffffff;--wash:#f2f6f3;--tint:#e1f2ea;--green:#126447;--dark:#17382f;--amber:#844d15;font:14px/1.55 "Segoe UI","Microsoft YaHei UI",sans-serif;color:var(--ink);background:#edf1ee}
+*{box-sizing:border-box}body{margin:0}button{font:inherit;color:inherit;cursor:pointer}button:disabled{opacity:.48;cursor:default}button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #1a8062;outline-offset:2px}button{border-radius:6px;border:1px solid var(--rule);background:white;padding:6px 11px}button:not(:disabled):hover{background:var(--wash)}button.primary{background:var(--green);color:white;border-color:var(--green)}button.primary:not(:disabled):hover{background:#084f37}
+header{height:57px;background:var(--dark);color:#f4fff9;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,3vw,46px)}.brand{display:flex;gap:12px;align-items:center;font:650 23px "Segoe UI",sans-serif;letter-spacing:-1px}.brand i{width:23px;height:24px;background:linear-gradient(135deg,transparent 33%,#c0e5bd 34% 55%,transparent 56%),linear-gradient(45deg,transparent 35%,#78bb9a 36% 55%,transparent 56%)}header small{font:12px "Segoe UI","Microsoft YaHei UI",sans-serif;color:#c9ddd3;letter-spacing:.06em}.intro{max-width:1640px;padding:19px clamp(16px,3vw,46px) 17px;margin:auto}.intro h1{margin:0 0 3px;font-size:clamp(20px,2vw,27px);letter-spacing:-.05em}.intro p,.sub{margin:0;color:var(--muted)}.app{max-width:1550px;margin:0 auto 22px;width:calc(100% - clamp(24px,6vw,92px));background:white;border:1px solid #cbd6d0;border-radius:12px;display:grid;grid-template-columns:174px minmax(340px,1fr) 294px;box-shadow:0 8px 28px #213c2d0c;overflow:hidden}.nav{background:#f5f7f4;border-right:1px solid var(--rule);padding:22px 10px}.eyebrow{font-size:11px;letter-spacing:.13em;color:var(--muted);font-weight:650;margin:0 0 9px}.nav .eyebrow{padding-left:10px}.nav button{border:0;display:flex;align-items:center;width:100%;gap:10px;text-align:left;background:transparent;margin:2px 0;padding:8px 10px}.nav button[aria-current=page]{background:#dcece2;color:#155237;font-weight:650}.glyph{width:20px;text-align:center;font:18px/1.1 "Segoe UI Symbol",sans-serif}.nav hr{border:0;border-top:1px solid var(--rule);margin:24px 6px 18px}.nav button.folder{font-size:13px;padding:7px 10px}.folder i,.file-icon{font:650 9px/1 "Segoe UI",sans-serif;color:#49665a;background:#ebf2ed;border:1px solid #d3e0d7;border-radius:4px;min-width:29px;padding:6px 3px;text-align:center}.folder i{font-size:10px;min-width:21px;padding:4px 2px}.count{margin-left:auto;font-size:11px;font-variant-numeric:tabular-nums}.work{padding:25px clamp(14px,2.3vw,34px) 22px;min-width:0;min-height:555px}.headrow,.row,.toolbar,.statusline,.tabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.headrow,.statusline{justify-content:space-between}.crumb{font-size:12px;word-break:break-all;color:var(--muted);margin:0 0 8px}.work h2{margin:0;font-size:24px;letter-spacing:-.04em}.work h3,.side h3{font-size:15px;margin:0 0 9px}.toolbar{margin:18px 0 14px}.toolbar .sub{font-size:12px}.files{border-collapse:collapse;width:100%;font-size:13px}.files th{color:var(--muted);font-weight:500;background:var(--wash);font-size:12px}.files th,.files td{padding:9px 5px;text-align:left;border-bottom:1px solid var(--rule)}.files tr.on{background:#edf7f0}.files tr.focused .name{font-weight:650}.files .size{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.name{border:0;background:transparent;padding:2px 3px;display:inline-flex;align-items:center;text-align:left;gap:8px;overflow-wrap:anywhere}.files input{accent-color:var(--green);width:16px;height:16px;cursor:pointer;vertical-align:middle}.side{border-left:1px solid var(--rule);background:#fafbf9;padding:21px 17px}.side section+section{border-top:1px solid var(--rule);margin-top:20px;padding-top:17px}.side h2{margin:0 0 10px;font-size:17px}.side p,.hint,.summary,.side dt,.side dd{font-size:12px}.side dl{display:grid;grid-template-columns:60px 1fr;gap:5px 7px;margin:0}.side dt{color:var(--muted)}.side dd{margin:0;overflow-wrap:anywhere}.tabs{gap:4px;margin:10px 0}.tabs button{flex:1;font-size:12px;padding:5px}.tabs button[aria-pressed=true]{color:var(--green);background:var(--tint);border-color:#8cb49e}.hint{color:var(--muted);margin:8px 0}.steps{display:grid;gap:5px}.steps button{text-align:left;padding:4px 8px;font-size:12px}.steps button.done{opacity:.73;color:var(--green);background:transparent;border-color:transparent}.card{border:1px solid var(--rule);border-radius:8px;padding:16px;margin:15px 0;background:#fbfcfa}.card p{margin:4px 0 11px}.card.warn{border-color:#dbcaa7;background:#fbf8ef}.pill{border:1px solid var(--rule);border-radius:20px;padding:2px 8px;font-size:11px;color:var(--muted)}.map{display:flex;min-height:105px;gap:4px;margin:15px 0}.map button{background:#e5efe7;color:var(--dark);padding:8px;text-align:left;min-width:0;overflow-wrap:anywhere;font-size:12px;display:flex;flex-direction:column;justify-content:space-between}.map button[aria-pressed=true]{border:2px solid var(--green);background:#cbe2d1}.map strong{font-size:17px}.footer{grid-column:1/-1;border-top:1px solid var(--rule);padding:8px 16px;background:#f7faf6;font-size:12px;color:var(--muted);min-height:35px}.taskrow{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--rule);padding:9px 0;font-size:13px}.taskrow span:last-child{color:var(--muted)}.jobpick{margin:10px 4px 0 0}.jobpick[aria-pressed=true]{background:var(--tint);border-color:#83a98d}.meter{height:6px;border-radius:4px;background:#e1e8e1;overflow:hidden;margin:10px 0}.meter i{display:block;background:#569871;height:100%}.empty{padding:25px 0;color:var(--muted)}.guide-title{display:flex;align-items:center;justify-content:space-between}.guide-title button{font-size:12px;padding:2px 6px}.guide-title h2{margin:0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:1050px){.app{grid-template-columns:145px minmax(300px,1fr) 245px;width:calc(100% - 24px)}.work{padding:20px 14px}.side{padding:18px 12px}.intro{padding-left:16px}}@media(max-width:780px){.app{grid-template-columns:minmax(0,1fr)}.nav{border:0;border-bottom:1px solid var(--rule);display:flex;flex-wrap:wrap;padding:6px}.nav button,.nav button.folder{width:auto;padding:5px 7px}.nav hr,.nav .eyebrow,.nav .glyph{display:none}.nav .folders{width:100%;display:flex;flex-wrap:wrap}.side{border:0;border-top:1px solid var(--rule)}.work{min-height:300px}.footer{grid-row:3}.intro p{font-size:12px}.map{min-height:82px}}
+</style>
+</head>
+<body>
+<header><span class="brand"><i aria-hidden="true"></i>Atlas</span><small>桌面交互实验室</small></header>
+<div class="intro"><h1>切换工作区后，回到哪里？</h1><p>在文件、空间与队列之间切换，观察当前路径、选区、键盘焦点和已复制项目。所有数据均为合成示例，操作只在本页内存中生效。</p></div>
+<div class="app"><nav class="nav" id="nav" aria-label="工作区与位置"></nav><main class="work" id="work"></main><aside class="side" id="side"></aside><div id="notice" role="status" class="footer"></div></div>
+<script id="atlas-state">
+const AtlasModel = (() => {
+  const folders = {release:{name:'春季发布',path:'D:\\工作区\\春季发布'},clips:{name:'样片库',path:'D:\\工作区\\样片库'},delivery:{name:'交付包',path:'E:\\交付包'}};
+  const source = [
+    {id:'brief',folder:'release',name:'制作说明.pdf',size:'2.4 MB',kind:'PDF'},
+    {id:'cover',folder:'release',name:'发布封面.fig',size:'38 MB',kind:'FIG'},
+    {id:'list',folder:'release',name:'素材清单.xlsx',size:'184 KB',kind:'XLS'},
+    {id:'master',folder:'clips',name:'主剪辑.mov',size:'6.2 GB',kind:'MOV'},
+    {id:'sound',folder:'clips',name:'收音母带.wav',size:'2.3 GB',kind:'WAV'},
+    {id:'proxy',folder:'clips',name:'审片代理.mp4',size:'1.1 GB',kind:'MP4'}
+  ];
+  const initial = () => ({
+    view:'files',folder:'release',
+    places:{release:{selected:[],focus:null},clips:{selected:[],focus:null},delivery:{selected:[],focus:null}},
+    scan:{phase:'idle',selected:null},draft:null,jobs:[],active:null,
+    output:[{id:'original',folder:'delivery',name:'发布封面.fig',size:'31 MB',kind:'FIG'}],
+    notice:'可自由操作，也可从右侧开始演练。'
+  });
+  const files = (s,folder=s.folder) => folder==='delivery'?s.output:source.filter(x=>x.folder===folder);
+  const job = s => s.jobs.find(x=>x.id===s.active);
+  const done = x => ['已提交','已跳过','已取消'].includes(x.status);
+  const running = x => x && x.items.some(i=>!done(i));
+  const canAdvance = (s,task) => !!task && s.jobs.find(running)?.id===task.id;
+  function renamed(name,outputs){
+    const dot=name.lastIndexOf('.');
+    const stem=dot>0?name.slice(0,dot):name, ext=dot>0?name.slice(dot):'';
+    let n=2;
+    while(outputs.some(x=>x.name===stem+' ('+n+')'+ext)) n++;
+    return stem+' ('+n+')'+ext;
+  }
+  function reduce(before,a){
+    const s=structuredClone(before), place=s.places[s.folder];
+    const item=files(s).find(x=>x.id===a.id), task=job(s);
+    const pending=task?.items.find(x=>!done(x));
+    const report=t=>{s.notice=t;return s};
+    function commit(i,name){
+      s.output.push({...i.file,id:'copy-'+task.id+'-'+i.file.id,folder:'delivery',name});
+      i.status='已提交'; i.result=name;
+      return report('已提交 '+name+'。目标位置已更新。');
+    }
+    switch(a.type){
+      case 'view':
+        if(!['files','queue','space','disk'].includes(a.id)) return before;
+        s.view=a.id; return report('已切换工作区。各位置的选区与任务进度已保留。');
+      case 'folder':
+        if(!folders[a.id]) return before;
+        s.view='files';s.folder=a.id;return report('当前位置 '+folders[a.id].path);
+      case 'select':
+        if(!item)return before;
+        place.focus=a.id;place.selected=place.selected.includes(a.id)?place.selected.filter(id=>id!==a.id):[...place.selected,a.id];
+        return report('已选 '+place.selected.length+' 项。');
+      case 'focus':
+        if(!item)return before;
+        place.focus=a.id;return report('文件焦点移至 '+item.name+'。');
+      case 'all':
+        place.selected=files(s).map(x=>x.id);place.focus=place.selected[0]||null;return report('已选当前目录的 '+place.selected.length+' 项。');
+      case 'clear':
+        place.selected=[];return report('已清除当前目录选区。');
+      case 'scan':
+        if(s.scan.phase!=='idle')return before;
+        s.scan.phase='permission';return report('请选择模拟的权限结果。');
+      case 'deny':
+        if(s.scan.phase!=='permission')return before;
+        s.scan.phase='enumerating';return report('已拒绝提升权限，改用普通目录枚举。');
+      case 'finish':
+        if(s.scan.phase!=='enumerating')return before;
+        s.scan.phase='ready';return report('普通枚举完成。受限目录未统计。');
+      case 'scanPick':
+        if(s.scan.phase!=='ready'||!source.some(x=>x.id===a.id&&x.folder==='clips'))return before;
+        s.scan.selected=a.id;return report('空间表与矩形图已同步选择。');
+      case 'locate':{
+        const f=source.find(x=>x.id===s.scan.selected);
+        if(s.scan.phase!=='ready'||!f)return before;
+        s.view='files';s.folder=f.folder;s.places[f.folder]={selected:[f.id],focus:f.id};return report('已定位 '+f.name+'，键盘焦点在文件名。');
+      }
+      case 'draft':
+        if(s.folder==='delivery'||!place.selected.length||s.draft)return before;
+        s.draft={folder:s.folder,items:files(s).filter(x=>place.selected.includes(x.id))};return report('复制草稿已记录所选源文件与目标位置。');
+      case 'discard':
+        s.draft=null;return report('已放弃草稿。');
+      case 'submit':
+        if(!s.draft)return before;
+        s.active=s.jobs.length+1;s.jobs.push({id:s.active,folder:s.draft.folder,items:s.draft.items.map(file=>({file,status:'等待复制',result:null}))});
+        s.draft=null;s.view='queue';return report('任务已加入全局队列，可继续浏览。');
+      case 'job':
+        if(!s.jobs.some(x=>x.id===a.id))return before;
+        s.active=a.id;return report('已选择任务 '+a.id+'。');
+      case 'advance':
+        if(!canAdvance(s,task)||pending?.status!=='等待复制')return before;
+        if(s.output.some(x=>x.name===pending.file.name)){pending.status='名称冲突';return report('目标已有 '+pending.file.name+'，请选择处理方式。');}
+        return commit(pending,pending.file.name);
+      case 'rename':
+        if(!canAdvance(s,task)||pending?.status!=='名称冲突')return before;
+        return commit(pending,renamed(pending.file.name,s.output));
+      case 'skip':
+        if(!canAdvance(s,task)||pending?.status!=='名称冲突')return before;
+        pending.status='已跳过';return report('已保留目标现有文件，跳过当前项目。');
+      case 'cancel':
+        if(!running(task))return before;
+        task.items.filter(i=>!done(i)).forEach(i=>i.status='已取消');
+        return report('已取消剩余项目。已提交的文件保留在目标位置。');
+      default:return before;
+    }
+  }
+  return {initial,reduce,files,folders,source,job,running,canAdvance};
+})();
+</script>
+<script>
+(() => {
+  const M=AtlasModel, $=id=>document.getElementById(id);
+  const names={files:'文件浏览',queue:'传输队列',space:'空间分析',disk:'磁盘信息'};
+  const glyphs={files:'▤',queue:'⇄',space:'▦',disk:'▱'};
+  const step=(title,type,id)=>({title,action:{type,id}});
+  const tours={
+    space:{name:'空间定位',desc:'拒绝管理员权限后继续普通枚举，再将空间中的大文件定位到文件列表。',steps:[
+      step('打开空间分析','view','space'),step('发起空间扫描','scan'),step('拒绝管理员权限','deny'),step('完成普通枚举','finish'),step('选中主剪辑.mov','scanPick','master'),step('定位到文件列表','locate')]},
+    queue:{name:'复制与取消',desc:'将三个文件送到交付包。中途浏览其他目录，返回解决同名冲突，再取消余项。',steps:[
+      step('选中三个源文件','all'),step('核对复制草稿','draft'),step('提交到传输队列','submit'),step('去样片库浏览','folder','clips'),step('返回传输队列','view','queue'),step('复制第一个文件','advance'),step('检查下一个文件','advance'),step('同名文件保留两份','rename'),step('取消剩余项目','cancel'),step('到交付包核对结果','folder','delivery')]}
+  };
+  let state=M.initial(),tourKey='space',progress=null;
+  const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function button(label,type,id='',options=''){
+    return '<button type="button" data-action="'+type+'" data-value="'+esc(id)+'" '+options+'>'+label+'</button>';
+  }
+  const entry=(s,id)=>[...M.source,...s.output].find(x=>x.id===id);
+  function nav(s){
+    const active=s.jobs.filter(M.running).length;
+    return '<p class="eyebrow">工作区</p>'+Object.keys(names).map((id,i)=>button('<span class="glyph" aria-hidden="true">'+glyphs[id]+'</span>'+names[id]+(id==='queue'&&active?'<span class="count">'+active+'</span>':''),'view',id,'aria-current="'+(s.view===id?'page':'false')+'" title="'+names[id]+' (Ctrl+'+(i+1)+')"')).join('')+
+      '<hr><p class="eyebrow">固定位置</p><div class="folders">'+Object.entries(M.folders).map(([id,f])=>button('<i>'+f.path[0]+'</i>'+f.name,'folder',id,'class="folder"')).join('')+'</div>';
+  }
+  function heading(path,title,tag){
+    return '<p class="crumb">'+esc(path)+'</p><div class="headrow"><h2 tabindex="-1" id="view-title">'+title+'</h2><span class="pill">'+tag+'</span></div>';
+  }
+  function fileView(s){
+    const fs=M.files(s), place=s.places[s.folder];
+    const rows=fs.map(f=>'<tr class="'+(place.selected.includes(f.id)?'on ':'')+(place.focus===f.id?'focused':'')+'"><td><input type="checkbox" aria-label="选择 '+esc(f.name)+'" data-action="select" data-value="'+f.id+'" '+(place.selected.includes(f.id)?'checked':'')+'></td><td>'+button('<span class="file-icon">'+f.kind+'</span>'+esc(f.name),'focus',f.id,'class="name" id="entry-'+f.id+'"')+'</td><td class="size">'+f.size+'</td></tr>').join('');
+    let html=heading(M.folders[s.folder].path,M.folders[s.folder].name,fs.length+' 个文件')+
+      '<div class="toolbar">'+button('建立复制草稿','draft','','class="primary" '+(!place.selected.length||s.folder==='delivery'||s.draft?'disabled':''))+button('全选','all')+button('清除选区','clear','',place.selected.length?'':'disabled')+'</div>'+
+      '<table class="files"><thead><tr><th style="width:32px"><span class="sr">选择</span></th><th>名称</th><th class="size">大小</th></tr></thead><tbody>'+rows+'</tbody></table>';
+    if(s.draft){
+      html+='<section class="card"><h3>核对复制草稿</h3><p class="hint">冲突策略 · 遇同名询问（拟议）</p><p class="crumb">'+esc(M.folders[s.draft.folder].path)+' → '+esc(M.folders.delivery.path)+'</p><p>'+s.draft.items.map(x=>esc(x.name)).join('、')+'</p><div class="row">'+button('加入传输队列','submit','','class="primary"')+button('放弃草稿','discard')+'</div></section>';
+    }
+    return html;
+  }
+  function spaceView(s){
+    const phase=s.scan.phase;
+    const stages={idle:'尚未扫描',permission:'等待权限选择',enumerating:'普通枚举中',ready:'部分结果'};
+    let h=heading('本地 NTFS 卷 D:\\  /  卷根扫描','空间分析',stages[phase]);
+    if(phase==='idle')return h+'<section class="card"><h3>从 D: 卷根启动扫描</h3><p class="sub">模拟读取本地 NTFS 卷的 MFT。演练将请求提升权限，拒绝后改用普通枚举。</p>'+button('开始模拟扫描','scan','','class="primary"')+'</section>';
+    if(phase==='permission')return h+'<section class="card warn"><h3>模拟权限请求</h3><p>快速扫描需要提升权限。拒绝后将使用当前用户可访问的目录。</p>'+button('拒绝并普通枚举','deny','','class="primary"')+'</section>';
+    if(phase==='enumerating')return h+'<section class="card"><h3>正在普通枚举</h3><p>按当前用户权限读取合成目录。点击完成以显示结果。</p>'+button('完成模拟枚举','finish','','class="primary"')+'</section>';
+    const fs=M.files(s,'clips'), pick=s.scan.selected;
+    h+='<p class="hint">D:\\工作区\\样片库 子树 · 可访问文件逻辑大小合计 9.6 GB · 1 个受限目录未统计</p><div class="map" role="group" aria-label="文件逻辑大小矩形图">'+fs.map((f,i)=>button('<span>'+esc(f.name)+'</span><strong>'+f.size+'</strong>','scanPick',f.id,'style="flex:'+([6.2,2.3,1.1][i])+' 1 0" aria-pressed="'+(pick===f.id)+'"')).join('')+'</div>'+
+    '<table class="files"><thead><tr><th>子树内文件</th><th class="size">逻辑大小</th></tr></thead><tbody>'+fs.map(f=>'<tr class="'+(pick===f.id?'on':'')+'"><td>'+button(esc(f.name),'scanPick',f.id,'class="name" id="scan-'+f.id+'" aria-pressed="'+(pick===f.id)+'"')+'</td><td class="size">'+f.size+'</td></tr>').join('')+'</tbody></table><div class="toolbar">'+button('在文件列表中定位','locate','','class="primary" '+(pick?'':'disabled'))+'</div>';
+    return h;
+  }
+  function queueView(s){
+    const h=heading('任务中心  /  复制','传输队列',s.jobs.length+' 个任务');
+    const j=M.job(s);
+    if(!j)return h+'<p class="empty">队列为空。到文件浏览中选择源文件，核对复制草稿后提交。</p>'+button('浏览春季发布','folder','release');
+    const next=j.items.find(i=>['名称冲突','等待复制'].includes(i.status)),committed=j.items.filter(i=>i.status==='已提交').length;
+    const turn=M.canAdvance(s,j);
+    const status=next?(!turn?'等待前序任务':next.status==='名称冲突'?'等待冲突处理':'可推进'):(j.items.some(i=>i.status==='已取消')?'已取消':'已结束');
+    return h+'<div role="group" aria-label="选择任务">'+s.jobs.map(t=>button('任务 '+t.id,'job',t.id,'class="jobpick" aria-pressed="'+(t===j)+'"')).join('')+'</div><section class="card"><div class="statusline"><h3>任务 '+j.id+' · 复制到交付包</h3><span class="pill">'+status+'</span></div><p class="crumb">'+esc(M.folders[j.folder].path)+' → '+esc(M.folders.delivery.path)+'</p>'+
+      '<div class="meter"><i style="width:'+(100*committed/j.items.length)+'%"></i></div><p class="hint">冲突策略 · 遇同名询问（拟议）</p><p class="summary">已提交 '+committed+' / '+j.items.length+' 项</p>'+
+      j.items.map(i=>'<div class="taskrow"><span>'+esc(i.file.name)+(i.result&&i.result!==i.file.name?' → '+esc(i.result):'')+'</span><span>'+i.status+'</span></div>').join('')+'</section>'+
+      (next?.status==='名称冲突'?'<section class="card warn"><h3>目标已有 '+esc(next.file.name)+'</h3><p class="hint">保留两份会给新副本添加序号。跳过会保留目标已有的文件。</p><div class="row">'+button('保留两份','rename','','class="primary"')+button('跳过当前项','skip')+'</div></section>':'')+
+      '<div class="toolbar">'+button('推进一项','advance','','class="primary" '+(turn&&next?.status==='等待复制'?'':'disabled'))+button('取消剩余项目','cancel','',M.running(j)?'':'disabled')+button('查看目标位置','folder','delivery')+'</div><p class="hint">任务按入队顺序串行执行。点击“推进一项”观察每次提交。</p>';
+  }
+  function panel(s){
+    const p=s.places[s.folder], sc=tours[tourKey], complete=progress===sc.steps.length;
+    const pairs=[['路径',M.folders[s.folder].path],['选区',p.selected.map(id=>entry(s,id)?.name).join('、')||'未选择'],['文件焦点',entry(s,p.focus)?.name||'未定位'],['空间选项',entry(s,s.scan.selected)?.name||'未选择'],['队列',s.jobs.length+' 个任务 · '+s.jobs.filter(M.running).length+' 个未结束']];
+    return '<section><h2>保留的上下文</h2><dl>'+pairs.map(([k,v])=>'<dt>'+k+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl></section><section><div class="guide-title"><h2>引导演练</h2>'+button(progress===null?'开始':'重置本段','start')+'</div><div class="tabs" role="group" aria-label="演练选择">'+Object.entries(tours).map(([k,t])=>button(t.name,'tour',k,'aria-pressed="'+(tourKey===k)+'"')).join('')+'</div><p class="hint">'+sc.desc+'</p><div class="steps">'+sc.steps.map((step,i)=>button((progress!==null&&i<progress?'✓ ':i+1+'. ')+step.title,'step',i,'class="'+(progress!==null&&i<progress?'done':progress===i?'primary':'')+'" '+(progress===i?'':'disabled'))).join('')+'</div>'+(complete?'<p class="hint">演练已完成，可继续自由操作。</p>':'')+'</section>';
+  }
+  function paint(){
+    $('nav').innerHTML=nav(state);
+    $('work').innerHTML=state.view==='files'?fileView(state):state.view==='space'?spaceView(state):state.view==='queue'?queueView(state):heading('设备  /  本地卷','磁盘信息','未知')+'<section class="card"><h3>设备能力未知</h3><p>样例没有设备探测结果。介质类型、健康状况与温度均显示未知。</p></section>';
+    $('side').innerHTML=panel(state);$('notice').textContent=state.notice;
+  }
+  function dispatch(a,guide,origin){
+    state=M.reduce(state,a);paint();
+    const p=state.places[state.folder];
+    const open=['view','folder','submit','locate'].includes(a.type);
+    let target=null;
+    if(open&&state.view==='files'&&p.focus)target=$('entry-'+p.focus);
+    if(open&&state.view==='space'&&state.scan.selected)target=$('scan-'+state.scan.selected);
+    if(open&&state.view==='queue'&&state.active)target=document.querySelector('[data-action="job"][aria-pressed="true"]');
+    if(open&&!target)target=$('view-title');
+    if(!target&&guide)target=document.querySelector('[data-action="step"]:enabled');
+    if(!target&&origin)target=document.querySelector(origin);
+    (target||$('view-title'))?.focus({preventScroll:true});
+  }
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('[data-action]');if(!b||b.disabled)return;
+    const type=b.dataset.action,id=b.dataset.value;
+    if(type==='tour'){tourKey=id;progress=null;paint();document.querySelector('[data-action="tour"][aria-pressed="true"]').focus();return;}
+    if(type==='start'){state=M.initial();progress=0;state.notice='已恢复演练初始状态，请点击第 1 步。';paint();document.querySelector('[data-action="step"]:enabled').focus();return;}
+    if(type==='step'){
+      if(progress!==Number(id))return;
+      const a=tours[tourKey].steps[progress++].action;dispatch(a,true,null);return;
+    }
+    progress=null;
+    const scope=b.closest('#work')?'#work ':b.closest('#nav')?'#nav ':'';
+    const origin=b.id?'#'+b.id:scope+'[data-action="'+type+'"][data-value="'+id+'"]:enabled';
+    dispatch({type,id:type==='job'?Number(id):id},false,origin);
+  });
+  document.addEventListener('focusin',e=>{
+    const t=e.target;
+    if(state.view!=='files'||!['focus','select'].includes(t.dataset?.action))return;
+    const id=t.dataset.value, place=state.places[state.folder];
+    if(place.focus===id)return;
+    state=M.reduce(state,{type:'focus',id});
+    $('work').querySelectorAll('tr.focused').forEach(row=>row.classList.remove('focused'));
+    t.closest('tr')?.classList.add('focused');
+    $('side').innerHTML=panel(state);
+  });
+  document.addEventListener('keydown',e=>{
+    if(!e.ctrlKey||e.altKey||e.shiftKey||e.metaKey||!['1','2','3','4'].includes(e.key))return;
+    e.preventDefault();progress=null;dispatch({type:'view',id:Object.keys(names)[Number(e.key)-1]},false,null);
+  });
+  paint();
+})();
+</script>
+</body></html>
