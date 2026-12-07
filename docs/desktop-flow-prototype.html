@@ -3,17 +3,164 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Atlas · 桌面工作区演练</title>
+<title>Atlas · 文件工作台布局原型</title>
+<!-- 同一组文件、选区与复制任务，用 ?variant=A、B、C 比较三种工作区布局。 -->
 <style>
-:root{color-scheme:light;--ink:#1e2c2b;--muted:#4e6561;--rule:#d8e1dc;--paper:#ffffff;--wash:#f2f6f3;--tint:#e1f2ea;--green:#126447;--dark:#17382f;--amber:#844d15;font:14px/1.55 "Segoe UI","Microsoft YaHei UI",sans-serif;color:var(--ink);background:#edf1ee}
-*{box-sizing:border-box}body{margin:0}button{font:inherit;color:inherit;cursor:pointer}button:disabled{opacity:.48;cursor:default}button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #1a8062;outline-offset:2px}button{border-radius:6px;border:1px solid var(--rule);background:white;padding:6px 11px}button:not(:disabled):hover{background:var(--wash)}button.primary{background:var(--green);color:white;border-color:var(--green)}button.primary:not(:disabled):hover{background:#084f37}
-header{height:57px;background:var(--dark);color:#f4fff9;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,3vw,46px)}.brand{display:flex;gap:12px;align-items:center;font:650 23px "Segoe UI",sans-serif;letter-spacing:-1px}.brand i{width:23px;height:24px;background:linear-gradient(135deg,transparent 33%,#c0e5bd 34% 55%,transparent 56%),linear-gradient(45deg,transparent 35%,#78bb9a 36% 55%,transparent 56%)}header small{font:12px "Segoe UI","Microsoft YaHei UI",sans-serif;color:#c9ddd3;letter-spacing:.06em}.intro{max-width:1640px;padding:19px clamp(16px,3vw,46px) 17px;margin:auto}.intro h1{margin:0 0 3px;font-size:clamp(20px,2vw,27px);letter-spacing:-.05em}.intro p,.sub{margin:0;color:var(--muted)}.app{max-width:1550px;margin:0 auto 22px;width:calc(100% - clamp(24px,6vw,92px));background:white;border:1px solid #cbd6d0;border-radius:12px;display:grid;grid-template-columns:174px minmax(340px,1fr) 294px;box-shadow:0 8px 28px #213c2d0c;overflow:hidden}.nav{background:#f5f7f4;border-right:1px solid var(--rule);padding:22px 10px}.eyebrow{font-size:11px;letter-spacing:.13em;color:var(--muted);font-weight:650;margin:0 0 9px}.nav .eyebrow{padding-left:10px}.nav button{border:0;display:flex;align-items:center;width:100%;gap:10px;text-align:left;background:transparent;margin:2px 0;padding:8px 10px}.nav button[aria-current=page]{background:#dcece2;color:#155237;font-weight:650}.glyph{width:20px;text-align:center;font:18px/1.1 "Segoe UI Symbol",sans-serif}.nav hr{border:0;border-top:1px solid var(--rule);margin:24px 6px 18px}.nav button.folder{font-size:13px;padding:7px 10px}.folder i,.file-icon{font:650 9px/1 "Segoe UI",sans-serif;color:#49665a;background:#ebf2ed;border:1px solid #d3e0d7;border-radius:4px;min-width:29px;padding:6px 3px;text-align:center}.folder i{font-size:10px;min-width:21px;padding:4px 2px}.count{margin-left:auto;font-size:11px;font-variant-numeric:tabular-nums}.work{padding:25px clamp(14px,2.3vw,34px) 22px;min-width:0;min-height:555px}.headrow,.row,.toolbar,.statusline,.tabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.headrow,.statusline{justify-content:space-between}.crumb{font-size:12px;word-break:break-all;color:var(--muted);margin:0 0 8px}.work h2{margin:0;font-size:24px;letter-spacing:-.04em}.work h3,.side h3{font-size:15px;margin:0 0 9px}.toolbar{margin:18px 0 14px}.toolbar .sub{font-size:12px}.files{border-collapse:collapse;width:100%;font-size:13px}.files th{color:var(--muted);font-weight:500;background:var(--wash);font-size:12px}.files th,.files td{padding:9px 5px;text-align:left;border-bottom:1px solid var(--rule)}.files tr.on{background:#edf7f0}.files tr.focused .name{font-weight:650}.files .size{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.name{border:0;background:transparent;padding:2px 3px;display:inline-flex;align-items:center;text-align:left;gap:8px;overflow-wrap:anywhere}.files input{accent-color:var(--green);width:16px;height:16px;cursor:pointer;vertical-align:middle}.side{border-left:1px solid var(--rule);background:#fafbf9;padding:21px 17px}.side section+section{border-top:1px solid var(--rule);margin-top:20px;padding-top:17px}.side h2{margin:0 0 10px;font-size:17px}.side p,.hint,.summary,.side dt,.side dd{font-size:12px}.side dl{display:grid;grid-template-columns:60px 1fr;gap:5px 7px;margin:0}.side dt{color:var(--muted)}.side dd{margin:0;overflow-wrap:anywhere}.tabs{gap:4px;margin:10px 0}.tabs button{flex:1;font-size:12px;padding:5px}.tabs button[aria-pressed=true]{color:var(--green);background:var(--tint);border-color:#8cb49e}.hint{color:var(--muted);margin:8px 0}.steps{display:grid;gap:5px}.steps button{text-align:left;padding:4px 8px;font-size:12px}.steps button.done{opacity:.73;color:var(--green);background:transparent;border-color:transparent}.card{border:1px solid var(--rule);border-radius:8px;padding:16px;margin:15px 0;background:#fbfcfa}.card p{margin:4px 0 11px}.card.warn{border-color:#dbcaa7;background:#fbf8ef}.pill{border:1px solid var(--rule);border-radius:20px;padding:2px 8px;font-size:11px;color:var(--muted)}.map{display:flex;min-height:105px;gap:4px;margin:15px 0}.map button{background:#e5efe7;color:var(--dark);padding:8px;text-align:left;min-width:0;overflow-wrap:anywhere;font-size:12px;display:flex;flex-direction:column;justify-content:space-between}.map button[aria-pressed=true]{border:2px solid var(--green);background:#cbe2d1}.map strong{font-size:17px}.footer{grid-column:1/-1;border-top:1px solid var(--rule);padding:8px 16px;background:#f7faf6;font-size:12px;color:var(--muted);min-height:35px}.taskrow{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--rule);padding:9px 0;font-size:13px}.taskrow span:last-child{color:var(--muted)}.jobpick{margin:10px 4px 0 0}.jobpick[aria-pressed=true]{background:var(--tint);border-color:#83a98d}.meter{height:6px;border-radius:4px;background:#e1e8e1;overflow:hidden;margin:10px 0}.meter i{display:block;background:#569871;height:100%}.empty{padding:25px 0;color:var(--muted)}.guide-title{display:flex;align-items:center;justify-content:space-between}.guide-title button{font-size:12px;padding:2px 6px}.guide-title h2{margin:0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:1050px){.app{grid-template-columns:145px minmax(300px,1fr) 245px;width:calc(100% - 24px)}.work{padding:20px 14px}.side{padding:18px 12px}.intro{padding-left:16px}}@media(max-width:780px){.app{grid-template-columns:minmax(0,1fr)}.nav{border:0;border-bottom:1px solid var(--rule);display:flex;flex-wrap:wrap;padding:6px}.nav button,.nav button.folder{width:auto;padding:5px 7px}.nav hr,.nav .eyebrow,.nav .glyph{display:none}.nav .folders{width:100%;display:flex;flex-wrap:wrap}.side{border:0;border-top:1px solid var(--rule)}.work{min-height:300px}.footer{grid-row:3}.intro p{font-size:12px}.map{min-height:82px}}
+:root {
+  color-scheme: light;
+  --ink: #173533; --muted: #536c69; --line: #d7e2df; --soft: #f0f5f3;
+  --accent: #006c63; --tint: #d9eee9; --rail: #163b3b; --paper: #ffffff;
+  font: 14px/1.55 "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", sans-serif;
+  color: var(--ink); background: #e8eeec;
+}
+* { box-sizing: border-box; }
+body { margin:0; min-height:100dvh; display:flex; flex-direction:column; gap:12px; padding:clamp(10px,2vh,28px) clamp(12px,3vw,52px) 12px; }
+button, input { font: inherit; color: inherit; }
+button { background: white; border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+button:not(:disabled):hover { background: var(--soft); }
+button:disabled { color: #707f7d; background: #f2f4f3; cursor: default; }
+button.primary { background: var(--accent); color: white; border-color: var(--accent); font-weight: 600; }
+button.primary:not(:disabled):hover { filter: brightness(.89); background: var(--accent); }
+button.primary:disabled { color: #607b76; background: #e0ece9; border-color: #d2e1dd; }
+:focus-visible { outline: 3px solid #cc7a28; outline-offset: 2px; }
+[hidden] { display: none !important; }
+h1,h2,h3,p,dl { margin: 0; }
+.sr { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); }
+.window { width:100%; max-width:1500px; margin:0 auto; overflow: clip; border: 1px solid #bdceca; border-radius: 13px; background: white; box-shadow: 0 17px 48px #1c40331a; }
+.chrome { display:flex; min-height:46px; align-items:center; gap:12px; padding:6px 18px; background:#f6f9f8; border-bottom:1px solid var(--line); }
+.brand { display:inline-flex; align-items:center; gap:9px; font-size:18px; font-weight:700; letter-spacing:-.6px; }
+.brand svg { width:27px; height:27px; padding:4px; background:#80d8be; border-radius:6px; }
+.chrome h1 { padding-left:13px; border-left:1px solid var(--line); font-size:13px; font-weight:500; color:var(--muted); }
+.chrome-actions { margin-left:auto; display:flex; align-items:center; gap:12px; }
+.muted,.chrome small,.sub,.hint,.summary { color:var(--muted); }
+.chrome small,.hint { font-size:12px; }
+.chrome button { font-size:12px; padding:3px 9px; }
+.app { display:grid; grid-template-columns:202px minmax(0,1fr); min-height: min(68vh,630px); }
+.nav { background:var(--rail); color:#e9f4f0; padding:25px 12px; }
+.navgroup,.folders { display:grid; gap:3px; }
+.eyebrow { color:#acc5bf; font-size:12px; margin:0 12px 8px; font-weight:600; }
+.foldergroup { border-top:1px solid #ffffff26; margin-top:21px; padding-top:18px; }
+.nav button { display:flex; width:100%; align-items:center; gap:10px; border:0; padding:9px 11px; border-radius:6px; color:inherit; background:transparent; text-align:left; }
+.nav button:not(:disabled):hover { background:#ffffff12; }
+.nav button[aria-current=page] { background:#2e5a54; font-weight:650; }
+.nav button[aria-current=location] { color:#a8e6ce; }
+.glyph { font:16px/1 "Segoe Fluent Icons","Segoe MDL2 Assets",sans-serif; }
+.count { margin-left:auto; font-variant-numeric:tabular-nums; }
+.work { padding: clamp(20px,3.1vw,48px); min-width:0; }
+.crumb { color:var(--muted); font-size:12px; overflow-wrap:anywhere; }
+.work h2 { font-size:clamp(23px,2.3vw,31px); letter-spacing:-.03em; }
+.headrow,.toolbar,.row,.statusline,.tabs { display:flex; gap:9px; align-items:center; flex-wrap:wrap; }
+.headrow,.statusline { justify-content:space-between; }
+.headrow { margin:3px 0 18px; }
+.pill { color:var(--muted); background:var(--soft); padding:3px 9px; border-radius:5px; font-size:12px; white-space:nowrap; }
+.toolbar { margin:14px 0; }
+.work h3,.side h3 { font-size:16px; }
+.toolbar button { font-size:13px; }
+.toolbar .selection-count { margin-left:auto; font-size:12px; color:var(--muted); }
+.files { border-collapse:collapse; width:100%; font-size:14px; }
+.files th,.files td { padding:9px 8px; text-align:left; border-bottom:1px solid #e1e8e6; }
+.files thead { background:var(--soft); }
+.files th { color:var(--muted); font-size:12px; font-weight:500; }
+.files .size { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; padding-right:14px; }
+.files .kind { color:var(--muted); font-size:12px; }
+.files .check { width:32px; }
+.files tr.on { background:var(--tint); }
+.files tr.focused .name { font-weight:650; }
+.files input { accent-color:var(--accent); width:16px; height:16px; cursor:pointer; vertical-align:middle; }
+.name,.display-name { display:inline-flex; align-items:center; text-align:left; gap:10px; overflow-wrap:anywhere; padding:3px 2px; border:0; background:transparent; }
+.file-icon { flex:none; font:11px/1.7 "Segoe UI",sans-serif; font-weight:700; min-width:35px; text-align:center; border-radius:4px; letter-spacing:.02em; background:#e4edf2; color:#345671; }
+.file-icon.PDF,.file-icon.MOV { color:#9c4c3d; background:#f8e9e5; }
+.file-icon.FIG,.file-icon.WAV { color:#6c5188; background:#eee8f5; }
+.file-icon.XLS,.file-icon.MP4 { color:#38684e; background:#e3f0e8; }
+.card,.draft { border:1px solid var(--line); border-radius:9px; padding:18px; margin:16px 0; }
+.card p,.draft p { margin:6px 0 12px; }
+.draft { border-left:3px solid var(--accent); }
+.draft dl { display:grid; grid-template-columns:48px minmax(0,1fr); gap:5px 10px; margin:10px 0 13px; font-size:13px; }
+.draft dt { color:var(--muted); }
+.draft dd { margin:0; overflow-wrap:anywhere; }
+.card.warn { background:#fff8ea; border-color:#e6d2ac; }
+.taskrow { display:flex; justify-content:space-between; gap:12px; padding:9px 0; border-bottom:1px solid var(--line); }
+.taskrow span:last-child { color:var(--muted); }
+.meter { height:5px; background:var(--soft); border-radius:3px; overflow:hidden; }
+.meter i { display:block; height:100%; background:var(--accent); }
+.jobpick { margin:0 6px 6px 0; }
+button[aria-pressed=true] { border-color:var(--accent); background:var(--tint); }
+.empty { margin:20px 0; color:var(--muted); }
+.map { display:flex; min-height:110px; gap:4px; margin:14px 0; }
+.map button { display:grid; align-content:space-between; text-align:left; min-width:0; overflow-wrap:anywhere; background:var(--soft); }
+.map button[aria-pressed=true] { border:2px solid var(--accent); background:var(--tint); }
+.map strong { font-size:19px; }
+.footer { min-height:35px; padding:8px 16px; border-top:1px solid var(--line); background:#f7faf9; font-size:12px; color:var(--muted); }
+.side { position:fixed; top:80px; right:clamp(16px,4vw,70px); width:min(330px,calc(100vw - 32px)); max-height:calc(100dvh - 170px); overflow:auto; z-index:3; border:1px solid var(--line); border-radius:10px; background:white; box-shadow:0 16px 48px #1b3c3426; padding:16px; }
+.side h2 { font-size:16px; }.side p,.side dl,.steps button { font-size:12px; }
+.side section+section { border-top:1px solid var(--line); margin-top:15px; padding-top:15px; }
+.side dl { display:grid; grid-template-columns:58px 1fr; gap:3px 8px; }.side dd { margin:0; overflow-wrap:anywhere; }
+.guide-title { display:flex; justify-content:space-between; align-items:center; }
+.tabs { margin:8px 0; }.tabs button { padding:3px 9px; }.steps { display:grid; gap:3px; margin-top:8px; }.steps button { text-align:left; padding:4px 8px; }
+.switcher { align-self:center; margin-top:auto; display:flex; align-items:center; gap:8px; padding:5px; border-radius:22px; background:#183632; box-shadow:0 4px 18px #122f3438; color:white; z-index:4; white-space:nowrap; }
+.switcher button { border:0; background:#ffffff15; color:white; border-radius:50%; width:32px; height:32px; line-height:1; padding:0; font-size:20px; }
+.switcher button:not(:disabled):hover { background:#ffffff35; }.switcher output { font-size:13px; min-width:113px; text-align:center; }
+body[data-variant=B] { --accent:#245f89; --tint:#e0edf6; --soft:#edf3f7; }
+[data-variant=B] .app { grid-template-columns:minmax(0,1fr); grid-template-rows:auto 1fr; }
+[data-variant=B] .nav { padding:0 15px; background:#f3f7f9; color:#253e4c; border-bottom:1px solid var(--line); }
+[data-variant=B] .navgroup,[data-variant=B] .folders { display:flex; flex-wrap:wrap; gap:4px; }
+[data-variant=B] .nav .eyebrow { display:none; }
+[data-variant=B] .nav button { width:auto; font-size:13px; padding:8px 11px; border-radius:0; }
+[data-variant=B] .nav button[aria-current=page] { background:transparent; box-shadow:inset 0 -3px var(--accent); color:var(--accent); }
+[data-variant=B] .foldergroup { border-top:1px solid var(--line); margin:0; padding:3px 0; }
+[data-variant=B] .foldergroup button { color:#48616c; padding:4px 10px; font-size:12px; }
+[data-variant=B] .nav button:hover,[data-variant=B] .nav button[aria-current=location] { color:var(--accent); background:var(--tint); }
+[data-variant=B] .work { padding:20px 24px; }
+[data-variant=B] .files td { padding-block:4px; }
+[data-variant=B] .has-drawer { display:grid; grid-template-columns:minmax(0,1fr) minmax(245px,32%); gap:22px; }
+[data-variant=B] .draft { margin:0; border:0; border-left:2px solid #a8c2d4; padding:15px 16px; background:#f4f8fb; border-radius:0; }
+body[data-variant=C] { --accent:#77552e; --tint:#f4ebdc; --soft:#f5f2eb; --rail:#313d40; }
+[data-variant=C] .app { grid-template-columns:123px minmax(0,1fr); }
+[data-variant=C] .nav { padding:19px 7px; }
+[data-variant=C] .nav button { padding:8px 6px; gap:6px; font-size:13px; }
+[data-variant=C] .nav button[aria-current=page] { background:#526164; }
+[data-variant=C] .nav button[aria-current=location] { color:#f6d1a1; }
+[data-variant=C] .work { padding:22px 19px; }
+.dual { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:14px; }
+.pane { border:1px solid var(--line); border-radius:8px; overflow:clip; align-self:start; }
+.pane-top { padding:12px 13px; border-bottom:1px solid var(--line); }
+.pane-top h3 { margin:3px 0; }
+.pane-top .scope { color:var(--accent); font-size:12px; font-weight:650; }
+.target-pane { background:#fcfbf8; }.pane .files td,.pane .files th { padding-inline:5px; }
+.pane .name,.pane .display-name { gap:5px; font-size:13px; }
+@media(max-width:850px) {
+  .app { grid-template-columns:155px minmax(0,1fr); }
+  [data-variant=C] .app { grid-template-columns:minmax(0,1fr); grid-template-rows:auto 1fr; }
+  [data-variant=C] .nav { display:flex; flex-wrap:wrap; gap:5px; padding:5px 9px; }
+  [data-variant=C] .nav .eyebrow { display:none; }
+  [data-variant=C] .navgroup,[data-variant=C] .folders { display:flex; flex-wrap:wrap; }
+  [data-variant=C] .foldergroup { border:0; padding:0; margin:0; }
+  [data-variant=C] .nav button { width:auto; }
+}
+@media(max-width:650px) {
+  body { padding:0 0 12px; }.window { border:0; border-radius:0; }.chrome small { display:none; }
+  .app { grid-template-columns:minmax(0,1fr); grid-template-rows:auto 1fr; }
+  .nav { padding:7px 10px; }.nav .eyebrow { display:none; }
+  .navgroup,.folders { display:flex; flex-wrap:wrap; }.nav button { width:auto; font-size:12px; gap:4px; padding:5px 7px; }
+  .foldergroup { margin:3px 0 0; padding:3px 0 0; }.work,[data-variant=B] .work,[data-variant=C] .work { padding:16px 12px; }
+  [data-variant=B] .has-drawer,.dual { grid-template-columns:minmax(0,1fr); }
+  .files .kind { display:none; }.toolbar { gap:5px; }.toolbar button { padding:5px 8px; }
+}
 </style>
 </head>
 <body>
-<header><span class="brand"><i aria-hidden="true"></i>Atlas</span><small>桌面交互实验室</small></header>
-<div class="intro"><h1>切换工作区后，回到哪里？</h1><p>在文件、空间与队列之间切换，观察当前路径、选区、键盘焦点和已复制项目。所有数据均为合成示例，操作只在本页内存中生效。</p></div>
-<div class="app"><nav class="nav" id="nav" aria-label="工作区与位置"></nav><main class="work" id="work"></main><aside class="side" id="side"></aside><div id="notice" role="status" class="footer"></div></div>
+<div class="window">
+<header class="chrome"><span class="brand"><svg aria-hidden="true" viewBox="0 0 32 27"><path fill="#123B36" d="M0 25 14 1h7L8 25Z"/><path fill="#246751" d="m15 15 6-10 11 20H21Z"/></svg>Atlas</span><h1>文件工作台</h1>
+  <div class="chrome-actions"><small>交互原型 · 模拟文件</small><button type="button" id="guide-toggle" aria-expanded="false" aria-controls="side">操作演练</button></div>
+</header>
+<div class="app"><nav class="nav" id="nav" aria-label="工作区与位置"></nav><main class="work" id="work"></main></div>
+<aside class="side" id="side" hidden aria-label="操作演练与状态"></aside>
+<div id="notice" role="status" class="footer"></div></div>
+<div class="switcher" role="group" aria-label="比较布局方案">
+  <button type="button" id="previous-variant" aria-label="上一个布局">‹</button>
+  <output id="variant-label" aria-live="polite"></output>
+  <button type="button" id="next-variant" aria-label="下一个布局">›</button>
+</div>
 <script id="atlas-state">
 const AtlasModel = (() => {
   const folders = {release:{name:'春季发布',path:'D:\\工作区\\春季发布'},clips:{name:'样片库',path:'D:\\工作区\\样片库'},delivery:{name:'交付包',path:'E:\\交付包'}};
@@ -30,7 +177,7 @@ const AtlasModel = (() => {
     places:{release:{selected:[],focus:null},clips:{selected:[],focus:null},delivery:{selected:[],focus:null}},
     scan:{phase:'idle',selected:null},draft:null,jobs:[],active:null,
     output:[{id:'original',folder:'delivery',name:'发布封面.fig',size:'31 MB',kind:'FIG'}],
-    notice:'可自由操作，也可从右侧开始演练。'
+    notice:'就绪'
   });
   const files = (s,folder=s.folder) => folder==='delivery'?s.output:source.filter(x=>x.folder===folder);
   const job = s => s.jobs.find(x=>x.id===s.active);
@@ -65,6 +212,10 @@ const AtlasModel = (() => {
         if(!item)return before;
         place.focus=a.id;place.selected=place.selected.includes(a.id)?place.selected.filter(id=>id!==a.id):[...place.selected,a.id];
         return report('已选 '+place.selected.length+' 项。');
+      case 'choose':
+        if(!item)return before;
+        place.focus=a.id;place.selected=[a.id];
+        return report('已选 '+item.name+'。');
       case 'focus':
         if(!item)return before;
         place.focus=a.id;return report('文件焦点移至 '+item.name+'。');
@@ -125,7 +276,27 @@ const AtlasModel = (() => {
 (() => {
   const M=AtlasModel, $=id=>document.getElementById(id);
   const names={files:'文件浏览',queue:'传输队列',space:'空间分析',disk:'磁盘信息'};
-  const glyphs={files:'▤',queue:'⇄',space:'▦',disk:'▱'};
+  // Windows' built-in icon font keeps the workspace cues close to the native client.
+  const glyphs={files:'\uE8B7',queue:'\uE8CB',space:'\uECA5',disk:'\uEDA2',folder:'\uE8B7'};
+  const layouts={A:'深青侧栏',B:'紧凑顶栏',C:'双栏对照'};
+  const getVariant=() => {
+    const url=new URL(location.href);
+    const key=new URLSearchParams(url.hash.slice(1)).get('variant')||url.searchParams.get('variant');
+    return Object.hasOwn(layouts,key)?key:'A';
+  };
+  let variant=getVariant();
+  function switchLayout(direction) {
+    const keys=Object.keys(layouts), next=(keys.indexOf(variant)+direction+keys.length)%keys.length;
+    variant=keys[next];
+    const url=new URL(location.href);
+    url.searchParams.set('variant',variant);
+    url.hash='';
+    try { history.replaceState(null,'',url); }
+    catch { location.hash='variant='+variant; }
+    const active=document.activeElement;
+    paint();
+    if(active?.id && !active.isConnected)$(active.id)?.focus({preventScroll:true});
+  }
   const step=(title,type,id)=>({title,action:{type,id}});
   const tours={
     space:{name:'空间定位',desc:'拒绝管理员权限后继续普通枚举，再将空间中的大文件定位到文件列表。',steps:[
@@ -141,22 +312,56 @@ const AtlasModel = (() => {
   const entry=(s,id)=>[...M.source,...s.output].find(x=>x.id===id);
   function nav(s){
     const active=s.jobs.filter(M.running).length;
-    return '<p class="eyebrow">工作区</p>'+Object.keys(names).map((id,i)=>button('<span class="glyph" aria-hidden="true">'+glyphs[id]+'</span>'+names[id]+(id==='queue'&&active?'<span class="count">'+active+'</span>':''),'view',id,'aria-current="'+(s.view===id?'page':'false')+'" title="'+names[id]+' (Ctrl+'+(i+1)+')"')).join('')+
-      '<hr><p class="eyebrow">固定位置</p><div class="folders">'+Object.entries(M.folders).map(([id,f])=>button('<i>'+f.path[0]+'</i>'+f.name,'folder',id,'class="folder"')).join('')+'</div>';
+    return '<p class="eyebrow">工作区</p><div class="navgroup">'+Object.keys(names).map((id,i)=>button('<span class="glyph" aria-hidden="true">'+glyphs[id]+'</span>'+names[id]+(id==='queue'&&active?'<span class="count">'+active+'</span>':''),'view',id,'aria-current="'+(s.view===id?'page':'false')+'" title="'+names[id]+' (Ctrl+'+(i+1)+')"')).join('')+'</div>'+
+      '<div class="foldergroup"><p class="eyebrow">固定位置</p><div class="folders">'+Object.entries(M.folders).map(([id,f])=>button('<span class="glyph" aria-hidden="true">'+glyphs.folder+'</span>'+esc(f.name),'folder',id,'class="folder" aria-current="'+(s.view==='files'&&s.folder===id?'location':'false')+'" title="'+esc(f.path)+'"')).join('')+'</div></div>';
   }
   function heading(path,title,tag){
     return '<p class="crumb">'+esc(path)+'</p><div class="headrow"><h2 tabindex="-1" id="view-title">'+title+'</h2><span class="pill">'+tag+'</span></div>';
   }
+  const fileKinds={PDF:'PDF 文档',FIG:'Figma 文件',XLS:'电子表格',MOV:'视频',WAV:'音频',MP4:'视频'};
+  function fileTable(s,folder,readOnly,compact){
+    const files=M.files(s,folder), place=s.places[folder];
+    const rows=files.map(file=>{
+      const key=esc(file.id),name=esc(file.name),kind=esc(file.kind);
+      const marked=!readOnly&&place.selected.includes(file.id);
+      const icon='<span class="file-icon '+kind+'" aria-hidden="true">'+kind+'</span>';
+      const check=readOnly?'':'<td class="check"><input type="checkbox" aria-label="选择 '+name+'" data-action="select" data-value="'+key+'" '+(marked?'checked':'')+'></td>';
+      const title=readOnly?'<span class="display-name">'+icon+name+'</span>':button(icon+name,'focus',file.id,'class="name" id="entry-'+key+'"');
+      const type=compact?'':'<td class="kind">'+esc(fileKinds[file.kind]||file.kind)+'</td>';
+      return '<tr class="'+(marked?'on ':'')+(!readOnly&&place.focus===file.id?'focused':'')+'">'+check+'<td>'+title+'</td>'+type+'<td class="size">'+esc(file.size)+'</td></tr>';
+    }).join('');
+    return '<table class="files" aria-label="'+(readOnly?'目标目录文件':'当前目录文件')+'"><thead><tr>'+
+      (readOnly?'':'<th scope="col" class="check"><span class="sr">选择</span></th>')+'<th scope="col">名称</th>'+
+      (compact?'':'<th scope="col" class="kind">类型</th>')+'<th scope="col" class="size">大小</th></tr></thead><tbody>'+rows+'</tbody></table>';
+  }
+  function copyTools(s) {
+    const count=s.places[s.folder].selected.length;
+    return '<div class="toolbar">'+button('建立复制草稿','draft','','class="primary" '+(!count||s.folder==='delivery'||s.draft?'disabled':''))+
+      button('全选','all')+button('清除选区','clear','',count?'':'disabled')+
+      '<span class="selection-count">已选 '+count+' 项</span></div>';
+  }
+  function copyDraft(s) {
+    if(!s.draft)return '';
+    const draft=s.draft;
+    return '<section class="draft" aria-labelledby="draft-title"><h3 id="draft-title">核对复制草稿</h3><dl><dt>来源</dt><dd>'+esc(M.folders[draft.folder].path)+
+      '</dd><dt>目标</dt><dd>'+esc(M.folders.delivery.path)+'</dd><dt>文件</dt><dd>'+draft.items.map(x=>esc(x.name)).join('、')+
+      '</dd><dt>同名时</dt><dd>询问处理方式（原型）</dd></dl><div class="row">'+button('加入传输队列','submit','','class="primary"')+button('放弃草稿','discard')+'</div></section>';
+  }
+  function paneHeading(label,folder,count) {
+    return '<div class="pane-top"><span class="scope">'+label+'</span><h3>'+esc(folder.name)+' <small class="pill">'+count+' 项</small></h3><p class="crumb">'+esc(folder.path)+'</p></div>';
+  }
   function fileView(s){
-    const fs=M.files(s), place=s.places[s.folder];
-    const rows=fs.map(f=>'<tr class="'+(place.selected.includes(f.id)?'on ':'')+(place.focus===f.id?'focused':'')+'"><td><input type="checkbox" aria-label="选择 '+esc(f.name)+'" data-action="select" data-value="'+f.id+'" '+(place.selected.includes(f.id)?'checked':'')+'></td><td>'+button('<span class="file-icon">'+f.kind+'</span>'+esc(f.name),'focus',f.id,'class="name" id="entry-'+f.id+'"')+'</td><td class="size">'+f.size+'</td></tr>').join('');
-    let html=heading(M.folders[s.folder].path,M.folders[s.folder].name,fs.length+' 个文件')+
-      '<div class="toolbar">'+button('建立复制草稿','draft','','class="primary" '+(!place.selected.length||s.folder==='delivery'||s.draft?'disabled':''))+button('全选','all')+button('清除选区','clear','',place.selected.length?'':'disabled')+'</div>'+
-      '<table class="files"><thead><tr><th style="width:32px"><span class="sr">选择</span></th><th>名称</th><th class="size">大小</th></tr></thead><tbody>'+rows+'</tbody></table>';
-    if(s.draft){
-      html+='<section class="card"><h3>核对复制草稿</h3><p class="hint">冲突策略 · 遇同名询问（拟议）</p><p class="crumb">'+esc(M.folders[s.draft.folder].path)+' → '+esc(M.folders.delivery.path)+'</p><p>'+s.draft.items.map(x=>esc(x.name)).join('、')+'</p><div class="row">'+button('加入传输队列','submit','','class="primary"')+button('放弃草稿','discard')+'</div></section>';
+    const folder=M.folders[s.folder],fileCount=M.files(s).length;
+    if(variant==='C') {
+      return heading('文件浏览','双栏文件对照','目标目录只读预览')+
+        '<div class="dual"><section class="pane">'+paneHeading('当前浏览',folder,fileCount)+fileTable(s,s.folder,false,true)+'</section>'+
+        '<section class="pane target-pane">'+paneHeading('复制目标',M.folders.delivery,s.output.length)+fileTable(s,'delivery',true,true)+'</section></div>'+
+        copyTools(s)+copyDraft(s);
     }
-    return html;
+    const table=fileTable(s,s.folder,false,false), tools=copyTools(s);
+    const head=heading(folder.path,folder.name,fileCount+' 个文件');
+    if(variant==='B'&&s.draft)return head+'<div class="has-drawer"><section>'+tools+table+'</section>'+copyDraft(s)+'</div>';
+    return head+tools+table+copyDraft(s);
   }
   function spaceView(s){
     const phase=s.scan.phase;
@@ -189,6 +394,8 @@ const AtlasModel = (() => {
     return '<section><h2>保留的上下文</h2><dl>'+pairs.map(([k,v])=>'<dt>'+k+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl></section><section><div class="guide-title"><h2>引导演练</h2>'+button(progress===null?'开始':'重置本段','start')+'</div><div class="tabs" role="group" aria-label="演练选择">'+Object.entries(tours).map(([k,t])=>button(t.name,'tour',k,'aria-pressed="'+(tourKey===k)+'"')).join('')+'</div><p class="hint">'+sc.desc+'</p><div class="steps">'+sc.steps.map((step,i)=>button((progress!==null&&i<progress?'✓ ':i+1+'. ')+step.title,'step',i,'class="'+(progress!==null&&i<progress?'done':progress===i?'primary':'')+'" '+(progress===i?'':'disabled'))).join('')+'</div>'+(complete?'<p class="hint">演练已完成，可继续自由操作。</p>':'')+'</section>';
   }
   function paint(){
+    document.body.dataset.variant=variant;
+    $('variant-label').textContent='方案 '+variant+' · '+layouts[variant];
     $('nav').innerHTML=nav(state);
     $('work').innerHTML=state.view==='files'?fileView(state):state.view==='space'?spaceView(state):state.view==='queue'?queueView(state):heading('设备  /  本地卷','磁盘信息','未知')+'<section class="card"><h3>设备能力未知</h3><p>样例没有设备探测结果。介质类型、健康状况与温度均显示未知。</p></section>';
     $('side').innerHTML=panel(state);$('notice').textContent=state.notice;
@@ -202,6 +409,8 @@ const AtlasModel = (() => {
     if(open&&state.view==='space'&&state.scan.selected)target=$('scan-'+state.scan.selected);
     if(open&&state.view==='queue'&&state.active)target=document.querySelector('[data-action="job"][aria-pressed="true"]');
     if(open&&!target)target=$('view-title');
+    if(!target&&!guide&&a.type==='draft')target=document.querySelector('[data-action="submit"]');
+    if(!target&&!guide&&a.type==='discard')target=document.querySelector('[data-action="draft"]:enabled');
     if(!target&&guide)target=document.querySelector('[data-action="step"]:enabled');
     if(!target&&origin)target=document.querySelector(origin);
     (target||$('view-title'))?.focus({preventScroll:true});
@@ -218,7 +427,9 @@ const AtlasModel = (() => {
     progress=null;
     const scope=b.closest('#work')?'#work ':b.closest('#nav')?'#nav ':'';
     const origin=b.id?'#'+b.id:scope+'[data-action="'+type+'"][data-value="'+id+'"]:enabled';
-    dispatch({type,id:type==='job'?Number(id):id},false,origin);
+    // A filename is activated by click or Enter. Moving focus alone keeps the selection.
+    const action=type==='focus'?(e.ctrlKey||e.metaKey?'select':'choose'):type;
+    dispatch({type:action,id:type==='job'?Number(id):id},false,origin);
   });
   document.addEventListener('focusin',e=>{
     const t=e.target;
@@ -230,7 +441,30 @@ const AtlasModel = (() => {
     t.closest('tr')?.classList.add('focused');
     $('side').innerHTML=panel(state);
   });
+  $('previous-variant').addEventListener('click',()=>switchLayout(-1));
+  $('next-variant').addEventListener('click',()=>switchLayout(1));
+  $('guide-toggle').addEventListener('click',()=>{
+    const toggle=$('guide-toggle'),side=$('side');
+    side.hidden=!side.hidden;
+    toggle.setAttribute('aria-expanded',String(!side.hidden));
+    if(!side.hidden)side.querySelector('button')?.focus();
+  });
+  function restoreVariant() {
+    const restored=getVariant();
+    if(restored!==variant){variant=restored;paint();}
+  }
+  addEventListener('popstate',restoreVariant);
+  addEventListener('hashchange',restoreVariant);
   document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&!$('side').hidden){
+      $('side').hidden=true;
+      $('guide-toggle').setAttribute('aria-expanded','false');
+      $('guide-toggle').focus();return;
+    }
+    if(['ArrowLeft','ArrowRight'].includes(e.key)&&!e.altKey&&!e.ctrlKey&&!e.shiftKey&&!e.metaKey&&
+       !e.target.closest('input,textarea,select,[contenteditable],table,[role="grid"],[role="listbox"]')){
+      e.preventDefault();switchLayout(e.key==='ArrowRight'?1:-1);return;
+    }
     if(!e.ctrlKey||e.altKey||e.shiftKey||e.metaKey||!['1','2','3','4'].includes(e.key))return;
     e.preventDefault();progress=null;dispatch({type:'view',id:Object.keys(names)[Number(e.key)-1]},false,null);
   });
