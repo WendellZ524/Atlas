@@ -41,6 +41,7 @@ $rows = @(foreach ($volume in $volumes) {
     }
     [pscustomobject]@{
         Letter = [string]$volume.DriveLetter
+        VolumePath = [string]$volume.Path
         Label = [string]$volume.FileSystemLabel
         FileSystem = [string]$volume.FileSystem
         Size = [long]$volume.Size

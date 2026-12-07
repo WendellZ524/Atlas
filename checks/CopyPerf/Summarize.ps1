@@ -16,20 +16,29 @@ if ($Paired) {
         $sibling=@($group.Group | Where-Object engine -eq 'Sibling' | Sort-Object round)
         if ($native.Count -ne $data.rounds -or $sibling.Count -ne $data.rounds) { throw "Incomplete pairs: $($group.Name)" }
         $wins=0
+        $deltaMs=@()
         $improvement=for ($i=0; $i -lt $data.rounds; $i++) {
-            if ($native[$i].round -ne $i+1 -or $sibling[$i].round -ne $i+1 -or $native[$i].position -eq $sibling[$i].position) {
+            if ($native[$i].round -ne $i+1 -or $sibling[$i].round -ne $i+1 -or
+                $native[$i].position -notin 1,2 -or $sibling[$i].position -notin 1,2 -or $native[$i].position -eq $sibling[$i].position) {
                 throw "Unmatched pair: $($group.Name), $($i+1)"
             }
             if ($sibling[$i].wallMs -lt $native[$i].wallMs) { $wins++ }
+            $deltaMs+=$sibling[$i].wallMs - $native[$i].wallMs
             100 * ($native[$i].wallMs - $sibling[$i].wallMs) / $native[$i].wallMs
         }
-        [pscustomobject]@{
+        $first=@($native | Where-Object position -eq 1).Count
+        if (2 * $first -ne $data.rounds) { throw "Unbalanced engine order: $($group.Name)" }
+        $medianDelta=Median $deltaMs
+        $summary=[ordered]@{
             drive=$native[0].drive; verify=$native[0].verify; pairs=$data.rounds
             nativeMedianMs=[Math]::Round((Median $native.wallMs),2); siblingMedianMs=[Math]::Round((Median $sibling.wallMs),2)
             siblingMinMs=[Math]::Round(($sibling.wallMs|Measure-Object -Minimum).Minimum,2)
             siblingMaxMs=[Math]::Round(($sibling.wallMs|Measure-Object -Maximum).Maximum,2)
             medianPairedImprovementPct=[Math]::Round((Median $improvement),2); siblingFasterPairs=$wins
+            medianPairedDeltaMs=[Math]::Round($medianDelta,4); nativeFirst=$first
         }
+        if ($data.inputType -eq 'file') { $summary.withinFiveMs=$medianDelta -le 5 }
+        [pscustomobject]$summary
     }
     return
 }

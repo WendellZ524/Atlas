@@ -1,0 +1,20 @@
+Atlas Rust desktop queue, packaged candidate
+Started 2026-12-07T21:47:32.0390279+08:00
+SHA-256 atlas-rust.exe DAA16C780D780F828C98445BD235B51E2F119475D10817475254A16061F4C58C
+Q default mode | 完成    ·    Atlas 安全复制 | 1 个文件    ·    3 B    ·    跳过 0    ·    错误 0 | 已提交文件    ·    同目录 0    ·    原生 1
+Q verified new file with ADS | 完成    ·    同目录安全复制（实验） | 1 个文件    ·    3 B    ·    跳过 0    ·    错误 0 | 已提交文件    ·    同目录 1    ·    原生 0 | 同卷全 SSD 存储空间上的新文件    ·    1 个文件
+Q replace existing target | 完成    ·    同目录安全复制（实验） | 1 个文件    ·    3 B    ·    跳过 0    ·    错误 0 | 已提交文件    ·    同目录 0    ·    原生 1 | 替换已有目标    ·    1 个文件
+Q cancel after stage creation (512 MiB source) | 已取消    ·    同目录安全复制（实验） | 0 个文件    ·    0 B    ·    跳过 0    ·    错误 0 | 已提交文件    ·    同目录 0    ·    原生 0
+PASS desktop protected queue on Q — default native, verified sibling with ADS, existing-target native fallback, active cancellation and clean target.
+D default mode | 完成    ·    Atlas 安全复制 | 1 个文件    ·    3 B    ·    跳过 0    ·    错误 0 | 已提交文件    ·    同目录 0    ·    原生 1
+D verified new file with ADS | 完成    ·    同目录安全复制（实验） | 1 个文件    ·    3 B    ·    跳过 0    ·    错误 0 | 已提交文件    ·    同目录 1    ·    原生 0 | 同卷 NTFS SSD 上的新文件    ·    1 个文件
+D replace existing target | 完成    ·    同目录安全复制（实验） | 1 个文件    ·    3 B    ·    跳过 0    ·    错误 0 | 已提交文件    ·    同目录 0    ·    原生 1 | 替换已有目标    ·    1 个文件
+D cancel after stage creation (512 MiB source) | 已取消    ·    同目录安全复制（实验） | 0 个文件    ·    0 B    ·    跳过 0    ·    错误 0 | 已提交文件    ·    同目录 0    ·    原生 0
+PASS desktop protected queue on D — default native, verified sibling with ADS, existing-target native fallback, active cancellation and clean target.
+I default mode | 完成    ·    Atlas 安全复制 | 1 个文件    ·    3 B    ·    跳过 0    ·    错误 0 | 已提交文件    ·    同目录 0    ·    原生 1
+I volume fallback | 完成    ·    同目录安全复制（实验） | 1 个文件    ·    3 B    ·    跳过 0    ·    错误 0 | 已提交文件    ·    同目录 0    ·    原生 1 | 非本地固定 NTFS 卷    ·    1 个文件
+PASS desktop protected queue on I — default native and requested experimental copy with native fallback (非本地固定 NTFS 卷).
+X default mode | 完成    ·    Atlas 安全复制 | 1 个文件    ·    3 B    ·    跳过 0    ·    错误 0 | 已提交文件    ·    同目录 0    ·    原生 1
+X volume fallback | 完成    ·    同目录安全复制（实验） | 1 个文件    ·    3 B    ·    跳过 0    ·    错误 0 | 已提交文件    ·    同目录 0    ·    原生 1 | 磁盘接口不在已验证范围    ·    1 个文件
+PASS desktop protected queue on X — default native and requested experimental copy with native fallback (磁盘接口不在已验证范围).
+Finished 2026-12-07T21:47:40.5777712+08:00

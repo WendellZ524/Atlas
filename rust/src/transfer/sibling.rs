@@ -8,9 +8,10 @@ mod stage;
 use super::native;
 pub use check::run_check;
 use sha2::{Digest, Sha256};
+use std::fmt;
 use std::fs::{self, File};
 use std::io::{self, Read, Seek, Write};
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -19,6 +20,60 @@ pub(super) enum CopyPhase {
     Verifying,
     BeforePublish,
     Published,
+}
+
+#[derive(Debug)]
+enum StageError {
+    TargetExists(io::Error),
+    Cleanup {
+        primary: io::Error,
+        cleanup: io::Error,
+        path: PathBuf,
+    },
+}
+
+impl fmt::Display for StageError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::TargetExists(error) => error.fmt(f),
+            Self::Cleanup {
+                primary,
+                cleanup,
+                path,
+            } => write!(
+                f,
+                "{primary}。清理自有文件失败（{}）：{cleanup}",
+                path.display()
+            ),
+        }
+    }
+}
+
+impl std::error::Error for StageError {
+    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
+        match self {
+            Self::TargetExists(error) | Self::Cleanup { primary: error, .. } => Some(error),
+        }
+    }
+}
+
+fn target_exists(error: io::Error) -> io::Error {
+    io::Error::new(
+        io::ErrorKind::AlreadyExists,
+        StageError::TargetExists(error),
+    )
+}
+
+fn stage_error(error: &io::Error) -> Option<&StageError> {
+    error.get_ref()?.downcast_ref()
+}
+
+pub(super) fn is_target_conflict(error: &io::Error) -> bool {
+    matches!(stage_error(error), Some(StageError::TargetExists(_)))
+}
+
+pub(super) fn is_cleanup_failure(error: &io::Error) -> bool {
+    matches!(stage_error(error), Some(StageError::Cleanup { .. }))
 }
 
 pub(super) fn copy_fixture_file(
@@ -53,7 +108,7 @@ pub(super) fn try_copy_file(
     let leaf = target.file_name().ok_or(io::ErrorKind::InvalidInput)?;
     let parent = target.parent().ok_or(io::ErrorKind::InvalidInput)?;
     match fs::symlink_metadata(target) {
-        Ok(_) => return Err(io::ErrorKind::AlreadyExists.into()),
+        Ok(_) => return Err(target_exists(io::ErrorKind::AlreadyExists.into())),
         Err(error) if error.kind() == io::ErrorKind::NotFound => {}
         Err(error) => return Err(error),
     }
@@ -71,7 +126,7 @@ pub(super) fn try_copy_file(
         if !metadata::stream_is_ordinary(&handle)? {
             return Ok(None);
         }
-        locked_streams.push(handle);
+        locked_streams.push((stream, handle));
     }
     let mut stage = stage::OwnedStage::create(parent)?;
     let result = (|| {
@@ -93,7 +148,7 @@ pub(super) fn try_copy_file(
             cancel,
             &mut observe,
         )?;
-        for (stream, input) in streams.iter().zip(&mut locked_streams) {
+        for (stream, input) in &mut locked_streams {
             check_cancel(cancel)?;
             let mut output = stage.open_stream(stream)?;
             metadata::set_basic(&output, &suppress)?;
@@ -134,13 +189,7 @@ pub(super) fn try_copy_file(
             observe(CopyPhase::Published, bytes);
             Ok(Some(bytes))
         }
-        Err(primary) => match stage.discard() {
-            Ok(()) => Err(primary),
-            Err(cleanup) => Err(io::Error::new(
-                primary.kind(),
-                format!("{primary}。清理自有暂存文件失败：{cleanup}"),
-            )),
-        },
+        Err(primary) => Err(stage.discard_after_error(primary)),
     }
 }
 

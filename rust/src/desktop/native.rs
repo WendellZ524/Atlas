@@ -170,6 +170,11 @@ unsafe extern "system" fn proc(h: HWND, msg: u32, w: usize, l: isize) -> isize {
                 emit(Action::Resize);
                 0
             }
+            #[cfg(feature = "sibling-copy-lab")]
+            WM_DEVICECHANGE => {
+                crate::storage::invalidate_copy_media();
+                DefWindowProcW(h, msg, w, l)
+            }
             WM_CLOSE => {
                 emit(Action::Close);
                 0

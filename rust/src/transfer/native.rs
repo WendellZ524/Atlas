@@ -169,7 +169,28 @@ impl Anchor {
     pub fn local_ntfs(&self) -> bool {
         self.0
             .last()
-            .is_some_and(|(_, handle)| crate::scan::local_ntfs(handle))
+            .is_some_and(|(_, handle)| crate::storage::local_ntfs(handle))
+    }
+
+    #[cfg(feature = "sibling-copy-lab")]
+    pub fn volume_guid(&self) -> Option<String> {
+        use windows_sys::Win32::Storage::FileSystem::{
+            GetFinalPathNameByHandleW, VOLUME_NAME_GUID,
+        };
+        let (_, root) = self.0.first()?;
+        let mut name = [0u16; 64];
+        let n = unsafe {
+            GetFinalPathNameByHandleW(
+                root.as_raw_handle(),
+                name.as_mut_ptr(),
+                name.len() as u32,
+                VOLUME_NAME_GUID,
+            )
+        } as usize;
+        if n == 0 || n >= name.len() {
+            return None;
+        }
+        Some(String::from_utf16(&name[..n]).ok()?.to_ascii_lowercase())
     }
 
     pub fn hold(&mut self, dir: &Path) -> io::Result<()> {

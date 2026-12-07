@@ -28,7 +28,12 @@ impl App {
         self.status("选择目标和同名策略，然后加入队列。");
     }
     pub(super) fn queue_options(&self, reset: bool) {
-        let robo = combo_index(self.get(203)) == 1;
+        let engine = combo_index(self.get(203));
+        let robo = engine == 1;
+        #[cfg(feature = "sibling-copy-lab")]
+        if reset && engine == 2 {
+            crate::storage::prepare_copy_media();
+        }
         if reset {
             combo_values(
                 self.get(204),
@@ -49,6 +54,8 @@ impl App {
             self.get(211),
             if robo {
                 "Windows Robocopy 直接写入目标。取消可能保留部分文件；差异更新可启用 /Z 并用相同选项再次入队续传。"
+            } else if engine == 2 {
+                "可识别的本地同卷 NTFS SSD 新文件可使用同目录暂存。其他文件使用原生安全复制，任务详情显示实际路径与原因。"
             } else {
                 "Atlas 在目标目录暂存每个文件，按需校验后提交。取消会清理在途文件，已完成的文件保留。"
             },
@@ -80,6 +87,7 @@ impl App {
             sources: self.sources.clone(),
             destination: dest,
             options,
+            sibling_requested: combo_index(self.get(203)) == 2,
             cancel: Arc::new(AtomicBool::new(false)),
             progress: Arc::new(Mutex::new(None)),
             status: "等待中".into(),
@@ -110,8 +118,16 @@ impl App {
             j.progress.clone(),
             self.tx.clone(),
         );
+        #[cfg(feature = "sibling-copy-lab")]
+        let runner = if j.sibling_requested {
+            transfer::run_with_sibling
+        } else {
+            transfer::run
+        };
+        #[cfg(not(feature = "sibling-copy-lab"))]
+        let runner = transfer::run;
         std::thread::spawn(move || {
-            let report = transfer::run(&src, &dest, &opt, &stop, |p| {
+            let report = runner(&src, &dest, &opt, &stop, move |p| {
                 *progress.lock().unwrap() = Some(p);
             });
             let _ = tx.send(Event::Transfer(i, report));
@@ -171,8 +187,15 @@ impl App {
             .and_then(|i| self.jobs.get(*i))
             .map(|j| {
                 format!(
-                    "{}\r\n{}\r\n{}\r\n{}",
+                    "{}    ·    {}\r\n{}\r\n{}\r\n{}",
                     j.status,
+                    if j.sibling_requested {
+                        "同目录安全复制（实验）"
+                    } else if j.options.engine == Engine::Robocopy {
+                        "Windows Robocopy"
+                    } else {
+                        "Atlas 安全复制"
+                    },
                     j.detail.replace('\n', "\r\n"),
                     j.sources
                         .iter()
@@ -526,7 +549,18 @@ impl App {
                             r.completed_batches, r.total_batches, r.no_copy_batches, r.errors
                         ),
                     };
-                    j.detail = format!("{summary}\n{}", r.notes.join("\n"));
+                    let mut details = vec![summary];
+                    if j.options.engine == Engine::Safe {
+                        details.push(format!(
+                            "已提交文件    ·    同目录 {}    ·    原生 {}",
+                            r.sibling_files, r.native_files
+                        ));
+                        for (reason, count) in &r.routing_reasons {
+                            details.push(format!("{reason}    ·    {count} 个文件"));
+                        }
+                    }
+                    details.extend(r.notes);
+                    j.detail = details.join("\n");
                     let dest = j.destination.clone();
                     self.running = None;
                     self.start_next();

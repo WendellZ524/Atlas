@@ -187,7 +187,7 @@ impl Fixture {
         );
         created.ok_or_else(|| io::Error::other("missing BeforePublish phase"))??;
         let error = match result {
-            Err(error) if error.kind() == io::ErrorKind::AlreadyExists => error,
+            Err(error) if super::is_target_conflict(&error) => error,
             result => return Err(io::Error::other(format!("late target returned {result:?}"))),
         };
         self.expect_entries(&[&self.target])?;

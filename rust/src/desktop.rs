@@ -63,6 +63,7 @@ struct Job {
     sources: Vec<PathBuf>,
     destination: PathBuf,
     options: transfer::TransferOptions,
+    sibling_requested: bool,
     cancel: Arc<AtomicBool>,
     progress: Arc<Mutex<Option<transfer::Progress>>>,
     status: String,
@@ -198,7 +199,15 @@ fn run_window(initial: Option<PathBuf>) -> Result<(), String> {
     win.label(200, "请从文件浏览选择复制来源。")?;
     win.edit(201, "目标文件夹的完整路径")?;
     win.button(202, "选择目标…")?;
-    win.combo(203, &["Atlas 安全复制", "Windows Robocopy"])?;
+    win.combo(
+        203,
+        &[
+            "Atlas 安全复制",
+            "Windows Robocopy",
+            #[cfg(feature = "sibling-copy-lab")]
+            "同目录安全复制（实验）",
+        ],
+    )?;
     win.combo(204, &["跳过同名文件", "覆盖同名文件"])?;
     win.add(
         205,
@@ -446,10 +455,15 @@ impl App {
                 w.at(200, 16, 58, width - 32, 41);
                 w.at(201, 16, 104, width - 158, 30);
                 w.at(202, width - 132, 104, 116, 30);
-                w.at(203, 16, 146, 170, 130);
-                w.at(204, 197, 146, 162, 140);
-                w.at(205, 375, 145, 192, 32);
-                w.at(206, 570, 145, 120, 32);
+                w.at(203, 16, 146, 210, 130);
+                w.at(204, 237, 146, 162, 140);
+                if width >= 740 {
+                    w.at(205, 415, 145, 192, 32);
+                    w.at(206, 610, 145, 120, 32);
+                } else {
+                    w.at(205, 237, 239, 166, 32);
+                    w.at(206, 408, 239, 105, 32);
+                }
                 w.at(211, 16, 190, width - 33, 44);
                 w.at(207, 16, 239, 101, 33);
                 w.at(208, 127, 239, 102, 33);

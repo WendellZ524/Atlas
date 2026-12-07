@@ -1,0 +1,5346 @@
+{
+  "started": "2026-12-07T21:48:35.3709547+08:00",
+  "complete": true,
+  "rounds": 10,
+  "workload": "tiny",
+  "cache": "Resident worker shared by both engines. Warm OS cache; no purge. Source hashed before first run. One discarded warm-up per engine/drive/verification setting; empty output on each run. Independent checks and cleanup outside the timer.",
+  "binaries": {
+    "Native": "BEE185C7A30457B910ADFFD9A1CC8D1F06D853399E3C3C009B1238611E9F64E1",
+    "Sibling": "BEE185C7A30457B910ADFFD9A1CC8D1F06D853399E3C3C009B1238611E9F64E1",
+    "BaselineDll": "F10DFF59188DB11C5C2AF59F83230C5029C4F846EB162354BB1F61CD487D306C"
+  },
+  "sourceManifest": {
+    "Q": {
+      "entries": 1,
+      "digest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF"
+    },
+    "D": {
+      "entries": 1,
+      "digest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF"
+    }
+  },
+  "observations": [
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 1,
+      "position": 1,
+      "engine": "Native",
+      "coreMs": 0.9656,
+      "wallMs": 1.1055,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 0,
+      "nativeFiles": 1,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": [
+          {
+            "path": "one-file.bin",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134411249184447532,
+            "fixture": 132330349211234567,
+            "sourceAfter": 132330349211234567
+          },
+          {
+            "path": "one-file.bin",
+            "field": "accessed",
+            "expected": 134411249167755762,
+            "actual": 134411249184447532,
+            "fixture": 134411249167755762,
+            "sourceAfter": 134411249167755762
+          },
+          {
+            "path": "one-file.bin",
+            "field": "changed",
+            "expected": 134411249184437713,
+            "actual": 134411249184447532,
+            "fixture": 134411249167650062,
+            "sourceAfter": 134411249184437713
+          }
+        ]
+      },
+      "routingReasons": {},
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249184437713,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 134411249184447532,
+          "LastAccessTime": 134411249184447532,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249184447532,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249184437713,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 1,
+      "position": 2,
+      "engine": "Sibling",
+      "coreMs": 0.9219999999999999,
+      "wallMs": 1.0951,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 1,
+      "nativeFiles": 0,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": []
+      },
+      "routingReasons": {
+        "同卷全 SSD 存储空间上的新文件": 1
+      },
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249184587816,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249184587816,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249184597867,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249184587816,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 2,
+      "position": 1,
+      "engine": "Sibling",
+      "coreMs": 0.8112,
+      "wallMs": 0.9351,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 1,
+      "nativeFiles": 0,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": []
+      },
+      "routingReasons": {
+        "同卷全 SSD 存储空间上的新文件": 1
+      },
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249184640964,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249184640964,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249184650781,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249184640964,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 2,
+      "position": 2,
+      "engine": "Native",
+      "coreMs": 1.1844,
+      "wallMs": 1.355,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 0,
+      "nativeFiles": 1,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": [
+          {
+            "path": "one-file.bin",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134411249184941343,
+            "fixture": 132330349211234567,
+            "sourceAfter": 132330349211234567
+          },
+          {
+            "path": "one-file.bin",
+            "field": "accessed",
+            "expected": 134411249167755762,
+            "actual": 134411249184941343,
+            "fixture": 134411249167755762,
+            "sourceAfter": 134411249167755762
+          },
+          {
+            "path": "one-file.bin",
+            "field": "changed",
+            "expected": 134411249184820967,
+            "actual": 134411249184941343,
+            "fixture": 134411249167650062,
+            "sourceAfter": 134411249184820967
+          }
+        ]
+      },
+      "routingReasons": {},
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249184820967,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 134411249184941343,
+          "LastAccessTime": 134411249184941343,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249184941343,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249184820967,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 3,
+      "position": 1,
+      "engine": "Native",
+      "coreMs": 0.8404,
+      "wallMs": 0.9601,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 0,
+      "nativeFiles": 1,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": [
+          {
+            "path": "one-file.bin",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134411249185008072,
+            "fixture": 132330349211234567,
+            "sourceAfter": 132330349211234567
+          },
+          {
+            "path": "one-file.bin",
+            "field": "accessed",
+            "expected": 134411249167755762,
+            "actual": 134411249185008072,
+            "fixture": 134411249167755762,
+            "sourceAfter": 134411249167755762
+          },
+          {
+            "path": "one-file.bin",
+            "field": "changed",
+            "expected": 134411249184997510,
+            "actual": 134411249185017880,
+            "fixture": 134411249167650062,
+            "sourceAfter": 134411249184997510
+          }
+        ]
+      },
+      "routingReasons": {},
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249184997510,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 134411249185008072,
+          "LastAccessTime": 134411249185008072,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249185017880,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249184997510,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 3,
+      "position": 2,
+      "engine": "Sibling",
+      "coreMs": 0.7906000000000001,
+      "wallMs": 0.9195,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 1,
+      "nativeFiles": 0,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": []
+      },
+      "routingReasons": {
+        "同卷全 SSD 存储空间上的新文件": 1
+      },
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249185067061,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249185067061,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249185067061,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249185067061,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 4,
+      "position": 1,
+      "engine": "Sibling",
+      "coreMs": 0.9573999999999999,
+      "wallMs": 1.093,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 1,
+      "nativeFiles": 0,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": []
+      },
+      "routingReasons": {
+        "同卷全 SSD 存储空间上的新文件": 1
+      },
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249185122568,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249185122568,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249185132388,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249185122568,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 4,
+      "position": 2,
+      "engine": "Native",
+      "coreMs": 1.0361,
+      "wallMs": 1.1841,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 0,
+      "nativeFiles": 1,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": [
+          {
+            "path": "one-file.bin",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134411249185179124,
+            "fixture": 132330349211234567,
+            "sourceAfter": 132330349211234567
+          },
+          {
+            "path": "one-file.bin",
+            "field": "accessed",
+            "expected": 134411249167755762,
+            "actual": 134411249185194551,
+            "fixture": 134411249167755762,
+            "sourceAfter": 134411249167755762
+          },
+          {
+            "path": "one-file.bin",
+            "field": "changed",
+            "expected": 134411249185179124,
+            "actual": 134411249185194551,
+            "fixture": 134411249167650062,
+            "sourceAfter": 134411249185179124
+          }
+        ]
+      },
+      "routingReasons": {},
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249185179124,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 134411249185179124,
+          "LastAccessTime": 134411249185194551,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249185194551,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249185179124,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 5,
+      "position": 1,
+      "engine": "Native",
+      "coreMs": 0.8635,
+      "wallMs": 0.9831,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 0,
+      "nativeFiles": 1,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": [
+          {
+            "path": "one-file.bin",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134411249185259695,
+            "fixture": 132330349211234567,
+            "sourceAfter": 132330349211234567
+          },
+          {
+            "path": "one-file.bin",
+            "field": "accessed",
+            "expected": 134411249167755762,
+            "actual": 134411249185259695,
+            "fixture": 134411249167755762,
+            "sourceAfter": 134411249167755762
+          }
+        ]
+      },
+      "routingReasons": {},
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249185259695,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 134411249185259695,
+          "LastAccessTime": 134411249185259695,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249185259695,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249185259695,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 5,
+      "position": 2,
+      "engine": "Sibling",
+      "coreMs": 0.7222,
+      "wallMs": 0.8355,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 1,
+      "nativeFiles": 0,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": []
+      },
+      "routingReasons": {
+        "同卷全 SSD 存储空间上的新文件": 1
+      },
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249185331040,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249185331040,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249185340823,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249185331040,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 6,
+      "position": 1,
+      "engine": "Sibling",
+      "coreMs": 1.4719,
+      "wallMs": 1.622,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 1,
+      "nativeFiles": 0,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": []
+      },
+      "routingReasons": {
+        "同卷全 SSD 存储空间上的新文件": 1
+      },
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249185381273,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249185381273,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249185381273,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249185381273,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 6,
+      "position": 2,
+      "engine": "Native",
+      "coreMs": 1.0352000000000001,
+      "wallMs": 1.1459,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 0,
+      "nativeFiles": 1,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": [
+          {
+            "path": "one-file.bin",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134411249185466963,
+            "fixture": 132330349211234567,
+            "sourceAfter": 132330349211234567
+          },
+          {
+            "path": "one-file.bin",
+            "field": "accessed",
+            "expected": 134411249167755762,
+            "actual": 134411249185466963,
+            "fixture": 134411249167755762,
+            "sourceAfter": 134411249167755762
+          },
+          {
+            "path": "one-file.bin",
+            "field": "changed",
+            "expected": 134411249185457191,
+            "actual": 134411249185466963,
+            "fixture": 134411249167650062,
+            "sourceAfter": 134411249185457191
+          }
+        ]
+      },
+      "routingReasons": {},
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249185457191,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 134411249185466963,
+          "LastAccessTime": 134411249185466963,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249185466963,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249185457191,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 7,
+      "position": 1,
+      "engine": "Native",
+      "coreMs": 0.9054,
+      "wallMs": 1.0303,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 0,
+      "nativeFiles": 1,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": [
+          {
+            "path": "one-file.bin",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134411249185542490,
+            "fixture": 132330349211234567,
+            "sourceAfter": 132330349211234567
+          },
+          {
+            "path": "one-file.bin",
+            "field": "accessed",
+            "expected": 134411249167755762,
+            "actual": 134411249185542490,
+            "fixture": 134411249167755762,
+            "sourceAfter": 134411249167755762
+          },
+          {
+            "path": "one-file.bin",
+            "field": "changed",
+            "expected": 134411249185532690,
+            "actual": 134411249185542490,
+            "fixture": 134411249167650062,
+            "sourceAfter": 134411249185532690
+          }
+        ]
+      },
+      "routingReasons": {},
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249185532690,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 134411249185542490,
+          "LastAccessTime": 134411249185542490,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249185542490,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249185532690,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 7,
+      "position": 2,
+      "engine": "Sibling",
+      "coreMs": 1.0171,
+      "wallMs": 1.1646,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 1,
+      "nativeFiles": 0,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": []
+      },
+      "routingReasons": {
+        "同卷全 SSD 存储空间上的新文件": 1
+      },
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249185607693,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249185607693,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249185607693,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249185607693,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 8,
+      "position": 1,
+      "engine": "Sibling",
+      "coreMs": 0.9947999999999999,
+      "wallMs": 1.2759,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 1,
+      "nativeFiles": 0,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": []
+      },
+      "routingReasons": {
+        "同卷全 SSD 存储空间上的新文件": 1
+      },
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249185678145,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249185678145,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249185697820,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249185678145,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 8,
+      "position": 2,
+      "engine": "Native",
+      "coreMs": 1.083,
+      "wallMs": 1.2412,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 0,
+      "nativeFiles": 1,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": [
+          {
+            "path": "one-file.bin",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134411249185762292,
+            "fixture": 132330349211234567,
+            "sourceAfter": 132330349211234567
+          },
+          {
+            "path": "one-file.bin",
+            "field": "accessed",
+            "expected": 134411249167755762,
+            "actual": 134411249185777481,
+            "fixture": 134411249167755762,
+            "sourceAfter": 134411249167755762
+          },
+          {
+            "path": "one-file.bin",
+            "field": "changed",
+            "expected": 134411249185762292,
+            "actual": 134411249185777481,
+            "fixture": 134411249167650062,
+            "sourceAfter": 134411249185762292
+          }
+        ]
+      },
+      "routingReasons": {},
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249185762292,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 134411249185762292,
+          "LastAccessTime": 134411249185777481,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249185777481,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249185762292,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 9,
+      "position": 1,
+      "engine": "Native",
+      "coreMs": 1.2975,
+      "wallMs": 1.4275,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 0,
+      "nativeFiles": 1,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": [
+          {
+            "path": "one-file.bin",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134411249185867300,
+            "fixture": 132330349211234567,
+            "sourceAfter": 132330349211234567
+          },
+          {
+            "path": "one-file.bin",
+            "field": "accessed",
+            "expected": 134411249167755762,
+            "actual": 134411249185867300,
+            "fixture": 134411249167755762,
+            "sourceAfter": 134411249167755762
+          },
+          {
+            "path": "one-file.bin",
+            "field": "changed",
+            "expected": 134411249185857453,
+            "actual": 134411249185877334,
+            "fixture": 134411249167650062,
+            "sourceAfter": 134411249185857453
+          }
+        ]
+      },
+      "routingReasons": {},
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249185857453,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 134411249185867300,
+          "LastAccessTime": 134411249185867300,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249185877334,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249185857453,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 9,
+      "position": 2,
+      "engine": "Sibling",
+      "coreMs": 0.7494,
+      "wallMs": 0.8731,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 1,
+      "nativeFiles": 0,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": []
+      },
+      "routingReasons": {
+        "同卷全 SSD 存储空间上的新文件": 1
+      },
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249185944229,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249185944229,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249185954372,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249185944229,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 10,
+      "position": 1,
+      "engine": "Sibling",
+      "coreMs": 0.8398,
+      "wallMs": 0.9804,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 1,
+      "nativeFiles": 0,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": []
+      },
+      "routingReasons": {
+        "同卷全 SSD 存储空间上的新文件": 1
+      },
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249186000203,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249186000203,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249186010055,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249186000203,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 10,
+      "position": 2,
+      "engine": "Native",
+      "coreMs": 0.9610000000000001,
+      "wallMs": 1.0837,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 0,
+      "nativeFiles": 1,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": [
+          {
+            "path": "one-file.bin",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134411249186115824,
+            "fixture": 132330349211234567,
+            "sourceAfter": 132330349211234567
+          },
+          {
+            "path": "one-file.bin",
+            "field": "accessed",
+            "expected": 134411249167755762,
+            "actual": 134411249186115824,
+            "fixture": 134411249167755762,
+            "sourceAfter": 134411249167755762
+          },
+          {
+            "path": "one-file.bin",
+            "field": "changed",
+            "expected": 134411249186100783,
+            "actual": 134411249186115824,
+            "fixture": 134411249167650062,
+            "sourceAfter": 134411249186100783
+          }
+        ]
+      },
+      "routingReasons": {},
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249186100783,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 134411249186115824,
+          "LastAccessTime": 134411249186115824,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249186115824,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249186100783,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 1,
+      "position": 1,
+      "engine": "Native",
+      "coreMs": 1.8658,
+      "wallMs": 1.9755,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 0,
+      "nativeFiles": 1,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": [
+          {
+            "path": "one-file.bin",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134411249186289495,
+            "fixture": 132330349211234567,
+            "sourceAfter": 132330349211234567
+          },
+          {
+            "path": "one-file.bin",
+            "field": "accessed",
+            "expected": 134411249167755762,
+            "actual": 134411249186299247,
+            "fixture": 134411249167755762,
+            "sourceAfter": 134411249186299247
+          },
+          {
+            "path": "one-file.bin",
+            "field": "changed",
+            "expected": 134411249186279666,
+            "actual": 134411249186299247,
+            "fixture": 134411249167650062,
+            "sourceAfter": 134411249186279666
+          }
+        ]
+      },
+      "routingReasons": {},
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249186279666,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 134411249186289495,
+          "LastAccessTime": 134411249186299247,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249186299247,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249186299247,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249186279666,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 1,
+      "position": 2,
+      "engine": "Sibling",
+      "coreMs": 0.86,
+      "wallMs": 1.1291,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 1,
+      "nativeFiles": 0,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": []
+      },
+      "routingReasons": {
+        "同卷全 SSD 存储空间上的新文件": 1
+      },
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249186360510,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249186360510,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249186370321,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249186360510,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 2,
+      "position": 1,
+      "engine": "Sibling",
+      "coreMs": 0.7411,
+      "wallMs": 0.8971,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 1,
+      "nativeFiles": 0,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": []
+      },
+      "routingReasons": {
+        "同卷全 SSD 存储空间上的新文件": 1
+      },
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249186435826,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249186435826,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249186441451,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249186435826,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 2,
+      "position": 2,
+      "engine": "Native",
+      "coreMs": 2.4358,
+      "wallMs": 2.5598,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 0,
+      "nativeFiles": 1,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": [
+          {
+            "path": "one-file.bin",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134411249186501337,
+            "fixture": 132330349211234567,
+            "sourceAfter": 132330349211234567
+          },
+          {
+            "path": "one-file.bin",
+            "field": "accessed",
+            "expected": 134411249167755762,
+            "actual": 134411249186521908,
+            "fixture": 134411249167755762,
+            "sourceAfter": 134411249186521908
+          },
+          {
+            "path": "one-file.bin",
+            "field": "changed",
+            "expected": 134411249186491568,
+            "actual": 134411249186521908,
+            "fixture": 134411249167650062,
+            "sourceAfter": 134411249186491568
+          }
+        ]
+      },
+      "routingReasons": {},
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249186491568,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 134411249186501337,
+          "LastAccessTime": 134411249186521908,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249186521908,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249186521908,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249186491568,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 3,
+      "position": 1,
+      "engine": "Native",
+      "coreMs": 1.8159999999999998,
+      "wallMs": 1.952,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 0,
+      "nativeFiles": 1,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": [
+          {
+            "path": "one-file.bin",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134411249186587139,
+            "fixture": 132330349211234567,
+            "sourceAfter": 132330349211234567
+          },
+          {
+            "path": "one-file.bin",
+            "field": "accessed",
+            "expected": 134411249167755762,
+            "actual": 134411249186602513,
+            "fixture": 134411249167755762,
+            "sourceAfter": 134411249186602513
+          },
+          {
+            "path": "one-file.bin",
+            "field": "changed",
+            "expected": 134411249186577304,
+            "actual": 134411249186602513,
+            "fixture": 134411249167650062,
+            "sourceAfter": 134411249186577304
+          }
+        ]
+      },
+      "routingReasons": {},
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249186577304,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 134411249186587139,
+          "LastAccessTime": 134411249186602513,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249186602513,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249186602513,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249186577304,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 3,
+      "position": 2,
+      "engine": "Sibling",
+      "coreMs": 0.7905,
+      "wallMs": 0.9245,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 1,
+      "nativeFiles": 0,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": []
+      },
+      "routingReasons": {
+        "同卷全 SSD 存储空间上的新文件": 1
+      },
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249186655614,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249186655614,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249186665451,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249186655614,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 4,
+      "position": 1,
+      "engine": "Sibling",
+      "coreMs": 1.0991,
+      "wallMs": 1.2885,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 1,
+      "nativeFiles": 0,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": []
+      },
+      "routingReasons": {
+        "同卷全 SSD 存储空间上的新文件": 1
+      },
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249186721490,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249186721490,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249186731290,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249186721490,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 4,
+      "position": 2,
+      "engine": "Native",
+      "coreMs": 2.7150999999999996,
+      "wallMs": 2.901,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 0,
+      "nativeFiles": 1,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": [
+          {
+            "path": "one-file.bin",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134411249186801774,
+            "fixture": 132330349211234567,
+            "sourceAfter": 132330349211234567
+          },
+          {
+            "path": "one-file.bin",
+            "field": "accessed",
+            "expected": 134411249167755762,
+            "actual": 134411249186821388,
+            "fixture": 134411249167755762,
+            "sourceAfter": 134411249186821388
+          },
+          {
+            "path": "one-file.bin",
+            "field": "changed",
+            "expected": 134411249186796505,
+            "actual": 134411249186821388,
+            "fixture": 134411249167650062,
+            "sourceAfter": 134411249186796505
+          }
+        ]
+      },
+      "routingReasons": {},
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249186796505,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 134411249186801774,
+          "LastAccessTime": 134411249186821388,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249186821388,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249186821388,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249186796505,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 5,
+      "position": 1,
+      "engine": "Native",
+      "coreMs": 2.6666,
+      "wallMs": 2.8703,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 0,
+      "nativeFiles": 1,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": [
+          {
+            "path": "one-file.bin",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134411249186892635,
+            "fixture": 132330349211234567,
+            "sourceAfter": 132330349211234567
+          },
+          {
+            "path": "one-file.bin",
+            "field": "accessed",
+            "expected": 134411249167755762,
+            "actual": 134411249186902398,
+            "fixture": 134411249167755762,
+            "sourceAfter": 134411249186902398
+          },
+          {
+            "path": "one-file.bin",
+            "field": "changed",
+            "expected": 134411249186882827,
+            "actual": 134411249186902398,
+            "fixture": 134411249167650062,
+            "sourceAfter": 134411249186882827
+          }
+        ]
+      },
+      "routingReasons": {},
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249186882827,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 134411249186892635,
+          "LastAccessTime": 134411249186902398,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249186902398,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249186902398,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249186882827,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 5,
+      "position": 2,
+      "engine": "Sibling",
+      "coreMs": 0.992,
+      "wallMs": 1.1557,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 1,
+      "nativeFiles": 0,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": []
+      },
+      "routingReasons": {
+        "同卷全 SSD 存储空间上的新文件": 1
+      },
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249186994844,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249186994844,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249187006261,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249186994844,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 6,
+      "position": 1,
+      "engine": "Sibling",
+      "coreMs": 0.7548,
+      "wallMs": 0.8814,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 1,
+      "nativeFiles": 0,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": []
+      },
+      "routingReasons": {
+        "同卷全 SSD 存储空间上的新文件": 1
+      },
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249187083034,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249187083034,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249187088742,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249187083034,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 6,
+      "position": 2,
+      "engine": "Native",
+      "coreMs": 2.2519,
+      "wallMs": 2.3839,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 0,
+      "nativeFiles": 1,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": [
+          {
+            "path": "one-file.bin",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134411249187160518,
+            "fixture": 132330349211234567,
+            "sourceAfter": 132330349211234567
+          },
+          {
+            "path": "one-file.bin",
+            "field": "accessed",
+            "expected": 134411249167755762,
+            "actual": 134411249187180392,
+            "fixture": 134411249167755762,
+            "sourceAfter": 134411249187180392
+          },
+          {
+            "path": "one-file.bin",
+            "field": "changed",
+            "expected": 134411249187155139,
+            "actual": 134411249187180392,
+            "fixture": 134411249167650062,
+            "sourceAfter": 134411249187155139
+          }
+        ]
+      },
+      "routingReasons": {},
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249187155139,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 134411249187160518,
+          "LastAccessTime": 134411249187180392,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249187180392,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249187180392,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249187155139,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 7,
+      "position": 1,
+      "engine": "Native",
+      "coreMs": 1.9545000000000001,
+      "wallMs": 2.0835,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 0,
+      "nativeFiles": 1,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": [
+          {
+            "path": "one-file.bin",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134411249187251479,
+            "fixture": 132330349211234567,
+            "sourceAfter": 132330349211234567
+          },
+          {
+            "path": "one-file.bin",
+            "field": "accessed",
+            "expected": 134411249167755762,
+            "actual": 134411249187261254,
+            "fixture": 134411249167755762,
+            "sourceAfter": 134411249187261254
+          },
+          {
+            "path": "one-file.bin",
+            "field": "changed",
+            "expected": 134411249187241677,
+            "actual": 134411249187261254,
+            "fixture": 134411249167650062,
+            "sourceAfter": 134411249187241677
+          }
+        ]
+      },
+      "routingReasons": {},
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249187241677,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 134411249187251479,
+          "LastAccessTime": 134411249187261254,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249187261254,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249187261254,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249187241677,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 7,
+      "position": 2,
+      "engine": "Sibling",
+      "coreMs": 0.8045,
+      "wallMs": 0.9448,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 1,
+      "nativeFiles": 0,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": []
+      },
+      "routingReasons": {
+        "同卷全 SSD 存储空间上的新文件": 1
+      },
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249187341741,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249187341741,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249187341741,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249187341741,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 8,
+      "position": 1,
+      "engine": "Sibling",
+      "coreMs": 0.9596,
+      "wallMs": 1.1029,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 1,
+      "nativeFiles": 0,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": []
+      },
+      "routingReasons": {
+        "同卷全 SSD 存储空间上的新文件": 1
+      },
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249187555540,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249187555540,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249187566183,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249187555540,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 8,
+      "position": 2,
+      "engine": "Native",
+      "coreMs": 2.3388,
+      "wallMs": 2.4819,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 0,
+      "nativeFiles": 1,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": [
+          {
+            "path": "one-file.bin",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134411249187636804,
+            "fixture": 132330349211234567,
+            "sourceAfter": 132330349211234567
+          },
+          {
+            "path": "one-file.bin",
+            "field": "accessed",
+            "expected": 134411249167755762,
+            "actual": 134411249187647532,
+            "fixture": 134411249167755762,
+            "sourceAfter": 134411249187647532
+          },
+          {
+            "path": "one-file.bin",
+            "field": "changed",
+            "expected": 134411249187626071,
+            "actual": 134411249187653330,
+            "fixture": 134411249167650062,
+            "sourceAfter": 134411249187626071
+          }
+        ]
+      },
+      "routingReasons": {},
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249187626071,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 134411249187636804,
+          "LastAccessTime": 134411249187647532,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249187653330,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249187647532,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249187626071,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 9,
+      "position": 1,
+      "engine": "Native",
+      "coreMs": 2.0986,
+      "wallMs": 2.2145,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 0,
+      "nativeFiles": 1,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": [
+          {
+            "path": "one-file.bin",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134411249187734775,
+            "fixture": 132330349211234567,
+            "sourceAfter": 132330349211234567
+          },
+          {
+            "path": "one-file.bin",
+            "field": "accessed",
+            "expected": 134411249167755762,
+            "actual": 134411249187746009,
+            "fixture": 134411249167755762,
+            "sourceAfter": 134411249187746009
+          },
+          {
+            "path": "one-file.bin",
+            "field": "changed",
+            "expected": 134411249187724944,
+            "actual": 134411249187751462,
+            "fixture": 134411249167650062,
+            "sourceAfter": 134411249187724944
+          }
+        ]
+      },
+      "routingReasons": {},
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249187724944,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 134411249187734775,
+          "LastAccessTime": 134411249187746009,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249187751462,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249187746009,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249187724944,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 9,
+      "position": 2,
+      "engine": "Sibling",
+      "coreMs": 0.9169,
+      "wallMs": 1.0326,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 1,
+      "nativeFiles": 0,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": []
+      },
+      "routingReasons": {
+        "同卷全 SSD 存储空间上的新文件": 1
+      },
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249187810856,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249187810856,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249187827903,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249187810856,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 10,
+      "position": 1,
+      "engine": "Sibling",
+      "coreMs": 0.856,
+      "wallMs": 0.9666,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 1,
+      "nativeFiles": 0,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": []
+      },
+      "routingReasons": {
+        "同卷全 SSD 存储空间上的新文件": 1
+      },
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249187880809,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249187880809,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249187890628,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249187880809,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 10,
+      "position": 2,
+      "engine": "Native",
+      "coreMs": 2.1296,
+      "wallMs": 2.2499,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 0,
+      "nativeFiles": 1,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": [
+          {
+            "path": "one-file.bin",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134411249187961039,
+            "fixture": 132330349211234567,
+            "sourceAfter": 132330349211234567
+          },
+          {
+            "path": "one-file.bin",
+            "field": "accessed",
+            "expected": 134411249167755762,
+            "actual": 134411249187970863,
+            "fixture": 134411249167755762,
+            "sourceAfter": 134411249187970863
+          },
+          {
+            "path": "one-file.bin",
+            "field": "changed",
+            "expected": 134411249187955614,
+            "actual": 134411249187970863,
+            "fixture": 134411249167650062,
+            "sourceAfter": 134411249187955614
+          }
+        ]
+      },
+      "routingReasons": {},
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249167755762,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249187955614,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 134411249187961039,
+          "LastAccessTime": 134411249187970863,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249187970863,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249187970863,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249187955614,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 1,
+      "position": 1,
+      "engine": "Native",
+      "coreMs": 0.8479,
+      "wallMs": 0.965,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 0,
+      "nativeFiles": 1,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": [
+          {
+            "path": "one-file.bin",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134411249189996922,
+            "fixture": 132330349211234567,
+            "sourceAfter": 132330349211234567
+          },
+          {
+            "path": "one-file.bin",
+            "field": "accessed",
+            "expected": 134411249189841267,
+            "actual": 134411249190002309,
+            "fixture": 134411249189841267,
+            "sourceAfter": 134411249189841267
+          },
+          {
+            "path": "one-file.bin",
+            "field": "changed",
+            "expected": 134411249189981617,
+            "actual": 134411249190002309,
+            "fixture": 134411249189820891,
+            "sourceAfter": 134411249189981617
+          }
+        ]
+      },
+      "routingReasons": {},
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249189981617,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 134411249189996922,
+          "LastAccessTime": 134411249190002309,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249190002309,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249189981617,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 1,
+      "position": 2,
+      "engine": "Sibling",
+      "coreMs": 0.7944,
+      "wallMs": 1.7153,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 1,
+      "nativeFiles": 0,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": []
+      },
+      "routingReasons": {
+        "同卷 NTFS SSD 上的新文件": 1
+      },
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249190087201,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249190087201,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249190087201,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249190087201,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 2,
+      "position": 1,
+      "engine": "Sibling",
+      "coreMs": 0.6935,
+      "wallMs": 0.819,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 1,
+      "nativeFiles": 0,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": []
+      },
+      "routingReasons": {
+        "同卷 NTFS SSD 上的新文件": 1
+      },
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249190162360,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249190162360,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249190162360,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249190162360,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 2,
+      "position": 2,
+      "engine": "Native",
+      "coreMs": 1.0432,
+      "wallMs": 1.181,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 0,
+      "nativeFiles": 1,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": [
+          {
+            "path": "one-file.bin",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134411249190256930,
+            "fixture": 132330349211234567,
+            "sourceAfter": 132330349211234567
+          },
+          {
+            "path": "one-file.bin",
+            "field": "accessed",
+            "expected": 134411249189841267,
+            "actual": 134411249190256930,
+            "fixture": 134411249189841267,
+            "sourceAfter": 134411249189841267
+          },
+          {
+            "path": "one-file.bin",
+            "field": "changed",
+            "expected": 134411249190247191,
+            "actual": 134411249190256930,
+            "fixture": 134411249189820891,
+            "sourceAfter": 134411249190247191
+          }
+        ]
+      },
+      "routingReasons": {},
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249190247191,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 134411249190256930,
+          "LastAccessTime": 134411249190256930,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249190256930,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249190247191,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 3,
+      "position": 1,
+      "engine": "Native",
+      "coreMs": 0.9972,
+      "wallMs": 1.1221,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 0,
+      "nativeFiles": 1,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": [
+          {
+            "path": "one-file.bin",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134411249190332097,
+            "fixture": 132330349211234567,
+            "sourceAfter": 132330349211234567
+          },
+          {
+            "path": "one-file.bin",
+            "field": "accessed",
+            "expected": 134411249189841267,
+            "actual": 134411249190341868,
+            "fixture": 134411249189841267,
+            "sourceAfter": 134411249189841267
+          },
+          {
+            "path": "one-file.bin",
+            "field": "changed",
+            "expected": 134411249190332097,
+            "actual": 134411249190341868,
+            "fixture": 134411249189820891,
+            "sourceAfter": 134411249190332097
+          }
+        ]
+      },
+      "routingReasons": {},
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249190332097,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 134411249190332097,
+          "LastAccessTime": 134411249190341868,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249190341868,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249190332097,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 3,
+      "position": 2,
+      "engine": "Sibling",
+      "coreMs": 0.8095,
+      "wallMs": 1.0205,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 1,
+      "nativeFiles": 0,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": []
+      },
+      "routingReasons": {
+        "同卷 NTFS SSD 上的新文件": 1
+      },
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249190412381,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249190412381,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249190422139,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249190412381,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 4,
+      "position": 1,
+      "engine": "Sibling",
+      "coreMs": 0.6959,
+      "wallMs": 0.7933,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 1,
+      "nativeFiles": 0,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": []
+      },
+      "routingReasons": {
+        "同卷 NTFS SSD 上的新文件": 1
+      },
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249190487258,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249190487258,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249190497038,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249190487258,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 4,
+      "position": 2,
+      "engine": "Native",
+      "coreMs": 1.063,
+      "wallMs": 1.1737,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 0,
+      "nativeFiles": 1,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": [
+          {
+            "path": "one-file.bin",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134411249190587869,
+            "fixture": 132330349211234567,
+            "sourceAfter": 132330349211234567
+          },
+          {
+            "path": "one-file.bin",
+            "field": "accessed",
+            "expected": 134411249189841267,
+            "actual": 134411249190587869,
+            "fixture": 134411249189841267,
+            "sourceAfter": 134411249189841267
+          },
+          {
+            "path": "one-file.bin",
+            "field": "changed",
+            "expected": 134411249190578050,
+            "actual": 134411249190587869,
+            "fixture": 134411249189820891,
+            "sourceAfter": 134411249190578050
+          }
+        ]
+      },
+      "routingReasons": {},
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249190578050,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 134411249190587869,
+          "LastAccessTime": 134411249190587869,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249190587869,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249190578050,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 5,
+      "position": 1,
+      "engine": "Native",
+      "coreMs": 0.8778,
+      "wallMs": 0.982,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 0,
+      "nativeFiles": 1,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": [
+          {
+            "path": "one-file.bin",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134411249190663701,
+            "fixture": 132330349211234567,
+            "sourceAfter": 132330349211234567
+          },
+          {
+            "path": "one-file.bin",
+            "field": "accessed",
+            "expected": 134411249189841267,
+            "actual": 134411249190663701,
+            "fixture": 134411249189841267,
+            "sourceAfter": 134411249189841267
+          },
+          {
+            "path": "one-file.bin",
+            "field": "changed",
+            "expected": 134411249190653912,
+            "actual": 134411249190663701,
+            "fixture": 134411249189820891,
+            "sourceAfter": 134411249190653912
+          }
+        ]
+      },
+      "routingReasons": {},
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249190653912,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 134411249190663701,
+          "LastAccessTime": 134411249190663701,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249190663701,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249190653912,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 5,
+      "position": 2,
+      "engine": "Sibling",
+      "coreMs": 0.7336,
+      "wallMs": 0.8397,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 1,
+      "nativeFiles": 0,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": []
+      },
+      "routingReasons": {
+        "同卷 NTFS SSD 上的新文件": 1
+      },
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249190740612,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249190740612,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249190755650,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249190740612,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 6,
+      "position": 1,
+      "engine": "Sibling",
+      "coreMs": 0.7869,
+      "wallMs": 0.9145,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 1,
+      "nativeFiles": 0,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": []
+      },
+      "routingReasons": {
+        "同卷 NTFS SSD 上的新文件": 1
+      },
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249190822062,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249190822062,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249190822062,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249190822062,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 6,
+      "position": 2,
+      "engine": "Native",
+      "coreMs": 1.224,
+      "wallMs": 1.4975,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 0,
+      "nativeFiles": 1,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": [
+          {
+            "path": "one-file.bin",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134411249190902026,
+            "fixture": 132330349211234567,
+            "sourceAfter": 132330349211234567
+          },
+          {
+            "path": "one-file.bin",
+            "field": "accessed",
+            "expected": 134411249189841267,
+            "actual": 134411249190902026,
+            "fixture": 134411249189841267,
+            "sourceAfter": 134411249189841267
+          }
+        ]
+      },
+      "routingReasons": {},
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249190902026,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 134411249190902026,
+          "LastAccessTime": 134411249190902026,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249190902026,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249190902026,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 7,
+      "position": 1,
+      "engine": "Native",
+      "coreMs": 1.1418000000000001,
+      "wallMs": 1.2811,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 0,
+      "nativeFiles": 1,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": [
+          {
+            "path": "one-file.bin",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134411249191037306,
+            "fixture": 132330349211234567,
+            "sourceAfter": 132330349211234567
+          },
+          {
+            "path": "one-file.bin",
+            "field": "accessed",
+            "expected": 134411249189841267,
+            "actual": 134411249191037306,
+            "fixture": 134411249189841267,
+            "sourceAfter": 134411249189841267
+          },
+          {
+            "path": "one-file.bin",
+            "field": "changed",
+            "expected": 134411249191027266,
+            "actual": 134411249191043255,
+            "fixture": 134411249189820891,
+            "sourceAfter": 134411249191027266
+          }
+        ]
+      },
+      "routingReasons": {},
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249191027266,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 134411249191037306,
+          "LastAccessTime": 134411249191037306,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249191043255,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249191027266,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 7,
+      "position": 2,
+      "engine": "Sibling",
+      "coreMs": 0.7004,
+      "wallMs": 0.8152,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 1,
+      "nativeFiles": 0,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": []
+      },
+      "routingReasons": {
+        "同卷 NTFS SSD 上的新文件": 1
+      },
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249191117288,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249191117288,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249191122551,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249191117288,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 8,
+      "position": 1,
+      "engine": "Sibling",
+      "coreMs": 0.6778,
+      "wallMs": 0.7803,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 1,
+      "nativeFiles": 0,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": []
+      },
+      "routingReasons": {
+        "同卷 NTFS SSD 上的新文件": 1
+      },
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249191177992,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249191177992,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249191187815,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249191177992,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 8,
+      "position": 2,
+      "engine": "Native",
+      "coreMs": 0.8437,
+      "wallMs": 0.9529,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 0,
+      "nativeFiles": 1,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": [
+          {
+            "path": "one-file.bin",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134411249191262395,
+            "fixture": 132330349211234567,
+            "sourceAfter": 132330349211234567
+          },
+          {
+            "path": "one-file.bin",
+            "field": "accessed",
+            "expected": 134411249189841267,
+            "actual": 134411249191262395,
+            "fixture": 134411249189841267,
+            "sourceAfter": 134411249189841267
+          },
+          {
+            "path": "one-file.bin",
+            "field": "changed",
+            "expected": 134411249191252634,
+            "actual": 134411249191262395,
+            "fixture": 134411249189820891,
+            "sourceAfter": 134411249191252634
+          }
+        ]
+      },
+      "routingReasons": {},
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249191252634,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 134411249191262395,
+          "LastAccessTime": 134411249191262395,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249191262395,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249191252634,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 9,
+      "position": 1,
+      "engine": "Native",
+      "coreMs": 0.8488,
+      "wallMs": 0.9563,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 0,
+      "nativeFiles": 1,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": [
+          {
+            "path": "one-file.bin",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134411249191341808,
+            "fixture": 132330349211234567,
+            "sourceAfter": 132330349211234567
+          },
+          {
+            "path": "one-file.bin",
+            "field": "accessed",
+            "expected": 134411249189841267,
+            "actual": 134411249191341808,
+            "fixture": 134411249189841267,
+            "sourceAfter": 134411249189841267
+          },
+          {
+            "path": "one-file.bin",
+            "field": "changed",
+            "expected": 134411249191332064,
+            "actual": 134411249191341808,
+            "fixture": 134411249189820891,
+            "sourceAfter": 134411249191332064
+          }
+        ]
+      },
+      "routingReasons": {},
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249191332064,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 134411249191341808,
+          "LastAccessTime": 134411249191341808,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249191341808,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249191332064,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 9,
+      "position": 2,
+      "engine": "Sibling",
+      "coreMs": 0.6671,
+      "wallMs": 0.7749,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 1,
+      "nativeFiles": 0,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": []
+      },
+      "routingReasons": {
+        "同卷 NTFS SSD 上的新文件": 1
+      },
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249191417238,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249191417238,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249191417238,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249191417238,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 10,
+      "position": 1,
+      "engine": "Sibling",
+      "coreMs": 0.7498,
+      "wallMs": 0.8489,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 1,
+      "nativeFiles": 0,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": []
+      },
+      "routingReasons": {
+        "同卷 NTFS SSD 上的新文件": 1
+      },
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249191482386,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249191482386,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249191492215,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249191482386,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 10,
+      "position": 2,
+      "engine": "Native",
+      "coreMs": 1.1259,
+      "wallMs": 1.2569,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 0,
+      "nativeFiles": 1,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": [
+          {
+            "path": "one-file.bin",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134411249191578154,
+            "fixture": 132330349211234567,
+            "sourceAfter": 132330349211234567
+          },
+          {
+            "path": "one-file.bin",
+            "field": "accessed",
+            "expected": 134411249189841267,
+            "actual": 134411249191578154,
+            "fixture": 134411249189841267,
+            "sourceAfter": 134411249189841267
+          },
+          {
+            "path": "one-file.bin",
+            "field": "changed",
+            "expected": 134411249191562965,
+            "actual": 134411249191578154,
+            "fixture": 134411249189820891,
+            "sourceAfter": 134411249191562965
+          }
+        ]
+      },
+      "routingReasons": {},
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249191562965,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 134411249191578154,
+          "LastAccessTime": 134411249191578154,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249191578154,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249191562965,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 1,
+      "position": 1,
+      "engine": "Native",
+      "coreMs": 2.3414,
+      "wallMs": 2.458,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 0,
+      "nativeFiles": 1,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": [
+          {
+            "path": "one-file.bin",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134411249191797358,
+            "fixture": 132330349211234567,
+            "sourceAfter": 132330349211234567
+          },
+          {
+            "path": "one-file.bin",
+            "field": "accessed",
+            "expected": 134411249189841267,
+            "actual": 134411249191807174,
+            "fixture": 134411249189841267,
+            "sourceAfter": 134411249191807174
+          },
+          {
+            "path": "one-file.bin",
+            "field": "changed",
+            "expected": 134411249191787289,
+            "actual": 134411249191807174,
+            "fixture": 134411249189820891,
+            "sourceAfter": 134411249191787289
+          }
+        ]
+      },
+      "routingReasons": {},
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249191787289,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 134411249191797358,
+          "LastAccessTime": 134411249191807174,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249191807174,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249191807174,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249191787289,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 1,
+      "position": 2,
+      "engine": "Sibling",
+      "coreMs": 0.7225,
+      "wallMs": 1.0158,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 1,
+      "nativeFiles": 0,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": []
+      },
+      "routingReasons": {
+        "同卷 NTFS SSD 上的新文件": 1
+      },
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249191892106,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249191892106,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249191892106,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249191892106,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 2,
+      "position": 1,
+      "engine": "Sibling",
+      "coreMs": 0.8735999999999999,
+      "wallMs": 0.9955,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 1,
+      "nativeFiles": 0,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": []
+      },
+      "routingReasons": {
+        "同卷 NTFS SSD 上的新文件": 1
+      },
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249191997567,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249191997567,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249192007386,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249191997567,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 2,
+      "position": 2,
+      "engine": "Native",
+      "coreMs": 2.3741,
+      "wallMs": 2.4961,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 0,
+      "nativeFiles": 1,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": [
+          {
+            "path": "one-file.bin",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134411249192092425,
+            "fixture": 132330349211234567,
+            "sourceAfter": 132330349211234567
+          },
+          {
+            "path": "one-file.bin",
+            "field": "accessed",
+            "expected": 134411249189841267,
+            "actual": 134411249192102207,
+            "fixture": 134411249189841267,
+            "sourceAfter": 134411249192102207
+          },
+          {
+            "path": "one-file.bin",
+            "field": "changed",
+            "expected": 134411249192082595,
+            "actual": 134411249192102207,
+            "fixture": 134411249189820891,
+            "sourceAfter": 134411249192082595
+          }
+        ]
+      },
+      "routingReasons": {},
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249192082595,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 134411249192092425,
+          "LastAccessTime": 134411249192102207,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249192102207,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249192102207,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249192082595,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 3,
+      "position": 1,
+      "engine": "Native",
+      "coreMs": 2.4743,
+      "wallMs": 2.6035,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 0,
+      "nativeFiles": 1,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": [
+          {
+            "path": "one-file.bin",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134411249192207705,
+            "fixture": 132330349211234567,
+            "sourceAfter": 132330349211234567
+          },
+          {
+            "path": "one-file.bin",
+            "field": "accessed",
+            "expected": 134411249189841267,
+            "actual": 134411249192217490,
+            "fixture": 134411249189841267,
+            "sourceAfter": 134411249192217490
+          },
+          {
+            "path": "one-file.bin",
+            "field": "changed",
+            "expected": 134411249192197881,
+            "actual": 134411249192227239,
+            "fixture": 134411249189820891,
+            "sourceAfter": 134411249192197881
+          }
+        ]
+      },
+      "routingReasons": {},
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249192197881,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 134411249192207705,
+          "LastAccessTime": 134411249192217490,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249192227239,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249192217490,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249192197881,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 3,
+      "position": 2,
+      "engine": "Sibling",
+      "coreMs": 0.8210999999999999,
+      "wallMs": 0.9361,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 1,
+      "nativeFiles": 0,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": []
+      },
+      "routingReasons": {
+        "同卷 NTFS SSD 上的新文件": 1
+      },
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249192327178,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249192327178,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249192336953,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249192327178,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 4,
+      "position": 1,
+      "engine": "Sibling",
+      "coreMs": 0.7445,
+      "wallMs": 0.8652,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 1,
+      "nativeFiles": 0,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": []
+      },
+      "routingReasons": {
+        "同卷 NTFS SSD 上的新文件": 1
+      },
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249192407168,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249192407168,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249192416930,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249192407168,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 4,
+      "position": 2,
+      "engine": "Native",
+      "coreMs": 1.7034,
+      "wallMs": 1.821,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 0,
+      "nativeFiles": 1,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": [
+          {
+            "path": "one-file.bin",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134411249192497444,
+            "fixture": 132330349211234567,
+            "sourceAfter": 132330349211234567
+          },
+          {
+            "path": "one-file.bin",
+            "field": "accessed",
+            "expected": 134411249189841267,
+            "actual": 134411249192507207,
+            "fixture": 134411249189841267,
+            "sourceAfter": 134411249192507207
+          },
+          {
+            "path": "one-file.bin",
+            "field": "changed",
+            "expected": 134411249192487652,
+            "actual": 134411249192507207,
+            "fixture": 134411249189820891,
+            "sourceAfter": 134411249192487652
+          }
+        ]
+      },
+      "routingReasons": {},
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249192487652,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 134411249192497444,
+          "LastAccessTime": 134411249192507207,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249192507207,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249192507207,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249192487652,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 5,
+      "position": 1,
+      "engine": "Native",
+      "coreMs": 1.9834000000000003,
+      "wallMs": 2.1227,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 0,
+      "nativeFiles": 1,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": [
+          {
+            "path": "one-file.bin",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134411249192587674,
+            "fixture": 132330349211234567,
+            "sourceAfter": 132330349211234567
+          },
+          {
+            "path": "one-file.bin",
+            "field": "accessed",
+            "expected": 134411249189841267,
+            "actual": 134411249192597714,
+            "fixture": 134411249189841267,
+            "sourceAfter": 134411249192597714
+          },
+          {
+            "path": "one-file.bin",
+            "field": "changed",
+            "expected": 134411249192587674,
+            "actual": 134411249192597714,
+            "fixture": 134411249189820891,
+            "sourceAfter": 134411249192587674
+          }
+        ]
+      },
+      "routingReasons": {},
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249192587674,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 134411249192587674,
+          "LastAccessTime": 134411249192597714,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249192597714,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249192597714,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249192587674,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 5,
+      "position": 2,
+      "engine": "Sibling",
+      "coreMs": 0.7584,
+      "wallMs": 0.8752,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 1,
+      "nativeFiles": 0,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": []
+      },
+      "routingReasons": {
+        "同卷 NTFS SSD 上的新文件": 1
+      },
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249192679510,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249192679510,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249192689314,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249192679510,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 6,
+      "position": 1,
+      "engine": "Sibling",
+      "coreMs": 0.7573000000000001,
+      "wallMs": 0.88,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 1,
+      "nativeFiles": 0,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": []
+      },
+      "routingReasons": {
+        "同卷 NTFS SSD 上的新文件": 1
+      },
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249192780617,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249192780617,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249192795914,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249192780617,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 6,
+      "position": 2,
+      "engine": "Native",
+      "coreMs": 2.0938,
+      "wallMs": 2.2163,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 0,
+      "nativeFiles": 1,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": [
+          {
+            "path": "one-file.bin",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134411249192891631,
+            "fixture": 132330349211234567,
+            "sourceAfter": 132330349211234567
+          },
+          {
+            "path": "one-file.bin",
+            "field": "accessed",
+            "expected": 134411249189841267,
+            "actual": 134411249192901393,
+            "fixture": 134411249189841267,
+            "sourceAfter": 134411249192901393
+          },
+          {
+            "path": "one-file.bin",
+            "field": "changed",
+            "expected": 134411249192881817,
+            "actual": 134411249192901393,
+            "fixture": 134411249189820891,
+            "sourceAfter": 134411249192881817
+          }
+        ]
+      },
+      "routingReasons": {},
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249192881817,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 134411249192891631,
+          "LastAccessTime": 134411249192901393,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249192901393,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249192901393,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249192881817,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 7,
+      "position": 1,
+      "engine": "Native",
+      "coreMs": 2.319,
+      "wallMs": 2.5024,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 0,
+      "nativeFiles": 1,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": [
+          {
+            "path": "one-file.bin",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134411249192987749,
+            "fixture": 132330349211234567,
+            "sourceAfter": 132330349211234567
+          },
+          {
+            "path": "one-file.bin",
+            "field": "accessed",
+            "expected": 134411249189841267,
+            "actual": 134411249192997786,
+            "fixture": 134411249189841267,
+            "sourceAfter": 134411249192997786
+          },
+          {
+            "path": "one-file.bin",
+            "field": "changed",
+            "expected": 134411249192977938,
+            "actual": 134411249193007607,
+            "fixture": 134411249189820891,
+            "sourceAfter": 134411249192977938
+          }
+        ]
+      },
+      "routingReasons": {},
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249192977938,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 134411249192987749,
+          "LastAccessTime": 134411249192997786,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249193007607,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249192997786,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249192977938,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 7,
+      "position": 2,
+      "engine": "Sibling",
+      "coreMs": 0.9322,
+      "wallMs": 1.0586,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 1,
+      "nativeFiles": 0,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": []
+      },
+      "routingReasons": {
+        "同卷 NTFS SSD 上的新文件": 1
+      },
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249193097605,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249193097605,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249193107381,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249193097605,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 8,
+      "position": 1,
+      "engine": "Sibling",
+      "coreMs": 0.7372000000000001,
+      "wallMs": 0.8461,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 1,
+      "nativeFiles": 0,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": []
+      },
+      "routingReasons": {
+        "同卷 NTFS SSD 上的新文件": 1
+      },
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249193177717,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249193177717,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249193187535,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249193177717,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 8,
+      "position": 2,
+      "engine": "Native",
+      "coreMs": 2.1867,
+      "wallMs": 2.4329,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 0,
+      "nativeFiles": 1,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": [
+          {
+            "path": "one-file.bin",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134411249193292595,
+            "fixture": 132330349211234567,
+            "sourceAfter": 132330349211234567
+          },
+          {
+            "path": "one-file.bin",
+            "field": "accessed",
+            "expected": 134411249189841267,
+            "actual": 134411249193302358,
+            "fixture": 134411249189841267,
+            "sourceAfter": 134411249193302358
+          },
+          {
+            "path": "one-file.bin",
+            "field": "changed",
+            "expected": 134411249193282774,
+            "actual": 134411249193302358,
+            "fixture": 134411249189820891,
+            "sourceAfter": 134411249193282774
+          }
+        ]
+      },
+      "routingReasons": {},
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249193282774,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 134411249193292595,
+          "LastAccessTime": 134411249193302358,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249193302358,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249193302358,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249193282774,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 9,
+      "position": 1,
+      "engine": "Native",
+      "coreMs": 2.3952,
+      "wallMs": 2.5343,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 0,
+      "nativeFiles": 1,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": [
+          {
+            "path": "one-file.bin",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134411249193402607,
+            "fixture": 132330349211234567,
+            "sourceAfter": 132330349211234567
+          },
+          {
+            "path": "one-file.bin",
+            "field": "accessed",
+            "expected": 134411249189841267,
+            "actual": 134411249193412411,
+            "fixture": 134411249189841267,
+            "sourceAfter": 134411249193412411
+          },
+          {
+            "path": "one-file.bin",
+            "field": "changed",
+            "expected": 134411249193387009,
+            "actual": 134411249193422182,
+            "fixture": 134411249189820891,
+            "sourceAfter": 134411249193387009
+          }
+        ]
+      },
+      "routingReasons": {},
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249193387009,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 134411249193402607,
+          "LastAccessTime": 134411249193412411,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249193422182,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249193412411,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249193387009,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 9,
+      "position": 2,
+      "engine": "Sibling",
+      "coreMs": 0.7874,
+      "wallMs": 0.9047,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 1,
+      "nativeFiles": 0,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": []
+      },
+      "routingReasons": {
+        "同卷 NTFS SSD 上的新文件": 1
+      },
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249193497264,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249193497264,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249193507024,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249193497264,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 10,
+      "position": 1,
+      "engine": "Sibling",
+      "coreMs": 0.7615999999999999,
+      "wallMs": 0.8717,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 1,
+      "nativeFiles": 0,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": []
+      },
+      "routingReasons": {
+        "同卷 NTFS SSD 上的新文件": 1
+      },
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249193578188,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249193578188,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249193588010,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249193578188,
+          "FileAttributes": 32
+        }
+      ]
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 10,
+      "position": 2,
+      "engine": "Native",
+      "coreMs": 2.1858,
+      "wallMs": 2.3384,
+      "manifest": "DEC6DE5775AE0E1E08D57CA4D53586C2A74BB8998D9E47D5FB8E0FDC96B062EF",
+      "siblingFiles": 0,
+      "nativeFiles": 1,
+      "files": 1,
+      "bytes": 8192,
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": [
+          {
+            "path": "one-file.bin",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134411249193674177,
+            "fixture": 132330349211234567,
+            "sourceAfter": 132330349211234567
+          },
+          {
+            "path": "one-file.bin",
+            "field": "accessed",
+            "expected": 134411249189841267,
+            "actual": 134411249193689741,
+            "fixture": 134411249189841267,
+            "sourceAfter": 134411249193689741
+          },
+          {
+            "path": "one-file.bin",
+            "field": "changed",
+            "expected": 134411249193658480,
+            "actual": 134411249193689741,
+            "fixture": 134411249189820891,
+            "sourceAfter": 134411249193658480
+          }
+        ]
+      },
+      "routingReasons": {},
+      "notes": [],
+      "sourceAtLaunch": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249189841267,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249193658480,
+          "FileAttributes": 32
+        }
+      ],
+      "destinationReturned": [
+        {
+          "CreationTime": 134411249193674177,
+          "LastAccessTime": 134411249193689741,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249193689741,
+          "FileAttributes": 32
+        }
+      ],
+      "sourceReturned": [
+        {
+          "CreationTime": 132330349211234567,
+          "LastAccessTime": 134411249193689741,
+          "LastWriteTime": 132331213211234567,
+          "ChangeTime": 134411249193658480,
+          "FileAttributes": 32
+        }
+      ]
+    }
+  ],
+  "inputType": "file",
+  "os": "Microsoft Windows NT 10.0.26200.0",
+  "administrator": false,
+  "logicalProcessors": 32,
+  "workersPerJob": 4,
+  "gitBase": "c249f481c3ea08326f9386da191b98fe4583dba6",
+  "engineSources": {
+    "mft\\record.rs": "7A6DA1D923B689D4DD2B2AE5FCA63B1578AE7E98CD2EDA334BF84B5C11F20B00",
+    "mft\\volume.rs": "EDE017874EC373C4474AE66A20A8F654C137E8D50B717026A2C2A949E0246B6E",
+    "transfer\\sibling\\stage.rs": "27D861347CC134CF35419580683C470672C633D230745A31BC998165A2940089",
+    "scan.rs": "BD84AA8707DDD961A771764DA2594983123ABF53C756F95DB08C3541C6066472",
+    "storage\\copy_media.rs": "20F5D71486945D00DE4C94D18792E7BCB2618B0572D28B534D9CAFC544782D62",
+    "desktop\\workspace.rs": "FD087D8F4A30B72DE7DB66C3DA132249E08FB829D999FB79353C8224644C2720",
+    "transfer\\safe.rs": "53A05C2443A2BBA69B89AB4687F3F2B5D3682392BA5B1B716D8575FE71AB1563",
+    "lib.rs": "9A4A84E2A01DDFF0A38D66EC9316D92C8435943E3AFC5B246CEC39DF463CB0FA",
+    "desktop\\native.rs": "60E45246D198AE27558617844A68F30B723212A4674456EFE369FA106851A1FB",
+    "transfer\\sibling\\metadata.rs": "FE2FE0FA5008D84EB4A7A3C2B4C461A1064026048B04E7BF79FEF9BF7E52B4A9",
+    "transfer\\robo.rs": "5A11D81F0133AC543ACA0E193D063EE8C0D07B58A146661FD2E0659C3B427E1C",
+    "transfer\\native.rs": "F8F41AF299A341E3C80577BFD212236F17B1F7825F3295A6389BF29DC80A73D5",
+    "..\\..\\src\\Atlas\\Storage\\ReadVolumes.ps1": "AAA090BB792718E7D1F68399631AA7A683D26812962F3699CC828E3964E4FF67",
+    "desktop.rs": "238EE94718C967ADE05288DC45B46E505FBB54F5A3933815995271582987F4D3",
+    "transfer.rs": "27CE1DA37DD6D832B89C9E633413CCDF0A4B446B7E29E7FD25D438D84CFBEFFE",
+    "mft\\tree.rs": "DDCECD5BA3CB334031AF66E92AF6683EEB93291AA19F9400AD84DE208140CEB2",
+    "desktop\\shell.rs": "819640D5C46529FCED09F4576DBCC491B63181FE66068BDF03DF7F2ABA1449E2",
+    "storage.rs": "80D5CE2DB2EEBA903CDED07790A4D1230F73C0F6CD550F44293C43A6D58A9171",
+    "desktop\\browser.rs": "37A02758F486F55662F31D3227AF2B34595F50D493D6DA73E24AF1DBD0C532E5",
+    "transfer\\sibling\\metadata_tests.rs": "1F4478E8C7AF142B293F413C867855E37494B537EA0EAE50F694B0234A36D56B",
+    "scan\\native.rs": "263876E1A31DB68CF6509A295C4944B3B891B2B0176AE289A8B75E0017257487",
+    "transfer\\sibling.rs": "D965C94D29F2393E7FC0AE8ACBC188BCAE993F07D01363A84C14E57F38ED0D5B",
+    "mft\\broker.rs": "5B4DF7543DAC85B01AC2871D18AAAEE895616B954D43EF8D6605A3FBD40B4B1B",
+    "transfer\\tests.rs": "9138145C9985E296388FF4B4EE421A6CB564571BA1EEAF930B5BFEC6EF11A216",
+    "mft\\mod.rs": "6D10752DDA8A98376E183BB651F2F6377A2705698FCDD45936076EE7B38D46F6",
+    "scan\\walk.rs": "8ED6FB4040D288E22F98B90AE43A0EF7DD97073280E21CAFCC45B8C4A7BE7A0A",
+    "main.rs": "B555A317212BEB13BE644A6AB6BF00F3A42A80AB66E3316D5019ED92B27241B9",
+    "commands.rs": "EAF7C5FB6AB7758AC6D61F82735EED9CED276DA307E6A7D6DEC399D5ED65EF70",
+    "bin\\atlas-bench.rs": "C5A31C5FB514404FBDDFF26AB81778338F2FADFC7093A43230FC4238C6EEE815",
+    "scan\\tests.rs": "624AD96624161A3F1CC5E827CAB458F0F94BF8F9F5C01EFABFD7338C3353B0D6",
+    "transfer\\sibling\\check.rs": "7A53F223DCE871735F44BC8D53F8309574CB67DD78308E91D1E1AE4DB86061FF",
+    "desktop\\map.rs": "D4743CD8A1AF81285AD5047B17E248A881A7E69ACB0220323508F90328321079",
+    "desktop\\shell_operation.rs": "4FF63A6D324189D4E4AA4324AB26D06D95F3EA2DE022BB3BB5C8DA45D27E2757"
+  },
+  "harnessSources": {
+    "ProtectedFixture.ps1": "7EEFE5515697B77D9D5A26B135EFEFD44D40EB76BF2533FEDF6989CB73205AE6",
+    "Measure.ps1": "845F01259C568E65CD98B159BA9DCE7B4F2405159E948DD87D91B7E3DA65A24B",
+    "NtfsBasicInfo.cs": "1383D3070231F93D9A25A3726D6C67A20A8617F317ED45F3895AA0C17C90B737",
+    "../HybridCopy/ResidentRust/src/main.rs": "A7942166CFCCAE112B3D37FEF992D001875B6864D7485AD60125D1628BDB47C5"
+  },
+  "volumes": {
+    "Q": {
+      "fs": "NTFS",
+      "freeBytes": 193872027648,
+      "allocationUnitBytes": 4096,
+      "disk": "存储空间",
+      "bus": "Spaces",
+      "members": [
+        {
+          "model": "Samsung SSD 980 500GB",
+          "bus": "NVMe",
+          "media": "SSD"
+        }
+      ]
+    },
+    "D": {
+      "fs": "NTFS",
+      "freeBytes": 689764929536,
+      "allocationUnitBytes": 4096,
+      "disk": "HP SSD S700 1TB",
+      "bus": "SATA",
+      "members": [
+        {
+          "model": "HP SSD S700 1TB",
+          "bus": "SATA",
+          "media": "SSD"
+        }
+      ]
+    }
+  },
+  "streamFixtures": {
+    "Q": [
+      {
+        "path": "one-file.bin",
+        "attributes": 32,
+        "created": 132330349211234567,
+        "written": 132331213211234567,
+        "accessed": 134411249167755762,
+        "changed": 134411249167650062,
+        "streams": []
+      }
+    ],
+    "D": [
+      {
+        "path": "one-file.bin",
+        "attributes": 32,
+        "created": 132330349211234567,
+        "written": 132331213211234567,
+        "accessed": 134411249189841267,
+        "changed": 134411249189820891,
+        "streams": []
+      }
+    ]
+  },
+  "warmups": [
+    {
+      "drive": "Q",
+      "verify": false,
+      "engine": "Native",
+      "coreMs": 1.6972,
+      "wallMs": 4.6675,
+      "job": {
+        "bytes": 8192,
+        "canceled": false,
+        "errors": 0,
+        "files": 1,
+        "ms": 1.6972,
+        "nativeFiles": 1,
+        "notes": [],
+        "requestMs": 1.7207,
+        "routingReasons": {},
+        "siblingFiles": 0,
+        "skipped": 0
+      },
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": [
+          {
+            "path": "one-file.bin",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134411249168159166,
+            "fixture": 132330349211234567,
+            "sourceAfter": 132330349211234567
+          },
+          {
+            "path": "one-file.bin",
+            "field": "accessed",
+            "expected": 134411249167755762,
+            "actual": 134411249168159166,
+            "fixture": 134411249167755762,
+            "sourceAfter": 134411249167755762
+          },
+          {
+            "path": "one-file.bin",
+            "field": "changed",
+            "expected": 134411249168083841,
+            "actual": 134411249168168992,
+            "fixture": 134411249167650062,
+            "sourceAfter": 134411249168083841
+          }
+        ]
+      }
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "engine": "Sibling",
+      "coreMs": 1572.0919,
+      "wallMs": 1572.308,
+      "job": {
+        "bytes": 8192,
+        "canceled": false,
+        "errors": 0,
+        "files": 1,
+        "ms": 1572.0919,
+        "nativeFiles": 0,
+        "notes": [],
+        "requestMs": 1572.1043,
+        "routingReasons": {
+          "同卷全 SSD 存储空间上的新文件": 1
+        },
+        "siblingFiles": 1,
+        "skipped": 0
+      },
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": []
+      }
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "engine": "Native",
+      "coreMs": 2.0877,
+      "wallMs": 2.2918,
+      "job": {
+        "bytes": 8192,
+        "canceled": false,
+        "errors": 0,
+        "files": 1,
+        "ms": 2.0877,
+        "nativeFiles": 1,
+        "notes": [],
+        "requestMs": 2.0968,
+        "routingReasons": {},
+        "siblingFiles": 0,
+        "skipped": 0
+      },
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": [
+          {
+            "path": "one-file.bin",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134411249186178455,
+            "fixture": 132330349211234567,
+            "sourceAfter": 132330349211234567
+          },
+          {
+            "path": "one-file.bin",
+            "field": "accessed",
+            "expected": 134411249167755762,
+            "actual": 134411249186193745,
+            "fixture": 134411249167755762,
+            "sourceAfter": 134411249186193745
+          },
+          {
+            "path": "one-file.bin",
+            "field": "changed",
+            "expected": 134411249186167494,
+            "actual": 134411249186193745,
+            "fixture": 134411249167650062,
+            "sourceAfter": 134411249186167494
+          }
+        ]
+      }
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "engine": "Sibling",
+      "coreMs": 0.7937000000000001,
+      "wallMs": 0.9058,
+      "job": {
+        "bytes": 8192,
+        "canceled": false,
+        "errors": 0,
+        "files": 1,
+        "ms": 0.7937000000000001,
+        "nativeFiles": 0,
+        "notes": [],
+        "requestMs": 0.805,
+        "routingReasons": {
+          "同卷全 SSD 存储空间上的新文件": 1
+        },
+        "siblingFiles": 1,
+        "skipped": 0
+      },
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": []
+      }
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "engine": "Native",
+      "coreMs": 1.1373,
+      "wallMs": 1.2867,
+      "job": {
+        "bytes": 8192,
+        "canceled": false,
+        "errors": 0,
+        "files": 1,
+        "ms": 1.1373,
+        "nativeFiles": 1,
+        "notes": [],
+        "requestMs": 1.1562000000000001,
+        "routingReasons": {},
+        "siblingFiles": 0,
+        "skipped": 0
+      },
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": [
+          {
+            "path": "one-file.bin",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134411249189891108,
+            "fixture": 132330349211234567,
+            "sourceAfter": 132330349211234567
+          },
+          {
+            "path": "one-file.bin",
+            "field": "accessed",
+            "expected": 134411249189841267,
+            "actual": 134411249189900869,
+            "fixture": 134411249189841267,
+            "sourceAfter": 134411249189841267
+          },
+          {
+            "path": "one-file.bin",
+            "field": "changed",
+            "expected": 134411249189881291,
+            "actual": 134411249189900869,
+            "fixture": 134411249189820891,
+            "sourceAfter": 134411249189881291
+          }
+        ]
+      }
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "engine": "Sibling",
+      "coreMs": 0.9086,
+      "wallMs": 1.0974,
+      "job": {
+        "bytes": 8192,
+        "canceled": false,
+        "errors": 0,
+        "files": 1,
+        "ms": 0.9086,
+        "nativeFiles": 0,
+        "notes": [],
+        "requestMs": 0.9219999999999999,
+        "routingReasons": {
+          "同卷 NTFS SSD 上的新文件": 1
+        },
+        "siblingFiles": 1,
+        "skipped": 0
+      },
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": []
+      }
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "engine": "Native",
+      "coreMs": 2.4231000000000003,
+      "wallMs": 2.539,
+      "job": {
+        "bytes": 8192,
+        "canceled": false,
+        "errors": 0,
+        "files": 1,
+        "ms": 2.4231000000000003,
+        "nativeFiles": 1,
+        "notes": [],
+        "requestMs": 2.4356,
+        "routingReasons": {},
+        "siblingFiles": 0,
+        "skipped": 0
+      },
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": [
+          {
+            "path": "one-file.bin",
+            "field": "created",
+            "expected": 132330349211234567,
+            "actual": 134411249191689693,
+            "fixture": 132330349211234567,
+            "sourceAfter": 132330349211234567
+          },
+          {
+            "path": "one-file.bin",
+            "field": "accessed",
+            "expected": 134411249189841267,
+            "actual": 134411249191714522,
+            "fixture": 134411249189841267,
+            "sourceAfter": 134411249191714522
+          },
+          {
+            "path": "one-file.bin",
+            "field": "changed",
+            "expected": 134411249191689693,
+            "actual": 134411249191714522,
+            "fixture": 134411249189820891,
+            "sourceAfter": 134411249191689693
+          }
+        ]
+      }
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "engine": "Sibling",
+      "coreMs": 0.8549,
+      "wallMs": 0.9572,
+      "job": {
+        "bytes": 8192,
+        "canceled": false,
+        "errors": 0,
+        "files": 1,
+        "ms": 0.8549,
+        "nativeFiles": 0,
+        "notes": [],
+        "requestMs": 0.8653000000000001,
+        "routingReasons": {
+          "同卷 NTFS SSD 上的新文件": 1
+        },
+        "siblingFiles": 1,
+        "skipped": 0
+      },
+      "check": {
+        "filesChecked": 1,
+        "namedStreamsChecked": 0,
+        "metadataDifferences": []
+      }
+    }
+  ],
+  "workerReadyMs": {
+    "Protected": 65.331
+  },
+  "finished": "2026-12-07T21:48:39.3783637+08:00",
+  "candidateTimedMetadataDifferences": 0,
+  "candidateWarmupMetadataDifferences": 0,
+  "candidateMetadataMatched": true
+}

@@ -8,7 +8,7 @@ pub mod sibling;
 
 use native::{Anchor, Key};
 use serde::Serialize;
-use std::collections::{BTreeSet, HashSet};
+use std::collections::{BTreeMap, BTreeSet, HashSet};
 use std::fs;
 use std::io;
 use std::path::{Path, PathBuf};
@@ -59,6 +59,7 @@ pub struct Report {
     pub files: u64,
     pub sibling_files: u64,
     pub native_files: u64,
+    pub routing_reasons: BTreeMap<String, u64>,
     pub skipped: u64,
     pub errors: u64,
     pub bytes: u64,
@@ -100,8 +101,11 @@ struct Status {
 enum Staging {
     Native,
     #[cfg(feature = "sibling-copy-lab")]
-    Sibling,
+    Sibling(MediaLookup),
 }
+
+#[cfg(feature = "sibling-copy-lab")]
+type MediaLookup = fn(&str, &AtomicBool) -> io::Result<crate::storage::CopyMedium>;
 
 struct Job<'a> {
     options: &'a TransferOptions,
@@ -163,9 +167,15 @@ impl Job<'_> {
         }
     }
     fn problem(&self, path: &Path, e: io::Error) {
-        if self.check().is_ok() {
-            self.note(path, e, true, false);
+        if self.cancel.load(Ordering::Relaxed) {
+            #[cfg(not(feature = "sibling-copy-lab"))]
+            return;
+            #[cfg(feature = "sibling-copy-lab")]
+            if !sibling::is_cleanup_failure(&e) {
+                return;
+            }
         }
+        self.note(path, e, true, false);
     }
 }
 
@@ -308,7 +318,7 @@ pub fn run_with_sibling(
         options,
         cancel,
         progress,
-        Staging::Sibling,
+        Staging::Sibling(crate::storage::copy_medium),
     )
 }
 

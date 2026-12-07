@@ -1,4 +1,8 @@
 use serde::{Deserialize, Serialize};
+#[cfg(feature = "sibling-copy-lab")]
+mod copy_media;
+#[cfg(feature = "sibling-copy-lab")]
+pub(crate) use copy_media::{CopyMedium, copy_medium, invalidate_copy_media, prepare_copy_media};
 use std::{
     ffi::OsString,
     fs::OpenOptions,
@@ -9,6 +13,12 @@ use std::{
 
 #[derive(Clone, Debug, Serialize)]
 pub struct Volume {
+    #[cfg(feature = "sibling-copy-lab")]
+    #[serde(skip)]
+    volume_path: String,
+    #[cfg(feature = "sibling-copy-lab")]
+    #[serde(skip)]
+    copy_medium: CopyMedium,
     pub letter: String,
     pub label: String,
     pub file_system: String,
@@ -22,6 +32,9 @@ pub struct Volume {
 #[derive(Deserialize)]
 #[serde(rename_all = "PascalCase")]
 struct Input {
+    #[cfg(feature = "sibling-copy-lab")]
+    #[serde(default)]
+    volume_path: String,
     letter: String,
     label: String,
     file_system: String,
@@ -42,6 +55,13 @@ struct Member {
     rpm: u64,
 }
 
+impl Member {
+    fn rotates(&self) -> bool {
+        // MSFT_PhysicalDisk uses UINT32_MAX for a rotating disk with unknown RPM.
+        self.media == "HDD" || self.rpm > 0
+    }
+}
+
 pub(crate) fn system_dir() -> Result<PathBuf, String> {
     #[link(name = "kernel32")]
     unsafe extern "system" {
@@ -53,6 +73,49 @@ pub(crate) fn system_dir() -> Result<PathBuf, String> {
         return Err("无法定位 Windows 系统目录".into());
     }
     Ok(PathBuf::from(OsString::from_wide(&buf[..n])))
+}
+
+pub(crate) fn local_ntfs(file: &std::fs::File) -> bool {
+    use std::{ffi::c_void, mem::MaybeUninit, ptr::null_mut};
+    use windows_sys::Win32::{
+        Foundation::HANDLE, Storage::FileSystem::GetVolumeInformationByHandleW,
+        System::IO::IO_STATUS_BLOCK,
+    };
+    #[link(name = "ntdll")]
+    unsafe extern "system" {
+        fn NtQueryVolumeInformationFile(
+            handle: HANDLE,
+            ios: *mut IO_STATUS_BLOCK,
+            output: *mut c_void,
+            length: u32,
+            class: u32,
+        ) -> i32;
+    }
+    let mut ios = MaybeUninit::uninit();
+    let mut device = [0u32; 2];
+    let mut fs_name = [0u16; 32];
+    unsafe {
+        NtQueryVolumeInformationFile(
+            file.as_raw_handle(),
+            ios.as_mut_ptr(),
+            device.as_mut_ptr().cast(),
+            8,
+            4,
+        ) == 0
+            && matches!(device[0], 7 | 8)
+            && device[1] & 0x10 == 0
+            && GetVolumeInformationByHandleW(
+                file.as_raw_handle(),
+                null_mut(),
+                0,
+                null_mut(),
+                null_mut(),
+                null_mut(),
+                fs_name.as_mut_ptr(),
+                32,
+            ) != 0
+            && fs_name.starts_with(&[78, 84, 70, 83, 0])
+    }
 }
 fn identify(letter: char, number: u32) -> Option<(String, String)> {
     use std::ffi::c_void;
@@ -203,14 +266,15 @@ fn storage_volumes() -> Result<Vec<Volume>, String> {
     let rows: Vec<Input> = serde_json::from_slice(&stdout).map_err(|e| e.to_string())?;
     let mut volumes = Vec::new();
     for r in rows {
+        #[cfg(feature = "sibling-copy-lab")]
+        let copy_medium = CopyMedium::from_members(&r.bus, &r.members);
         let mut medium = match (r.size, r.bus.as_str(), r.members.as_slice()) {
             (0, _, _) => "无可用卷",
             (_, "Spaces", _) => "存储空间",
+            (_, _, [m]) if m.rotates() => "HDD",
             (_, _, [m]) => match m.media.as_str() {
                 "SSD" => "SSD",
-                "HDD" => "HDD",
                 "SCM" => "SCM",
-                _ if m.rpm > 0 && m.rpm < u32::MAX as u64 => "HDD",
                 _ => "未知",
             },
             _ => "未知",
@@ -242,6 +306,10 @@ fn storage_volumes() -> Result<Vec<Volume>, String> {
             }
         }
         volumes.push(Volume {
+            #[cfg(feature = "sibling-copy-lab")]
+            volume_path: r.volume_path,
+            #[cfg(feature = "sibling-copy-lab")]
+            copy_medium,
             letter: r.letter,
             label: r.label,
             file_system: r.file_system,
@@ -302,6 +370,10 @@ pub fn volumes() -> Result<Vec<Volume>, String> {
             String::from_utf16_lossy(&s[..s.iter().position(|x| *x == 0).unwrap_or(s.len())])
         };
         rows.push(Volume {
+            #[cfg(feature = "sibling-copy-lab")]
+            volume_path: String::new(),
+            #[cfg(feature = "sibling-copy-lab")]
+            copy_medium: CopyMedium::Unknown,
             letter: d.to_string(),
             label: decode(&label),
             file_system: decode(&fs),

@@ -65,13 +65,6 @@ unsafe extern "system" {
         pattern: *const c_void,
         restart: u8,
     ) -> i32;
-    fn NtQueryVolumeInformationFile(
-        handle: RawHandle,
-        ios: *mut IoStatus,
-        output: *mut c_void,
-        length: u32,
-        class: u32,
-    ) -> i32;
     fn RtlNtStatusToDosError(status: i32) -> u32;
 }
 #[link(name = "kernel32")]
@@ -83,16 +76,6 @@ unsafe extern "system" {
         length: u32,
     ) -> i32;
     fn GetFileInformationByHandle(handle: RawHandle, data: *mut u32) -> i32;
-    fn GetVolumeInformationByHandleW(
-        handle: RawHandle,
-        label: *mut u16,
-        label_len: u32,
-        serial: *mut u32,
-        component: *mut u32,
-        flags: *mut u32,
-        filesystem: *mut u16,
-        length: u32,
-    ) -> i32;
     fn CompareStringOrdinal(
         a: *const u16,
         a_length: i32,
@@ -154,33 +137,7 @@ pub(super) fn check_directory(file: &File) -> Result<(), u32> {
     }
 }
 
-pub(crate) fn local_ntfs(file: &File) -> bool {
-    let mut ios = IoStatus::default();
-    let mut device = [0u32; 2];
-    let mut fs_name = [0u16; 32];
-    unsafe {
-        NtQueryVolumeInformationFile(
-            file.as_raw_handle(),
-            &mut ios,
-            device.as_mut_ptr().cast(),
-            8,
-            4,
-        ) == 0
-            && matches!(device[0], 7 | 8)
-            && device[1] & 0x10 == 0
-            && GetVolumeInformationByHandleW(
-                file.as_raw_handle(),
-                null_mut(),
-                0,
-                null_mut(),
-                null_mut(),
-                null_mut(),
-                fs_name.as_mut_ptr(),
-                32,
-            ) != 0
-            && fs_name.starts_with(&[78, 84, 70, 83, 0])
-    }
-}
+pub(super) use crate::storage::local_ntfs;
 
 pub(super) fn worker_count(path: &Path) -> usize {
     use std::ffi::OsString;

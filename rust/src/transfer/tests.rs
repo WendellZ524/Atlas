@@ -140,6 +140,46 @@ fn safe_verified_copy_streams_empty_dirs_and_conflicts() {
 }
 
 #[cfg(feature = "sibling-copy-lab")]
+fn confirmed_ssd(_: &str, _: &AtomicBool) -> io::Result<crate::storage::CopyMedium> {
+    Ok(crate::storage::CopyMedium::Ssd)
+}
+
+#[cfg(feature = "sibling-copy-lab")]
+#[test]
+fn hdd_and_unknown_media_fall_back_with_a_reason() {
+    let f = Fixture::new();
+    let one = f.source.join("a");
+    fs::write(&one, b"hello").unwrap();
+    for (lookup, reason) in [
+        (
+            (|_, _| Ok(crate::storage::CopyMedium::HardDisk)) as MediaLookup,
+            "机械硬盘或包含机械盘的存储空间",
+        ),
+        (
+            (|_, _| Ok(crate::storage::CopyMedium::Unknown)) as MediaLookup,
+            "无法确认物理介质",
+        ),
+    ] {
+        let report = run_inner(
+            std::slice::from_ref(&one),
+            &f.target,
+            &TransferOptions::default(),
+            &AtomicBool::new(false),
+            |_| {},
+            Staging::Sibling(lookup),
+        );
+        assert_eq!(
+            (report.native_files, report.sibling_files, report.errors),
+            (1, 0, 0),
+            "{report:?}"
+        );
+        assert_eq!(report.routing_reasons.get(reason), Some(&1), "{report:?}");
+        assert_eq!(fs::read(f.target.join("a")).unwrap(), b"hello");
+        fs::remove_file(f.target.join("a")).unwrap();
+    }
+}
+
+#[cfg(feature = "sibling-copy-lab")]
 #[test]
 fn sibling_job_counts_only_published_files_and_uses_native_for_replacement() {
     let f = Fixture::new();
@@ -155,15 +195,21 @@ fn sibling_job_counts_only_published_files_and_uses_native_for_replacement() {
         ..Default::default()
     };
     let copy = |options: &TransferOptions| {
-        run_with_sibling(
+        run_inner(
             &sources,
             &f.target,
             options,
             &AtomicBool::new(false),
             |_| {},
+            Staging::Sibling(confirmed_ssd),
         )
     };
     let report = copy(&options);
+    assert_eq!(report.routing_reasons.get("替换已有目标"), Some(&1));
+    assert_eq!(
+        report.routing_reasons.get("同卷 NTFS SSD 上的新文件"),
+        Some(&1)
+    );
     assert_eq!(
         (
             report.sibling_files,
@@ -204,11 +250,18 @@ fn sibling_job_cancellation_during_verify_cleans_staged_file() {
         verify: true,
         ..Default::default()
     };
-    let report = run_with_sibling(&[source], &f.target, &options, &stop, |p| {
-        if p.phase == "校验中" {
-            stop.store(true, Ordering::Relaxed);
-        }
-    });
+    let report = run_inner(
+        &[source],
+        &f.target,
+        &options,
+        &stop,
+        |p| {
+            if p.phase == "校验中" {
+                stop.store(true, Ordering::Relaxed);
+            }
+        },
+        Staging::Sibling(confirmed_ssd),
+    );
     assert!(report.canceled, "{report:?}");
     assert_eq!(
         (
@@ -250,12 +303,17 @@ fn sibling_job_routes_a_sparse_named_stream_to_native_copy() {
         verify: true,
         ..Default::default()
     };
-    let r = run_with_sibling(
+    let r = run_inner(
         &[path],
         &f.target,
         &options,
         &AtomicBool::new(false),
         |_| {},
+        Staging::Sibling(confirmed_ssd),
+    );
+    assert_eq!(
+        r.routing_reasons.get("文件属性或数据流需要原生复制"),
+        Some(&1)
     );
     assert_eq!(
         (r.files, r.native_files, r.sibling_files, r.errors),

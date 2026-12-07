@@ -44,7 +44,8 @@ fn copy(line: &[u8]) -> Result<Value, Box<dyn Error>> {
         "ms": ms, "requestMs": request_start.elapsed().as_secs_f64() * 1000.,
         "files": report.files, "bytes": report.bytes, "errors": report.errors,
         "skipped": report.skipped, "canceled": report.canceled, "notes": report.notes,
-        "siblingFiles": report.sibling_files, "nativeFiles": report.native_files
+        "siblingFiles": report.sibling_files, "nativeFiles": report.native_files,
+        "routingReasons": report.routing_reasons
     }))
 }
 

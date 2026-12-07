@@ -1,6 +1,8 @@
 [CmdletBinding()]
 param(
     [string]$Exe = (Join-Path $PSScriptRoot '../../rust/target/release/atlas-rust.exe'),
+    [ValidatePattern('^[A-Za-z]$')][string]$SiblingDrive,
+    [string]$ExpectedFallbackReason,
     [switch]$ExerciseClipboard,
     [switch]$ExerciseRecycle
 )
@@ -143,7 +145,69 @@ function Go([string]$path) {
 function Wait-Visible([int]$id) {
     Wait-For { [AtlasDesktopCheck]::IsWindowVisible((Control $id)) } "visible control $id"
 }
-$fixture = Join-Path ([IO.Path]::GetTempPath()) ("atlas-rust-gui-" + [guid]::NewGuid().ToString('N'))
+function Write-QueueEvidence([string]$operation) {
+    $lines = (Read-Field 210) -split '\r?\n'
+    $summary = foreach ($line in $lines) {
+        if ($line -match '^(?:[A-Za-z]:\\|\\\\)') {break}
+        if ($line) {$line.Trim()}
+    }
+    Write-Output "$SiblingDrive $operation | $($summary -join ' | ')"
+}
+function Test-SiblingQueue {
+    if ([AtlasDesktopCheck]::Send((Control 203),0x146) -ne 3) {
+        throw 'Protected desktop smoke requires the sibling-copy-lab build.'
+    }
+    $dest = Join-Path $fixture '同目录任务'
+    [void][IO.Directory]::CreateDirectory($dest)
+    $out = Join-Path $dest 'notes.txt'
+    $supportsAds = [IO.DriveInfo]::new($SiblingDrive).DriveFormat -eq 'NTFS'
+    if ($supportsAds) { [IO.File]::WriteAllBytes($small + ':资料',[byte[]](255,0,128)) }
+    Set-Field 201 $dest
+    Set-Choice 203 2
+    Wait-For { (Read-Field 211) -match '同卷 NTFS SSD' } 'experimental routing policy'
+    Click 207
+    if ($ExpectedFallbackReason) {
+        Wait-For { $text=Read-Field 210; $text -match '同目录 0    ·    原生 1' -and $text.Contains($ExpectedFallbackReason) } 'physical volume fallback reason'
+        if ((Get-FileHash $small).Hash -ne (Get-FileHash $out).Hash) {throw 'Volume fallback output differs'}
+        if ($supportsAds -and [Convert]::ToHexString([IO.File]::ReadAllBytes($out + ':资料')) -ne 'FF0080') {throw 'Volume fallback lost the named stream'}
+        Write-QueueEvidence 'volume fallback'
+        return
+    }
+    Wait-For { (Read-Field 210) -match '同目录 1    ·    原生 0' -and (Read-Field 210) -match '同目录安全复制（实验）' } 'new file committed via sibling staging'
+    if ((Get-FileHash $small).Hash -ne (Get-FileHash $out).Hash -or
+        [Convert]::ToHexString([IO.File]::ReadAllBytes($out + ':资料')) -ne 'FF0080') {throw 'Sibling output differs'}
+    Write-QueueEvidence 'verified new file with ADS'
+    [IO.File]::WriteAllText($out,'old fixture')
+    Set-Choice 204 1
+    Click 207
+    Wait-For { (Read-Field 210) -match '原生 1' -and (Read-Field 210) -match '替换已有目标' } 'replacement fallback with reason'
+    if ((Get-FileHash $small).Hash -ne (Get-FileHash $out).Hash) {throw 'Fallback failed to replace fixture'}
+    Write-QueueEvidence 'replace existing target'
+    $big = Join-Path $fixture 'cancel.bin'
+    $writer = [IO.File]::Open($big,'CreateNew','Write','None')
+    try { $writer.SetLength(512MB) } finally { $writer.Dispose() }
+    Click 10
+    Wait-Visible 110
+    Set-Field 106 $big
+    Click 107
+    Wait-For { (Read-Field 106) -eq $fixture -and (Selected 110) -ge 0 } 'select cancel fixture'
+    Click 117
+    Wait-Visible 207
+    if ((Read-Field 200) -notlike '*cancel.bin*') {throw 'Wrong cancel source'}
+    Set-Field 201 $dest
+    Click 207
+    Wait-For { [IO.Directory]::GetFiles($dest,'.atlas-*.partial').Length -gt 0 } 'active owned sibling stage'
+    Set-Choice 203 0
+    Click 208
+    Wait-For { (Read-Field 210) -match '已取消    ·    同目录安全复制（实验）' -and (Read-Field 210) -match '已提交文件    ·    同目录 0    ·    原生 0' } 'cancel active sibling task with its original selection'
+    if ([IO.File]::Exists((Join-Path $dest 'cancel.bin')) -or
+        [IO.Directory]::GetFiles($dest,'.atlas-*.partial').Length -ne 0) {throw 'Canceled file or stage still exists'}
+    if ((Get-FileHash $small).Hash -ne (Get-FileHash $out).Hash) {throw 'Cancel modified a previously committed file'}
+    Write-QueueEvidence 'cancel after stage creation (512 MiB source)'
+}
+if ($ExpectedFallbackReason -and !$SiblingDrive) { throw 'ExpectedFallbackReason requires SiblingDrive' }
+$fixtureParent = if ($SiblingDrive) { [IO.DriveInfo]::new($SiblingDrive).RootDirectory.FullName } else { [IO.Path]::GetTempPath() }
+$fixture = Join-Path $fixtureParent ("atlas-rust-gui-" + [guid]::NewGuid().ToString('N'))
 $source = Join-Path $fixture '来源'
 $sub = Join-Path $source '影像'
 $target = Join-Path $fixture '目标'
@@ -167,6 +231,17 @@ try {
     Click 207
     Wait-For { (Read-Field 210) -match '完成' -and (Test-Path -LiteralPath (Join-Path $target 'notes.txt')) } 'verified queue copy'
     if ((Get-FileHash $small).Hash -ne (Get-FileHash (Join-Path $target 'notes.txt')).Hash) {throw 'copy content differs'}
+    if ((Read-Field 210) -notmatch '原生 1' -or [AtlasDesktopCheck]::Send((Control 203),0x147) -ne 0) {throw 'Default queue route differs'}
+    if ($SiblingDrive) {
+        Write-QueueEvidence 'default mode'
+        Test-SiblingQueue
+        if ($ExpectedFallbackReason) {
+            Write-Output "PASS desktop protected queue on $SiblingDrive — default native and requested experimental copy with native fallback ($ExpectedFallbackReason)."
+        } else {
+            Write-Output "PASS desktop protected queue on $SiblingDrive — default native, verified sibling with ADS, existing-target native fallback, active cancellation and clean target."
+        }
+        return
+    }
     Click 207
     Wait-For { (Count-Rows 209) -eq 2 -and (Read-Field 210) -match '跳过 1' } 'existing-file skip'
     Click 10
@@ -443,7 +518,7 @@ try {
         if (-not $script:app.WaitForExit(5000)) {$script:app.Kill(); $script:app.WaitForExit()}
     }
     $resolved = [IO.Path]::GetFullPath($fixture)
-    if ((Split-Path -Parent $resolved) -eq ([IO.Path]::GetTempPath().TrimEnd('\')) -and (Split-Path -Leaf $resolved) -match '^atlas-rust-gui-[0-9a-f]{32}$' -and (Test-Path -LiteralPath $resolved)) {
+    if ([IO.Path]::GetDirectoryName($resolved).TrimEnd('\') -eq $fixtureParent.TrimEnd('\') -and (Split-Path -Leaf $resolved) -match '^atlas-rust-gui-[0-9a-f]{32}$' -and (Test-Path -LiteralPath $resolved)) {
         Remove-Item -LiteralPath $resolved -Recurse -Force
     }
 }

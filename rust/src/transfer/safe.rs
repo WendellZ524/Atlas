@@ -93,11 +93,47 @@ impl FileProgress {
     }
 }
 
+#[derive(Clone, Copy)]
+enum FileRoute {
+    Native,
+    #[cfg(feature = "sibling-copy-lab")]
+    Fallback(&'static str),
+    #[cfg(feature = "sibling-copy-lab")]
+    Sibling(&'static str),
+}
+
+#[cfg(feature = "sibling-copy-lab")]
+fn volume_route(
+    source: &Anchor,
+    target: &Anchor,
+    is_fixed: bool,
+    job: &Job<'_>,
+    lookup: super::MediaLookup,
+) -> io::Result<FileRoute> {
+    use crate::storage::CopyMedium;
+    if !is_fixed || !target.local_ntfs() {
+        return Ok(FileRoute::Fallback("非本地固定 NTFS 卷"));
+    }
+    let (Some(from), Some(to)) = (source.volume_guid(), target.volume_guid()) else {
+        return Ok(FileRoute::Fallback("卷标识未知"));
+    };
+    if from != to {
+        return Ok(FileRoute::Fallback("跨卷复制"));
+    }
+    Ok(match lookup(&to, job.cancel)? {
+        CopyMedium::Ssd => FileRoute::Sibling("同卷 NTFS SSD 上的新文件"),
+        CopyMedium::SsdSpaces => FileRoute::Sibling("同卷全 SSD 存储空间上的新文件"),
+        CopyMedium::HardDisk => FileRoute::Fallback("机械硬盘或包含机械盘的存储空间"),
+        CopyMedium::Unknown => FileRoute::Fallback("无法确认物理介质"),
+        CopyMedium::UnsupportedBus => FileRoute::Fallback("磁盘接口不在已验证范围"),
+    })
+}
+
 fn finish_file(
     job: &Job<'_>,
     entry: &Entry,
     length: u64,
-    staging: Staging,
+    route: FileRoute,
     result: io::Result<()>,
 ) -> io::Result<()> {
     if let Err(e) = result {
@@ -108,10 +144,17 @@ fn finish_file(
         return Err(e);
     }
     let mut s = job.status.lock().unwrap();
-    match staging {
-        Staging::Native => s.report.native_files += 1,
+    match route {
+        FileRoute::Native => s.report.native_files += 1,
         #[cfg(feature = "sibling-copy-lab")]
-        Staging::Sibling => s.report.sibling_files += 1,
+        FileRoute::Fallback(reason) | FileRoute::Sibling(reason) => {
+            if matches!(route, FileRoute::Sibling(_)) {
+                s.report.sibling_files += 1;
+            } else {
+                s.report.native_files += 1;
+            }
+            *s.report.routing_reasons.entry(reason.into()).or_default() += 1;
+        }
     }
     s.report.files += 1;
     s.report.bytes += length;
@@ -123,7 +166,7 @@ fn copy_file(
     job: &Job<'_>,
     entry: &Entry,
     progress: &mut FileProgress,
-    _staging: Staging,
+    route: FileRoute,
 ) -> io::Result<()> {
     job.check()?;
     let target = existing(&entry.target)?;
@@ -163,7 +206,13 @@ fn copy_file(
         }
     }
     #[cfg(feature = "sibling-copy-lab")]
-    if matches!(_staging, Staging::Sibling) && !replace {
+    let mut route = if replace && matches!(route, FileRoute::Sibling(_)) {
+        FileRoute::Fallback("替换已有目标")
+    } else {
+        route
+    };
+    #[cfg(feature = "sibling-copy-lab")]
+    if matches!(route, FileRoute::Sibling(_)) {
         use super::sibling::{CopyPhase, try_copy_file};
         let copied = try_copy_file(
             &entry.source,
@@ -183,10 +232,13 @@ fn copy_file(
         match copied {
             Ok(Some(bytes)) => {
                 progress.sent(length, job);
-                return finish_file(job, entry, bytes, Staging::Sibling, Ok(()));
+                return finish_file(job, entry, bytes, route, Ok(()));
             }
-            Ok(None) => {} // No stage was created. Continue with native copying.
-            Err(e) => return finish_file(job, entry, length, Staging::Sibling, Err(e)),
+            Ok(None) => route = FileRoute::Fallback("文件属性或数据流需要原生复制"),
+            Err(e) if super::sibling::is_target_conflict(&e) => {
+                return finish_file(job, entry, length, route, Err(e));
+            }
+            Err(e) => return Err(e),
         }
     }
     let stage = native::Stage::new(entry.target.parent().unwrap())?;
@@ -216,7 +268,7 @@ fn copy_file(
         job,
         entry,
         length,
-        Staging::Native,
+        route,
         native::publish(&stage.data, &entry.target, replace),
     )
 }
@@ -268,13 +320,13 @@ fn small(e: &Entry) -> bool {
             .contains('~')
 }
 
-fn copy_batch(job: &Job<'_>, batch: &[Entry], staging: Staging) {
+fn copy_batch(job: &Job<'_>, batch: &[Entry], route: FileRoute) {
     let one = |entry: &Entry| {
         let mut progress = FileProgress {
             length: entry.length,
             sent: 0,
         };
-        if let Err(e) = copy_file(job, entry, &mut progress, staging) {
+        if let Err(e) = copy_file(job, entry, &mut progress, route) {
             job.problem(&entry.source, e);
         }
         if job.check().is_ok() {
@@ -356,18 +408,15 @@ pub(super) fn run(job: &Job<'_>, roots: &[Root]) -> io::Result<()> {
             }
         }
         let staging = match job.staging {
-            Staging::Native => Staging::Native,
+            Staging::Native => FileRoute::Native,
             #[cfg(feature = "sibling-copy-lab")]
-            Staging::Sibling => {
-                // All parent chains were checked for mount points/reparse points above.
-                let same_root =
-                    source_parent.ancestors().last() == target_parent.ancestors().last();
-                if same_root && fixed(source_parent) && target_anchor.local_ntfs() {
-                    Staging::Sibling
-                } else {
-                    Staging::Native
-                }
-            }
+            Staging::Sibling(lookup) => volume_route(
+                &source_anchor,
+                &target_anchor,
+                fixed(source_parent) && fixed(target_parent),
+                job,
+                lookup,
+            )?,
         };
         copy_batch(job, &entries[i..end], staging);
         i = end;

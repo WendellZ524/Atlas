@@ -120,8 +120,14 @@ impl OwnedStage {
             )
         };
         if ok == 0 {
-            return Err(io::Error::last_os_error());
+            let error = io::Error::last_os_error();
+            return Err(if error.kind() == io::ErrorKind::AlreadyExists {
+                super::target_exists(error)
+            } else {
+                error
+            });
         }
+        self.path = target;
         // NTFS rename queues an Archive bit update on close. Reassert the
         // source values after the rename, with the owned base handle still
         // exclusive. Finalization errors go through by-handle discard.
@@ -129,6 +135,20 @@ impl OwnedStage {
         super::metadata::restore_basic(file, basic)?;
         self.file.take();
         Ok(())
+    }
+
+    pub(super) fn discard_after_error(&mut self, primary: io::Error) -> io::Error {
+        match self.discard() {
+            Ok(()) => primary,
+            Err(cleanup) => io::Error::new(
+                primary.kind(),
+                super::StageError::Cleanup {
+                    primary,
+                    cleanup,
+                    path: self.path.clone(),
+                },
+            ),
+        }
     }
 
     pub(super) fn discard(&mut self) -> io::Result<()> {
@@ -187,6 +207,52 @@ mod tests {
     use std::io::Write;
 
     #[test]
+    fn canceled_job_reports_failed_discard_and_its_path() -> io::Result<()> {
+        use crate::transfer::{Job, Staging, Status, TransferOptions};
+        use std::sync::{Mutex, atomic::AtomicBool};
+
+        let id = RandomState::new().hash_one(std::process::id());
+        let root = std::env::temp_dir().join(format!("atlas-discard-test-{id:016x}"));
+        fs::create_dir(&root)?;
+        let mut stage = OwnedStage::create(&root)?;
+        let path = stage.path.clone();
+        // Exercise a real failed FileDispositionInfo call on our fixture. A
+        // read-only access handle lacks DELETE permission.
+        stage.file.take();
+        stage.file = Some(File::open(&path)?);
+        let job = Job {
+            options: &TransferOptions::default(),
+            staging: Staging::Sibling(crate::storage::copy_medium),
+            cancel: &AtomicBool::new(true),
+            progress: &|_| {},
+            status: Mutex::new(Status::default()),
+        };
+        let source = root.join("source.bin");
+        job.problem(&source, io::ErrorKind::Interrupted.into());
+        let primary = io::Error::new(io::ErrorKind::Interrupted, "已取消复制");
+        let error = stage.discard_after_error(primary);
+        assert!(super::super::is_cleanup_failure(&error));
+        job.problem(&source, error);
+        let status = job.status.into_inner().unwrap();
+        assert_eq!((status.report.errors, status.report.skipped), (1, 0));
+        assert_eq!(status.diagnostics.len(), 1);
+        assert!(status.diagnostics[0].contains("已取消复制"));
+        assert!(status.diagnostics[0].contains(path.to_str().unwrap()));
+
+        let collision = super::super::target_exists(io::ErrorKind::AlreadyExists.into());
+        assert!(super::super::is_target_conflict(&collision));
+        assert!(!super::super::is_target_conflict(
+            &stage.discard_after_error(collision)
+        ));
+        assert!(!super::super::is_target_conflict(
+            &io::ErrorKind::AlreadyExists.into()
+        ));
+        drop(stage);
+        fs::remove_file(path)?;
+        fs::remove_dir(root)
+    }
+
+    #[test]
     fn failed_metadata_finalization_discards_the_renamed_object() -> io::Result<()> {
         let id = RandomState::new().hash_one(std::process::id());
         let root = std::env::temp_dir().join(format!("atlas-finalization-test-{id:016x}"));
@@ -202,6 +268,7 @@ mod tests {
             .publish(OsStr::new("final.bin"), Vec::new(), &basic)
             .unwrap_err();
         assert_eq!(error.kind(), io::ErrorKind::InvalidData);
+        assert_eq!(stage.path, initial_name.with_file_name("final.bin"));
         assert!(root.join("final.bin").exists());
         fs::write(&initial_name, b"independent")?;
         stage.discard()?;

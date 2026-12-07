@@ -189,7 +189,7 @@ pub fn run(args: Vec<OsString>, gui: bool) -> Result<(), String> {
                 |_| {},
             );
             json!({"ms":ms(),"peak":peak(),"files":r.files,"bytes":r.bytes,"errors":r.errors,"skipped":r.skipped,
-                "nativeFiles":r.native_files,"siblingFiles":r.sibling_files,"notes":r.notes})
+                "nativeFiles":r.native_files,"siblingFiles":r.sibling_files,"routingReasons":r.routing_reasons,"notes":r.notes})
         }
         _ => return Err(usage.into()),
     };

@@ -20,7 +20,7 @@ if (Test-Path -LiteralPath $reportPath) { throw 'Use a new report name.' }
 $baseline = (Get-Item -LiteralPath $Baseline).FullName
 $runners = [ordered]@{}
 if ($ProtectedResident) {
-    if ($Workload -ne 'mixed' -or ($Rounds % 2)) { throw 'Use a mixed workload and an even number of paired rounds.' }
+    if ($Rounds % 2) { throw 'Use an even number of paired rounds.' }
     . (Join-Path $PSScriptRoot 'ProtectedFixture.ps1')
     $runners.Native = (Get-Item -LiteralPath $ProtectedResident).FullName
     $runners.Sibling = $runners.Native
@@ -49,7 +49,10 @@ $result = [ordered]@{
 foreach ($engine in $order) { $result.binaries[$engine]=(Get-FileHash -LiteralPath $runners[$engine]).Hash }
 $result.binaries.BaselineDll=(Get-FileHash -LiteralPath ([IO.Path]::ChangeExtension($baseline,'dll'))).Hash
 if ($ProtectedResident) {
+    $result.inputType=if ($Workload -eq 'mixed') { 'directory' } else { 'file' }
     $result.os=[Environment]::OSVersion.VersionString
+    $principal=[Security.Principal.WindowsPrincipal]::new([Security.Principal.WindowsIdentity]::GetCurrent())
+    $result.administrator=$principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
     $result.logicalProcessors=[Environment]::ProcessorCount
     $result.workersPerJob=4
     $result.gitBase=git -C $PSScriptRoot rev-parse HEAD
@@ -57,6 +60,12 @@ if ($ProtectedResident) {
     $engineRoot=(Resolve-Path (Join-Path $PSScriptRoot '../../rust/src')).Path
     foreach ($item in Get-ChildItem -LiteralPath $engineRoot -Filter '*.rs' -File -Recurse) {
         $result.engineSources[[IO.Path]::GetRelativePath($engineRoot,$item.FullName)]=(Get-FileHash -LiteralPath $item.FullName).Hash
+    }
+    $diskInventory=Join-Path $PSScriptRoot '../../src/Atlas/Storage/ReadVolumes.ps1'
+    $result.engineSources[[IO.Path]::GetRelativePath($engineRoot,$diskInventory)]=(Get-FileHash -LiteralPath $diskInventory).Hash
+    $result.harnessSources=@{}
+    foreach ($file in 'Measure.ps1','ProtectedFixture.ps1','NtfsBasicInfo.cs','../HybridCopy/ResidentRust/src/main.rs') {
+        $result.harnessSources[$file]=(Get-FileHash -LiteralPath (Join-Path $PSScriptRoot $file)).Hash
     }
     $result.volumes=@{}
     $result.streamFixtures=@{}
@@ -95,6 +104,14 @@ function Remove-Owned([string]$Path,[string]$Parent,[string]$Leaf) {
     }
     Remove-Item -LiteralPath $i.FullName -Recurse -Force
 }
+function Get-SampleManifest([string]$Root,[string]$FileLeaf) {
+    if (!$FileLeaf) { return (Run $baseline @('manifest',$Root)).output }
+    $children=@(Get-ChildItem -LiteralPath $Root -Force)
+    if ($children.Count -ne 1 -or $children[0].PSIsContainer -or $children[0].Name -cne $FileLeaf) {
+        throw "Expected only $FileLeaf under $Root"
+    }
+    [pscustomobject]@{entries=1; digest=(Get-FileHash -Algorithm SHA256 -LiteralPath $children[0].FullName).Hash}
+}
 function Save { [IO.File]::WriteAllText($reportPath,($result|ConvertTo-Json -Depth 8)) }
 function Start-Worker([string]$Exe,[string]$Name) {
     $info=[Diagnostics.ProcessStartInfo]::new($Exe)
@@ -113,13 +130,13 @@ function Start-Worker([string]$Exe,[string]$Name) {
         return $hostProc
     } catch { if (!$hostProc.HasExited) { $hostProc.Kill($true) }; $hostProc.Dispose(); throw }
 }
-function Send-Job($Process,[string]$Source,[string]$Target,[bool]$Verify,[bool]$Sibling=$false,[string[]]$StreamFiles) {
+function Send-Job($Process,[string]$Source,[string]$Target,[bool]$Verify,[bool]$Sibling=$false,[string[]]$StreamFiles,[string]$FixtureRoot) {
     $payload=@{source=$Source;destination=$Target;verify=$Verify}
     if ($Sibling) { $payload.sibling=$true }
     $request=$payload|ConvertTo-Json -Compress
     if ($StreamFiles.Count) {
-        $destinationRoot=Join-Path $Target 'mixed'
-        $sourceAtLaunch=[AtlasMetadataProbe]::ReadAll($Source,$StreamFiles)
+        $destinationRoot=if ($Source -eq $FixtureRoot) { Join-Path $Target 'mixed' } else { $Target }
+        $sourceAtLaunch=[AtlasMetadataProbe]::ReadAll($FixtureRoot,$StreamFiles)
     }
     $watch=[Diagnostics.Stopwatch]::StartNew()
     $Process.StandardInput.WriteLine($request)
@@ -128,7 +145,7 @@ function Send-Job($Process,[string]$Source,[string]$Target,[bool]$Verify,[bool]$
     $watch.Stop()
     if ($StreamFiles.Count) {
         $destinationReturned=[AtlasMetadataProbe]::ReadAll($destinationRoot,$StreamFiles)
-        $sourceReturned=[AtlasMetadataProbe]::ReadAll($Source,$StreamFiles)
+        $sourceReturned=[AtlasMetadataProbe]::ReadAll($FixtureRoot,$StreamFiles)
     }
     [pscustomobject]@{
         wallMs=$watch.Elapsed.TotalMilliseconds; output=$line.Result|ConvertFrom-Json
@@ -164,12 +181,22 @@ foreach($drive in $Drives) {
         }
         $filesExpected=if($Workload -eq 'mixed'){513}else{1}
         $bytesExpected=switch($Workload){ 'mixed' {138412032} 'tiny' {8192} 'bulk' {134217728} }
-        $manifest=(Run $baseline @('manifest',$src)).output
+        $jobSource=$src
+        $fileLeaf=$null
+        if ($ProtectedResident -and $Workload -ne 'mixed') {
+            $fileLeaf=(Get-ChildItem -LiteralPath $src -File).Name
+            $jobSource=Join-Path $src $fileLeaf
+            $stamp=[datetime]::new(2020,5,4,3,2,1,[DateTimeKind]::Utc).AddTicks(1234567)
+            [IO.File]::SetCreationTimeUtc($jobSource,$stamp)
+            [IO.File]::SetLastWriteTimeUtc($jobSource,$stamp.AddDays(1))
+            [IO.File]::SetLastAccessTimeUtc($jobSource,$stamp.AddDays(2))
+        }
+        $manifest=Get-SampleManifest $src $fileLeaf
         $result.sourceManifest[$drive]=$manifest
         if ($ProtectedResident) {
-            $streamFiles=@(Add-StreamFixture $src)
+            $streamFiles=if ($fileLeaf) { @($fileLeaf) } else { @(Add-StreamFixture $src) }
             $streamFixture=@(Get-StreamFixture $src $streamFiles)
-            if ($streamFixture.Count -ne 8 -or @($streamFixture | Where-Object { $_.streams.Count -ne 3 }).Count) { throw 'Invalid ADS fixture' }
+            if (!$fileLeaf -and ($streamFixture.Count -ne 8 -or @($streamFixture | Where-Object { $_.streams.Count -ne 3 }).Count)) { throw 'Invalid ADS fixture' }
             $result.streamFixtures[$drive]=$streamFixture
             Save
         }
@@ -179,37 +206,45 @@ foreach($drive in $Drives) {
                 $worker=if ($ProtectedResident) { $workers.Protected } else { $workers[$name] }
                 $dst=(New-Item -ItemType Directory -Path (Join-Path $owned 'warmup')).FullName
                 if ($ProtectedResident) { Reset-StreamAccess $src $streamFixture }
-                $warm=Send-Job $worker $src $dst $verify ($name -eq 'Sibling') $streamFiles
+                $warm=Send-Job $worker $jobSource $dst $verify ($name -eq 'Sibling') $streamFiles $src
+                $published=if ($fileLeaf) { $dst } else { Join-Path $dst 'mixed' }
                 if ($ProtectedResident) {
-                    $warmCheck=Test-ProtectedSample $dst $streamFixture $name $warm
-                    $result.warmups.Add([ordered]@{drive=$drive; verify=$verify; engine=$name; coreMs=$warm.output.ms; check=$warmCheck})
+                    $warmCheck=Test-ProtectedSample $published $streamFixture $name $warm $filesExpected $bytesExpected
+                    $result.warmups.Add([ordered]@{drive=$drive; verify=$verify; engine=$name; coreMs=$warm.output.ms; wallMs=$warm.wallMs; job=$warm.output; check=$warmCheck})
                 }
                 if ($warm.output.files -ne $filesExpected -or $warm.output.errors -ne 0 -or
-                    (Run $baseline @('manifest',(Join-Path $dst 'mixed'))).output.digest -cne $manifest.digest) { throw 'Warm-up copy differs' }
+                    (Get-SampleManifest $published $fileLeaf).digest -cne $manifest.digest) { throw 'Warm-up copy differs' }
                 Remove-Owned $dst $owned 'warmup'
             }
             for ($round=0;$round -lt $Rounds;$round++) {
                 # Rotate first position; reverse every complete cycle to balance order.
                 for ($step=0;$step -lt $order.Count;$step++) {
                     $index=($round+$step)%$order.Count
-                    if ([Math]::Floor($round/$order.Count)%2) { $index=$order.Count-1-$index }
+                    if (!$ProtectedResident -and [Math]::Floor($round/$order.Count)%2) { $index=$order.Count-1-$index }
                     $engine=$order[$index]
                     $dst=(New-Item -ItemType Directory -Path (Join-Path $owned 'output')).FullName
+                    $published=if ($fileLeaf) { $dst } else { Join-Path $dst 'mixed' }
                     $argv=@('copy',$src,$dst)
                     if ($verify) { $argv+='--verify' }
                     $sample=if ($ProtectedResident) {
                         Reset-StreamAccess $src $streamFixture
-                        Send-Job $workers.Protected $src $dst $verify ($engine -eq 'Sibling') $streamFiles
+                        Send-Job $workers.Protected $jobSource $dst $verify ($engine -eq 'Sibling') $streamFiles $src
                     } elseif ($workers.ContainsKey($engine)) { Send-Job $workers[$engine] $src $dst $verify } else { Run $runners[$engine] $argv }
                     $m=$sample.output
-                    if ($ProtectedResident) { $streamCheck=Test-ProtectedSample $dst $streamFixture $engine $sample }
+                    if ($ProtectedResident) { $streamCheck=Test-ProtectedSample $published $streamFixture $engine $sample $filesExpected $bytesExpected }
                     if ($m.files -ne $filesExpected -or $m.bytes -ne $bytesExpected -or $m.errors -ne 0 -or $m.skipped -ne 0) { throw "Unexpected copy result: $engine" }
-                    $check=(Run $baseline @('manifest',(Join-Path $dst 'mixed'))).output
+                    $check=Get-SampleManifest $published $fileLeaf
                     if ($check.digest -cne $manifest.digest -or $check.entries -ne $manifest.entries) { throw 'Output manifest mismatch' }
                     $row=[ordered]@{drive=$drive; verify=$verify; round=($round+1); position=($step+1); engine=$engine; coreMs=$m.ms; wallMs=$sample.wallMs; manifest=$check.digest}
                     if ($ProtectedResident) {
                         $row.siblingFiles=$m.siblingFiles; $row.nativeFiles=$m.nativeFiles
                         $row.files=$m.files; $row.bytes=$m.bytes; $row.check=$streamCheck
+                        $row.routingReasons=$m.routingReasons; $row.notes=$m.notes
+                        if ($fileLeaf) {
+                            $row.sourceAtLaunch=$sample.sourceAtLaunch
+                            $row.destinationReturned=$sample.destinationReturned
+                            $row.sourceReturned=$sample.sourceReturned
+                        }
                     }
                     if ($engine -eq 'Profile') { $row.phases=$sample.stderr|ConvertFrom-Json }
                     if ($engine -like 'Hybrid*') { $row.hostRequestMs=$m.requestMs }

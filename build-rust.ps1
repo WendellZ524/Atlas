@@ -1,6 +1,6 @@
 #requires -Version 7
 [CmdletBinding()]
-param([switch]$Offline)
+param([switch]$Offline, [switch]$SiblingCopyLab)
 $ErrorActionPreference = 'Stop'
 $manifest = Join-Path $PSScriptRoot 'rust/Cargo.toml'
 $cargo = (Get-Command cargo -ErrorAction SilentlyContinue | Select-Object -First 1).Source
@@ -8,15 +8,17 @@ if (!$cargo) { $cargo = Join-Path ([Environment]::GetFolderPath('UserProfile')) 
 if (!(Test-Path -LiteralPath $cargo)){throw 'Install Rust for x86_64-pc-windows-msvc and the Visual C++ build tools with Windows SDK.'}
 $common = @('--locked', '--manifest-path', $manifest)
 if ($Offline) { $common += '--offline' }
+if ($SiblingCopyLab) { $common += @('--features', 'sibling-copy-lab') }
 & $cargo build --release @common
 if ($LASTEXITCODE) { throw 'Rust release build failed' }
 $metadata = & $cargo metadata --format-version 1 --filter-platform x86_64-pc-windows-msvc @common | ConvertFrom-Json
 if ($LASTEXITCODE -or !$metadata.resolve.root) { throw 'Could not read the locked dependency graph' }
 $dist = [IO.Directory]::CreateDirectory((Join-Path $PSScriptRoot 'dist')).FullName
 $stage = [IO.Directory]::CreateDirectory((Join-Path $dist ('Rust-stage-'+[guid]::NewGuid().ToString('N')))).FullName
-$payload = [IO.Directory]::CreateDirectory((Join-Path $stage 'Atlas-rust-win-x64')).FullName
-$archive = Join-Path $stage 'Atlas-rust-win-x64.zip'
-$destination = Join-Path $dist 'Atlas-rust-win-x64.zip'
+$name = if ($SiblingCopyLab) { 'Atlas-rust-sibling-lab-win-x64' } else { 'Atlas-rust-win-x64' }
+$payload = [IO.Directory]::CreateDirectory((Join-Path $stage $name)).FullName
+$archive = Join-Path $stage ($name + '.zip')
+$destination = Join-Path $dist ($name + '.zip')
 try {
     foreach($exe in 'atlas-rust.exe','atlas-bench.exe'){
         Copy-Item -LiteralPath (Join-Path $metadata.target_directory "release/$exe") -Destination $payload
