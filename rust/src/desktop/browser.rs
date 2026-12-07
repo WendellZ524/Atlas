@@ -142,6 +142,11 @@ pub(super) fn order(entries: &[Entry], filter: &OsStr, column: i32, reverse: boo
     ids
 }
 
+pub(super) struct BrowseRequest {
+    pub cancel: Arc<AtomicBool>,
+    pub background: bool,
+}
+
 pub(super) struct Tab {
     pub id: u64,
     pub generation: u64,
@@ -156,8 +161,9 @@ pub(super) struct Tab {
     pub reverse: bool,
     pub skipped: usize,
     pub show_hidden: bool,
-    pub loading: Option<Arc<AtomicBool>>,
-    pub refresh_pending: bool,
+    pub loading: Option<BrowseRequest>,
+    // Job indices that changed files during enumeration. Shell operations have no job index.
+    pub refresh_pending: Vec<Option<usize>>,
     pub message: String,
 }
 impl Tab {
@@ -177,7 +183,7 @@ impl Tab {
             skipped: 0,
             show_hidden: false,
             loading: None,
-            refresh_pending: false,
+            refresh_pending: vec![],
             message: String::new(),
         }
     }
@@ -197,8 +203,8 @@ impl Tab {
 }
 impl Drop for Tab {
     fn drop(&mut self) {
-        if let Some(stop) = &self.loading {
-            stop.store(true, AtomicOrdering::Relaxed);
+        if let Some(read) = &self.loading {
+            read.cancel.store(true, AtomicOrdering::Relaxed);
         }
     }
 }

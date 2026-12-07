@@ -2,7 +2,7 @@ use super::*;
 use transfer::{Engine, Existing};
 
 impl App {
-    pub(super) fn draft(&mut self, sources: Vec<PathBuf>, destination: Option<PathBuf>) {
+    pub(super) fn draft(&mut self, sources: Vec<PathBuf>) {
         if sources.is_empty() {
             self.status("请先选择要复制的项目。");
             return;
@@ -21,11 +21,37 @@ impl App {
                     .join("    ·    ")
             ),
         );
-        if let Some(p) = destination {
-            title(self.get(201), p);
-        }
+        self.advanced_copy = true;
         self.page(1);
-        self.status("选择目标和同名策略，然后加入队列。");
+        self.status("选择目标和复制选项，然后开始复制。");
+    }
+    pub(super) fn open_progress(&mut self) {
+        self.advanced_copy = false;
+        self.page(1);
+        if let Some(i) = self.running.or_else(|| self.jobs.len().checked_sub(1)) {
+            select(self.get(209), usize::MAX, false);
+            focus_row(self.get(209), i);
+            self.job_detail();
+            self.status("选中一次复制可查看详情。");
+        } else {
+            self.status("还没有复制记录。");
+        }
+        unsafe { SetFocus(self.get(209)) };
+    }
+    pub(super) fn paste_files(&mut self, sources: Vec<PathBuf>) {
+        let destination = self.tab().path.clone();
+        if sources.is_empty() || destination.as_os_str().is_empty() {
+            self.status("需要已复制的文件和已打开的目标目录。");
+            return;
+        }
+        let count = sources.len();
+        self.add_job(
+            sources,
+            destination,
+            transfer::TransferOptions::default(),
+            false,
+        );
+        self.status(format!("已提交 {count} 项，可继续浏览或查看复制进度。"));
     }
     pub(super) fn queue_options(&self, reset: bool) {
         let engine = combo_index(self.get(203));
@@ -83,11 +109,24 @@ impl App {
             restartable: robo && update && check(self.get(206)),
             ..Default::default()
         };
+        let sibling_requested = combo_index(self.get(203)) == 2;
+        self.add_job(self.sources.clone(), dest, options, sibling_requested);
+        focus_row(self.get(209), self.jobs.len() - 1);
+        self.job_detail();
+        self.status("已提交复制。");
+    }
+    fn add_job(
+        &mut self,
+        sources: Vec<PathBuf>,
+        destination: PathBuf,
+        options: transfer::TransferOptions,
+        sibling_requested: bool,
+    ) {
         self.jobs.push(Job {
-            sources: self.sources.clone(),
-            destination: dest,
+            sources,
+            destination,
             options,
-            sibling_requested: combo_index(self.get(203)) == 2,
+            sibling_requested,
             cancel: Arc::new(AtomicBool::new(false)),
             progress: Arc::new(Mutex::new(None)),
             status: "等待中".into(),
@@ -96,9 +135,7 @@ impl App {
         });
         self.start_next();
         self.update_jobs();
-        focus_row(self.get(209), self.jobs.len() - 1);
-        self.job_detail();
-        self.status("任务已入队。");
+        self.progress_caption();
     }
     fn start_next(&mut self) {
         if self.running.is_some() || self.closing {
@@ -150,6 +187,23 @@ impl App {
             }
         }
         self.update_jobs();
+        self.progress_caption();
+    }
+    fn progress_caption(&self) {
+        let pending = self.jobs.iter().filter(|job| !job.done).count();
+        let caption = if pending > 0 {
+            format!("复制进度 ({pending})")
+        } else if let Some(last) = self.jobs.last() {
+            let outcome = if last.status == "完成（含跳过）" {
+                "含跳过"
+            } else {
+                &last.status
+            };
+            format!("复制进度 · {outcome}")
+        } else {
+            "复制进度".into()
+        };
+        title(self.get(11), caption);
     }
     pub(super) fn update_jobs(&self) {
         let data = self
@@ -182,9 +236,14 @@ impl App {
         self.job_detail();
     }
     pub(super) fn job_detail(&self) {
-        let text = selected(self.get(209))
+        let job = selected(self.get(209))
             .first()
-            .and_then(|i| self.jobs.get(*i))
+            .and_then(|i| self.jobs.get(*i));
+        enabled(
+            self.get(208),
+            job.is_some_and(|j| !j.done && !j.cancel.load(Ordering::Relaxed)),
+        );
+        let text = job
             .map(|j| {
                 format!(
                     "{}    ·    {}\r\n{}\r\n{}\r\n{}",
@@ -414,31 +473,44 @@ impl App {
             .unwrap_or_default();
         title(self.get(402), d);
     }
-    fn refresh_tabs(&mut self, changed: Option<&Path>) {
-        let current = self.active;
-        if self.page == 0 {
+    fn affects_folder(&self, change: Option<usize>, folder: &Path) -> bool {
+        let Some(job) = change.map(|i| &self.jobs[i]) else {
+            return true; // The Shell can change several locations during a move or recycle.
+        };
+        let mut parts = folder.components();
+        for parent in job.destination.components() {
+            if !parts
+                .next()
+                .is_some_and(|p| equal_name(p.as_os_str(), parent.as_os_str()))
+            {
+                return false;
+            }
+        }
+        match parts.next() {
+            None => true,
+            Some(child) => job.sources.iter().any(|p| {
+                p.file_name()
+                    .is_some_and(|name| equal_name(name, child.as_os_str()))
+            }),
+        }
+    }
+    fn reload_tab(&mut self, i: usize) {
+        if self.page == 0 && i == self.active {
             self.remember_selection();
         }
+        let t = &self.tabs[i];
+        self.load_directory(i, t.path.clone(), Some(t.cursor), t.selection.clone(), true);
+    }
+    fn refresh_tabs(&mut self, change: Option<usize>) {
         for i in 0..self.tabs.len() {
-            let t = &self.tabs[i];
-            if t.loading.is_some() {
-                self.tabs[i].refresh_pending = true;
-                continue;
+            if self.tabs[i].loading.is_some() {
+                self.tabs[i].refresh_pending.push(change);
+            } else if !self.tabs[i].path.as_os_str().is_empty()
+                && self.affects_folder(change, &self.tabs[i].path)
+            {
+                self.reload_tab(i);
             }
-            if t.path.as_os_str().is_empty() {
-                continue;
-            }
-            if changed.is_some_and(|p| !t.path.starts_with(p) && !p.starts_with(&t.path)) {
-                continue;
-            }
-            self.active = i;
-            self.navigate(
-                self.tab().path.clone(),
-                Some(self.tab().cursor),
-                self.tab().selection.clone(),
-            );
         }
-        self.active = current;
     }
     pub(super) fn poll(&mut self) {
         while let Ok(event) = self.rx.try_recv() {
@@ -460,8 +532,26 @@ impl App {
                     else {
                         continue;
                     };
+                    let background = self.tabs[i]
+                        .loading
+                        .take()
+                        .is_some_and(|read| read.background);
+                    let visible = i == self.active && self.page == 0;
+                    let focused = if background && visible {
+                        self.remember_selection();
+                        let row = send(
+                            self.get(110),
+                            LVM_GETNEXTITEM,
+                            usize::MAX,
+                            LVNI_FOCUSED as _,
+                        );
+                        usize::try_from(row)
+                            .ok()
+                            .and_then(|row| self.tab().selected_path(row))
+                    } else {
+                        None
+                    };
                     let t = &mut self.tabs[i];
-                    t.loading = None;
                     let refresh_pending = std::mem::take(&mut t.refresh_pending);
                     match data {
                         Ok((listing, sorted)) => {
@@ -478,7 +568,9 @@ impl App {
                                 t.cursor = t.history.len() - 1;
                             }
                             t.path = path;
-                            t.selection = selection;
+                            if !background {
+                                t.selection = selection;
+                            }
                             t.skipped = listing.skipped;
                             t.entries = Arc::new(listing.entries);
                             if order.0 == t.filter && order.1 == t.column && order.2 == t.reverse {
@@ -490,19 +582,26 @@ impl App {
                         }
                         Err(e) => t.message = format!("无法打开 {}    ·    {e}", path.display()),
                     }
-                    self.sync_tabs();
-                    if i == self.active && self.page == 0 {
-                        self.show_browser();
+                    if background {
+                        if visible {
+                            self.show_file_rows(true, focused.as_deref().and_then(Path::file_name));
+                            if !self.tab().message.is_empty() {
+                                self.status(&self.tab().message);
+                            }
+                        }
+                    } else {
+                        self.sync_tabs();
+                        if visible {
+                            self.show_browser();
+                        }
                     }
-                    if refresh_pending && !self.tabs[i].path.as_os_str().is_empty() {
-                        let current = self.active;
-                        self.active = i;
-                        self.navigate(
-                            self.tab().path.clone(),
-                            Some(self.tab().cursor),
-                            self.tab().selection.clone(),
-                        );
-                        self.active = current;
+                    let folder = &self.tabs[i].path;
+                    if !folder.as_os_str().is_empty()
+                        && refresh_pending
+                            .into_iter()
+                            .any(|change| self.affects_folder(change, folder))
+                    {
+                        self.reload_tab(i);
                     }
                 }
                 Event::Scan(data) => {
@@ -549,6 +648,7 @@ impl App {
                             r.completed_batches, r.total_batches, r.no_copy_batches, r.errors
                         ),
                     };
+                    let notice = format!("复制{}    ·    {summary}", j.status);
                     let mut details = vec![summary];
                     if j.options.engine == Engine::Safe {
                         details.push(format!(
@@ -561,13 +661,14 @@ impl App {
                     }
                     details.extend(r.notes);
                     j.detail = details.join("\n");
-                    let dest = j.destination.clone();
                     self.running = None;
                     self.start_next();
                     self.update_jobs();
+                    self.progress_caption();
                     if r.changed {
-                        self.refresh_tabs(Some(&dest));
+                        self.refresh_tabs(Some(i));
                     }
+                    self.status(notice);
                 }
                 Event::Shell(res) => {
                     self.shell_busy = false;

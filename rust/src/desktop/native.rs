@@ -29,6 +29,14 @@ pub fn value(h: HWND) -> OsString {
         OsString::from_wide(&s[..n as usize])
     }
 }
+pub fn equal_name(a: &OsStr, b: &OsStr) -> bool {
+    use windows_sys::Win32::Globalization::{CSTR_EQUAL, CompareStringOrdinal};
+    if a == b {
+        return true;
+    }
+    let (a, b) = (wide(a), wide(b));
+    unsafe { CompareStringOrdinal(a.as_ptr(), -1, b.as_ptr(), -1, 1) == CSTR_EQUAL }
+}
 pub fn rect(h: HWND) -> RECT {
     unsafe {
         let mut r = std::mem::zeroed();

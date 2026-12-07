@@ -81,6 +81,7 @@ struct App {
     places: Vec<PathBuf>,
     name_action: Option<(Option<PathBuf>, PathBuf)>,
     sources: Vec<PathBuf>,
+    advanced_copy: bool,
     jobs: Vec<Job>,
     running: Option<usize>,
     shell_busy: bool,
@@ -138,12 +139,7 @@ pub fn run(initial: Option<PathBuf>) -> Result<(), String> {
 fn run_window(initial: Option<PathBuf>) -> Result<(), String> {
     map::register();
     let mut win = Window::new()?;
-    for (id, caption) in [
-        (10, "文件浏览"),
-        (11, "传输队列"),
-        (12, "空间分析"),
-        (13, "磁盘信息"),
-    ] {
+    for (id, caption) in [(10, "文件浏览"), (12, "空间分析"), (13, "磁盘信息")] {
         win.add(
             id,
             "Button",
@@ -151,6 +147,7 @@ fn run_window(initial: Option<PathBuf>) -> Result<(), String> {
             WS_TABSTOP | (BS_RADIOBUTTON | BS_PUSHLIKE) as u32,
         )?;
     }
+    win.button(11, "复制进度")?;
     win.label(14, "Atlas   /   文件工作台")?;
     win.label(15, "就绪")?;
     win.add(
@@ -174,7 +171,7 @@ fn run_window(initial: Option<PathBuf>) -> Result<(), String> {
         (114, "复制"),
         (115, "粘贴"),
         (116, "回收"),
-        (117, "复制到…"),
+        (117, "高级复制…"),
         (118, "分析空间"),
         (123, "全选"),
         (120, "确定"),
@@ -221,8 +218,9 @@ fn run_window(initial: Option<PathBuf>) -> Result<(), String> {
         "可续传 /Z",
         WS_TABSTOP | BS_AUTOCHECKBOX as u32,
     )?;
-    win.button(207, "加入队列")?;
+    win.button(207, "开始复制")?;
     win.button(208, "取消任务")?;
+    win.button(212, "继续高级复制…")?;
     win.list(
         209,
         &[
@@ -302,6 +300,7 @@ fn run_window(initial: Option<PathBuf>) -> Result<(), String> {
         places: vec![],
         name_action: None,
         sources: vec![],
+        advanced_copy: false,
         jobs: vec![],
         running: None,
         shell_busy: false,
@@ -394,10 +393,22 @@ impl App {
     fn layout(&self) {
         let w = &self.win;
         let (width, height) = w.dims();
-        w.at(14, 16, 16, 175, 26);
-        for (i, id) in [10, 11, 12, 13].into_iter().enumerate() {
-            w.at(id, 190 + i as i32 * 104, 8, 99, 36);
+        let compact = width < 680;
+        let nav_x = if compact { 65 } else { 190 };
+        let brand = if compact {
+            "Atlas"
+        } else {
+            "Atlas   /   文件工作台"
+        };
+        if value(w.get(14)) != OsStr::new(brand) {
+            title(w.get(14), brand);
         }
+        w.at(14, 14, 16, nav_x - 18, 26);
+        let step = ((width - 148 - nav_x) / 3).min(104);
+        for (i, id) in [10, 12, 13].into_iter().enumerate() {
+            w.at(id, nav_x + i as i32 * step, 8, step - 5, 36);
+        }
+        w.at(11, width - 144, 10, 128, 31);
         w.at(15, 16, height - 31, width - 32, 25);
         match self.page {
             0 => {
@@ -450,6 +461,13 @@ impl App {
                     178
                 };
                 w.at(110, 14, y, width - 29, height - y - 41);
+            }
+            1 if !self.advanced_copy => {
+                w.at(212, 16, 57, 134, 32);
+                w.at(208, width - 123, 57, 107, 32);
+                let split = ((height - 128) * 2 / 3).max(70);
+                w.at(209, 16, 98, width - 32, split);
+                w.at(210, 16, 105 + split, width - 32, height - 147 - split);
             }
             1 => {
                 w.at(200, 16, 58, width - 32, 41);
@@ -508,14 +526,30 @@ impl App {
         if self.page == 0 {
             self.remember_selection();
         }
+        let returning_to_files = self.page == 1 && page == 0;
         self.page = page;
-        for id in 10..=13 {
+        for id in [10, 12, 13] {
             send(self.get(id), BM_SETCHECK, (id == page + 10) as usize, 0);
         }
         self.win.view(page);
+        if page == 1 {
+            if !self.advanced_copy {
+                for id in (200..=207).chain([211]) {
+                    unsafe { ShowWindow(self.get(id), SW_HIDE) };
+                }
+            }
+            if self.advanced_copy || self.sources.is_empty() {
+                unsafe { ShowWindow(self.get(212), SW_HIDE) };
+            }
+        }
         self.layout();
         match page {
-            0 => self.show_browser(),
+            0 => {
+                self.show_browser();
+                if returning_to_files {
+                    unsafe { SetFocus(self.get(110)) };
+                }
+            }
             1 => {
                 self.queue_options(false);
                 self.update_jobs();
@@ -569,7 +603,6 @@ impl App {
     }
     fn show_browser(&self) {
         let t = self.tab();
-        let h = self.get(110);
         title(self.get(106), &t.path);
         if value(self.get(109)) != t.filter {
             title(self.get(109), &t.filter);
@@ -578,24 +611,11 @@ impl App {
         enabled(self.get(104), t.cursor + 1 < t.history.len());
         enabled(self.get(111), !t.path.as_os_str().is_empty());
         send(self.get(124), BM_SETCHECK, t.show_hidden as _, 0);
-        let ids = t.visible.clone();
-        let data = t.entries.clone();
-        select(h, usize::MAX, false);
-        rows(h, ids.len(), move |row, col| {
-            ids.get(row).map(|i| data[*i].cell(col)).unwrap_or_default()
-        });
-        let selection: std::collections::HashSet<_> = t.selection.iter().collect();
-        let mut first = true;
-        for (row, i) in t.visible.iter().enumerate() {
-            if selection.contains(&t.entries[*i].name) {
-                if first {
-                    focus_row(h, row);
-                    first = false
-                } else {
-                    select(h, row, true)
-                }
-            }
-        }
+        self.show_browser_results();
+    }
+    fn show_browser_results(&self) {
+        let t = self.tab();
+        self.show_file_rows(false, None);
         if t.message.is_empty() {
             let skipped = if t.skipped > 0 {
                 format!("    ·    无法读取 {} 项", t.skipped)
@@ -611,6 +631,37 @@ impl App {
             self.status(&t.message)
         }
     }
+    fn show_file_rows(&self, background: bool, focused: Option<&OsStr>) {
+        let t = self.tab();
+        let h = self.get(110);
+        let ids = t.visible.clone();
+        let data = t.entries.clone();
+        select(h, usize::MAX, false);
+        rows(h, ids.len(), move |row, col| {
+            ids.get(row).map(|i| data[*i].cell(col)).unwrap_or_default()
+        });
+        let selection: std::collections::HashSet<_> = t.selection.iter().collect();
+        let mut first = true;
+        for (row, i) in t.visible.iter().enumerate() {
+            let name = &t.entries[*i].name;
+            if focused == Some(name.as_os_str()) {
+                unsafe {
+                    let mut item: LVITEMW = std::mem::zeroed();
+                    item.stateMask = LVIS_FOCUSED;
+                    item.state = LVIS_FOCUSED;
+                    send(h, LVM_SETITEMSTATE, row, &item as *const _ as _);
+                }
+            }
+            if selection.contains(name) {
+                if first && !background {
+                    focus_row(h, row);
+                    first = false
+                } else {
+                    select(h, row, true)
+                }
+            }
+        }
+    }
     fn navigate(&mut self, path: PathBuf, cursor: Option<usize>, selection: Vec<OsString>) {
         let base = if self.tab().path.as_os_str().is_empty() {
             std::env::current_dir().unwrap_or_default()
@@ -623,22 +674,37 @@ impl App {
             self.name_action = None;
             self.layout();
         }
+        self.load_directory(self.active, path, cursor, selection, false);
+    }
+    fn load_directory(
+        &mut self,
+        index: usize,
+        path: PathBuf,
+        cursor: Option<usize>,
+        selection: Vec<OsString>,
+        background: bool,
+    ) {
         let tx = self.tx.clone();
-        let t = self.tab_mut();
+        let t = &mut self.tabs[index];
         t.generation += 1;
         let generation = t.generation;
         let tab = t.id;
         let mut order = (t.filter.clone(), t.column, t.reverse);
         let show_hidden = t.show_hidden;
         let stop = Arc::new(AtomicBool::new(false));
-        if let Some(old) = t.loading.replace(stop.clone()) {
-            old.store(true, Ordering::Relaxed);
+        if let Some(old) = t.loading.replace(browser::BrowseRequest {
+            cancel: stop.clone(),
+            background,
+        }) {
+            old.cancel.store(true, Ordering::Relaxed);
         }
-        t.message = "正在读取目录…".into();
-        self.status("正在读取目录…");
+        if !background {
+            t.message = "正在读取目录…".into();
+            self.status("正在读取目录…");
+        }
         std::thread::spawn(move || {
             let mut selection = selection;
-            let file_input = path.is_file();
+            let file_input = !background && path.is_file();
             let location = if file_input {
                 order.0.clear();
                 // The address may use a different case than the stored filename.
@@ -829,7 +895,7 @@ impl App {
                 t.reverse = t.column == col && !t.reverse;
                 t.column = col;
                 t.reorder();
-                self.show_browser();
+                self.show_browser_results();
             }
             Action::Tab => {
                 let i = send(self.get(100), TCM_GETCURSEL, 0, 0);
@@ -851,7 +917,7 @@ impl App {
                 let t = self.tab_mut();
                 t.filter = filter;
                 t.reorder();
-                self.show_browser();
+                self.show_browser_results();
             }
             return;
         }
@@ -883,13 +949,19 @@ impl App {
         }
         if self.page == 0
             && ((111..=117).contains(&id) || id == 123)
-            && (self.shell_busy || self.tab().loading.is_some())
+            && (self.shell_busy
+                || self
+                    .tab()
+                    .loading
+                    .as_ref()
+                    .is_some_and(|read| !read.background))
         {
             self.status("文件操作或目录更新尚在进行，请稍后重试。");
             return;
         }
         match id {
-            10..=13 => self.page(id - 10),
+            11 => self.open_progress(),
+            10 | 12 | 13 => self.page(id - 10),
             101 => self.new_tab(),
             102 if self.tabs.len() > 1 => {
                 self.tabs.remove(self.active);
@@ -925,11 +997,11 @@ impl App {
                 Ok(shell::Paste::Move(p, sequence)) => {
                     self.shell(p, Some((self.tab().path.clone(), sequence)))
                 }
-                Ok(shell::Paste::Copy(p)) => self.draft(p, Some(self.tab().path.clone())),
+                Ok(shell::Paste::Copy(p)) => self.paste_files(p),
                 Err(e) => self.status(e),
             },
             116 => self.shell(self.selected_paths(), None),
-            117 => self.draft(self.selected_paths(), None),
+            117 => self.draft(self.selected_paths()),
             123 => select(self.get(110), usize::MAX, true),
             124 => {
                 self.tab_mut().show_hidden = check(self.get(124));
@@ -953,6 +1025,12 @@ impl App {
             }
             207 => self.enqueue(),
             208 => self.cancel_job(),
+            212 if !self.sources.is_empty() => {
+                self.advanced_copy = true;
+                self.page(1);
+                unsafe { SetFocus(self.get(201)) };
+                self.status("选择目标和复制选项，然后开始复制。");
+            }
             303 => self.start_scan(),
             304 => {
                 if let Some(stop) = &self.scan_stop {
@@ -980,7 +1058,7 @@ impl App {
         let ctrl = unsafe { GetKeyState(VK_CONTROL as _) } < 0;
         let alt = unsafe { GetKeyState(VK_MENU as _) } < 0;
         if ctrl && (0x31..=0x34).contains(&vk) {
-            self.page((vk - 0x31) as _);
+            self.command(10 + i32::from(vk - 0x31), 0);
             return true;
         }
         if self.page != 0 {

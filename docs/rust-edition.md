@@ -11,7 +11,9 @@
 
 ## 从便携包使用
 
-解压后打开 `atlas-rust.exe`。在“文件浏览”输入路径，多选后加入复制队列，或使用 Windows 剪贴板、重命名和回收站。在“传输队列”选择安全复制与 SHA-256 校验，或选择系统 Robocopy 的差异更新与可续传模式。安全复制按文件提交，Robocopy 在目标路径上直接写入。任务表的取消操作适用于等待中和运行中的任务。
+解压后打开 `atlas-rust.exe`。在“文件浏览”中选中文件或目录并复制，在目标文件夹粘贴即开始后台复制。键盘和工具栏使用同一条路径。普通粘贴使用原生安全复制，保留目标中的同名文件。点“复制进度”或按 `Ctrl+2` 可以查看传输结果、跳过项和错误，也可以取消等待中或运行中的任务。剪切后粘贴沿用 Windows 的移动操作。
+
+需要覆盖同名文件、校验 SHA-256 或使用 Robocopy 时，从浏览页显式打开高级复制选项。这里的设置只适用于从该表单提交的任务。安全复制按文件提交，Robocopy 在目标路径上直接写入。
 
 “空间分析”接受目录或卷根。自动模式在本地 NTFS 卷根申请管理员授权，并在授权不可用时回退到普通目录枚举。可以显式选择扫描方式。扫描结束后可以下钻树图、查看整个扫描范围内最大的 100 个文件，并在文件浏览页定位。“磁盘信息”关联盘符、传输总线、物理型号和介质。设备返回的信息不足时显示未知。Storage Spaces 的卷和底层设备分别列出。
 
@@ -31,4 +33,4 @@ cargo test --release --locked --manifest-path rust/Cargo.toml -- --test-threads=
 .\rust\target\release\atlas-bench.exe scan .\rust\src --digest
 ```
 
-真实窗口测试可加 `-ExerciseRecycle` 验证回收与还原本次创建的临时文件。另有 `-ExerciseClipboard` 用于验证跨标签剪切、重复粘贴和其他程序中途更新剪贴板。此开关会覆盖交互会话的剪贴板，适合在测试账户中运行。固定树的逐项摘要、复制清单、真实卷读盘计数和启动观测随分支提交。[桌面测试脚本](../checks/RustDesktop/Smoke.ps1) · [固定夹具与整卷测试命令](../checks/RustBench/README.md) · [GUI 实测](rust-startup.md) · [引擎对照](rust-benchmarks.md) · [管理员 MFT 对照](rust-mft-benchmarks.md)
+真实窗口测试可加 `-ExerciseRecycle` 验证回收与还原本次创建的临时文件。`-DirectPasteOnly` 在临时目录单独验证多选、Ctrl+C/V、目标列表刷新、焦点、同名跳过和高级复制设置隔离。`-ExerciseClipboard` 还测试跨标签剪切、重复粘贴和其他程序中途更新剪贴板。两个剪贴板开关会写入测试所在窗口站的剪贴板，运行时可使用单独的测试会话。固定树的逐项摘要、复制清单、真实卷读盘计数和启动观测随分支提交。[桌面测试脚本](../checks/RustDesktop/Smoke.ps1) · [固定夹具与整卷测试命令](../checks/RustBench/README.md) · [GUI 实测](rust-startup.md) · [引擎对照](rust-benchmarks.md) · [管理员 MFT 对照](rust-mft-benchmarks.md)

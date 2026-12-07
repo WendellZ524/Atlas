@@ -3,11 +3,14 @@ param(
     [string]$Exe = (Join-Path $PSScriptRoot '../../rust/target/release/atlas-rust.exe'),
     [ValidatePattern('^[A-Za-z]$')][string]$SiblingDrive,
     [string]$ExpectedFallbackReason,
+    [switch]$DirectPasteOnly,
     [switch]$ExerciseClipboard,
     [switch]$ExerciseRecycle
 )
 # Drive the real Win32 window by control handle. Clipboard and Recycle Bin tests
 # are opt-in because both touch the interactive user's Windows shell.
+# DirectPasteOnly also exercises the native clipboard. A private window station
+# gives these tests their own clipboard, independent of the user's clipboard.
 $ErrorActionPreference = 'Stop'
 $Exe = (Resolve-Path -LiteralPath $Exe).Path
 if (-not ('AtlasDesktopCheck' -as [type])) {
@@ -18,7 +21,19 @@ using System.Text;
 using System.Threading;
 public static class AtlasDesktopCheck {
     [DllImport("user32.dll")] public static extern IntPtr GetDlgItem(IntPtr parent,int id);
-    [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr hwnd);
+    [DllImport("user32.dll")] static extern int GetWindowLongW(IntPtr hwnd,int index);
+    [DllImport("user32.dll")] static extern IntPtr GetParent(IntPtr hwnd);
+    // Check Atlas's visibility decisions up to its top-level window. The desktop
+    // itself may be noninteractive when the smoke has its own clipboard.
+    public static bool IsShownInApp(IntPtr hwnd) {
+        while(hwnd!=IntPtr.Zero) {
+            int style=GetWindowLongW(hwnd,-16);
+            if((style&0x10000000)==0)return false; // WS_VISIBLE
+            if((style&0x40000000)==0)return true;  // top-level window
+            hwnd=GetParent(hwnd);
+        }
+        return false;
+    }
     [DllImport("user32.dll")] public static extern bool IsWindowEnabled(IntPtr hwnd);
     [DllImport("user32.dll")] public static extern bool IsClipboardFormatAvailable(uint format);
     [DllImport("user32.dll")] public static extern bool OpenClipboard(IntPtr hwnd);
@@ -82,6 +97,54 @@ public static class AtlasDesktopCheck {
     }
     [DllImport("user32.dll", CharSet=CharSet.Unicode)] public static extern IntPtr FindWindowExW(IntPtr parent,IntPtr after,string cls,string name);
     [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr hwnd,out uint pid);
+    [DllImport("kernel32.dll")] static extern uint GetCurrentThreadId();
+    [DllImport("user32.dll")] static extern IntPtr GetThreadDesktop(uint thread);
+    delegate bool VisitWindow(IntPtr hwnd,IntPtr param);
+    [DllImport("user32.dll")] static extern bool EnumDesktopWindows(IntPtr desktop,VisitWindow visit,IntPtr param);
+    public static IntPtr MainWindow(int pid) {
+        IntPtr main=IntPtr.Zero;
+        EnumDesktopWindows(GetThreadDesktop(GetCurrentThreadId()),(hwnd,param)=>{
+            uint actual;GetWindowThreadProcessId(hwnd,out actual);
+            if(actual!=pid||GetDlgItem(hwnd,110)==IntPtr.Zero)return true;
+            main=hwnd;return false;
+        },IntPtr.Zero);
+        return main;
+    }
+    [DllImport("user32.dll",SetLastError=true)] static extern bool AttachThreadInput(uint caller,uint app,bool attach);
+    [DllImport("user32.dll",SetLastError=true)] static extern bool GetKeyboardState([Out] byte[] state);
+    [DllImport("user32.dll",SetLastError=true)] static extern bool SetKeyboardState(byte[] state);
+    [StructLayout(LayoutKind.Sequential)] struct GuiThreadInfo {
+        public int cbSize,flags;
+        public IntPtr active,focus,capture,menu,move,caret;
+        public Rect caretRect;
+    }
+    [DllImport("user32.dll",SetLastError=true)] static extern bool GetGUIThreadInfo(uint thread,ref GuiThreadInfo info);
+    public static IntPtr Focused(IntPtr window) {
+        uint pid; var info=new GuiThreadInfo(); info.cbSize=Marshal.SizeOf(info);
+        if(!GetGUIThreadInfo(GetWindowThreadProcessId(window,out pid),ref info))
+            throw new System.ComponentModel.Win32Exception();
+        return info.focus;
+    }
+    // Exercise the window's queued accelerator path without sending keystrokes to
+    // whichever application the interactive user happens to have in front.
+    public static void CtrlKey(IntPtr hwnd,int key,Func<bool> processed) {
+        uint pid,thread=GetWindowThreadProcessId(hwnd,out pid),caller=GetCurrentThreadId();
+        if(!AttachThreadInput(caller,thread,true))throw new System.ComponentModel.Win32Exception();
+        var saved=new byte[256];
+        try {
+            if(!GetKeyboardState(saved))throw new System.ComponentModel.Win32Exception();
+            var held=(byte[])saved.Clone(); held[0x11]=held[0xA2]=0x80;
+            if(!SetKeyboardState(held))throw new System.ComponentModel.Win32Exception();
+            try {
+                Key(hwnd,key);
+                var wait=System.Diagnostics.Stopwatch.StartNew();
+                while(!processed()) {
+                    if(wait.ElapsedMilliseconds>=5000)throw new TimeoutException("Atlas did not handle Ctrl+"+(char)key);
+                    Thread.Sleep(10);
+                }
+            } finally {SetKeyboardState(saved);}
+        } finally {AttachThreadInput(caller,thread,false);}
+    }
     public static IntPtr ConfirmDialog(int pid,string title,int id=6) {
         IntPtr h=IntPtr.Zero;
         while ((h=FindWindowExW(IntPtr.Zero,h,"#32770",title))!=IntPtr.Zero) {
@@ -109,6 +172,12 @@ public static class AtlasDesktopCheck {
     public static void Mouse(IntPtr hwnd,int x,int y) {
         IntPtr pos=(IntPtr)((y<<16)|x);
         PostMessageW(hwnd,0x201,(IntPtr)1,pos); PostMessageW(hwnd,0x202,IntPtr.Zero,pos);
+    }
+    public static void ClickFirstRow(IntPtr list) {
+        IntPtr header=SendMessageW(list,0x101f,IntPtr.Zero,IntPtr.Zero); // LVM_GETHEADER
+        Rect bounds;
+        if(!GetClientRect(header,out bounds))throw new System.InvalidOperationException("Missing file list header");
+        Mouse(list,50,bounds.bottom+6);
     }
     public static void Key(IntPtr hwnd,int key) {
         PostMessageW(hwnd,0x100,(IntPtr)key,IntPtr.Zero);PostMessageW(hwnd,0x101,(IntPtr)key,IntPtr.Zero);
@@ -143,7 +212,58 @@ function Go([string]$path) {
     Wait-For { (Read-Field 106) -eq $path -and (Read-Field 15) -like '*个项目*' } "browse $path"
 }
 function Wait-Visible([int]$id) {
-    Wait-For { [AtlasDesktopCheck]::IsWindowVisible((Control $id)) } "visible control $id"
+    Wait-For { [AtlasDesktopCheck]::IsShownInApp((Control $id)) } "visible control $id"
+}
+function Test-DirectPaste {
+    $existing = Join-Path $target 'notes.txt'
+    $sentinel = 'existing content survives ordinary paste'
+    [IO.File]::WriteAllText($existing,$sentinel)
+    Click 117
+    Wait-Visible 207
+    Set-Choice 203 1
+    Wait-For { (Read-Field 211) -like '*Robocopy*' } 'select a distinct advanced engine'
+    Set-Choice 204 1
+    Set-Field 201 $fixture
+    $advancedSources = Read-Field 200
+    Click 10
+    Wait-Visible 110
+    Click 123
+    Wait-For { [AtlasDesktopCheck]::Send((Control 110),0x1032) -eq 2 } 'select directory and file for ordinary copy'
+    [AtlasDesktopCheck]::CtrlKey((Control 110),0x43,{ (Read-Field 15) -like '*已复制选区*' })
+    $clipboardSequence = [AtlasDesktopCheck]::GetClipboardSequenceNumber()
+
+    Click 101
+    Wait-For { [AtlasDesktopCheck]::Send((Control 100),0x1304) -eq 2 } 'new destination tab'
+    Go $target
+    Wait-For { (Count-Rows 110) -eq 1 } 'existing destination document'
+    [AtlasDesktopCheck]::ClickFirstRow((Control 110))
+    Wait-For { (Selected 110) -eq 0 } 'destination row selected before paste'
+    Wait-For { [AtlasDesktopCheck]::Focused($script:window) -eq (Control 110) } 'file list has keyboard focus before paste'
+    [AtlasDesktopCheck]::CtrlKey((Control 110),0x56,{ (Count-Rows 209) -eq 1 })
+    $copied = Join-Path $target '影像/图像.bin'
+    Wait-For { [IO.File]::Exists($copied) -and (Count-Rows 110) -eq 2 -and (Selected 110) -eq 1 } 'background copy refreshes destination and keeps selected document'
+    if ((Read-Field 106) -ne $target -or -not [AtlasDesktopCheck]::IsShownInApp((Control 110)) -or
+        [AtlasDesktopCheck]::Focused($script:window) -ne (Control 110)) {throw 'Ordinary paste changed the browser location or keyboard focus'}
+    if ((Get-FileHash $copied).Hash -ne (Get-FileHash $large).Hash -or [IO.File]::ReadAllText($existing) -cne $sentinel) {
+        throw 'Ordinary paste copied incorrect bytes or overwrote an existing target'
+    }
+    if ([AtlasDesktopCheck]::GetClipboardSequenceNumber() -ne $clipboardSequence) {throw 'Ordinary paste consumed the file clipboard'}
+    Click 11
+    Wait-Visible 209
+    if ([AtlasDesktopCheck]::IsShownInApp((Control 207))) {throw 'Progress unexpectedly opened the advanced form'}
+    [AtlasDesktopCheck]::Key((Control 209),0x24)
+    Wait-For { (Read-Field 210) -match '完成（含跳过）' -and (Read-Field 210) -match 'Atlas 安全复制' -and (Read-Field 210) -match '跳过 1' } 'ordinary paste reports safe route and collision'
+    if ([AtlasDesktopCheck]::IsWindowEnabled((Control 208))) {throw 'A completed copy still offers cancellation'}
+    Wait-Visible 212
+    Click 212
+    Wait-Visible 207
+    if ((Read-Field 201) -ne $fixture -or (Read-Field 200) -cne $advancedSources -or
+        [AtlasDesktopCheck]::Send((Control 203),0x147) -ne 1 -or [AtlasDesktopCheck]::Send((Control 204),0x147) -ne 1) {throw 'Direct paste modified the advanced draft'}
+    Click 10
+    Wait-Visible 110
+    Click 102
+    Wait-For { (Read-Field 106) -eq $source -and [AtlasDesktopCheck]::Send((Control 110),0x1032) -eq 2 } 'source tab and original multi-selection preserved'
+    Write-Output 'PASS Ctrl+C/V in native browser, direct safe copy, untouched conflicting target and advanced settings, automatic refresh, focused row, clipboard and source selection.'
 }
 function Write-QueueEvidence([string]$operation) {
     $lines = (Read-Field 210) -split '\r?\n'
@@ -221,8 +341,9 @@ try {
     [IO.File]::WriteAllBytes($small,[byte[]](1,2,3))
     [IO.File]::WriteAllBytes($large,(New-Object byte[] 4096))
     $script:app = Start-Process -FilePath $Exe -ArgumentList ('"' + $small + '"') -WindowStyle Normal -PassThru
-    Wait-For { $script:app.Refresh(); $script:window=$script:app.MainWindowHandle; $script:window -ne [IntPtr]::Zero } 'desktop window'
+    Wait-For { $script:window=[AtlasDesktopCheck]::MainWindow($script:app.Id); $script:window -ne [IntPtr]::Zero } 'desktop window'
     Wait-For { (Count-Rows 110) -eq 2 -and (Selected 110) -eq 1 } 'startup file selection'
+    if ($DirectPasteOnly) { Test-DirectPaste; return }
     Click 117
     Wait-Visible 207
     if ((Read-Field 200) -notlike "*notes.txt*") {throw 'startup selection did not reach transfer draft'}
@@ -337,15 +458,15 @@ try {
         Go $batch
         Wait-For { (Count-Rows 110) -eq 0 } 'empty batch target'
         Click 115
-        Wait-Visible 207
-        if ((Read-Field 201) -ne $batch) {throw 'clipboard paste did not carry destination'}
+        Wait-For { (Count-Rows 110) -eq 2 -and [IO.File]::Exists((Join-Path $batch '影像/图像.bin')) } 'toolbar paste completes and refreshes the batch destination'
+        if ((Read-Field 106) -ne $batch -or -not [AtlasDesktopCheck]::IsShownInApp((Control 110))) {throw 'toolbar paste left the batch destination'}
     } else {
         Click 117
         Wait-Visible 207
         Set-Field 201 $batch
+        Click 207
+        Wait-For { (Read-Field 210) -match '完成' -and (Test-Path -LiteralPath (Join-Path $batch '影像/图像.bin')) } 'multi-source transfer'
     }
-    Click 207
-    Wait-For { (Read-Field 210) -match '完成' -and (Test-Path -LiteralPath (Join-Path $batch '影像/图像.bin')) } 'multi-source transfer'
     if ((Get-FileHash (Join-Path $batch '影像/图像.bin')).Hash -ne (Get-FileHash $large).Hash -or -not (Test-Path -LiteralPath (Join-Path $batch 'notes.txt'))) {throw 'multi-source copy content differs'}
     Click 10
     Wait-Visible 110
@@ -358,7 +479,7 @@ try {
     Click 305
     Wait-For { (Count-Rows 308) -ge 2 } 'treemap parent'
     Click 307
-    Wait-For { (Count-Rows 308) -eq 2 -and -not [AtlasDesktopCheck]::IsWindowVisible((Control 309)) } 'largest files'
+    Wait-For { (Count-Rows 308) -eq 2 -and -not [AtlasDesktopCheck]::IsShownInApp((Control 309)) } 'largest files'
     [AtlasDesktopCheck]::Key((Control 308),0x24)
     Wait-For { (Selected 308) -eq 0 } 'select largest file'
     Click 306
@@ -456,7 +577,7 @@ try {
     [AtlasDesktopCheck]::Mouse((Control 309),10,10)
     [void][AtlasDesktopCheck]::PostMessageW($script:window,0x111,[IntPtr]306,[IntPtr]::Zero)
     Start-Sleep -Milliseconds 180
-    if (-not [AtlasDesktopCheck]::IsWindowVisible((Control 300)) -or (Read-Field 310) -ne $scanFailure -or (Count-Rows 308) -ne 0) {throw 'stale scan action navigated or replaced the error message'}
+    if (-not [AtlasDesktopCheck]::IsShownInApp((Control 300)) -or (Read-Field 310) -ne $scanFailure -or (Count-Rows 308) -ne 0) {throw 'stale scan action navigated or replaced the error message'}
     Set-Field 300 $source
     Click 303
     Wait-For { (Read-Field 310) -like '*普通目录扫描*' -and [AtlasDesktopCheck]::IsWindowEnabled((Control 306)) -and (Count-Rows 308) -gt 0 } 'successful rescan enables fresh results'
@@ -468,25 +589,35 @@ try {
     Wait-For { (Count-Rows 401) -gt 0 -and (Read-Field 402) -match '磁盘' } 'drive inventory and physical detail' 60
     $view = Join-Path $fixture 'visibility'
     [void][IO.Directory]::CreateDirectory($view)
+    [IO.File]::WriteAllText((Join-Path $view 'visible.txt'),'visible fixture')
     $hiddenFile = Join-Path $view 'hidden.txt'
     [IO.File]::WriteAllText($hiddenFile,'private fixture')
     [IO.File]::SetAttributes($hiddenFile,[IO.FileAttributes]::Hidden)
     Click 10
     Wait-Visible 110
     Go $view
-    Wait-For { (Count-Rows 110) -eq 0 -and (Read-Field 106) -eq $view } 'hidden file omitted'
+    Wait-For { (Count-Rows 110) -eq 1 -and (Read-Field 106) -eq $view } 'hidden file omitted'
     Click 124
-    Wait-For { (Count-Rows 110) -eq 1 } 'show hidden files'
+    Wait-For { (Count-Rows 110) -eq 2 } 'show hidden files'
     Click 124
-    Wait-For { (Count-Rows 110) -eq 0 } 'hide files again'
+    Wait-For { (Count-Rows 110) -eq 1 } 'hide files again'
+    $typedPath = Join-Path $view 'HIDDEN.TXT'
+    Set-Field 106 $typedPath
     Set-Field 109 'nomatch'
-    Set-Field 106 (Join-Path $view 'HIDDEN.TXT')
+    Wait-For { (Count-Rows 110) -eq 0 } 'filter applied while a new address is pending'
+    if ((Read-Field 106) -cne $typedPath) {throw 'Changing the filename filter overwrote the pending address'}
     Click 107
-    Wait-For { (Count-Rows 110) -eq 1 -and (Selected 110) -eq 0 } 'explicit hidden file reveal'
+    Wait-For { (Count-Rows 110) -eq 2 -and (Read-Field 109) -eq '' -and (Selected 110) -ge 0 } 'explicit hidden file reveal'
+    $revealedRow = Selected 110
+    Click 117
+    Wait-Visible 207
+    if (-not (Read-Field 200).Contains($hiddenFile,[StringComparison]::OrdinalIgnoreCase)) {throw 'Explicit reveal selected the wrong file'}
+    Click 10
+    Wait-Visible 110
     Set-Field 106 (Join-Path $fixture 'not-present')
     Click 107
     Wait-For { (Read-Field 15) -like '无法打开*' } 'navigation failure'
-    if ((Read-Field 106) -ne $view -or (Selected 110) -ne 0) {throw 'failed navigation discarded valid tab state'}
+    if ((Read-Field 106) -ne $view -or (Selected 110) -ne $revealedRow) {throw 'failed navigation discarded valid tab state'}
     $stream = [IO.File]::Open($locked,'Open','ReadWrite','None')
     try {
         Set-Field 106 $locked
