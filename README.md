@@ -34,6 +34,7 @@ Atlas 是独立运行的中文 Windows 文件管理器。可以在多个标签�
 
 ## 需求、选型与实现
 
+- [主线、正式版与 Rust 候选的评审决定](docs/main-review-2026-12-09.md)
 - [需求与验收](docs/spec.md) · [领域词汇](GLOSSARY.md) · [分解后的工单](docs/issues) · [架构决策](docs/adr/0001-windows-app.md)
 - [取回的六个候选项目](research/README.md) · [浏览模块比较](docs/research-browser.md) · [复制模块比较与基准](docs/research-transfer.md) · [空间分析模块比较与基准](docs/research-scan.md)
 - [实现与模块接口](docs/architecture.md) · [验证结果与复现](docs/verification.md)
