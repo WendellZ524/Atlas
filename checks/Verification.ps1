@@ -61,10 +61,13 @@ function Invoke-AtlasDesktopPackage {
     }
 }
 
+function Test-AtlasDirty {
+    return @(Invoke-AtlasTool git @('status','--porcelain','--untracked-files=normal')).Count -gt 0
+}
+
 function New-AtlasCandidateReport {
     param([string]$Cargo)
     $commit = Invoke-AtlasTool git @('rev-parse','HEAD')
-    $changes = @(Invoke-AtlasTool git @('status','--porcelain'))
     $gitBash = @("$env:ProgramFiles/Git/usr/bin/bash.exe", "$env:LOCALAPPDATA/Programs/Git/usr/bin/bash.exe") |
         Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
     $shells = [ordered]@{
@@ -82,7 +85,7 @@ function New-AtlasCandidateReport {
         status = 'RUNNING'
         startedUtc = [datetime]::UtcNow.ToString('o')
         commit = $commit
-        dirty = $changes.Count -gt 0
+        dirty = Test-AtlasDirty
         windows = [Environment]::OSVersion.VersionString
         dotnet = Invoke-AtlasTool dotnet @('--version')
         rust = Invoke-AtlasTool (Join-Path (Split-Path $cargo) 'rustc.exe') @('--version')

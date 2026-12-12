@@ -31,6 +31,17 @@ try {
     Invoke-AtlasCheck 'Desktop' { 'SKIP no desktop' } -Required 6> $null
     if ($results[0].status -ne 'SKIP' -or $results[1].status -ne 'FAIL' -or
         $results[1].reason -notmatch 'no desktop') { throw 'Required desktop skip accepted' }
+    $repo = [IO.Directory]::CreateTempSubdirectory('Atlas-Dirty-')
+    Push-Location $repo.FullName
+    try {
+        Invoke-AtlasTool git @('init','--quiet')
+        Invoke-AtlasTool git @('config','--local','status.showUntrackedFiles','no')
+        Set-Content -LiteralPath 'new.cs' -Value 'untracked'
+        if (!(Test-AtlasDirty)) { throw 'Hidden untracked source was ignored' }
+    } finally {
+        Pop-Location
+        $repo.Delete($true)
+    }
     $invalid = $false
     try { Invoke-AtlasDesktopPackage $file ('0' * 64) @{} }
     catch { if ($_.Exception.Message -notmatch 'ZIP changed') { throw }; $invalid = $true }

@@ -18,7 +18,13 @@ try {
         $Full = $true
         $candidatePath = Join-Path $PSScriptRoot 'artifacts/release-candidate.json'
         '{"status":"INITIALIZING"}' | Set-Content -LiteralPath $candidatePath
-        $candidate = New-AtlasCandidateReport $cargo
+        try {
+            $candidate = New-AtlasCandidateReport $cargo
+        } catch {
+            @{ status = 'FAIL'; reason = $_.Exception.Message } |
+                ConvertTo-Json | Set-Content -LiteralPath $candidatePath
+            throw
+        }
         $candidate | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $candidatePath
         $archive = Join-Path $PSScriptRoot 'dist/Atlas-win-x64.zip'
     }
