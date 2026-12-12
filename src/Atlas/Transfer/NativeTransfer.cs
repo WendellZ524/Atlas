@@ -102,6 +102,18 @@ internal static class NativeTransfer
         throw new IOException($"{path} · {new Win32Exception(error).Message}");
     }
 
+    [DllImport("kernel32.dll")]
+    private static extern bool GetFileInformationByHandleEx(SafeFileHandle handle, int infoClass,
+        out uint flags, uint size);
+
+    internal static StringComparer TargetComparer(string directory)
+    {
+        using var handle = OpenDirectory(directory);
+        // FileCaseSensitiveInfo. Treat unsupported volumes conservatively.
+        return GetFileInformationByHandleEx(handle, 23, out var flags, sizeof(uint)) && (flags & 1) != 0
+            ? StringComparer.Ordinal : StringComparer.OrdinalIgnoreCase;
+    }
+
     internal static string FinalPath(string path)
     {
         using var handle = OpenForIdentity(path);

@@ -20,8 +20,8 @@ internal static class RobocopyPlan
         NativeTransfer.CheckAncestors(destination);
         if (!Directory.Exists(destination)) throw new IOException("目标须为已有文件夹。");
         string actualDestination = NativeTransfer.FinalPath(destination);
-        var sourceNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        var targetNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var sourceNames = new HashSet<string>(StringComparer.Ordinal);
+        var targetNames = new HashSet<string>(NativeTransfer.TargetComparer(destination));
         var plan = new List<RobocopyRoot>();
         foreach (string input in request.Sources)
         {
@@ -48,12 +48,13 @@ internal static class RobocopyPlan
             if (!targetNames.Add(actualTarget)) throw new IOException($"多个来源会写入同一目标：{target}");
             plan.Add(new(source, target, directory));
         }
-        var sortedSources = sourceNames.Order(StringComparer.OrdinalIgnoreCase).ToArray();
+        var overlapNames = sourceNames.ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var sortedSources = overlapNames.Order(StringComparer.OrdinalIgnoreCase).ToArray();
         foreach (string target in targetNames)
         {
             // Includes canonical paths for DOS short-name aliases and mount-point spellings.
             for (string? ancestor = target; ancestor is not null; ancestor = Path.GetDirectoryName(ancestor))
-                if (sourceNames.Contains(ancestor)) throw new IOException($"复制目标与来源重叠：{target}");
+                if (overlapNames.Contains(ancestor)) throw new IOException($"复制目标与来源重叠：{target}");
             string prefix = Path.EndsInDirectorySeparator(target) ? target : target + Path.DirectorySeparatorChar;
             int firstChild = Array.BinarySearch(sortedSources, prefix, StringComparer.OrdinalIgnoreCase);
             if (firstChild < 0) firstChild = ~firstChild;

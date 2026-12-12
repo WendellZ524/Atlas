@@ -76,8 +76,8 @@ public partial class TransferView : UserControl
     private string[] Sources() => SourcesBox.Text.Split(['\r', '\n'], StringSplitOptions.RemoveEmptyEntries)
         .Select(s => s.Trim().Trim('"')).Where(s => s.Length > 0).ToArray();
 
-    private void AddSources(string[] paths) => SourcesBox.Text = string.Join(Environment.NewLine,
-        Sources().Concat(paths).Distinct(StringComparer.OrdinalIgnoreCase));
+    internal void AddSources(string[] paths) => SourcesBox.Text = string.Join(Environment.NewLine,
+        Sources().Concat(paths).Distinct(StringComparer.Ordinal));
 
     private bool IsRobocopy => EngineBox.SelectedIndex == 1;
 

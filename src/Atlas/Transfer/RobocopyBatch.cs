@@ -31,6 +31,8 @@ internal sealed record RobocopyBatch(string Source, string Destination, string[]
             if (budget < 0) throw new IOException($"来源和目标路径超出单批命令长度：{from}");
             if (first.Directory) { batches.Add(new(from, to, [])); continue; }
             var names = new List<string>();
+            // Robocopy folds case in file filters even when NTFS distinguishes the names.
+            var filters = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             int length = 0;
             foreach (var file in group)
             {
@@ -38,12 +40,14 @@ internal sealed record RobocopyBatch(string Source, string Destination, string[]
                 string name = Path.GetFileName(file.Source);
                 int cost = name.Length + 3; // Two quotes and the argument separator.
                 if (cost > budget) throw new IOException($"文件名与目录路径超出单批命令长度：{file.Source}");
-                if (names.Count == 256 || length + cost > budget)
+                if (names.Count == 256 || length + cost > budget || filters.Contains(name))
                 {
                     batches.Add(new(from, to, names.ToArray()));
                     names.Clear();
+                    filters.Clear();
                     length = 0;
                 }
+                filters.Add(name);
                 names.Add(name);
                 length += cost;
             }
