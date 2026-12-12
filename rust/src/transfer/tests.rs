@@ -382,6 +382,16 @@ fn safe_collisions_preserve_input_order_and_errors_are_isolated() {
         fs::read_to_string(f.target.join("15.txt")).unwrap(),
         "来源 文件"
     );
+    assert!(
+        skip.notes
+            .iter()
+            .any(|n| n.contains("来源 文件") && n.contains("已写入"))
+    );
+    assert!(
+        skip.notes
+            .iter()
+            .any(|n| n.contains("source-b") && n.contains("跳过"))
+    );
     options.existing = Existing::Overwrite;
     let _locked = OpenOptions::new()
         .read(true)
@@ -389,6 +399,18 @@ fn safe_collisions_preserve_input_order_and_errors_are_isolated() {
         .open(&inputs[3])
         .unwrap();
     let replace = f.copy(&inputs, &options);
+    assert!(
+        replace
+            .notes
+            .iter()
+            .any(|n| n.contains("来源 文件") && n.contains("已覆盖"))
+    );
+    assert!(
+        replace
+            .notes
+            .iter()
+            .any(|n| n.contains("source-b") && n.contains("已覆盖"))
+    );
     assert_eq!(
         (replace.files, replace.skipped, replace.errors),
         (31, 0, 2),
@@ -589,4 +611,41 @@ fn junctions_are_excluded_and_never_redirect_writes() {
         fs::remove_dir(dest).unwrap();
     }
     fs::remove_dir(link).unwrap();
+}
+
+#[test]
+fn safe_cancel_reports_blocked_stage() {
+    let f = Fixture::new();
+    let src = f.source.join("payload");
+    fs::write(&src, vec![42; 512 * 1024]).unwrap();
+    let stop = AtomicBool::new(false);
+    let held = Mutex::new(None);
+    let options = TransferOptions {
+        verify: true,
+        ..Default::default()
+    };
+    let report = run(&[src], &f.target, &options, &stop, |p| {
+        if p.phase == "校验中" && !stop.swap(true, Ordering::Relaxed) {
+            let path = fs::read_dir(&f.target)
+                .unwrap()
+                .next()
+                .unwrap()
+                .unwrap()
+                .path();
+            let lock = OpenOptions::new()
+                .read(true)
+                .share_mode(1)
+                .open(path.join("data"))
+                .unwrap();
+            *held.lock().unwrap() = Some((path, lock));
+        }
+    });
+    let (path, _lock) = held.into_inner().unwrap().unwrap();
+    assert!(report.canceled && report.errors == 1, "{report:?}");
+    assert!(
+        report
+            .notes
+            .iter()
+            .any(|s| s.contains(&*path.to_string_lossy()) && s.contains("清理"))
+    );
 }

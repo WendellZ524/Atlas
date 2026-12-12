@@ -290,13 +290,14 @@ pub(super) fn publish(from: &Path, to: &Path, replace: bool) -> io::Result<()> {
 
 // Reserve the staging name atomically as a directory. Even when CopyFileEx fails before creating
 // output we only clean up our own directory. The final move stays on the destination volume.
-pub(super) struct Stage {
+pub(super) struct Stage<'a> {
+    job: &'a super::Job<'a>,
     path: PathBuf,
     pub data: PathBuf,
     handle: Option<File>,
 }
-impl Stage {
-    pub fn new(parent: &Path) -> io::Result<Self> {
+impl<'a> Stage<'a> {
+    pub fn new(parent: &Path, job: &'a super::Job<'a>) -> io::Result<Self> {
         use std::hash::{BuildHasher, RandomState};
         static NEXT: AtomicU64 = AtomicU64::new(0);
         let random = RandomState::new();
@@ -306,6 +307,7 @@ impl Stage {
             match fs::create_dir(&path) {
                 Ok(()) => {
                     let mut stage = Self {
+                        job,
                         data: path.join("data"),
                         path,
                         handle: None,
@@ -323,7 +325,7 @@ impl Stage {
         }
     }
 }
-impl Drop for Stage {
+impl Drop for Stage<'_> {
     fn drop(&mut self) {
         if self.handle.is_some() {
             if let Ok(meta) = fs::symlink_metadata(&self.data) {
@@ -336,6 +338,15 @@ impl Drop for Stage {
             }
         }
         self.handle.take();
-        let _ = fs::remove_dir(&self.path);
+        if let Err(error) = fs::remove_dir(&self.path) {
+            if error.kind() != io::ErrorKind::NotFound && !std::thread::panicking() {
+                self.job.note(
+                    &self.path,
+                    format!("暂存目录清理失败：{error}"),
+                    true,
+                    false,
+                );
+            }
+        }
     }
 }

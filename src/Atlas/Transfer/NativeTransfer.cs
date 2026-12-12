@@ -109,8 +109,11 @@ internal static class NativeTransfer
     internal static StringComparer TargetComparer(string directory)
     {
         using var handle = OpenDirectory(directory);
-        // FileCaseSensitiveInfo. Treat unsupported volumes conservatively.
-        return GetFileInformationByHandleEx(handle, 23, out var flags, sizeof(uint)) && (flags & 1) != 0
+        const int FileCaseSensitiveInfo = 23;
+        const uint FileCsFlagCaseSensitiveDir = 1;
+        // Treat unsupported volumes conservatively.
+        return GetFileInformationByHandleEx(handle, FileCaseSensitiveInfo, out var flags, sizeof(uint))
+            && (flags & FileCsFlagCaseSensitiveDir) != 0
             ? StringComparer.Ordinal : StringComparer.OrdinalIgnoreCase;
     }
 

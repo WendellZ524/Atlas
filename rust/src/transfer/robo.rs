@@ -222,7 +222,7 @@ fn invoke(job: &Job<'_>, exe: &Path, batch: &Batch) -> io::Result<()> {
         }
     }
     target_anchor.hold(&batch.target)?;
-    let log = Stage::new(&std::env::temp_dir())?;
+    let log = Stage::new(&std::env::temp_dir(), job)?;
     let mut command = Command::new(exe);
     command
         .creation_flags(0x0800_0000)

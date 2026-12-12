@@ -12,17 +12,18 @@ struct Entry {
     target: PathBuf,
     directory: bool,
     length: u64,
+    shared_target: bool,
 }
 
 fn plan(job: &Job<'_>, roots: &[Root]) -> io::Result<Vec<Entry>> {
     let mut pending: Vec<_> = roots
         .iter()
         .rev()
-        .map(|r| (r.source.clone(), r.target.clone()))
+        .map(|r| (r.source.clone(), r.target.clone(), r.shared_target))
         .collect();
     let mut entries = Vec::new();
     let mut anchor = Anchor::default();
-    while let Some((source, target)) = pending.pop() {
+    while let Some((source, target, shared_target)) = pending.pop() {
         job.check()?;
         let mut inspect = || -> io::Result<()> {
             anchor.hold(source.parent().ok_or_else(|| invalid("来源没有父目录"))?)?;
@@ -38,6 +39,7 @@ fn plan(job: &Job<'_>, roots: &[Root]) -> io::Result<Vec<Entry>> {
                 target: target.clone(),
                 directory,
                 length,
+                shared_target,
             });
             job.status.lock().unwrap().total += length;
             job.pulse("枚举中", &source, false);
@@ -46,7 +48,11 @@ fn plan(job: &Job<'_>, roots: &[Root]) -> io::Result<Vec<Entry>> {
                 for child in fs::read_dir(&source)? {
                     job.check()?;
                     match child {
-                        Ok(child) => pending.push((child.path(), target.join(child.file_name()))),
+                        Ok(child) => pending.push((
+                            child.path(),
+                            target.join(child.file_name()),
+                            shared_target,
+                        )),
                         Err(e) => job.problem(&source, e),
                     }
                 }
@@ -134,11 +140,17 @@ fn finish_file(
     entry: &Entry,
     length: u64,
     route: FileRoute,
+    replace: bool,
     result: io::Result<()>,
 ) -> io::Result<()> {
     if let Err(e) = result {
         if job.options.existing == Existing::Skip && e.kind() == io::ErrorKind::AlreadyExists {
-            job.note(&entry.target, "已跳过同名文件", false, true);
+            job.note(
+                &entry.source,
+                format!("已跳过同名文件 → {}", entry.target.display()),
+                false,
+                true,
+            );
             return Ok(());
         }
         return Err(e);
@@ -159,6 +171,16 @@ fn finish_file(
     s.report.files += 1;
     s.report.bytes += length;
     s.report.changed = true;
+    drop(s);
+    if entry.shared_target {
+        let action = if replace { "已覆盖" } else { "已写入" };
+        job.note(
+            &entry.source,
+            format!("{action} → {}", entry.target.display()),
+            false,
+            false,
+        );
+    }
     Ok(())
 }
 
@@ -179,7 +201,12 @@ fn copy_file(
             return Err(invalid("目标位置已有同名文件夹"));
         }
         if job.options.existing == Existing::Skip {
-            job.note(&entry.target, "已跳过同名文件", false, true);
+            job.note(
+                &entry.source,
+                format!("已跳过同名文件 → {}", entry.target.display()),
+                false,
+                true,
+            );
             return Ok(());
         }
     }
@@ -201,7 +228,12 @@ fn copy_file(
             && meta.len() == target.len()
             && meta.modified()? == target.modified()?
         {
-            job.note(&entry.target, "大小和修改时间相同", false, true);
+            job.note(
+                &entry.source,
+                format!("大小和修改时间相同，已跳过 → {}", entry.target.display()),
+                false,
+                true,
+            );
             return Ok(());
         }
     }
@@ -236,12 +268,12 @@ fn copy_file(
             }
             Ok(None) => route = FileRoute::Fallback("文件属性或数据流需要原生复制"),
             Err(e) if super::sibling::is_target_conflict(&e) => {
-                return finish_file(job, entry, length, route, Err(e));
+                return finish_file(job, entry, length, route, replace, Err(e));
             }
             Err(e) => return Err(e),
         }
     }
-    let stage = native::Stage::new(entry.target.parent().unwrap())?;
+    let stage = native::Stage::new(entry.target.parent().unwrap(), job)?;
     native::copy(&entry.source, &stage.data, |n| {
         progress.sent(n, job);
         job.pulse("复制中", &entry.source, false);
@@ -269,6 +301,7 @@ fn copy_file(
         entry,
         length,
         route,
+        replace,
         native::publish(&stage.data, &entry.target, replace),
     )
 }

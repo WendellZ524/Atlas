@@ -195,16 +195,17 @@ struct Root {
     source: PathBuf,
     target: PathBuf,
     directory: bool,
+    shared_target: bool,
 }
 
 fn roots(job: &Job<'_>, sources: &[PathBuf], destination: &Path) -> io::Result<Vec<Root>> {
     if sources.is_empty() {
         return Err(invalid("请选择至少一个来源"));
     }
-    let mut roots = Vec::new();
+    let mut roots: Vec<(Root, PathBuf)> = Vec::new();
     let mut sources_seen = BTreeSet::new();
     let mut canonical_inputs = HashSet::new();
-    let mut targets = BTreeSet::new();
+    let mut targets = BTreeMap::new();
     let mut parents = Anchor::default();
     for input in sources {
         job.check()?;
@@ -254,19 +255,25 @@ fn roots(job: &Job<'_>, sources: &[PathBuf], destination: &Path) -> io::Result<V
             }
             None => target.clone(),
         };
-        if !targets.insert(Key::new(actual_target.as_os_str()))
-            && job.options.engine == Engine::Robocopy
-        {
-            return Err(invalid(format!(
-                "多个来源具有同一目标 {}",
-                target.display()
-            )));
+        let previous = targets.insert(Key::new(actual_target.as_os_str()), roots.len());
+        if let Some(index) = previous {
+            let prior = &mut roots[index].0;
+            if job.options.engine == Engine::Robocopy {
+                return Err(invalid(format!(
+                    "多个来源具有同一目标，均未写入：{}、{} → {}",
+                    prior.source.display(),
+                    source.display(),
+                    target.display()
+                )));
+            }
+            prior.shared_target = true;
         }
         roots.push((
             Root {
                 source,
                 target,
                 directory,
+                shared_target: previous.is_some(),
             },
             actual_target,
         ));
@@ -278,7 +285,7 @@ fn roots(job: &Job<'_>, sources: &[PathBuf], destination: &Path) -> io::Result<V
             || root
                 .source
                 .ancestors()
-                .any(|p| targets.contains(&Key::new(p.as_os_str())))
+                .any(|p| targets.contains_key(&Key::new(p.as_os_str())))
         {
             return Err(invalid(format!("复制目标与来源重叠 {}", target.display())));
         }
