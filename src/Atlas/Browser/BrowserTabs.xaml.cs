@@ -9,7 +9,9 @@ public partial class BrowserTabs : UserControl
 {
     private readonly Dictionary<BrowserView, string> dirtyLocations = [];
     private bool foreground = true;
-    private BrowserView Active => (BrowserView)((TabItem)Tabs.SelectedItem).Content;
+    internal Func<BrowserView, bool>? CanCloseTab { get; set; }
+    internal event Action<BrowserView>? TabClosed;
+    internal BrowserView Active => (BrowserView)((TabItem)Tabs.SelectedItem).Content;
     public string CurrentDirectory => Active.CurrentDirectory;
     public bool IsShellBusy => Tabs.Items.Cast<TabItem>().Any(tab => ((BrowserView)tab.Content).IsShellBusy);
     public event Action<string>? LocationChanged;
@@ -110,12 +112,14 @@ public partial class BrowserTabs : UserControl
         if (Tabs.Items.Count <= 1 || Active.IsShellBusy) return;
         var tab = (TabItem)Tabs.SelectedItem;
         var page = (BrowserView)tab.Content;
+        if (CanCloseTab?.Invoke(page) == false) return;
         dirtyLocations.Remove(page);
         page.CancelNavigation();
         page.ShellBusyChanged -= UpdateCloseButton;
         int index = Tabs.SelectedIndex;
         Tabs.SelectedIndex = index > 0 ? index - 1 : index + 1;
         Tabs.Items.Remove(tab);
+        TabClosed?.Invoke(page);
         UpdateCloseButton();
     }
 

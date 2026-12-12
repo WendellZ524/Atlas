@@ -55,7 +55,7 @@ public partial class BrowserView : UserControl
         {
             if (string.IsNullOrWhiteSpace(directory)) throw new ArgumentException("请输入目录路径。");
             string path = Path.TrimEndingDirectorySeparator(Path.GetFullPath(
-                Environment.ExpandEnvironmentVariables(directory.Trim().Trim('"')),
+                directory,
                 CurrentDirectory.Length > 0 ? CurrentDirectory : Environment.CurrentDirectory));
             bool includeHidden = showHidden;
             string? reveal = selectPath;
@@ -214,7 +214,8 @@ public partial class BrowserView : UserControl
         if (e.Key == Key.Enter)
         {
             e.Handled = true;
-            await NavigateAsync(Address.Text);
+            await NavigateAsync(Address.Text == CurrentDirectory ? CurrentDirectory :
+                Environment.ExpandEnvironmentVariables(Address.Text.Trim().Trim('"')));
         }
         else if (e.Key == Key.Escape) { Address.Text = CurrentDirectory; FilesGrid.Focus(); }
     }
@@ -271,6 +272,7 @@ public partial class BrowserView : UserControl
 
     private void OnShortcut(object sender, KeyEventArgs e)
     {
+        if (DockHost.IsKeyboardFocusWithin) return;
         var key = e.Key == Key.System ? e.SystemKey : e.Key;
         var mods = Keyboard.Modifiers;
         if (mods == ModifierKeys.Control && key is Key.L or Key.F)

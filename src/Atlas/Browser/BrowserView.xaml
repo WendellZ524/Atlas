@@ -21,7 +21,9 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="12"/>
-            <RowDefinition Height="*"/>
+            <RowDefinition Name="FilesRow" Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Name="DockRow" Height="0"/>
         </Grid.RowDefinitions>
         <Grid>
             <Grid.ColumnDefinitions>
@@ -128,5 +130,18 @@
                     Margin="14,9" FontSize="12" Foreground="#5E7078" TextWrapping="Wrap"/>
             </Grid>
         </Border>
+        <GridSplitter x:Name="DockGrip" Grid.Row="3" Visibility="Collapsed" Height="9" ResizeDirection="Rows"
+                      ResizeBehavior="PreviousAndNext" HorizontalAlignment="Stretch" Background="Transparent"
+                      AutomationProperties.Name="调整终端高度" Cursor="SizeNS">
+            <GridSplitter.Template>
+                <ControlTemplate TargetType="GridSplitter">
+                    <Grid Background="Transparent">
+                        <Border Width="48" Height="3" Background="#95B2AD" CornerRadius="2"/>
+                    </Grid>
+                </ControlTemplate>
+            </GridSplitter.Template>
+        </GridSplitter>
+        <ContentControl x:Name="DockHost" Grid.Row="4" Visibility="Collapsed" HorizontalContentAlignment="Stretch"
+                        VerticalContentAlignment="Stretch"/>
     </Grid>
 </UserControl>

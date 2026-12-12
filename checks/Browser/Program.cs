@@ -34,6 +34,11 @@ internal static class Program
         string root = Directory.CreateTempSubdirectory("AtlasBrowserCheck-").FullName;
         try
         {
+            string literal = Directory.CreateDirectory(Path.Combine(root, "%TEMP%")).FullName;
+            var literalPage = new BrowserView();
+            await literalPage.NavigateAsync(literal);
+            Require(literalPage.CurrentDirectory == literal, "外部提供的路径被当作环境变量展开");
+            Directory.Delete(literal);
             string source = BrowserFiles.CreateFolder(root, "来源");
             string destination = BrowserFiles.CreateFolder(root, "目标");
             string selected = Path.Combine(source, "file10.txt");
@@ -116,8 +121,16 @@ internal static class Program
         strip.SelectedIndex = 1;
         Require(workspace.CurrentDirectory == destination && Search().Text == "file2"
             && ((BrowserItem?)List().SelectedItem)?.FullPath == other, "第二个标签继承了其他标签的筛选或选区");
+        var second = Page();
+        workspace.CanCloseTab = _ => false;
+        workspace.CloseActiveTab();
+        Require(workspace.Active == second && strip.Items.Count == 2, "拒绝结束终端后关闭了文件标签");
+        var closed = new List<BrowserView>();
+        workspace.TabClosed += closed.Add;
+        workspace.CanCloseTab = _ => true;
         workspace.CloseActiveTab();
         workspace.CloseActiveTab();
+        Require(closed.Count == 1 && closed.Single() == second, "关闭文件标签时没有准确释放对应的终端");
         Require(strip.Items.Count == 1 && workspace.CurrentDirectory == source && Search().Text == "10"
             && ((BrowserItem?)List().SelectedItem)?.FullPath == selected, "关闭标签未还原先前视图");
         Console.WriteLine("PASS: tabs preserve independent locations, history, filters and selections; initial failure and final tab protected");
