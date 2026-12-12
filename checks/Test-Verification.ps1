@@ -23,6 +23,18 @@ try {
         $rows[3].reason -notmatch 'exited with 4' -or "$log" -notmatch 'Validation failed') {
         throw "Unexpected verification output ($code) $log"
     }
+    if ($null -eq $rows[0].durationMs -or $rows[0].durationMs -lt 0) { throw 'Missing check duration' }
+    . "$PSScriptRoot/Verification.ps1"
+    $report = $file
+    $results = [Collections.Generic.List[object]]::new()
+    Invoke-AtlasCheck 'Agent sill' -Skip 'optional' 6> $null
+    Invoke-AtlasCheck 'Desktop' { 'SKIP no desktop' } -Required 6> $null
+    if ($results[0].status -ne 'SKIP' -or $results[1].status -ne 'FAIL' -or
+        $results[1].reason -notmatch 'no desktop') { throw 'Required desktop skip accepted' }
+    $invalid = $false
+    try { Invoke-AtlasDesktopPackage $file ('0' * 64) @{} }
+    catch { if ($_.Exception.Message -notmatch 'ZIP changed') { throw }; $invalid = $true }
+    if (!$invalid) { throw 'Unverified archive accepted' }
     Write-Output 'PASS verification status, skip reason and failure exit'
 } finally {
     Remove-Item -LiteralPath $file

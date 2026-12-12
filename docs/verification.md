@@ -7,6 +7,9 @@
 - `./verify.ps1` 检查本地 Markdown 路径、性能报告、WPF 构建、浏览、传输、扫描、MFT 夹具和 Rust 两种构建的测试。
 - `./verify.ps1 -Package` 另做 WPF 与两种 Rust 包的解压验证。Windows CI 使用这条命令。打包会更新本地 dist 目录下的同名 ZIP。
 - `./verify.ps1 -Full` 还会读取本机磁盘清单。真实桌面联测、管理员整卷扫描和性能计时按下方说明单独运行。
+- 本地发布前运行 `./verify.ps1 -ReleaseCandidate`。它包含 `-Full`，并将本次验证的 WPF ZIP 解压到新的临时目录，运行下方 Desktop 检查。打包失败、ZIP 变化、桌面检查失败或跳过均导致非零退出。临时目录随后清理。此命令不会发布或运行实盘基准。
+
+每次候选验收覆盖 `artifacts/release-candidate.json`。核对最终 status、commit、dirty（包含未跟踪文件）、UTC 起止时间、工具和 Shell 版本、ZIP 与解压 EXE 的 SHA-256，以及 checks 中各项状态、原因和 durationMs。Shell 版本表示本机探测结果，实际覆盖以检查输出为准。只有 PASS 表示验收通过，工作区有改动时提交号不能完整代表构建输入。保留历史时请将报告随对应 ZIP 归档。
 
 ### 终端验证
 

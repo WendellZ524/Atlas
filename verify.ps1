@@ -1,6 +1,6 @@
 #requires -Version 7
 [CmdletBinding()]
-param([switch]$Full, [switch]$Package)
+param([switch]$Full, [switch]$Package, [switch]$ReleaseCandidate)
 
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $false
@@ -12,6 +12,16 @@ $results = [Collections.Generic.List[object]]::new()
 Push-Location $PSScriptRoot
 try {
     [void][IO.Directory]::CreateDirectory((Split-Path $report))
+    $cargo = (Get-Command cargo -ErrorAction SilentlyContinue | Select-Object -First 1).Source
+    if (!$cargo) { $cargo = Join-Path $env:USERPROFILE '.cargo/bin/cargo.exe' }
+    if ($ReleaseCandidate) {
+        $Full = $true
+        $candidatePath = Join-Path $PSScriptRoot 'artifacts/release-candidate.json'
+        '{"status":"INITIALIZING"}' | Set-Content -LiteralPath $candidatePath
+        $candidate = New-AtlasCandidateReport $cargo
+        $candidate | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $candidatePath
+        $archive = Join-Path $PSScriptRoot 'dist/Atlas-win-x64.zip'
+    }
     Invoke-AtlasCheck 'Verification runner' { ./checks/Test-Verification.ps1 }
     Invoke-AtlasCheck 'Markdown links' { ./checks/Test-Markdown.ps1 }
     Invoke-AtlasCheck 'Performance reports' {
@@ -51,8 +61,7 @@ try {
     Invoke-AtlasCheck 'Terminal workspace' {
         Invoke-AtlasTool dotnet @('run','--project','checks/Workspace','-c','Release','--','--desktop')
     } -Skip $skipSurface
-    $cargo = (Get-Command cargo -ErrorAction SilentlyContinue | Select-Object -First 1).Source
-    if (!$cargo) { $cargo = Join-Path $env:USERPROFILE '.cargo/bin/cargo.exe' }
+
     $rustTests = @('test','--release','--locked','--manifest-path','rust/Cargo.toml')
     Invoke-AtlasCheck 'Rust default' {
         Invoke-AtlasTool $cargo ($rustTests + @('--','--test-threads=1'))
@@ -63,6 +72,7 @@ try {
     $skipPackage = if (!$Full -and !$Package) { 'Use -Package or -Full' }
     Invoke-AtlasCheck 'WPF package' {
         ./build.ps1
+        if ($ReleaseCandidate) { $zipHash = (Get-FileHash -LiteralPath $archive).Hash }
         $zip = [IO.Compression.ZipFile]::OpenRead((Join-Path $PWD 'dist/Atlas-win-x64.zip'))
         try {
             $entry = $zip.GetEntry('Atlas-win-x64/Atlas.exe')
@@ -72,6 +82,10 @@ try {
             if ($hash -ne (Get-FileHash 'dist/Atlas-win-x64/Atlas.exe').Hash) { throw 'Packaged Atlas.exe differs' }
         } finally { $zip.Dispose() }
         Invoke-AtlasTool pwsh @('-NoProfile','-File','checks/Test-ShellPackage.ps1')
+        if ($ReleaseCandidate) {
+            $candidate.package.archive = $archive
+            $candidate.package.zipSha256 = $zipHash
+        }
     } -Skip $skipPackage
     Invoke-AtlasCheck 'Rust packages' {
         Invoke-AtlasTool pwsh @('-NoProfile','-File','checks/Test-RustPackages.ps1')
@@ -79,8 +93,24 @@ try {
     Invoke-AtlasCheck 'Live storage' {
         Invoke-AtlasTool dotnet @('run','--project','checks/Storage/StorageChecks.csproj','-c','Release')
     } -Skip $(if (!$Full) { 'Use -Full on a local Windows host' })
-    Invoke-AtlasCheck 'Desktop' -Skip 'Interactive desktop required, see docs/verification.md'
+    if ($ReleaseCandidate) {
+        Invoke-AtlasCheck 'Desktop' {
+            if (($results | Where-Object name -eq 'WPF package').status -ne 'PASS') {
+                throw 'Cannot run Desktop without a verified WPF package'
+            }
+            Invoke-AtlasDesktopPackage $archive $candidate.package.zipSha256 $candidate.package
+        } -Required
+    } else {
+        Invoke-AtlasCheck 'Desktop' -Skip 'Interactive desktop required, see docs/verification.md'
+    }
     Invoke-AtlasCheck 'Volume benchmarks' -Skip 'Manual real disks and consent required'
+    if ($ReleaseCandidate) {
+        $candidate.checks = $results
+        $candidate.finishedUtc = [datetime]::UtcNow.ToString('o')
+        $candidate.status = if ($results.status -contains 'FAIL') { 'FAIL' } else { 'PASS' }
+        $candidate | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $candidatePath -Encoding utf8
+        Write-Host "Candidate report $candidatePath"
+    }
 } finally {
     Pop-Location
 }
