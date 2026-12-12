@@ -55,6 +55,7 @@ if ($ProtectedResident) {
     $result.administrator=$principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
     $result.logicalProcessors=[Environment]::ProcessorCount
     $result.workersPerJob=4
+    $result.machine=[Environment]::MachineName
     $result.gitBase=git -C $PSScriptRoot rev-parse HEAD
     $result.engineSources=@{}
     $engineRoot=(Resolve-Path (Join-Path $PSScriptRoot '../../rust/src')).Path

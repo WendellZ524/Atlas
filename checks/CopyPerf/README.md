@@ -56,3 +56,18 @@ foreach ($load in 'tiny','bulk','mixed') {
 每种磁盘和校验设置下，每种引擎先预热一次。正式轮次成对测量，两种引擎先运行的次数相同。每轮的 `wallMs` 从宿主提交请求计到收到结果，`coreMs` 是任务函数耗时。独立校验、预热和删除夹具不计入耗时。配对改进率取各轮 `100 × (原生耗时 − 候选耗时) / 原生耗时` 的中位数。报告以主数据字节数计作业大小，命名流的字节数另见 `streamFixtures`。
 
 `tiny` 和 `bulk` 分别把一个 8 KiB 和一个 128 MiB 的普通文件作为唯一源路径传给常驻程序。每次收到回复后先采集文件创建、访问、写入、变更时间和属性，再独立计算目标文件的 SHA-256，并检查目标目录只有该文件。两端主流哈希、句柄元数据、实际路由及原因随原始记录保存。每份报告从新启动的常驻程序开始，`warmups` 记录首次请求、首次候选路由及后续各组预热的墙钟和引擎耗时。各组交替以原生、候选为首，判断单文件门槛时取同轮“候选减原生”毫秒差的中位数，正值表示候选更慢，未取整值不超过 5 ms 即达标。
+
+## 统一测量记录
+
+在仓库根目录使用 Node.js 22+ 执行 `node checks/CopyPerf/performance.mjs normalize run.json docs/copy-desktop-bulk.json`。支持 Measure.ps1 报告和 docs/directory-scan-1.3.1.json。source 完整保留原报告（含预热），records 以 index 对应正式观测，缺失字段为 null。pair 仅在本次运行内有效。清空待机缓存与立即复扫分开记录。新保护模式报告含本机名称，对外分享前检查机器和磁盘信息。
+
+## 配对回归
+
+在仓库根目录运行以下命令。输出前缀对应的 .json 和 .md 文件须未被占用。
+
+```powershell
+node --test checks/CopyPerf/performance.test.mjs
+node checks/CopyPerf/performance.mjs compare acceptance docs/copy-desktop-tiny.json docs/copy-desktop-bulk.json docs/copy-desktop-mixed.json
+```
+
+支持原始报告或统一记录（从 source 重算）。仅在同一报告内按轮次配对 Native 和 Sibling，旧报告假设单机。正式观测须覆盖全部声明轮次且至少十对。wallMs 分别给出双方中位数、候选减原生的配对差中位数、配对降幅中位数及候选严格更快的百分比。至少二十对才给出差值 P95（最近秩）。按[桌面验收](../../docs/desktop-safe-copy-acceptance.md)使用未舍入值，单文件差值最多 5 ms，混合降幅至少 20%。correctness 为整份报告的候选元数据核对结果，含预热，与性能判定分列。
