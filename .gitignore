@@ -1,6 +1,8 @@
 research/upstream/
 **/bin/
+!/rust/src/bin/
 **/obj/
 dist/
 artifacts/
 .scratch/
+/rust/target/

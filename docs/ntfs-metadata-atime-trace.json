@@ -1,0 +1,61 @@
+{
+  "started": "2026-12-02T23:50:28.3137023+08:00",
+  "purpose": "Localize NTFS last-access changes at publication on Q and D. Separate diagnostic executable excluded from benchmarks.",
+  "diagnosticExeSha256": "B220DEEAFDEA92F2A41E0AE28EA46802163F642C2680EE1F53208222304E36A1",
+  "acceptanceExeSha256": "9115ADC17ED7A235AF04CB64C8541817ACE1E659A8138D76853E88EB54A0957D",
+  "unit": "100 ns FILETIME",
+  "policy": "NTFS DisableLastAccess=2 on this host (system managed, access updates enabled)",
+  "method": [
+    "Read FileBasicInfo on the locked source and emit preflight LastAccessTime.",
+    "After rename and final restoration, sample FileBasicInfo on the owned handle immediately before closing it.",
+    "Immediately reopen the published destination using FILE_READ_ATTRIBUTES only, with FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, then sample FileBasicInfo and release the handle.",
+    "On return from the process, sample all target files with FILE_READ_ATTRIBUTES before stream enumeration or hashing. External capture completed at the listed FILETIME."
+  ],
+  "jobs": 4,
+  "files": 12,
+  "externalComparisonFailures": [
+    "Q round=1 verify=True README.md LastAccessTime mismatch"
+  ],
+  "stderr": [
+    "ATLAS-CLOCK preflight Some(\"where.exe\") access=132274944007654323",
+    "ATLAS-CLOCK \"where.exe\" requested=132274944007654323 beforeClose=132274944007654323 afterClose=132274944007654323",
+    "ATLAS-CLOCK preflight Some(\"README.md\") access=132274944007654322",
+    "ATLAS-CLOCK \"README.md\" requested=132274944007654322 beforeClose=132274944007654322 afterClose=132274944007654322",
+    "ATLAS-CLOCK preflight Some(\"empty.dat\") access=132274944007654324",
+    "ATLAS-CLOCK \"empty.dat\" requested=132274944007654324 beforeClose=132274944007654324 afterClose=132274944007654324",
+    "ATLAS-CLOCK preflight Some(\"where.exe\") access=132274944007654323",
+    "ATLAS-CLOCK \"where.exe\" requested=132274944007654323 beforeClose=132274944007654323 afterClose=132274944007654323",
+    "ATLAS-CLOCK preflight Some(\"README.md\") access=132274944007654322",
+    "ATLAS-CLOCK \"README.md\" requested=132274944007654322 beforeClose=132274944007654322 afterClose=132274944007654322",
+    "ATLAS-CLOCK preflight Some(\"empty.dat\") access=132274944007654324",
+    "ATLAS-CLOCK \"empty.dat\" requested=132274944007654324 beforeClose=132274944007654324 afterClose=132274944007654324",
+    "ATLAS-CLOCK preflight Some(\"where.exe\") access=132274944007654323",
+    "ATLAS-CLOCK \"where.exe\" requested=132274944007654323 beforeClose=132274944007654323 afterClose=132274944007654323",
+    "ATLAS-CLOCK preflight Some(\"README.md\") access=132274944007654322",
+    "ATLAS-CLOCK \"README.md\" requested=132274944007654322 beforeClose=132274944007654322 afterClose=132274944007654322",
+    "ATLAS-CLOCK preflight Some(\"empty.dat\") access=132274944007654324",
+    "ATLAS-CLOCK \"empty.dat\" requested=132274944007654324 beforeClose=132274944007654324 afterClose=132274944007654324",
+    "ATLAS-CLOCK preflight Some(\"where.exe\") access=132274944007654323",
+    "ATLAS-CLOCK \"where.exe\" requested=132274944007654323 beforeClose=132274944007654323 afterClose=132274944007654323",
+    "ATLAS-CLOCK preflight Some(\"README.md\") access=132274944007654322",
+    "ATLAS-CLOCK \"README.md\" requested=132274944007654322 beforeClose=132274944007654322 afterClose=132274944007654322",
+    "ATLAS-CLOCK preflight Some(\"empty.dat\") access=132274944007654324",
+    "ATLAS-CLOCK \"empty.dat\" requested=132274944007654324 beforeClose=132274944007654324 afterClose=132274944007654324"
+  ],
+  "affectedFile": {
+    "drive": "Q",
+    "verify": true,
+    "name": "README.md",
+    "sourceAtLaunch": 132274944007654322,
+    "sourcePreflight": 132274944007654322,
+    "requested": 132274944007654322,
+    "destinationBeforeClose": 132274944007654322,
+    "destinationAfterClose": 132274944007654322,
+    "observedAfterJob": 134407002285476527,
+    "sourceAfterJob": 134407002285456734,
+    "jobLaunch": 134407002284572170,
+    "processReturned": 134407002285603936,
+    "externalCaptureFinished": 134407002285620661
+  },
+  "conclusion": "On the affected file the recorded source value survived final handle close. By external inspection the timestamp had advanced. This trace does not identify the reader or a particular Windows service."
+}

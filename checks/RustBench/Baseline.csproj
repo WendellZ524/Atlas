@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/Atlas/Browser/*.cs" Link="Browser/%(Filename)%(Extension)" />
+    <Page Include="../../src/Atlas/Browser/*.xaml" Link="Browser/%(Filename)%(Extension)" />
+    <Compile Include="../../src/Atlas/Scan/*.cs" Exclude="../../src/Atlas/Scan/ScanView*.cs" Link="Scan/%(Filename)%(Extension)" />
+    <Compile Include="../../src/Atlas/Transfer/NativeTransfer.cs;../../src/Atlas/Transfer/TransferEngine.cs;../../src/Atlas/Transfer/TransferProgress.cs" Link="Transfer/%(Filename)%(Extension)" />
+    <Compile Include="../Media/MediaCopyBenchmark.cs" Link="MediaCopyBenchmark.cs" />
+  </ItemGroup>
+</Project>

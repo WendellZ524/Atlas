@@ -1,0 +1,319 @@
+diff --git a/rust/src/transfer/native.rs b/rust/src/transfer/native.rs
+index cf8d4bf..a630971 100644
+--- a/rust/src/transfer/native.rs
++++ b/rust/src/transfer/native.rs
+@@ -7 +7 @@ use std::os::windows::fs::{MetadataExt, OpenOptionsExt};
+-use std::os::windows::io::AsRawHandle;
++use std::os::windows::io::{AsRawHandle, FromRawHandle, RawHandle};
+@@ -12 +12,3 @@ use windows_sys::Win32::Storage::FileSystem::{
+-    BY_HANDLE_FILE_INFORMATION, GetFileInformationByHandle,
++    BY_HANDLE_FILE_INFORMATION, DELETE, FILE_DISPOSITION_INFO, FILE_READ_DATA, FILE_TRAVERSE,
++    FILE_WRITE_ATTRIBUTES, FileDispositionInfo, GetFileInformationByHandle, ReOpenFile,
++    SetFileInformationByHandle,
+@@ -182 +184,6 @@ impl Anchor {
+-            let handle = entry_handle(p, 3)?;
++            // A zero-access handle does not participate in Windows share checks.
++            let handle = OpenOptions::new()
++                .access_mode(FILE_TRAVERSE)
++                .share_mode(3)
++                .custom_flags(BACKUP_SEMANTICS | OPEN_REPARSE_POINT)
++                .open(p)?;
+@@ -210,0 +218,2 @@ struct Context<'a> {
++    pin: &'a mut Option<File>,
++    error: Option<io::Error>,
+@@ -220 +229 @@ unsafe extern "system" fn copy_progress(
+-    _: *mut c_void,
++    destination: *mut c_void,
+@@ -225,0 +235,9 @@ unsafe extern "system" fn copy_progress(
++        if state.pin.is_none() {
++            match reopen(destination, 0, 7) {
++                Ok(pin) => *state.pin = Some(pin),
++                Err(e) => {
++                    state.error = Some(e);
++                    return false;
++                }
++            }
++        }
+@@ -232 +250 @@ unsafe extern "system" fn copy_progress(
+-pub(super) fn copy(
++fn copy(
+@@ -234,0 +253 @@ pub(super) fn copy(
++    pin: &mut Option<File>,
+@@ -238,0 +258,2 @@ pub(super) fn copy(
++        pin,
++        error: None,
+@@ -251 +272 @@ pub(super) fn copy(
+-        return Err(io::Error::last_os_error());
++        return Err(context.error.unwrap_or_else(io::Error::last_os_error));
+@@ -256 +277 @@ pub(super) fn copy(
+-pub(super) fn publish(from: &Path, to: &Path, replace: bool) -> io::Result<()> {
++fn publish(from: &Path, to: &Path, replace: bool) -> io::Result<()> {
+@@ -263,3 +284,27 @@ pub(super) fn publish(from: &Path, to: &Path, replace: bool) -> io::Result<()> {
+-// Reserve the staging name atomically as a directory. Even when CopyFileEx fails before creating
+-// output we only clean up our own directory. The final move stays on the destination volume.
+-pub(super) struct Stage {
++fn reopen(original: RawHandle, access: u32, share: u32) -> io::Result<File> {
++    let handle = unsafe { ReOpenFile(original, access, share, OPEN_REPARSE_POINT) };
++    if handle == windows_sys::Win32::Foundation::INVALID_HANDLE_VALUE {
++        return Err(io::Error::last_os_error());
++    }
++    Ok(unsafe { File::from_raw_handle(handle) })
++}
++
++fn mark_for_deletion(handle: &File) {
++    let disposition = FILE_DISPOSITION_INFO { DeleteFile: 1 };
++    unsafe {
++        SetFileInformationByHandle(
++            handle.as_raw_handle(),
++            FileDispositionInfo,
++            (&disposition as *const FILE_DISPOSITION_INFO).cast(),
++            std::mem::size_of_val(&disposition) as u32,
++        );
++    }
++}
++
++fn random_id() -> u64 {
++    use std::hash::{BuildHasher, RandomState};
++    static NEXT: AtomicU64 = AtomicU64::new(0);
++    RandomState::new().hash_one(NEXT.fetch_add(1, AtomicOrdering::Relaxed))
++}
++
++pub(super) struct StageDirectory {
+@@ -267,2 +312 @@ pub(super) struct Stage {
+-    pub data: PathBuf,
+-    handle: Option<File>,
++    handle: File,
+@@ -270 +314 @@ pub(super) struct Stage {
+-impl Stage {
++impl StageDirectory {
+@@ -272,3 +315,0 @@ impl Stage {
+-        use std::hash::{BuildHasher, RandomState};
+-        static NEXT: AtomicU64 = AtomicU64::new(0);
+-        let random = RandomState::new();
+@@ -276,2 +317 @@ impl Stage {
+-            let id = random.hash_one(NEXT.fetch_add(1, AtomicOrdering::Relaxed));
+-            let path = parent.join(format!(".atlas-{id:016x}.partial"));
++            let path = parent.join(format!(".atlas-{:016x}.partial", random_id()));
+@@ -280,8 +320,8 @@ impl Stage {
+-                    let mut stage = Self {
+-                        data: path.join("data"),
+-                        path,
+-                        handle: None,
+-                    };
+-                    let h = entry_handle(&stage.path, 1)?;
+-                    if linked(&h.metadata()?) {
+-                        return Err(invalid("暂存目录已变为链接"));
++                    let handle = OpenOptions::new()
++                        .access_mode(FILE_TRAVERSE | DELETE)
++                        .share_mode(1)
++                        .custom_flags(BACKUP_SEMANTICS | OPEN_REPARSE_POINT)
++                        .open(&path)?;
++                    let meta = handle.metadata()?;
++                    if !meta.is_dir() || linked(&meta) {
++                        return Err(invalid("暂存目录已变为链接或非目录"));
+@@ -289,2 +329 @@ impl Stage {
+-                    stage.handle = Some(h);
+-                    return Ok(stage);
++                    return Ok(Self { path, handle });
+@@ -296,0 +336,8 @@ impl Stage {
++
++    pub fn file(&self) -> StagedFile {
++        StagedFile {
++            path: self.path.join(format!("{:016x}", random_id())),
++            owner: None,
++            pin: None,
++        }
++    }
+@@ -298 +345 @@ impl Stage {
+-impl Drop for Stage {
++impl Drop for StageDirectory {
+@@ -300,8 +347,48 @@ impl Drop for Stage {
+-        if self.handle.is_some() {
+-            if let Ok(meta) = fs::symlink_metadata(&self.data) {
+-                let mut permissions = meta.permissions();
+-                if permissions.readonly() && !linked(&meta) {
+-                    permissions.set_readonly(false);
+-                    let _ = fs::set_permissions(&self.data, permissions);
+-                }
+-                let _ = fs::remove_file(&self.data);
++        // Delete this directory object only if all children are gone.
++        mark_for_deletion(&self.handle);
++    }
++}
++
++pub(super) struct StagedFile {
++    pub path: PathBuf,
++    owner: Option<File>,
++    pin: Option<File>,
++}
++impl StagedFile {
++    pub fn copy(&mut self, from: &Path, callback: impl FnMut(u64) -> bool) -> io::Result<()> {
++        copy(from, &self.path, &mut self.owner, callback)?;
++        let owner = self
++            .owner
++            .as_ref()
++            .ok_or_else(|| invalid("未获得暂存文件句柄"))?;
++        self.pin = Some(reopen(owner.as_raw_handle(), FILE_READ_DATA, 1)?);
++        Ok(())
++    }
++
++    pub fn publish(&mut self, to: &Path, replace: bool) -> io::Result<()> {
++        // MoveFileEx requires delete sharing. Retain the object for cleanup if
++        // publication fails because another application created the destination.
++        self.pin.take();
++        publish(&self.path, to, replace)?;
++        self.owner.take();
++        Ok(())
++    }
++}
++impl Drop for StagedFile {
++    fn drop(&mut self) {
++        self.pin.take();
++        // A collision or failure before CopyFileEx creates output owns nothing.
++        let Some(owner) = self.owner.take() else {
++            return;
++        };
++        let Ok(file) = reopen(owner.as_raw_handle(), DELETE | FILE_WRITE_ATTRIBUTES, 7) else {
++            return;
++        };
++        if let Ok(meta) = file.metadata() {
++            if meta.permissions().readonly()
++                && !linked(&meta)
++                && matches!(multiple_links(&file), Ok(false))
++            {
++                let mut perms = meta.permissions();
++                perms.set_readonly(false);
++                let _ = file.set_permissions(perms);
+@@ -310,2 +397,21 @@ impl Drop for Stage {
+-        self.handle.take();
+-        let _ = fs::remove_dir(&self.path);
++        mark_for_deletion(&file);
++    }
++}
++// Robocopy requires a named log while its child is running.
++pub(super) struct Stage {
++    _directory: StageDirectory,
++    pub data: PathBuf,
++}
++impl Stage {
++    pub fn new(parent: &Path) -> io::Result<Self> {
++        let directory = StageDirectory::new(parent)?;
++        let data = directory.path.join("data");
++        Ok(Self {
++            _directory: directory,
++            data,
++        })
++    }
++}
++impl Drop for Stage {
++    fn drop(&mut self) {
++        let _ = fs::remove_file(&self.data);
+diff --git a/rust/src/transfer/safe.rs b/rust/src/transfer/safe.rs
+index c8a8206..a33cb0f 100644
+--- a/rust/src/transfer/safe.rs
++++ b/rust/src/transfer/safe.rs
+@@ -7,0 +8 @@ use std::path::{Path, PathBuf};
++use std::sync::Mutex;
+@@ -96 +97,21 @@ impl FileProgress {
+-fn copy_file(job: &Job<'_>, entry: &Entry, progress: &mut FileProgress) -> io::Result<()> {
++struct BatchStage<'a> {
++    parent: &'a Path,
++    directory: Mutex<Option<native::StageDirectory>>,
++}
++
++impl BatchStage<'_> {
++    fn file(&self) -> io::Result<native::StagedFile> {
++        let mut dir = self.directory.lock().unwrap();
++        if dir.is_none() {
++            *dir = Some(native::StageDirectory::new(self.parent)?);
++        }
++        Ok(dir.as_ref().unwrap().file())
++    }
++}
++
++fn copy_file(
++    job: &Job<'_>,
++    entry: &Entry,
++    progress: &mut FileProgress,
++    batch_stage: &BatchStage<'_>,
++) -> io::Result<()> {
+@@ -134,2 +155,2 @@ fn copy_file(job: &Job<'_>, entry: &Entry, progress: &mut FileProgress) -> io::R
+-    let stage = native::Stage::new(entry.target.parent().unwrap())?;
+-    native::copy(&entry.source, &stage.data, |n| {
++    let mut stage = batch_stage.file()?;
++    stage.copy(&entry.source, |n| {
+@@ -144 +165 @@ fn copy_file(job: &Job<'_>, entry: &Entry, progress: &mut FileProgress) -> io::R
+-        let mut staged = native::lock_source(&stage.data)?;
++        let mut staged = native::lock_source(&stage.path)?;
+@@ -157 +178 @@ fn copy_file(job: &Job<'_>, entry: &Entry, progress: &mut FileProgress) -> io::R
+-    if let Err(e) = native::publish(&stage.data, &entry.target, replace) {
++    if let Err(e) = stage.publish(&entry.target, replace) {
+@@ -218 +239 @@ fn small(e: &Entry) -> bool {
+-fn copy_batch(job: &Job<'_>, batch: &[Entry]) {
++fn copy_batch(job: &Job<'_>, batch: &[Entry], stage: &BatchStage<'_>) {
+@@ -224 +245 @@ fn copy_batch(job: &Job<'_>, batch: &[Entry]) {
+-        if let Err(e) = copy_file(job, entry, &mut progress) {
++        if let Err(e) = copy_file(job, entry, &mut progress, stage) {
+@@ -258,0 +280 @@ pub(super) fn run(job: &Job<'_>, roots: &[Root]) -> io::Result<()> {
++    let mut stage: Option<BatchStage> = None;
+@@ -271,0 +294,7 @@ pub(super) fn run(job: &Job<'_>, roots: &[Root]) -> io::Result<()> {
++        // Release the previous stage while its parent chain is still held.
++        if stage.as_ref().is_none_or(|s| s.parent != target_parent) {
++            stage = Some(BatchStage {
++                parent: target_parent,
++                directory: Mutex::new(None),
++            });
++        }
+@@ -305 +334 @@ pub(super) fn run(job: &Job<'_>, roots: &[Root]) -> io::Result<()> {
+-        copy_batch(job, &entries[i..end]);
++        copy_batch(job, &entries[i..end], stage.as_ref().unwrap());
+diff --git a/rust/src/transfer/tests.rs b/rust/src/transfer/tests.rs
+index 686d95c..cb986ce 100644
+--- a/rust/src/transfer/tests.rs
++++ b/rust/src/transfer/tests.rs
+@@ -62,0 +63,45 @@ fn stream(path: &Path) -> PathBuf {
++#[test]
++fn shared_staging_preserves_unowned_files_and_releases_its_directory() {
++    let f = Fixture::new();
++    let src = f.source.join("empty");
++    fs::write(&src, []).unwrap();
++    let stage = native::StageDirectory::new(&f.target).unwrap();
++    let mut occupied = stage.file();
++    let mut pending = stage.file();
++    assert_ne!(occupied.path, pending.path);
++    let parent = occupied.path.parent().unwrap().to_owned();
++    assert_eq!(pending.path.parent(), Some(parent.as_path()));
++    assert!(fs::rename(&parent, f.target.join("moved")).is_err());
++
++    let unrelated = occupied.path.clone();
++    fs::write(&unrelated, "keep").unwrap();
++    assert!(occupied.copy(&src, |_| true).is_err());
++    drop(occupied);
++    assert_eq!(fs::read(&unrelated).unwrap(), b"keep");
++
++    pending.copy(&src, |_| true).unwrap();
++    let pending_path = pending.path.clone();
++    assert!(fs::rename(&pending_path, f.target.join("renamed")).is_err());
++    let out = f.target.join("published");
++    fs::write(&out, "arrived during copy").unwrap();
++    assert!(pending.publish(&out, false).is_err());
++    drop(pending);
++    assert!(!pending_path.exists());
++    assert_eq!(fs::read(&out).unwrap(), b"arrived during copy");
++
++    fs::remove_file(unrelated).unwrap();
++    drop(stage);
++    assert!(!parent.exists());
++}
++
++#[test]
++fn anchored_parent_cannot_be_renamed_during_copy() {
++    let f = Fixture::new();
++    let mut anchor = native::Anchor::default();
++    anchor.hold(&f.target).unwrap();
++    let moved = f.base.join("moved");
++    assert!(fs::rename(&f.target, &moved).is_err());
++    drop(anchor);
++    fs::rename(&f.target, moved).unwrap();
++}
++

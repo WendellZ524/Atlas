@@ -1,0 +1,43 @@
+{
+  "created": "2026-12-02T01:52:46.2967548+08:00",
+  "fixture": "ScanPerf fixture",
+  "volume": "C",
+  "treeOracle": {
+    "Files": 44544,
+    "Directories": 1891,
+    "Bytes": 90306655,
+    "Skipped": 0,
+    "Errors": 0,
+    "Digest": "8439E2D2779460163ED0DC5B7741BE6E6CFD0B51382D82D4DB23E93E0A1DF654"
+  },
+  "rankOracle": {
+    "rankingDigest": "87A06B62B550FB5A7723C8E183FC828CE005B90AAF1DF76B1FE1568E75AB795A",
+    "topEntries": 100
+  },
+  "csharp": {
+    "ms": 65.9651,
+    "peak": 41598976,
+    "files": 44544,
+    "directories": 1891,
+    "bytes": 90306655,
+    "errors": 0,
+    "skipped": 0,
+    "topEntries": 100,
+    "rootEntries": 67,
+    "digest": "8439E2D2779460163ED0DC5B7741BE6E6CFD0B51382D82D4DB23E93E0A1DF654",
+    "rankingDigest": "87A06B62B550FB5A7723C8E183FC828CE005B90AAF1DF76B1FE1568E75AB795A"
+  },
+  "rust": {
+    "bytes": 90306655,
+    "digest": "8439E2D2779460163ED0DC5B7741BE6E6CFD0B51382D82D4DB23E93E0A1DF654",
+    "directories": 1891,
+    "errors": 0,
+    "files": 44544,
+    "ms": 21.6178,
+    "peak": 16240640,
+    "rankingDigest": "87A06B62B550FB5A7723C8E183FC828CE005B90AAF1DF76B1FE1568E75AB795A",
+    "rootEntries": 67,
+    "skipped": 0,
+    "topEntries": 100
+  }
+}

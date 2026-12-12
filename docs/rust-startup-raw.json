@@ -1,0 +1,114 @@
+{
+  "startedUtc": "2026-12-01T18:12:45.6920923+00:00",
+  "endedUtc": "2026-12-01T18:12:53.5200816+00:00",
+  "os": "Microsoft Windows 10.0.26200",
+  "architecture": "X64",
+  "cache": "One discarded warm-up per product. OS cache available. Fresh process each launch.",
+  "marker": "0000-atlas-startup-ready.txt",
+  "files": 16,
+  "rounds": 6,
+  "csharpZipSha256": "DFC2ABEE1A1C1DCDA0E7009F754DEBCB254FA84B9B8707727D9560082B82BE7E",
+  "rustZipSha256": "6883FE7C65DEC4A7ACFD6DF708684BE26FA104C48720E22B8410B7284AC64B38",
+  "csharpExeSha256": "369350CB0B30669A61AD06657C50EC4B263F5C256F38B0EA9D818EF2364D5EBA",
+  "rustExeSha256": "485BF252A5EEABB489A5DDD36B6739CE0EC8A014AA9EBCC60F39BBCFF6F4BE2F",
+  "runs": [
+    {
+      "round": 0,
+      "product": "C#",
+      "visibleMs": 606.8746,
+      "rowReadyMs": 877.7982,
+      "peakWorkingSetBytes": 249274368
+    },
+    {
+      "round": 0,
+      "product": "Rust",
+      "visibleMs": 154.0801,
+      "rowReadyMs": 208.811,
+      "peakWorkingSetBytes": 16695296
+    },
+    {
+      "round": 1,
+      "product": "C#",
+      "visibleMs": 546.3715,
+      "rowReadyMs": 821.5161,
+      "peakWorkingSetBytes": 248573952
+    },
+    {
+      "round": 1,
+      "product": "Rust",
+      "visibleMs": 110.1891,
+      "rowReadyMs": 150.7052,
+      "peakWorkingSetBytes": 15884288
+    },
+    {
+      "round": 2,
+      "product": "Rust",
+      "visibleMs": 103.6545,
+      "rowReadyMs": 153.2213,
+      "peakWorkingSetBytes": 15896576
+    },
+    {
+      "round": 2,
+      "product": "C#",
+      "visibleMs": 564.7603,
+      "rowReadyMs": 834.1027,
+      "peakWorkingSetBytes": 249298944
+    },
+    {
+      "round": 3,
+      "product": "C#",
+      "visibleMs": 552.8245,
+      "rowReadyMs": 828.9465,
+      "peakWorkingSetBytes": 247955456
+    },
+    {
+      "round": 3,
+      "product": "Rust",
+      "visibleMs": 110.877,
+      "rowReadyMs": 143.1107,
+      "peakWorkingSetBytes": 15876096
+    },
+    {
+      "round": 4,
+      "product": "Rust",
+      "visibleMs": 104.3409,
+      "rowReadyMs": 154.3576,
+      "peakWorkingSetBytes": 15900672
+    },
+    {
+      "round": 4,
+      "product": "C#",
+      "visibleMs": 559.4603,
+      "rowReadyMs": 824.0009,
+      "peakWorkingSetBytes": 248561664
+    },
+    {
+      "round": 5,
+      "product": "C#",
+      "visibleMs": 557.9927,
+      "rowReadyMs": 1103.7127,
+      "peakWorkingSetBytes": 250171392
+    },
+    {
+      "round": 5,
+      "product": "Rust",
+      "visibleMs": 112.0475,
+      "rowReadyMs": 143.2851,
+      "peakWorkingSetBytes": 15904768
+    },
+    {
+      "round": 6,
+      "product": "Rust",
+      "visibleMs": 98.958,
+      "rowReadyMs": 143.6156,
+      "peakWorkingSetBytes": 15900672
+    },
+    {
+      "round": 6,
+      "product": "C#",
+      "visibleMs": 549.7212,
+      "rowReadyMs": 803.727,
+      "peakWorkingSetBytes": 248881152
+    }
+  ]
+}

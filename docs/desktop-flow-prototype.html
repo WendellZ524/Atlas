@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atlas · 文件工作台布局原型</title>
+<!-- 同一组文件、选区与复制任务，用 ?variant=A、B、C 比较三种工作区布局。 -->
+<style>
+:root {
+  color-scheme: light;
+  --ink: #173533; --muted: #536c69; --line: #d7e2df; --soft: #f0f5f3;
+  --accent: #006c63; --tint: #d9eee9; --rail: #163b3b; --paper: #ffffff;
+  font: 14px/1.55 "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", sans-serif;
+  color: var(--ink); background: #e8eeec;
+}
+* { box-sizing: border-box; }
+body { margin:0; min-height:100dvh; display:flex; flex-direction:column; gap:12px; padding:clamp(10px,2vh,28px) clamp(12px,3vw,52px) 12px; }
+button, input { font: inherit; color: inherit; }
+button { background: white; border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+button:not(:disabled):hover { background: var(--soft); }
+button:disabled { color: #707f7d; background: #f2f4f3; cursor: default; }
+button.primary { background: var(--accent); color: white; border-color: var(--accent); font-weight: 600; }
+button.primary:not(:disabled):hover { filter: brightness(.89); background: var(--accent); }
+button.primary:disabled { color: #607b76; background: #e0ece9; border-color: #d2e1dd; }
+:focus-visible { outline: 3px solid #cc7a28; outline-offset: 2px; }
+[hidden] { display: none !important; }
+h1,h2,h3,p,dl { margin: 0; }
+.sr { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); }
+.window { width:100%; max-width:1500px; margin:0 auto; overflow: clip; border: 1px solid #bdceca; border-radius: 13px; background: white; box-shadow: 0 17px 48px #1c40331a; }
+.chrome { display:flex; min-height:46px; align-items:center; gap:12px; padding:6px 18px; background:#f6f9f8; border-bottom:1px solid var(--line); }
+.brand { display:inline-flex; align-items:center; gap:9px; font-size:18px; font-weight:700; letter-spacing:-.6px; }
+.brand svg { width:27px; height:27px; padding:4px; background:#80d8be; border-radius:6px; }
+.chrome h1 { padding-left:13px; border-left:1px solid var(--line); font-size:13px; font-weight:500; color:var(--muted); }
+.chrome-actions { margin-left:auto; display:flex; align-items:center; gap:12px; }
+.muted,.chrome small,.sub,.hint,.summary { color:var(--muted); }
+.chrome small,.hint { font-size:12px; }
+.chrome button { font-size:12px; padding:3px 9px; }
+.app { display:grid; grid-template-columns:202px minmax(0,1fr); min-height: min(68vh,630px); }
+.nav { background:var(--rail); color:#e9f4f0; padding:25px 12px; }
+.navgroup,.folders { display:grid; gap:3px; }
+.eyebrow { color:#acc5bf; font-size:12px; margin:0 12px 8px; font-weight:600; }
+.foldergroup { border-top:1px solid #ffffff26; margin-top:21px; padding-top:18px; }
+.nav button { display:flex; width:100%; align-items:center; gap:10px; border:0; padding:9px 11px; border-radius:6px; color:inherit; background:transparent; text-align:left; }
+.nav button:not(:disabled):hover { background:#ffffff12; }
+.nav button[aria-current=page] { background:#2e5a54; font-weight:650; }
+.nav button[aria-current=location] { color:#a8e6ce; }
+.glyph { font:16px/1 "Segoe Fluent Icons","Segoe MDL2 Assets",sans-serif; }
+.count { margin-left:auto; font-variant-numeric:tabular-nums; }
+.work { padding: clamp(20px,3.1vw,48px); min-width:0; }
+.crumb { color:var(--muted); font-size:12px; overflow-wrap:anywhere; }
+.work h2 { font-size:clamp(23px,2.3vw,31px); letter-spacing:-.03em; }
+.headrow,.toolbar,.row,.statusline,.tabs { display:flex; gap:9px; align-items:center; flex-wrap:wrap; }
+.headrow,.statusline { justify-content:space-between; }
+.headrow { margin:3px 0 18px; }
+.pill { color:var(--muted); background:var(--soft); padding:3px 9px; border-radius:5px; font-size:12px; white-space:nowrap; }
+.toolbar { margin:14px 0; }
+.work h3,.side h3 { font-size:16px; }
+.toolbar button { font-size:13px; }
+.toolbar .selection-count { margin-left:auto; font-size:12px; color:var(--muted); }
+.files { border-collapse:collapse; width:100%; font-size:14px; }
+.files th,.files td { padding:9px 8px; text-align:left; border-bottom:1px solid #e1e8e6; }
+.files thead { background:var(--soft); }
+.files th { color:var(--muted); font-size:12px; font-weight:500; }
+.files .size { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; padding-right:14px; }
+.files .kind { color:var(--muted); font-size:12px; }
+.files .check { width:32px; }
+.files tr.on { background:var(--tint); }
+.files tr.focused .name { font-weight:650; }
+.files input { accent-color:var(--accent); width:16px; height:16px; cursor:pointer; vertical-align:middle; }
+.name,.display-name { display:inline-flex; align-items:center; text-align:left; gap:10px; overflow-wrap:anywhere; padding:3px 2px; border:0; background:transparent; }
+.file-icon { flex:none; font:11px/1.7 "Segoe UI",sans-serif; font-weight:700; min-width:35px; text-align:center; border-radius:4px; letter-spacing:.02em; background:#e4edf2; color:#345671; }
+.file-icon.PDF,.file-icon.MOV { color:#9c4c3d; background:#f8e9e5; }
+.file-icon.FIG,.file-icon.WAV { color:#6c5188; background:#eee8f5; }
+.file-icon.XLS,.file-icon.MP4 { color:#38684e; background:#e3f0e8; }
+.card { border:1px solid var(--line); border-radius:9px; padding:18px; margin:16px 0; }
+.card p { margin:6px 0 12px; }
+.card.warn { background:#fff8ea; border-color:#e6d2ac; }
+.taskrow { display:flex; justify-content:space-between; gap:12px; padding:9px 0; border-bottom:1px solid var(--line); }
+.taskrow span:last-child { color:var(--muted); }
+.meter { height:5px; background:var(--soft); border-radius:3px; overflow:hidden; }
+.meter i { display:block; height:100%; background:var(--accent); }
+.jobpick { margin:0 6px 6px 0; }
+button[aria-pressed=true] { border-color:var(--accent); background:var(--tint); }
+.empty { margin:20px 0; color:var(--muted); }
+.map { display:flex; min-height:110px; gap:4px; margin:14px 0; }
+.map button { display:grid; align-content:space-between; text-align:left; min-width:0; overflow-wrap:anywhere; background:var(--soft); }
+.map button[aria-pressed=true] { border:2px solid var(--accent); background:var(--tint); }
+.map strong { font-size:19px; }
+.footer { min-height:35px; padding:8px 16px; border-top:1px solid var(--line); background:#f7faf9; font-size:12px; color:var(--muted); }
+.side { position:fixed; top:80px; right:clamp(16px,4vw,70px); width:min(330px,calc(100vw - 32px)); max-height:calc(100dvh - 170px); overflow:auto; z-index:3; border:1px solid var(--line); border-radius:10px; background:white; box-shadow:0 16px 48px #1b3c3426; padding:16px; }
+.side h2 { font-size:16px; }.side p,.side dl,.steps button { font-size:12px; }
+.side section+section { border-top:1px solid var(--line); margin-top:15px; padding-top:15px; }
+.side dl { display:grid; grid-template-columns:58px 1fr; gap:3px 8px; }.side dd { margin:0; overflow-wrap:anywhere; }
+.guide-title { display:flex; justify-content:space-between; align-items:center; }
+.tabs { margin:8px 0; }.tabs button { padding:3px 9px; }.steps { display:grid; gap:3px; margin-top:8px; }.steps button { text-align:left; padding:4px 8px; }
+.switcher { align-self:center; margin-top:auto; display:flex; align-items:center; gap:8px; padding:5px; border-radius:22px; background:#183632; box-shadow:0 4px 18px #122f3438; color:white; z-index:4; white-space:nowrap; }
+.switcher button { border:0; background:#ffffff15; color:white; border-radius:50%; width:32px; height:32px; line-height:1; padding:0; font-size:20px; }
+.switcher button:not(:disabled):hover { background:#ffffff35; }.switcher output { font-size:13px; min-width:113px; text-align:center; }
+body[data-variant=B] { --accent:#245f89; --tint:#e0edf6; --soft:#edf3f7; }
+[data-variant=B] .app { grid-template-columns:minmax(0,1fr); grid-template-rows:auto 1fr; }
+[data-variant=B] .nav { padding:0 15px; background:#f3f7f9; color:#253e4c; border-bottom:1px solid var(--line); }
+[data-variant=B] .navgroup,[data-variant=B] .folders { display:flex; flex-wrap:wrap; gap:4px; }
+[data-variant=B] .nav .eyebrow { display:none; }
+[data-variant=B] .nav button { width:auto; font-size:13px; padding:8px 11px; border-radius:0; }
+[data-variant=B] .nav button[aria-current=page] { background:transparent; box-shadow:inset 0 -3px var(--accent); color:var(--accent); }
+[data-variant=B] .foldergroup { border-top:1px solid var(--line); margin:0; padding:3px 0; }
+[data-variant=B] .foldergroup button { color:#48616c; padding:4px 10px; font-size:12px; }
+[data-variant=B] .nav button:hover,[data-variant=B] .nav button[aria-current=location] { color:var(--accent); background:var(--tint); }
+[data-variant=B] .work { padding:20px 24px; }
+[data-variant=B] .files td { padding-block:4px; }
+body[data-variant=C] { --accent:#77552e; --tint:#f4ebdc; --soft:#f5f2eb; --rail:#313d40; }
+[data-variant=C] .app { grid-template-columns:123px minmax(0,1fr); }
+[data-variant=C] .nav { padding:19px 7px; }
+[data-variant=C] .nav button { padding:8px 6px; gap:6px; font-size:13px; }
+[data-variant=C] .nav button[aria-current=page] { background:#526164; }
+[data-variant=C] .nav button[aria-current=location] { color:#f6d1a1; }
+[data-variant=C] .work { padding:22px 19px; }
+.dual { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:14px; }
+.pane { border:1px solid var(--line); border-radius:8px; overflow:clip; align-self:start; }
+.pane-top { padding:12px 13px; border-bottom:1px solid var(--line); }
+.pane-top h3 { margin:3px 0; }
+.pane-top .scope { color:var(--accent); font-size:12px; font-weight:650; }
+.target-pane { background:#fcfbf8; }.pane .files td,.pane .files th { padding-inline:5px; }
+.pane .name,.pane .display-name { gap:5px; font-size:13px; }
+@media(max-width:850px) {
+  .app { grid-template-columns:155px minmax(0,1fr); }
+  [data-variant=C] .app { grid-template-columns:minmax(0,1fr); grid-template-rows:auto 1fr; }
+  [data-variant=C] .nav { display:flex; flex-wrap:wrap; gap:5px; padding:5px 9px; }
+  [data-variant=C] .nav .eyebrow { display:none; }
+  [data-variant=C] .navgroup,[data-variant=C] .folders { display:flex; flex-wrap:wrap; }
+  [data-variant=C] .foldergroup { border:0; padding:0; margin:0; }
+  [data-variant=C] .nav button { width:auto; }
+}
+@media(max-width:650px) {
+  body { padding:0 0 12px; }.window { border:0; border-radius:0; }.chrome small { display:none; }
+  .app { grid-template-columns:minmax(0,1fr); grid-template-rows:auto 1fr; }
+  .nav { padding:7px 10px; }.nav .eyebrow { display:none; }
+  .navgroup,.folders { display:flex; flex-wrap:wrap; }.nav button { width:auto; font-size:12px; gap:4px; padding:5px 7px; }
+  .foldergroup { margin:3px 0 0; padding:3px 0 0; }.work,[data-variant=B] .work,[data-variant=C] .work { padding:16px 12px; }
+  .dual { grid-template-columns:minmax(0,1fr); }
+  .files .kind { display:none; }.toolbar { gap:5px; }.toolbar button { padding:5px 8px; }
+}
+</style>
+</head>
+<body>
+<div class="window">
+<header class="chrome"><span class="brand"><svg aria-hidden="true" viewBox="0 0 32 27"><path fill="#123B36" d="M0 25 14 1h7L8 25Z"/><path fill="#246751" d="m15 15 6-10 11 20H21Z"/></svg>Atlas</span><h1>文件工作台</h1>
+  <div class="chrome-actions"><small>交互原型 · 模拟文件</small><button type="button" id="copy-progress" data-action="view" data-value="queue" title="查看复制进度 (Ctrl+2)">复制进度</button><button type="button" id="guide-toggle" aria-expanded="false" aria-controls="side">操作演练</button></div>
+</header>
+<div class="app"><nav class="nav" id="nav" aria-label="工作区与位置"></nav><main class="work" id="work"></main></div>
+<aside class="side" id="side" hidden aria-label="操作演练与状态"></aside>
+<div id="notice" role="status" class="footer"></div></div>
+<div class="switcher" role="group" aria-label="比较布局方案">
+  <button type="button" id="previous-variant" aria-label="上一个布局">‹</button>
+  <output id="variant-label" aria-live="polite"></output>
+  <button type="button" id="next-variant" aria-label="下一个布局">›</button>
+</div>
+<script id="atlas-state">
+const AtlasModel = (() => {
+  const folders = {release:{name:'春季发布',path:'D:\\工作区\\春季发布'},clips:{name:'样片库',path:'D:\\工作区\\样片库'},delivery:{name:'交付包',path:'E:\\交付包'}};
+  const source = [
+    {id:'brief',folder:'release',name:'制作说明.pdf',size:'2.4 MB',kind:'PDF'},
+    {id:'cover',folder:'release',name:'发布封面.fig',size:'38 MB',kind:'FIG'},
+    {id:'list',folder:'release',name:'素材清单.xlsx',size:'184 KB',kind:'XLS'},
+    {id:'master',folder:'clips',name:'主剪辑.mov',size:'6.2 GB',kind:'MOV'},
+    {id:'sound',folder:'clips',name:'收音母带.wav',size:'2.3 GB',kind:'WAV'},
+    {id:'proxy',folder:'clips',name:'审片代理.mp4',size:'1.1 GB',kind:'MP4'}
+  ];
+  const initial = () => ({
+    view:'files',folder:'release',
+    places:{release:{selected:[],focus:null},clips:{selected:[],focus:null},delivery:{selected:[],focus:null}},
+    scan:{phase:'idle',selected:null},clipboard:null,jobs:[],active:null,
+    output:[{id:'original',folder:'delivery',name:'发布封面.fig',size:'31 MB',kind:'FIG'}],
+    notice:'就绪'
+  });
+  const files = (s,folder=s.folder) => [...source,...s.output].filter(x=>x.folder===folder);
+  const job = s => s.jobs.find(x=>x.id===s.active);
+  const done = x => ['已提交','已跳过','已取消'].includes(x.status);
+  const running = x => x && x.items.some(i=>!done(i));
+  const canAdvance = (s,task) => !!task && s.jobs.find(running)?.id===task.id;
+  function renamed(name,outputs){
+    const dot=name.lastIndexOf('.');
+    const stem=dot>0?name.slice(0,dot):name, ext=dot>0?name.slice(dot):'';
+    let n=2;
+    while(outputs.some(x=>x.name===stem+' ('+n+')'+ext)) n++;
+    return stem+' ('+n+')'+ext;
+  }
+  function reduce(before,a){
+    const s=structuredClone(before), place=s.places[s.folder];
+    const item=files(s).find(x=>x.id===a.id);
+    const task=a.type==='advance'?s.jobs.find(running):job(s);
+    const pending=task?.items.find(x=>!done(x));
+    const report=t=>{s.notice=t;return s};
+    function commit(i,name){
+      s.output.push({...i.file,id:'copy-'+task.id+'-'+i.file.id,folder:task.target,name});
+      i.status='已提交'; i.result=name;
+      if(!running(task)){
+        const count=task.items.filter(item=>item.status==='已提交').length;
+        return report('复制完成，已将 '+count+' 项复制到“'+folders[task.target].name+'”。');
+      }
+      return report('已复制 '+name+'。');
+    }
+    switch(a.type){
+      case 'view':
+        if(!['files','queue','space','disk'].includes(a.id)) return before;
+        if(a.id==='queue')s.active=(s.jobs.find(running)||s.jobs.at(-1))?.id;
+        s.view=a.id;return report(a.id==='queue'?'查看复制进度。':'已切换工作区。');
+      case 'folder':
+        if(!folders[a.id]) return before;
+        s.view='files';s.folder=a.id;return report('当前位置 '+folders[a.id].path);
+      case 'select':
+        if(!item)return before;
+        place.focus=a.id;place.selected=place.selected.includes(a.id)?place.selected.filter(id=>id!==a.id):[...place.selected,a.id];
+        return report('已选 '+place.selected.length+' 项。');
+      case 'choose':
+        if(!item)return before;
+        place.focus=a.id;place.selected=[a.id];
+        return report('已选 '+item.name+'。');
+      case 'focus':
+        if(!item)return before;
+        place.focus=a.id;return report('文件焦点移至 '+item.name+'。');
+      case 'all':
+        place.selected=files(s).map(x=>x.id);place.focus=place.selected[0]||null;return report('已选当前目录的 '+place.selected.length+' 项。');
+      case 'clear':
+        place.selected=[];return report('已清除当前目录选区。');
+      case 'scan':
+        if(s.scan.phase!=='idle')return before;
+        s.scan.phase='permission';return report('请选择模拟的权限结果。');
+      case 'deny':
+        if(s.scan.phase!=='permission')return before;
+        s.scan.phase='enumerating';return report('已拒绝提升权限，改用普通目录枚举。');
+      case 'finish':
+        if(s.scan.phase!=='enumerating')return before;
+        s.scan.phase='ready';return report('普通枚举完成。受限目录未统计。');
+      case 'scanPick':
+        if(s.scan.phase!=='ready'||!source.some(x=>x.id===a.id&&x.folder==='clips'))return before;
+        s.scan.selected=a.id;return report('空间表与矩形图已同步选择。');
+      case 'locate':{
+        const f=source.find(x=>x.id===s.scan.selected);
+        if(s.scan.phase!=='ready'||!f)return before;
+        s.view='files';s.folder=f.folder;s.places[f.folder]={selected:[f.id],focus:f.id};return report('已定位 '+f.name+'，键盘焦点在文件名。');
+      }
+      case 'copy': {
+        if(s.view!=='files'||!place.selected.length)return before;
+        const items=files(s).filter(x=>place.selected.includes(x.id));
+        s.clipboard={folder:s.folder,items};
+        return report('已复制 '+items.length+' 项，可到目标文件夹粘贴。');
+      }
+      case 'paste': {
+        if(s.view!=='files'||!s.clipboard?.items.length)return before;
+        const id=s.jobs.length+1;
+        s.jobs.push({id,folder:s.clipboard.folder,target:s.folder,
+          items:s.clipboard.items.map(file=>({file,status:'等待复制',result:null}))});
+        return report('正在将 '+s.clipboard.items.length+' 项复制到“'+folders[s.folder].name+'”。');
+      }
+      case 'job':
+        if(!s.jobs.some(x=>x.id===a.id))return before;
+        s.active=a.id;return report('已选择任务 '+a.id+'。');
+      case 'advance':
+        if(!canAdvance(s,task)||pending?.status!=='等待复制')return before;
+        if(files(s,task.target).some(x=>x.name===pending.file.name)){pending.status='名称冲突';return report('“'+folders[task.target].name+'”里已有 '+pending.file.name+'。点“复制进度”选择处理方式。');}
+        return commit(pending,pending.file.name);
+      case 'rename':
+        if(!canAdvance(s,task)||pending?.status!=='名称冲突')return before;
+        return commit(pending,renamed(pending.file.name,files(s,task.target)));
+      case 'skip':
+        if(!canAdvance(s,task)||pending?.status!=='名称冲突')return before;
+        pending.status='已跳过';return report('已保留目标现有文件，跳过当前项目。');
+      case 'cancel':
+        if(!running(task))return before;
+        task.items.filter(i=>!done(i)).forEach(i=>i.status='已取消');
+        return report('已取消剩余项目。已提交的文件保留在目标位置。');
+      default:return before;
+    }
+  }
+  return {initial,reduce,files,folders,source,job,running,canAdvance};
+})();
+</script>
+<script>
+(() => {
+  const M=AtlasModel, $=id=>document.getElementById(id);
+  const names={files:'文件浏览',queue:'复制进度',space:'空间分析',disk:'磁盘信息'};
+  // Windows' built-in icon font keeps the workspace cues close to the native client.
+  const glyphs={files:'\uE8B7',queue:'\uE8CB',space:'\uECA5',disk:'\uEDA2',folder:'\uE8B7'};
+  const layouts={A:'深青侧栏',B:'紧凑顶栏',C:'双栏对照'};
+  const getVariant=() => {
+    const url=new URL(location.href);
+    const key=new URLSearchParams(url.hash.slice(1)).get('variant')||url.searchParams.get('variant');
+    return Object.hasOwn(layouts,key)?key:'A';
+  };
+  let variant=getVariant();
+  function switchLayout(direction) {
+    const keys=Object.keys(layouts), next=(keys.indexOf(variant)+direction+keys.length)%keys.length;
+    variant=keys[next];
+    const url=new URL(location.href);
+    url.searchParams.set('variant',variant);
+    url.hash='';
+    try { history.replaceState(null,'',url); }
+    catch { location.hash='variant='+variant; }
+    const active=document.activeElement;
+    paint();
+    if(active?.id && !active.isConnected)$(active.id)?.focus({preventScroll:true});
+  }
+  const step=(title,type,id)=>({title,action:{type,id}});
+  const tours={
+    space:{name:'空间定位',desc:'拒绝管理员权限后继续普通枚举，再将空间中的大文件定位到文件列表。',steps:[
+      step('打开空间分析','view','space'),step('发起空间扫描','scan'),step('拒绝管理员权限','deny'),step('完成普通枚举','finish'),step('选中主剪辑.mov','scanPick','master'),step('定位到文件列表','locate')]},
+    queue:{name:'复制文件',desc:'将制作说明复制到交付包，粘贴后可以继续浏览。',steps:[
+      step('选择制作说明.pdf','choose','brief'),step('复制文件','copy'),step('打开交付包','folder','delivery'),step('在此处粘贴','paste'),step('查看复制进度','view','queue'),step('回到交付包','folder','delivery')]}
+  };
+  let state=M.initial(),tourKey='space',progress=null;
+  const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function button(label,type,id='',options=''){
+    return '<button type="button" data-action="'+type+'" data-value="'+esc(id)+'" '+options+'>'+label+'</button>';
+  }
+  const entry=(s,id)=>[...M.source,...s.output].find(x=>x.id===id);
+  function nav(s){
+    return '<p class="eyebrow">工作区</p><div class="navgroup">'+Object.keys(names).filter(id=>id!=='queue').map(id=>button('<span class="glyph" aria-hidden="true">'+glyphs[id]+'</span>'+names[id],'view',id,'aria-current="'+(s.view===id?'page':'false')+'" title="'+names[id]+' (Ctrl+'+(Object.keys(names).indexOf(id)+1)+')"')).join('')+'</div>'+
+      '<div class="foldergroup"><p class="eyebrow">固定位置</p><div class="folders">'+Object.entries(M.folders).map(([id,f])=>button('<span class="glyph" aria-hidden="true">'+glyphs.folder+'</span>'+esc(f.name),'folder',id,'class="folder" aria-current="'+(s.view==='files'&&s.folder===id?'location':'false')+'" title="'+esc(f.path)+'"')).join('')+'</div></div>';
+  }
+  function heading(path,title,tag){
+    return '<p class="crumb">'+esc(path)+'</p><div class="headrow"><h2 tabindex="-1" id="view-title">'+title+'</h2><span class="pill">'+tag+'</span></div>';
+  }
+  const fileKinds={PDF:'PDF 文档',FIG:'Figma 文件',XLS:'电子表格',MOV:'视频',WAV:'音频',MP4:'视频'};
+  function fileTable(s,folder,readOnly,compact){
+    const files=M.files(s,folder), place=s.places[folder];
+    const rows=files.map(file=>{
+      const key=esc(file.id),name=esc(file.name),kind=esc(file.kind);
+      const marked=!readOnly&&place.selected.includes(file.id);
+      const icon='<span class="file-icon '+kind+'" aria-hidden="true">'+kind+'</span>';
+      const check=readOnly?'':'<td class="check"><input type="checkbox" aria-label="选择 '+name+'" data-action="select" data-value="'+key+'" '+(marked?'checked':'')+'></td>';
+      const title=readOnly?'<span class="display-name">'+icon+name+'</span>':button(icon+name,'focus',file.id,'class="name" id="entry-'+key+'"');
+      const type=compact?'':'<td class="kind">'+esc(fileKinds[file.kind]||file.kind)+'</td>';
+      return '<tr class="'+(marked?'on ':'')+(!readOnly&&place.focus===file.id?'focused':'')+'">'+check+'<td>'+title+'</td>'+type+'<td class="size">'+esc(file.size)+'</td></tr>';
+    }).join('');
+    return '<table class="files" aria-label="'+(readOnly?'目标目录文件':'当前目录文件')+'"><thead><tr>'+
+      (readOnly?'':'<th scope="col" class="check"><span class="sr">选择</span></th>')+'<th scope="col">名称</th>'+
+      (compact?'':'<th scope="col" class="kind">类型</th>')+'<th scope="col" class="size">大小</th></tr></thead><tbody>'+rows+'</tbody></table>';
+  }
+  function copyTools(s) {
+    const count=s.places[s.folder].selected.length;
+    return '<div class="toolbar">'+button('复制','copy','','title="复制所选文件 (Ctrl+C)" '+(!count?'disabled':''))+
+      button('粘贴','paste','','class="primary" title="粘贴到当前文件夹 (Ctrl+V)" '+(!s.clipboard?'disabled':''))+
+      button('全选','all')+button('清除选区','clear','',count?'':'disabled')+
+      '<span class="selection-count">已选 '+count+' 项</span></div>';
+  }
+  function paneHeading(label,folder,count) {
+    return '<div class="pane-top"><span class="scope">'+label+'</span><h3>'+esc(folder.name)+' <small class="pill">'+count+' 项</small></h3><p class="crumb">'+esc(folder.path)+'</p></div>';
+  }
+  function fileView(s){
+    const folder=M.folders[s.folder],fileCount=M.files(s).length;
+    if(variant==='C') {
+      const compare=s.clipboard&&s.clipboard.folder!==s.folder?s.clipboard.folder:(s.folder==='delivery'?'release':'delivery');
+      const label=compare===s.clipboard?.folder?'复制来源 · 只读':'对照目录 · 只读';
+      return heading('文件浏览','双栏文件对照','在当前文件夹粘贴')+
+        '<div class="dual"><section class="pane">'+paneHeading('当前文件夹',folder,fileCount)+fileTable(s,s.folder,false,true)+'</section>'+
+        '<section class="pane target-pane">'+paneHeading(label,M.folders[compare],M.files(s,compare).length)+fileTable(s,compare,true,true)+'</section></div>'+
+        copyTools(s);
+    }
+    const table=fileTable(s,s.folder,false,false), tools=copyTools(s);
+    const head=heading(folder.path,folder.name,fileCount+' 个文件');
+    return head+tools+table;
+  }
+  function spaceView(s){
+    const phase=s.scan.phase;
+    const stages={idle:'尚未扫描',permission:'等待权限选择',enumerating:'普通枚举中',ready:'部分结果'};
+    let h=heading('本地 NTFS 卷 D:\\  /  卷根扫描','空间分析',stages[phase]);
+    if(phase==='idle')return h+'<section class="card"><h3>从 D: 卷根启动扫描</h3><p class="sub">模拟读取本地 NTFS 卷的 MFT。演练将请求提升权限，拒绝后改用普通枚举。</p>'+button('开始模拟扫描','scan','','class="primary"')+'</section>';
+    if(phase==='permission')return h+'<section class="card warn"><h3>模拟权限请求</h3><p>快速扫描需要提升权限。拒绝后将使用当前用户可访问的目录。</p>'+button('拒绝并普通枚举','deny','','class="primary"')+'</section>';
+    if(phase==='enumerating')return h+'<section class="card"><h3>正在普通枚举</h3><p>按当前用户权限读取合成目录。点击完成以显示结果。</p>'+button('完成模拟枚举','finish','','class="primary"')+'</section>';
+    const fs=M.source.filter(f=>f.folder==='clips'), pick=s.scan.selected;
+    h+='<p class="hint">扫描时的目录快照 · D:\\工作区\\样片库 · 逻辑大小合计 9.6 GB · 1 个受限目录未统计</p><div class="map" role="group" aria-label="文件逻辑大小矩形图">'+fs.map((f,i)=>button('<span>'+esc(f.name)+'</span><strong>'+f.size+'</strong>','scanPick',f.id,'style="flex:'+([6.2,2.3,1.1][i])+' 1 0" aria-pressed="'+(pick===f.id)+'"')).join('')+'</div>'+
+    '<table class="files"><thead><tr><th>子树内文件</th><th class="size">逻辑大小</th></tr></thead><tbody>'+fs.map(f=>'<tr class="'+(pick===f.id?'on':'')+'"><td>'+button(esc(f.name),'scanPick',f.id,'class="name" id="scan-'+f.id+'" aria-pressed="'+(pick===f.id)+'"')+'</td><td class="size">'+f.size+'</td></tr>').join('')+'</tbody></table><div class="toolbar">'+button('在文件列表中定位','locate','','class="primary" '+(pick?'':'disabled'))+'</div>';
+    return h;
+  }
+  function queueView(s){
+    const h=heading('文件操作','复制进度',s.jobs.length+' 次复制');
+    const j=M.job(s);
+    if(!j)return h+'<p class="empty">尚无复制记录。在文件浏览中复制文件，然后到目标目录粘贴。</p>'+button('返回文件夹','view','files');
+    const next=j.items.find(i=>['名称冲突','等待复制'].includes(i.status)),committed=j.items.filter(i=>i.status==='已提交').length;
+    const turn=M.canAdvance(s,j);
+    const status=next?(!turn?'等待复制':next.status==='名称冲突'?'需要处理同名文件':'正在复制'):(j.items.some(i=>i.status==='已取消')?'已取消':'已结束');
+    const finished=j.items.filter(i=>!['名称冲突','等待复制'].includes(i.status)).length;
+    return h+'<div role="group" aria-label="复制记录">'+s.jobs.map(t=>button(esc(M.folders[t.target].name)+' · '+t.id,'job',t.id,'class="jobpick" aria-pressed="'+(t===j)+'"')).join('')+'</div><section class="card"><div class="statusline"><h3>复制到'+esc(M.folders[j.target].name)+'</h3><span class="pill">'+status+'</span></div><p class="crumb">'+esc(M.folders[j.folder].path)+' → '+esc(M.folders[j.target].path)+'</p>'+
+      '<div class="meter"><i style="width:'+(100*finished/j.items.length)+'%"></i></div><p class="summary">已复制 '+committed+' / '+j.items.length+' 项</p>'+
+      j.items.map(i=>'<div class="taskrow"><span>'+esc(i.file.name)+(i.result&&i.result!==i.file.name?' → '+esc(i.result):'')+'</span><span>'+i.status+'</span></div>').join('')+'</section>'+
+      (next?.status==='名称冲突'?'<section class="card warn"><h3>目标已有 '+esc(next.file.name)+'</h3><p class="hint">保留两份会给新副本添加序号。跳过会保留目标已有的文件。</p><div class="row">'+button('保留两份','rename','','class="primary"')+button('跳过当前项','skip')+'</div></section>':'')+
+      '<div class="toolbar">'+button('取消剩余项目','cancel','',M.running(j)?'':'disabled')+button('查看目标位置','folder',j.target)+button('返回文件浏览','view','files')+'</div>';
+  }
+  function panel(s){
+    const p=s.places[s.folder], sc=tours[tourKey], complete=progress===sc.steps.length;
+    const pairs=[['路径',M.folders[s.folder].path],['选区',p.selected.map(id=>entry(s,id)?.name).join('、')||'未选择'],['文件焦点',entry(s,p.focus)?.name||'未定位'],['空间选项',entry(s,s.scan.selected)?.name||'未选择'],['复制',s.jobs.filter(M.running).length+' 项进行中']];
+    return '<section><h2>保留的上下文</h2><dl>'+pairs.map(([k,v])=>'<dt>'+k+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl></section><section><div class="guide-title"><h2>引导演练</h2>'+button(progress===null?'开始':'重置本段','start')+'</div><div class="tabs" role="group" aria-label="演练选择">'+Object.entries(tours).map(([k,t])=>button(t.name,'tour',k,'aria-pressed="'+(tourKey===k)+'"')).join('')+'</div><p class="hint">'+sc.desc+'</p><div class="steps">'+sc.steps.map((step,i)=>button((progress!==null&&i<progress?'✓ ':i+1+'. ')+step.title,'step',i,'class="'+(progress!==null&&i<progress?'done':progress===i?'primary':'')+'" '+(progress===i?'':'disabled'))).join('')+'</div>'+(complete?'<p class="hint">演练已完成，可继续自由操作。</p>':'')+'</section>';
+  }
+  function progressLabel(){
+    const active=state.jobs.filter(M.running);
+    const blocked=active.some(j=>j.items.some(i=>i.status==='名称冲突'));
+    return (blocked?'处理同名文件 · ':'')+'复制进度'+(active.length?' ('+active.length+')':'');
+  }
+  function paintStatus(){
+    const label=progressLabel(), control=$('copy-progress');
+    if(control.textContent!==label)control.textContent=label;
+    control.setAttribute('aria-current',state.view==='queue'?'page':'false');
+    if($('notice').textContent!==state.notice)$('notice').textContent=state.notice;
+  }
+  // Copied rows are appended in the background. Keep existing DOM nodes under the mouse and keyboard.
+  function refreshFileRows(){
+    const template=document.createElement('template');
+    template.innerHTML=fileView(state);
+    const fresh=template.content;
+    $('work').querySelectorAll('tbody').forEach((body,index)=>{
+      const rows=fresh.querySelectorAll('tbody')[index].rows;
+      for(let i=body.rows.length;i<rows.length;i++)body.append(rows[i].cloneNode(true));
+    });
+    $('work').querySelectorAll('.pill').forEach((pill,index)=>{
+      const value=fresh.querySelectorAll('.pill')[index].textContent;
+      if(pill.textContent!==value)pill.textContent=value;
+    });
+  }
+  function refreshProgressView(){
+    const work=$('work'), template=document.createElement('template');
+    template.innerHTML=queueView(state);
+    const fresh=template.content;
+    // A background tick changes statuses and rows, never the chosen history entry or controls' identity.
+    for(const selector of ['.statusline .pill','.summary','.taskrow span']){
+      const next=fresh.querySelectorAll(selector);
+      work.querySelectorAll(selector).forEach((el,i)=>{
+        if(el.textContent!==next[i].textContent)el.textContent=next[i].textContent;
+      });
+    }
+    work.querySelector('.meter i').style.width=fresh.querySelector('.meter i').style.width;
+    const warning=fresh.querySelector('.warn');
+    if(warning&&!work.querySelector('.warn'))work.querySelector('.toolbar').before(warning);
+    work.querySelector('[data-action="cancel"]').disabled=fresh.querySelector('[data-action="cancel"]').disabled;
+  }
+  let clock=null;
+  function scheduleCopy(){
+    if(clock!==null)return;
+    const next=state.jobs.find(M.running)?.items.find(i=>['名称冲突','等待复制'].includes(i.status));
+    if(next?.status!=='等待复制')return;
+    clock=setTimeout(()=>{
+      clock=null;
+      const previous=state;
+      state=M.reduce(state,{type:'advance'});
+      if(state!==previous){
+        if(state.view==='files'&&state.output.length!==previous.output.length)refreshFileRows();
+        if(state.view==='queue')refreshProgressView();
+        const summary=$('side').querySelector('dl dd:last-child');
+        if(summary)summary.textContent=state.jobs.filter(M.running).length+' 项进行中';
+        paintStatus();
+      }
+      scheduleCopy();
+    },650);
+  }
+  function paint(){
+    document.body.dataset.variant=variant;
+    $('variant-label').textContent='方案 '+variant+' · '+layouts[variant];
+    $('nav').innerHTML=nav(state);
+    $('work').innerHTML=state.view==='files'?fileView(state):state.view==='space'?spaceView(state):state.view==='queue'?queueView(state):heading('设备  /  本地卷','磁盘信息','未知')+'<section class="card"><h3>设备能力未知</h3><p>样例没有设备探测结果。介质类型、健康状况与温度均显示未知。</p></section>';
+    $('side').innerHTML=panel(state);paintStatus();scheduleCopy();
+  }
+  function dispatch(a,guide,origin){
+    state=M.reduce(state,a);paint();
+    const p=state.places[state.folder];
+    const open=['view','folder','locate'].includes(a.type);
+    let target=null;
+    if(open&&state.view==='files'&&p.focus)target=$('entry-'+p.focus);
+    if(open&&state.view==='space'&&state.scan.selected)target=$('scan-'+state.scan.selected);
+    if(open&&state.view==='queue'&&state.active)target=document.querySelector('[data-action="job"][aria-pressed="true"]');
+    if(open&&!target)target=$('view-title');
+    if(!target&&guide)target=document.querySelector('[data-action="step"]:enabled');
+    if(!target&&origin)target=document.querySelector(origin);
+    (target||$('view-title'))?.focus({preventScroll:true});
+  }
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('[data-action]');if(!b||b.disabled)return;
+    const type=b.dataset.action,id=b.dataset.value;
+    if(type==='tour'){tourKey=id;progress=null;paint();document.querySelector('[data-action="tour"][aria-pressed="true"]').focus();return;}
+    if(type==='start'){state=M.initial();progress=0;state.notice='已恢复演练初始状态，请点击第 1 步。';paint();document.querySelector('[data-action="step"]:enabled').focus();return;}
+    if(type==='step'){
+      if(progress!==Number(id))return;
+      const a=tours[tourKey].steps[progress++].action;dispatch(a,true,null);return;
+    }
+    progress=null;
+    const scope=b.closest('#work')?'#work ':b.closest('#nav')?'#nav ':'';
+    const origin=b.id?'#'+b.id:scope+'[data-action="'+type+'"][data-value="'+id+'"]:enabled';
+    // A filename is activated by click or Enter. Moving focus alone keeps the selection.
+    const action=type==='focus'?(e.ctrlKey||e.metaKey?'select':'choose'):type;
+    dispatch({type:action,id:type==='job'?Number(id):id},false,origin);
+  });
+  document.addEventListener('focusin',e=>{
+    const t=e.target;
+    if(state.view!=='files'||!['focus','select'].includes(t.dataset?.action))return;
+    const id=t.dataset.value, place=state.places[state.folder];
+    if(place.focus===id)return;
+    state=M.reduce(state,{type:'focus',id});
+    $('work').querySelectorAll('tr.focused').forEach(row=>row.classList.remove('focused'));
+    t.closest('tr')?.classList.add('focused');
+    $('side').innerHTML=panel(state);
+  });
+  $('previous-variant').addEventListener('click',()=>switchLayout(-1));
+  $('next-variant').addEventListener('click',()=>switchLayout(1));
+  $('guide-toggle').addEventListener('click',()=>{
+    const toggle=$('guide-toggle'),side=$('side');
+    side.hidden=!side.hidden;
+    toggle.setAttribute('aria-expanded',String(!side.hidden));
+    if(!side.hidden)side.querySelector('button')?.focus();
+  });
+  function restoreVariant() {
+    const restored=getVariant();
+    if(restored!==variant){variant=restored;paint();}
+  }
+  addEventListener('popstate',restoreVariant);
+  addEventListener('hashchange',restoreVariant);
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&!$('side').hidden){
+      $('side').hidden=true;
+      $('guide-toggle').setAttribute('aria-expanded','false');
+      $('guide-toggle').focus();return;
+    }
+    if(['ArrowLeft','ArrowRight'].includes(e.key)&&!e.altKey&&!e.ctrlKey&&!e.shiftKey&&!e.metaKey&&
+       !e.target.closest('input,textarea,select,[contenteditable],table,[role="grid"],[role="listbox"]')){
+      e.preventDefault();switchLayout(e.key==='ArrowRight'?1:-1);return;
+    }
+    const key=e.key.toLowerCase();
+    const textInput=e.target.closest('textarea,select,[contenteditable],input:not([type=checkbox])');
+    if(state.view==='files'&&e.ctrlKey&&!e.altKey&&!e.shiftKey&&!e.metaKey&&!textInput&&['c','v'].includes(key)){
+      if(!window.getSelection()?.isCollapsed)return;
+      e.preventDefault();
+      if(e.repeat)return;
+      const action=key==='c'?'copy':'paste';
+      const control=$('work').querySelector('[data-action="'+action+'"]');
+      if(!control||control.disabled)return;
+      const active=document.activeElement;
+      const origin=active.id?'#'+CSS.escape(active.id):active.dataset.action?
+        '[data-action="'+active.dataset.action+'"][data-value="'+active.dataset.value+'"]':null;
+      progress=null;dispatch({type:action},false,origin);return;
+    }
+    if(!e.ctrlKey||e.altKey||e.shiftKey||e.metaKey||!['1','2','3','4'].includes(e.key))return;
+    e.preventDefault();progress=null;dispatch({type:'view',id:Object.keys(names)[Number(e.key)-1]},false,null);
+  });
+  paint();
+})();
+</script>
+</body></html>

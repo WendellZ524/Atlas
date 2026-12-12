@@ -1,0 +1,55 @@
+diff --git a/rust/src/transfer/safe.rs b/rust/src/transfer/safe.rs
+index c8a8206..48146a7 100644
+--- a/rust/src/transfer/safe.rs
++++ b/rust/src/transfer/safe.rs
+@@ -16,0 +17,15 @@ struct Entry {
++// Optional profiling patch for the original Rust benchmark. Totals sum worker
++// intervals and can overlap in wall time.
++use std::sync::atomic::AtomicU64;
++use std::time::Instant;
++const PHASES: [&str; 8] = ["plan", "target_lookup", "source_lock", "stage_create", "native_copy", "hash_both", "publish", "stage_drop"];
++static TOTAL: [AtomicU64; 8] = [const { AtomicU64::new(0) }; 8];
++static CALLS: [AtomicU64; 8] = [const { AtomicU64::new(0) }; 8];
++fn measured<T>(phase: usize, action: impl FnOnce() -> T) -> T {
++    let start = Instant::now();
++    let value = action();
++    TOTAL[phase].fetch_add(start.elapsed().as_nanos() as u64, Ordering::Relaxed);
++    CALLS[phase].fetch_add(1, Ordering::Relaxed);
++    value
++}
++
+@@ -98 +113 @@ fn copy_file(job: &Job<'_>, entry: &Entry, progress: &mut FileProgress) -> io::R
+-    let target = existing(&entry.target)?;
++    let target = measured(1, || existing(&entry.target))?;
+@@ -112 +127 @@ fn copy_file(job: &Job<'_>, entry: &Entry, progress: &mut FileProgress) -> io::R
+-    let mut source = native::lock_source(&entry.source)?;
++    let mut source = measured(2, || native::lock_source(&entry.source))?;
+@@ -134,2 +149,2 @@ fn copy_file(job: &Job<'_>, entry: &Entry, progress: &mut FileProgress) -> io::R
+-    let stage = native::Stage::new(entry.target.parent().unwrap())?;
+-    native::copy(&entry.source, &stage.data, |n| {
++    let stage = measured(3, || native::Stage::new(entry.target.parent().unwrap()))?;
++    measured(4, || native::copy(&entry.source, &stage.data, |n| {
+@@ -139 +154 @@ fn copy_file(job: &Job<'_>, entry: &Entry, progress: &mut FileProgress) -> io::R
+-    })?;
++    }))?;
+@@ -146,3 +161,4 @@ fn copy_file(job: &Job<'_>, entry: &Entry, progress: &mut FileProgress) -> io::R
+-        if hash(job, &entry.source, &mut source, &mut buffer)?
+-            != hash(job, &entry.source, &mut staged, &mut buffer)?
+-        {
++        let matched = measured(5, || -> io::Result<bool> {
++            Ok(hash(job, &entry.source, &mut source, &mut buffer)? == hash(job, &entry.source, &mut staged, &mut buffer)?)
++        })?;
++        if !matched {
+@@ -157 +173,3 @@ fn copy_file(job: &Job<'_>, entry: &Entry, progress: &mut FileProgress) -> io::R
+-    if let Err(e) = native::publish(&stage.data, &entry.target, replace) {
++    let published = measured(6, || native::publish(&stage.data, &entry.target, replace));
++    measured(7, || drop(stage));
++    if let Err(e) = published {
+@@ -256 +274 @@ pub(super) fn run(job: &Job<'_>, roots: &[Root]) -> io::Result<()> {
+-    let entries = plan(job, roots)?;
++    let entries = measured(0, || plan(job, roots))?;
+@@ -307,0 +326,4 @@ pub(super) fn run(job: &Job<'_>, roots: &[Root]) -> io::Result<()> {
++    let report: serde_json::Map<_, _> = PHASES.into_iter().enumerate().map(|(i, key)| {
++        (key.to_owned(), serde_json::json!({"workerMs": TOTAL[i].load(Ordering::Relaxed) as f64 / 1e6, "calls": CALLS[i].load(Ordering::Relaxed)}))
++    }).collect();
++    eprintln!("{}", serde_json::Value::Object(report));

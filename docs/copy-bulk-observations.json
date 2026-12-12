@@ -1,0 +1,1069 @@
+{
+  "started": "2026-12-02T09:30:28.2936191+08:00",
+  "complete": true,
+  "rounds": 5,
+  "workload": "bulk",
+  "cache": "Prepared source, ordinary OS cache, new empty destination. Independent verification after every run.",
+  "binaries": {
+    "HybridCold": "5387AAC160E7DC4DBF8C64F6A65A21D73CB3FEB27AF00C37F9F2BF85B665C820",
+    "CSharp": "9B36507C8698F2A8B84D0663ABA741E26EE0A7EEB8E38EF05C9D49C40FD49D90",
+    "HybridWarm": "5387AAC160E7DC4DBF8C64F6A65A21D73CB3FEB27AF00C37F9F2BF85B665C820",
+    "Original": "82C78966917F112609A2BCC4B8BF62B1C874C630AE4DA67366A426F9662D5D1F",
+    "BaselineDll": "76544D133EFE5603DCB7946FD607471B0A744EF558779B1964E756A2196DDC5B",
+    "HybridWorkerDll": "01BB883A4B9437A0A40D3980360D1634F80765EBF2AB33F5AF6BAF24BF4F3055",
+    "Candidate": "EBF28716295698715E234406B8C54A4036F2345F1EBFB2604BB5B77EE8B32813"
+  },
+  "sourceManifest": {
+    "Q": {
+      "digest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28",
+      "entries": 1
+    },
+    "D": {
+      "digest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28",
+      "entries": 1
+    }
+  },
+  "observations": [
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 1,
+      "position": 1,
+      "engine": "CSharp",
+      "coreMs": 54.9911,
+      "wallMs": 152.1713,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 1,
+      "position": 2,
+      "engine": "Original",
+      "coreMs": 31.992199999999997,
+      "wallMs": 49.9951,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 1,
+      "position": 3,
+      "engine": "Candidate",
+      "coreMs": 31.261499999999998,
+      "wallMs": 50.1484,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 1,
+      "position": 4,
+      "engine": "HybridCold",
+      "coreMs": 55.2738,
+      "wallMs": 132.2578,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28",
+      "hostRequestMs": 77.26379999999999
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 1,
+      "position": 5,
+      "engine": "HybridWarm",
+      "coreMs": 32.4532,
+      "wallMs": 32.973,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28",
+      "hostRequestMs": 32.833800000000004
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 2,
+      "position": 1,
+      "engine": "Original",
+      "coreMs": 32.1399,
+      "wallMs": 48.8216,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 2,
+      "position": 2,
+      "engine": "Candidate",
+      "coreMs": 31.704499999999996,
+      "wallMs": 49.0122,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 2,
+      "position": 3,
+      "engine": "HybridCold",
+      "coreMs": 55.273,
+      "wallMs": 131.3631,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28",
+      "hostRequestMs": 77.5967
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 2,
+      "position": 4,
+      "engine": "HybridWarm",
+      "coreMs": 31.9162,
+      "wallMs": 32.2818,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28",
+      "hostRequestMs": 32.135
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 2,
+      "position": 5,
+      "engine": "CSharp",
+      "coreMs": 54.6947,
+      "wallMs": 147.8189,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 3,
+      "position": 1,
+      "engine": "Candidate",
+      "coreMs": 32.306599999999996,
+      "wallMs": 48.7216,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 3,
+      "position": 2,
+      "engine": "HybridCold",
+      "coreMs": 55.6793,
+      "wallMs": 130.9043,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28",
+      "hostRequestMs": 77.9997
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 3,
+      "position": 3,
+      "engine": "HybridWarm",
+      "coreMs": 32.9151,
+      "wallMs": 33.24,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28",
+      "hostRequestMs": 33.1021
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 3,
+      "position": 4,
+      "engine": "CSharp",
+      "coreMs": 54.4918,
+      "wallMs": 149.8341,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 3,
+      "position": 5,
+      "engine": "Original",
+      "coreMs": 32.649699999999996,
+      "wallMs": 48.9878,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 4,
+      "position": 1,
+      "engine": "HybridCold",
+      "coreMs": 54.2326,
+      "wallMs": 129.3393,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28",
+      "hostRequestMs": 76.7853
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 4,
+      "position": 2,
+      "engine": "HybridWarm",
+      "coreMs": 32.0894,
+      "wallMs": 32.4585,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28",
+      "hostRequestMs": 32.2945
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 4,
+      "position": 3,
+      "engine": "CSharp",
+      "coreMs": 54.4259,
+      "wallMs": 151.0373,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 4,
+      "position": 4,
+      "engine": "Original",
+      "coreMs": 33.6463,
+      "wallMs": 51.4633,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 4,
+      "position": 5,
+      "engine": "Candidate",
+      "coreMs": 31.3538,
+      "wallMs": 47.5601,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 5,
+      "position": 1,
+      "engine": "HybridWarm",
+      "coreMs": 31.8939,
+      "wallMs": 32.2885,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28",
+      "hostRequestMs": 32.1145
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 5,
+      "position": 2,
+      "engine": "CSharp",
+      "coreMs": 55.4988,
+      "wallMs": 154.8083,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 5,
+      "position": 3,
+      "engine": "Original",
+      "coreMs": 32.8602,
+      "wallMs": 49.2143,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 5,
+      "position": 4,
+      "engine": "Candidate",
+      "coreMs": 33.5515,
+      "wallMs": 51.3368,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "Q",
+      "verify": false,
+      "round": 5,
+      "position": 5,
+      "engine": "HybridCold",
+      "coreMs": 55.3183,
+      "wallMs": 132.1476,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28",
+      "hostRequestMs": 77.3514
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 1,
+      "position": 1,
+      "engine": "CSharp",
+      "coreMs": 209.7928,
+      "wallMs": 308.3897,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 1,
+      "position": 2,
+      "engine": "Original",
+      "coreMs": 164.3059,
+      "wallMs": 182.5861,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 1,
+      "position": 3,
+      "engine": "Candidate",
+      "coreMs": 168.4821,
+      "wallMs": 186.7613,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 1,
+      "position": 4,
+      "engine": "HybridCold",
+      "coreMs": 199.769,
+      "wallMs": 276.3666,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28",
+      "hostRequestMs": 222.20680000000002
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 1,
+      "position": 5,
+      "engine": "HybridWarm",
+      "coreMs": 167.3753,
+      "wallMs": 167.757,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28",
+      "hostRequestMs": 167.5952
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 2,
+      "position": 1,
+      "engine": "Original",
+      "coreMs": 164.363,
+      "wallMs": 182.2331,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 2,
+      "position": 2,
+      "engine": "Candidate",
+      "coreMs": 178.4752,
+      "wallMs": 195.1344,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 2,
+      "position": 3,
+      "engine": "HybridCold",
+      "coreMs": 194.3302,
+      "wallMs": 270.7307,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28",
+      "hostRequestMs": 216.65509999999998
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 2,
+      "position": 4,
+      "engine": "HybridWarm",
+      "coreMs": 211.7447,
+      "wallMs": 212.1648,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28",
+      "hostRequestMs": 212.0004
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 2,
+      "position": 5,
+      "engine": "CSharp",
+      "coreMs": 194.0192,
+      "wallMs": 287.8305,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 3,
+      "position": 1,
+      "engine": "Candidate",
+      "coreMs": 162.5298,
+      "wallMs": 179.3411,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 3,
+      "position": 2,
+      "engine": "HybridCold",
+      "coreMs": 196.1664,
+      "wallMs": 270.739,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28",
+      "hostRequestMs": 218.31629999999998
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 3,
+      "position": 3,
+      "engine": "HybridWarm",
+      "coreMs": 165.4585,
+      "wallMs": 165.7634,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28",
+      "hostRequestMs": 165.6309
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 3,
+      "position": 4,
+      "engine": "CSharp",
+      "coreMs": 191.712,
+      "wallMs": 285.0158,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 3,
+      "position": 5,
+      "engine": "Original",
+      "coreMs": 163.1774,
+      "wallMs": 179.7918,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 4,
+      "position": 1,
+      "engine": "HybridCold",
+      "coreMs": 189.5532,
+      "wallMs": 263.577,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28",
+      "hostRequestMs": 211.8484
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 4,
+      "position": 2,
+      "engine": "HybridWarm",
+      "coreMs": 169.5335,
+      "wallMs": 169.8727,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28",
+      "hostRequestMs": 169.75199999999998
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 4,
+      "position": 3,
+      "engine": "CSharp",
+      "coreMs": 198.2294,
+      "wallMs": 292.5756,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 4,
+      "position": 4,
+      "engine": "Original",
+      "coreMs": 164.4349,
+      "wallMs": 181.4373,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 4,
+      "position": 5,
+      "engine": "Candidate",
+      "coreMs": 163.2312,
+      "wallMs": 180.2558,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 5,
+      "position": 1,
+      "engine": "HybridWarm",
+      "coreMs": 164.8964,
+      "wallMs": 165.2259,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28",
+      "hostRequestMs": 165.09699999999998
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 5,
+      "position": 2,
+      "engine": "CSharp",
+      "coreMs": 191.4682,
+      "wallMs": 286.5185,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 5,
+      "position": 3,
+      "engine": "Original",
+      "coreMs": 163.5721,
+      "wallMs": 180.6013,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 5,
+      "position": 4,
+      "engine": "Candidate",
+      "coreMs": 170.79829999999998,
+      "wallMs": 188.605,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "Q",
+      "verify": true,
+      "round": 5,
+      "position": 5,
+      "engine": "HybridCold",
+      "coreMs": 197.5954,
+      "wallMs": 276.9743,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28",
+      "hostRequestMs": 219.48680000000002
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 1,
+      "position": 1,
+      "engine": "CSharp",
+      "coreMs": 55.7025,
+      "wallMs": 149.5056,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 1,
+      "position": 2,
+      "engine": "Original",
+      "coreMs": 31.5837,
+      "wallMs": 50.2869,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 1,
+      "position": 3,
+      "engine": "Candidate",
+      "coreMs": 32.370599999999996,
+      "wallMs": 50.679,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 1,
+      "position": 4,
+      "engine": "HybridCold",
+      "coreMs": 53.5837,
+      "wallMs": 130.6361,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28",
+      "hostRequestMs": 75.5449
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 1,
+      "position": 5,
+      "engine": "HybridWarm",
+      "coreMs": 31.5324,
+      "wallMs": 31.8391,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28",
+      "hostRequestMs": 31.703000000000003
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 2,
+      "position": 1,
+      "engine": "Original",
+      "coreMs": 32.019600000000004,
+      "wallMs": 49.1278,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 2,
+      "position": 2,
+      "engine": "Candidate",
+      "coreMs": 32.018,
+      "wallMs": 48.22,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 2,
+      "position": 3,
+      "engine": "HybridCold",
+      "coreMs": 53.2608,
+      "wallMs": 128.8145,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28",
+      "hostRequestMs": 75.038
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 2,
+      "position": 4,
+      "engine": "HybridWarm",
+      "coreMs": 34.2025,
+      "wallMs": 34.5419,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28",
+      "hostRequestMs": 34.4028
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 2,
+      "position": 5,
+      "engine": "CSharp",
+      "coreMs": 54.0036,
+      "wallMs": 149.9085,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 3,
+      "position": 1,
+      "engine": "Candidate",
+      "coreMs": 32.311899999999994,
+      "wallMs": 50.0654,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 3,
+      "position": 2,
+      "engine": "HybridCold",
+      "coreMs": 54.5235,
+      "wallMs": 129.7269,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28",
+      "hostRequestMs": 76.1973
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 3,
+      "position": 3,
+      "engine": "HybridWarm",
+      "coreMs": 31.4978,
+      "wallMs": 31.8119,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28",
+      "hostRequestMs": 31.689299999999996
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 3,
+      "position": 4,
+      "engine": "CSharp",
+      "coreMs": 55.6105,
+      "wallMs": 149.3542,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 3,
+      "position": 5,
+      "engine": "Original",
+      "coreMs": 32.311600000000006,
+      "wallMs": 50.1787,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 4,
+      "position": 1,
+      "engine": "HybridCold",
+      "coreMs": 56.2696,
+      "wallMs": 132.9789,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28",
+      "hostRequestMs": 78.4441
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 4,
+      "position": 2,
+      "engine": "HybridWarm",
+      "coreMs": 31.701,
+      "wallMs": 32.1026,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28",
+      "hostRequestMs": 31.9039
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 4,
+      "position": 3,
+      "engine": "CSharp",
+      "coreMs": 54.8609,
+      "wallMs": 149.1374,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 4,
+      "position": 4,
+      "engine": "Original",
+      "coreMs": 31.1772,
+      "wallMs": 47.7135,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 4,
+      "position": 5,
+      "engine": "Candidate",
+      "coreMs": 31.9427,
+      "wallMs": 50.7169,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 5,
+      "position": 1,
+      "engine": "HybridWarm",
+      "coreMs": 32.1667,
+      "wallMs": 32.4497,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28",
+      "hostRequestMs": 32.3238
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 5,
+      "position": 2,
+      "engine": "CSharp",
+      "coreMs": 54.481,
+      "wallMs": 148.208,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 5,
+      "position": 3,
+      "engine": "Original",
+      "coreMs": 34.897999999999996,
+      "wallMs": 52.2731,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 5,
+      "position": 4,
+      "engine": "Candidate",
+      "coreMs": 32.0326,
+      "wallMs": 49.0566,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "D",
+      "verify": false,
+      "round": 5,
+      "position": 5,
+      "engine": "HybridCold",
+      "coreMs": 53.2382,
+      "wallMs": 128.5105,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28",
+      "hostRequestMs": 75.0036
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 1,
+      "position": 1,
+      "engine": "CSharp",
+      "coreMs": 204.3559,
+      "wallMs": 301.4932,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 1,
+      "position": 2,
+      "engine": "Original",
+      "coreMs": 163.2347,
+      "wallMs": 180.9812,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 1,
+      "position": 3,
+      "engine": "Candidate",
+      "coreMs": 162.96720000000002,
+      "wallMs": 181.3168,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 1,
+      "position": 4,
+      "engine": "HybridCold",
+      "coreMs": 192.9146,
+      "wallMs": 269.7191,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28",
+      "hostRequestMs": 215.3378
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 1,
+      "position": 5,
+      "engine": "HybridWarm",
+      "coreMs": 168.5246,
+      "wallMs": 168.8025,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28",
+      "hostRequestMs": 168.66619999999998
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 2,
+      "position": 1,
+      "engine": "Original",
+      "coreMs": 163.6223,
+      "wallMs": 179.9072,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 2,
+      "position": 2,
+      "engine": "Candidate",
+      "coreMs": 162.90650000000002,
+      "wallMs": 179.1894,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 2,
+      "position": 3,
+      "engine": "HybridCold",
+      "coreMs": 191.4462,
+      "wallMs": 266.6293,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28",
+      "hostRequestMs": 213.47050000000002
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 2,
+      "position": 4,
+      "engine": "HybridWarm",
+      "coreMs": 171.6288,
+      "wallMs": 171.9494,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28",
+      "hostRequestMs": 171.822
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 2,
+      "position": 5,
+      "engine": "CSharp",
+      "coreMs": 196.6415,
+      "wallMs": 289.1326,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 3,
+      "position": 1,
+      "engine": "Candidate",
+      "coreMs": 163.1891,
+      "wallMs": 179.4971,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 3,
+      "position": 2,
+      "engine": "HybridCold",
+      "coreMs": 195.3937,
+      "wallMs": 273.4696,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28",
+      "hostRequestMs": 219.5311
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 3,
+      "position": 3,
+      "engine": "HybridWarm",
+      "coreMs": 172.1281,
+      "wallMs": 172.4212,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28",
+      "hostRequestMs": 172.28650000000002
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 3,
+      "position": 4,
+      "engine": "CSharp",
+      "coreMs": 194.5669,
+      "wallMs": 288.7932,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 3,
+      "position": 5,
+      "engine": "Original",
+      "coreMs": 163.4564,
+      "wallMs": 181.0687,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 4,
+      "position": 1,
+      "engine": "HybridCold",
+      "coreMs": 191.7929,
+      "wallMs": 266.0232,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28",
+      "hostRequestMs": 213.6558
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 4,
+      "position": 2,
+      "engine": "HybridWarm",
+      "coreMs": 169.6485,
+      "wallMs": 169.9032,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28",
+      "hostRequestMs": 169.7831
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 4,
+      "position": 3,
+      "engine": "CSharp",
+      "coreMs": 198.8256,
+      "wallMs": 295.3521,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 4,
+      "position": 4,
+      "engine": "Original",
+      "coreMs": 162.78500000000003,
+      "wallMs": 179.7346,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 4,
+      "position": 5,
+      "engine": "Candidate",
+      "coreMs": 161.7286,
+      "wallMs": 178.5325,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 5,
+      "position": 1,
+      "engine": "HybridWarm",
+      "coreMs": 162.9253,
+      "wallMs": 163.2161,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28",
+      "hostRequestMs": 163.0906
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 5,
+      "position": 2,
+      "engine": "CSharp",
+      "coreMs": 194.9693,
+      "wallMs": 290.9233,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 5,
+      "position": 3,
+      "engine": "Original",
+      "coreMs": 162.718,
+      "wallMs": 179.376,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 5,
+      "position": 4,
+      "engine": "Candidate",
+      "coreMs": 163.315,
+      "wallMs": 179.6292,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28"
+    },
+    {
+      "drive": "D",
+      "verify": true,
+      "round": 5,
+      "position": 5,
+      "engine": "HybridCold",
+      "coreMs": 194.4159,
+      "wallMs": 269.9203,
+      "manifest": "2091F94FCB9B9EA698AE977C67C7ACBEBF78C7F48647E5A3911F2B21A85F5D28",
+      "hostRequestMs": 216.6876
+    }
+  ],
+  "warmReadyMs": 47.5694
+}

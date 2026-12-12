@@ -2,27 +2,27 @@
 
 Atlas 是独立运行的中文 Windows 文件管理器。可以在多个标签间整理文件，在后台复制目录，或从空间分布图定位到需要处理的文件。
 
-## 启动
+## 启动 Atlas 1.3.1（C# / WPF）
 
 下载便携包，解压后双击 `Atlas.exe`。包内自带 .NET 桌面运行时，适用于 Windows x64。常用时可将程序固定到任务栏。[下载 Atlas 1.3.1 · Windows x64 ZIP](https://github.com/WendellZ524/Atlas/releases/download/v1.3.1/Atlas-win-x64.zip)
 
 在终端执行 `Atlas.exe "D:\项目"` 会直接打开目录，传入文件路径会在所属目录中选中它。
 
-## 常用操作
+## 1.3.1 常用操作
 
 | 目的 | 在 Atlas 中操作 |
 |---|---|
 | 在两个目录间整理 | 进入来源目录，按 `Ctrl+T` 新开一个标签，输入目标路径。每个标签单独保留历史、筛选和选区 |
 | 创建或移动文件夹 | 工具栏可新建文件夹；在列表中用 `F2` 重命名，`Ctrl+X` 后到目标目录 `Ctrl+V` 移动，`Delete` 弹出回收确认 |
-| 复制并核对内容 | 多选项目，点“复制到…”，选择目标目录和同名策略。勾选“复制后校验 SHA-256”，加入队列。也可用 `Ctrl+C` 和 `Ctrl+V` 带入目标目录 |
-| 使用 Windows Robocopy | 在传输队列把“传输引擎”选为“Windows Robocopy”。默认跳过同名文件。选择差异更新后可勾选“可续传 /Z”，再加入队列 |
+| 复制并核对内容 | 选中文件按 `Ctrl+C`，到目标目录按 `Ctrl+V`，传输页会填入来源和目标。也可以点“复制到…”。选好同名策略，按需勾选“校验 SHA-256”，点“加入复制队列”开始复制 |
+| 使用 Windows Robocopy | 在传输队列把“传输引擎”选为“Windows Robocopy”。默认跳过同名文件。选择差异更新后可勾选“可续传 /Z”，再点“加入复制队列” |
 | 复制期间继续浏览 | 用侧栏或 `Ctrl+1/2/3/4` 切换页面。在传输页查看进度、取消所选任务或读取跳过与错误明细 |
 | 确认一个盘符是什么硬盘 | 点“磁盘信息”或按 `Ctrl+4`。列表显示盘符、介质、总线、型号、文件系统与容量。选中一行可查看物理磁盘号、分区与存储空间成员。设备变动后点“重新检测” |
 | 查看磁盘空间 | 在浏览页点“分析空间”，或在分析页选择驱动器。点图中目录下钻，切到“最大文件 · 前 100”查看整个扫描范围的大文件。选中一项，点“在文件浏览中定位” |
 
 ![Atlas 对测试目录进行空间分析](docs/images/space.png)
 
-图中为生成的影像工作室测试目录，20 个文件共 249.5 MiB。
+图为 WPF 版的空间分析页，影像工作室测试目录含 20 个文件，共 249.5 MiB。
 
 ## 文件和大小的口径
 
@@ -32,9 +32,19 @@ Atlas 是独立运行的中文 Windows 文件管理器。可以在多个标签�
 
 空间分析默认对本地 NTFS 整盘直接读取主文件表（MFT）。普通权限窗口按次向 Windows 申请管理员授权。选择“普通目录扫描”可用当前账户枚举整盘，扫描文件夹、共享和 exFAT 时也会采用目录枚举。两种方式都按逻辑大小汇总，硬链接按路径计数，并提供全树前 100 个大文件。[MFT 使用与统计口径](docs/ntfs-mft.md) · [普通目录扫描与 WizTree 的实测](docs/directory-scan-1.3.1.md)
 
+## 同一主线上的 Rust 候选与交互原型
+
+正式下载使用上面的 WPF 版。`main` 同时收录独立构建的 Rust / Win32 桌面程序和使用模拟文件的界面原型。
+
+| 入口 | 如何使用 |
+|---|---|
+| [Rust 桌面候选](docs/rust-edition.md) | 在 Windows x64 上用 PowerShell 7 运行 `.\build-rust.ps1`，解压 `dist/Atlas-rust-win-x64.zip`，打开 `atlas-rust.exe`。`Ctrl+V` 直接在当前文件夹开始安全复制，跳过同名文件。点顶部“复制进度”或按 `Ctrl+2` 查看结果。覆盖、校验和 Robocopy 在“高级复制…”中设置，点“开始复制”提交。 |
+| [同目录安全复制实验](docs/desktop-safe-copy-acceptance.md) | 使用 `.\build-rust.ps1 -SiblingCopyLab` 单独构建，再在“高级复制…”中选择实验引擎。启用 SHA-256 时，实际走实验路径的文件逐流校验，原生和回退路径只校验主数据流。 |
+| [交互原型](docs/desktop-flow-prototype.html) | 下载源码后在浏览器打开 HTML，用模拟文件比较侧栏、顶栏和只读对照栏。具体交互与待验证的设计见[交互方案](docs/desktop-interaction-plan.md)。 |
+
 ## 需求、选型与实现
 
-- [主线、正式版与 Rust 候选的评审决定](docs/main-review-2026-12-09.md)
+- [主线、正式版与 Rust 候选的评审决定](docs/main-review-2026-12-09.md) · [语言选型与两版实测](docs/rust-comparison.md) · [Rust 重写评估](docs/rust-rewrite-assessment.md)
 - [需求与验收](docs/spec.md) · [领域词汇](GLOSSARY.md) · [分解后的工单](docs/issues) · [架构决策](docs/adr/0001-windows-app.md)
 - [取回的六个候选项目](research/README.md) · [浏览模块比较](docs/research-browser.md) · [复制模块比较与基准](docs/research-transfer.md) · [空间分析模块比较与基准](docs/research-scan.md)
 - [实现与模块接口](docs/architecture.md) · [验证结果与复现](docs/verification.md)
@@ -44,7 +54,7 @@ Atlas 是独立运行的中文 Windows 文件管理器。可以在多个标签�
 
 1.3.1 在 Windows 11 x64 上验证了浏览、复制与空间分析。普通权限整卷扫描和 Robocopy 与 FastCopy 的对照测试覆盖 NVMe SSD 和 SATA SSD，机械硬盘的性能待实盘验证。[普通扫描逐轮结果](docs/directory-scan-1.3.1.md) · [复制实测范围](docs/media-benchmarks.md)
 
-## 从源码构建
+## 从源码构建 WPF 版
 
 Windows x64，.NET 10 SDK，PowerShell。在 Atlas 目录运行以下命令。
 
@@ -56,4 +66,4 @@ dotnet run -c Release --project src/Atlas/Atlas.csproj
 
 ## 许可证
 
-Atlas 原创代码使用 MIT 许可证。扫描与树图模块包含改编的 DriveVisualizer 代码，其版权与许可声明随包保留。便携包中的 `licenses/` 目录收录 .NET 运行时许可及第三方声明。[MIT 许可证](LICENSE) · [第三方代码声明](THIRD-PARTY-NOTICES.txt)
+Atlas 原创代码使用 MIT 许可证。扫描与树图模块包含改编的 DriveVisualizer 代码，其版权与许可声明随包保留。WPF 包的 `licenses/` 收录 .NET 运行时许可及第三方声明，Rust 包的同名目录按依赖名称和版本收录 Cargo 依赖的许可文件。[MIT 许可证](LICENSE) · [第三方代码声明](THIRD-PARTY-NOTICES.txt)

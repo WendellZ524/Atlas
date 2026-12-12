@@ -1,0 +1,1236 @@
+{
+  "started": "2026-12-02T01:47:58.6366633+08:00",
+  "complete": true,
+  "suite": "Volume",
+  "cacheMode": "Purge",
+  "rounds": 6,
+  "order": "Odd pairs CSharp then Rust; even pairs Rust then CSharp, independently launched processes.",
+  "environment": {
+    "cpu": "AMD Ryzen 9 9950X 16-Core Processor            ",
+    "processors": 32,
+    "ram": 134912737280,
+    "os": "10.0.26200.0",
+    "elevated": false,
+    "csharpDllSha256": "F54DBF281162C15D2CA28D3337267B2317A7E5E165F73E87FC87A642FCAB7F7E",
+    "rustExeSha256": "43C5F447E2CDFBE3FF4105D01BA67CF26DD7C0C1B3E8986C4D03EF754A9BDEB7"
+  },
+  "devices": {
+    "Q": {
+      "bus": "Spaces",
+      "disk": "存储空间",
+      "filesystem": "NTFS",
+      "backing": [
+        "Samsung SSD 980 500GB"
+      ]
+    },
+    "D": {
+      "bus": "SATA",
+      "disk": "HP SSD S700 1TB",
+      "filesystem": "NTFS"
+    }
+  },
+  "checks": {},
+  "observations": [
+    {
+      "drive": "Q",
+      "case": "volume-scan",
+      "engine": "CSharp",
+      "condition": "after verified standby purge",
+      "round": 1,
+      "at": "2026-12-02T01:48:57.1342677+08:00",
+      "wallMs": 50692.2935,
+      "metrics": {
+        "ms": 50533.4398,
+        "peak": 330436608,
+        "files": 636821,
+        "directories": 1658085,
+        "bytes": 303129092968,
+        "errors": 4,
+        "skipped": 0,
+        "topEntries": 100,
+        "rootEntries": 8,
+        "digest": null
+      },
+      "standby": {
+        "after": 32436224,
+        "before": 41337991168
+      },
+      "volumeReadBytes": 3474145280,
+      "volumeReadRequests": 794075
+    },
+    {
+      "drive": "Q",
+      "case": "volume-scan",
+      "engine": "CSharp",
+      "condition": "immediate repeat",
+      "round": 1,
+      "at": "2026-12-02T01:49:14.1944218+08:00",
+      "wallMs": 17005.1308,
+      "metrics": {
+        "ms": 16889.4729,
+        "peak": 337301504,
+        "files": 636821,
+        "directories": 1658085,
+        "bytes": 303129092968,
+        "errors": 4,
+        "skipped": 0,
+        "topEntries": 100,
+        "rootEntries": 8,
+        "digest": null
+      },
+      "volumeReadBytes": 69632,
+      "volumeReadRequests": 3
+    },
+    {
+      "drive": "Q",
+      "case": "volume-scan",
+      "engine": "Rust",
+      "condition": "after verified standby purge",
+      "round": 1,
+      "at": "2026-12-02T01:49:33.4005013+08:00",
+      "wallMs": 18495.4119,
+      "metrics": {
+        "bytes": 303129192252,
+        "digest": null,
+        "directories": 1658085,
+        "errors": 4,
+        "files": 636821,
+        "ms": 18359.5789,
+        "peak": 305225728,
+        "rootEntries": 8,
+        "skipped": 0,
+        "topEntries": 100
+      },
+      "standby": {
+        "after": 1884160,
+        "before": 3710693376
+      },
+      "volumeReadBytes": 3232710656,
+      "volumeReadRequests": 736303
+    },
+    {
+      "drive": "Q",
+      "case": "volume-scan",
+      "engine": "Rust",
+      "condition": "immediate repeat",
+      "round": 1,
+      "at": "2026-12-02T01:49:48.9671953+08:00",
+      "wallMs": 15532.6115,
+      "metrics": {
+        "bytes": 303129192252,
+        "digest": null,
+        "directories": 1658085,
+        "errors": 4,
+        "files": 636821,
+        "ms": 15448.704,
+        "peak": 305508352,
+        "rootEntries": 8,
+        "skipped": 0,
+        "topEntries": 100
+      },
+      "volumeReadBytes": 274432,
+      "volumeReadRequests": 29
+    },
+    {
+      "drive": "Q",
+      "case": "volume-scan",
+      "engine": "Rust",
+      "condition": "after verified standby purge",
+      "round": 2,
+      "at": "2026-12-02T01:50:07.2631876+08:00",
+      "wallMs": 17796.4453,
+      "metrics": {
+        "bytes": 303129192252,
+        "digest": null,
+        "directories": 1658085,
+        "errors": 4,
+        "files": 636821,
+        "ms": 17710.6587,
+        "peak": 303751168,
+        "rootEntries": 8,
+        "skipped": 0,
+        "topEntries": 100
+      },
+      "standby": {
+        "after": 2588672,
+        "before": 3519582208
+      },
+      "volumeReadBytes": 3313577984,
+      "volumeReadRequests": 755737
+    },
+    {
+      "drive": "Q",
+      "case": "volume-scan",
+      "engine": "Rust",
+      "condition": "immediate repeat",
+      "round": 2,
+      "at": "2026-12-02T01:50:21.6434592+08:00",
+      "wallMs": 14342.247,
+      "metrics": {
+        "bytes": 303129242135,
+        "digest": null,
+        "directories": 1658085,
+        "errors": 4,
+        "files": 636821,
+        "ms": 14260.1518,
+        "peak": 314875904,
+        "rootEntries": 8,
+        "skipped": 0,
+        "topEntries": 100
+      },
+      "volumeReadBytes": 196608,
+      "volumeReadRequests": 27
+    },
+    {
+      "drive": "Q",
+      "case": "volume-scan",
+      "engine": "CSharp",
+      "condition": "after verified standby purge",
+      "round": 2,
+      "at": "2026-12-02T01:50:39.5204082+08:00",
+      "wallMs": 17413.1912,
+      "metrics": {
+        "ms": 17282.4064,
+        "peak": 342159360,
+        "files": 636821,
+        "directories": 1658085,
+        "bytes": 303129242135,
+        "errors": 4,
+        "skipped": 0,
+        "topEntries": 100,
+        "rootEntries": 8,
+        "digest": null
+      },
+      "standby": {
+        "after": 6946816,
+        "before": 3028008960
+      },
+      "volumeReadBytes": 3013976064,
+      "volumeReadRequests": 683447
+    },
+    {
+      "drive": "Q",
+      "case": "volume-scan",
+      "engine": "CSharp",
+      "condition": "immediate repeat",
+      "round": 2,
+      "at": "2026-12-02T01:50:53.9096440+08:00",
+      "wallMs": 14355.6293,
+      "metrics": {
+        "ms": 14239.5683,
+        "peak": 343871488,
+        "files": 636821,
+        "directories": 1658085,
+        "bytes": 303129242135,
+        "errors": 4,
+        "skipped": 0,
+        "topEntries": 100,
+        "rootEntries": 8,
+        "digest": null
+      },
+      "volumeReadBytes": 1585152,
+      "volumeReadRequests": 44
+    },
+    {
+      "drive": "Q",
+      "case": "volume-scan",
+      "engine": "CSharp",
+      "condition": "after verified standby purge",
+      "round": 3,
+      "at": "2026-12-02T01:51:17.1080662+08:00",
+      "wallMs": 22678.3196,
+      "metrics": {
+        "ms": 22539.8176,
+        "peak": 338415616,
+        "files": 636821,
+        "directories": 1658085,
+        "bytes": 303129242135,
+        "errors": 4,
+        "skipped": 0,
+        "topEntries": 100,
+        "rootEntries": 8,
+        "digest": null
+      },
+      "standby": {
+        "after": 3035136,
+        "before": 3261485056
+      },
+      "volumeReadBytes": 3300806656,
+      "volumeReadRequests": 753161
+    },
+    {
+      "drive": "Q",
+      "case": "volume-scan",
+      "engine": "CSharp",
+      "condition": "immediate repeat",
+      "round": 3,
+      "at": "2026-12-02T01:51:31.5471469+08:00",
+      "wallMs": 14402.1502,
+      "metrics": {
+        "ms": 14289.8059,
+        "peak": 343871488,
+        "files": 636821,
+        "directories": 1658085,
+        "bytes": 303129310288,
+        "errors": 4,
+        "skipped": 0,
+        "topEntries": 100,
+        "rootEntries": 8,
+        "digest": null
+      },
+      "volumeReadBytes": 237568,
+      "volumeReadRequests": 22
+    },
+    {
+      "drive": "Q",
+      "case": "volume-scan",
+      "engine": "Rust",
+      "condition": "after verified standby purge",
+      "round": 3,
+      "at": "2026-12-02T01:51:49.3282765+08:00",
+      "wallMs": 17242.691,
+      "metrics": {
+        "bytes": 303129310288,
+        "digest": null,
+        "directories": 1658085,
+        "errors": 4,
+        "files": 636821,
+        "ms": 17143.1661,
+        "peak": 279633920,
+        "rootEntries": 8,
+        "skipped": 0,
+        "topEntries": 100
+      },
+      "standby": {
+        "after": 2215936,
+        "before": 3650068480
+      },
+      "volumeReadBytes": 3170361344,
+      "volumeReadRequests": 720521
+    },
+    {
+      "drive": "Q",
+      "case": "volume-scan",
+      "engine": "Rust",
+      "condition": "immediate repeat",
+      "round": 3,
+      "at": "2026-12-02T01:52:09.0459998+08:00",
+      "wallMs": 19674.9276,
+      "metrics": {
+        "bytes": 303129343832,
+        "digest": null,
+        "directories": 1658085,
+        "errors": 4,
+        "files": 636821,
+        "ms": 19547.4264,
+        "peak": 257736704,
+        "rootEntries": 8,
+        "skipped": 0,
+        "topEntries": 100
+      },
+      "volumeReadBytes": 364544,
+      "volumeReadRequests": 15
+    },
+    {
+      "drive": "Q",
+      "case": "volume-scan",
+      "engine": "Rust",
+      "condition": "after verified standby purge",
+      "round": 4,
+      "at": "2026-12-02T01:52:29.1639581+08:00",
+      "wallMs": 19429.6378,
+      "metrics": {
+        "bytes": 303129343832,
+        "digest": null,
+        "directories": 1658085,
+        "errors": 4,
+        "files": 636821,
+        "ms": 19334.0677,
+        "peak": 256765952,
+        "rootEntries": 8,
+        "skipped": 0,
+        "topEntries": 100
+      },
+      "standby": {
+        "after": 2408448,
+        "before": 4205993984
+      },
+      "volumeReadBytes": 2855034880,
+      "volumeReadRequests": 643503
+    },
+    {
+      "drive": "Q",
+      "case": "volume-scan",
+      "engine": "Rust",
+      "condition": "immediate repeat",
+      "round": 4,
+      "at": "2026-12-02T01:52:46.6008137+08:00",
+      "wallMs": 17397.2504,
+      "metrics": {
+        "bytes": 303129343832,
+        "digest": null,
+        "directories": 1658085,
+        "errors": 4,
+        "files": 636821,
+        "ms": 17305.7176,
+        "peak": 337530880,
+        "rootEntries": 8,
+        "skipped": 0,
+        "topEntries": 100
+      },
+      "volumeReadBytes": 81920,
+      "volumeReadRequests": 12
+    },
+    {
+      "drive": "Q",
+      "case": "volume-scan",
+      "engine": "CSharp",
+      "condition": "after verified standby purge",
+      "round": 4,
+      "at": "2026-12-02T01:53:06.6184798+08:00",
+      "wallMs": 19321.3027,
+      "metrics": {
+        "ms": 19092.2636,
+        "peak": 339394560,
+        "files": 636821,
+        "directories": 1658085,
+        "bytes": 303129343832,
+        "errors": 4,
+        "skipped": 0,
+        "topEntries": 100,
+        "rootEntries": 8,
+        "digest": null
+      },
+      "standby": {
+        "after": 12587008,
+        "before": 4406267904
+      },
+      "volumeReadBytes": 2889777152,
+      "volumeReadRequests": 653239
+    },
+    {
+      "drive": "Q",
+      "case": "volume-scan",
+      "engine": "CSharp",
+      "condition": "immediate repeat",
+      "round": 4,
+      "at": "2026-12-02T01:53:23.3115020+08:00",
+      "wallMs": 16655.7605,
+      "metrics": {
+        "ms": 16537.4308,
+        "peak": 331714560,
+        "files": 636821,
+        "directories": 1658085,
+        "bytes": 303129377180,
+        "errors": 4,
+        "skipped": 0,
+        "topEntries": 100,
+        "rootEntries": 8,
+        "digest": null
+      },
+      "volumeReadBytes": 282624,
+      "volumeReadRequests": 40
+    },
+    {
+      "drive": "Q",
+      "case": "volume-scan",
+      "engine": "CSharp",
+      "condition": "after verified standby purge",
+      "round": 5,
+      "at": "2026-12-02T01:53:45.0647754+08:00",
+      "wallMs": 21141.267,
+      "metrics": {
+        "ms": 20957.7551,
+        "peak": 338264064,
+        "files": 636821,
+        "directories": 1658085,
+        "bytes": 303129377180,
+        "errors": 4,
+        "skipped": 0,
+        "topEntries": 100,
+        "rootEntries": 8,
+        "digest": null
+      },
+      "standby": {
+        "after": 2105344,
+        "before": 3692859392
+      },
+      "volumeReadBytes": 3042701312,
+      "volumeReadRequests": 689161
+    },
+    {
+      "drive": "Q",
+      "case": "volume-scan",
+      "engine": "CSharp",
+      "condition": "immediate repeat",
+      "round": 5,
+      "at": "2026-12-02T01:54:00.6362292+08:00",
+      "wallMs": 15534.4846,
+      "metrics": {
+        "ms": 15414.2766,
+        "peak": 336957440,
+        "files": 636821,
+        "directories": 1658085,
+        "bytes": 303129377180,
+        "errors": 4,
+        "skipped": 0,
+        "topEntries": 100,
+        "rootEntries": 8,
+        "digest": null
+      },
+      "volumeReadBytes": 167936,
+      "volumeReadRequests": 16
+    },
+    {
+      "drive": "Q",
+      "case": "volume-scan",
+      "engine": "Rust",
+      "condition": "after verified standby purge",
+      "round": 5,
+      "at": "2026-12-02T01:54:18.3105440+08:00",
+      "wallMs": 17080.1658,
+      "metrics": {
+        "bytes": 303129443470,
+        "digest": null,
+        "directories": 1658085,
+        "errors": 4,
+        "files": 636821,
+        "ms": 16952.860699999997,
+        "peak": 324747264,
+        "rootEntries": 8,
+        "skipped": 0,
+        "topEntries": 100
+      },
+      "standby": {
+        "after": 2088960,
+        "before": 3680280576
+      },
+      "volumeReadBytes": 3194179584,
+      "volumeReadRequests": 726418
+    },
+    {
+      "drive": "Q",
+      "case": "volume-scan",
+      "engine": "Rust",
+      "condition": "immediate repeat",
+      "round": 5,
+      "at": "2026-12-02T01:54:34.0616198+08:00",
+      "wallMs": 15712.3012,
+      "metrics": {
+        "bytes": 303129443470,
+        "digest": null,
+        "directories": 1658085,
+        "errors": 4,
+        "files": 636821,
+        "ms": 15628.394699999999,
+        "peak": 306065408,
+        "rootEntries": 8,
+        "skipped": 0,
+        "topEntries": 100
+      },
+      "volumeReadBytes": 45056,
+      "volumeReadRequests": 6
+    },
+    {
+      "drive": "Q",
+      "case": "volume-scan",
+      "engine": "Rust",
+      "condition": "after verified standby purge",
+      "round": 6,
+      "at": "2026-12-02T01:54:54.9050013+08:00",
+      "wallMs": 20266.0011,
+      "metrics": {
+        "bytes": 303129443470,
+        "digest": null,
+        "directories": 1658085,
+        "errors": 4,
+        "files": 636821,
+        "ms": 20179.3115,
+        "peak": 305094656,
+        "rootEntries": 8,
+        "skipped": 0,
+        "topEntries": 100
+      },
+      "standby": {
+        "after": 2224128,
+        "before": 3508047872
+      },
+      "volumeReadBytes": 3187191808,
+      "volumeReadRequests": 725516
+    },
+    {
+      "drive": "Q",
+      "case": "volume-scan",
+      "engine": "Rust",
+      "condition": "immediate repeat",
+      "round": 6,
+      "at": "2026-12-02T01:55:14.3449976+08:00",
+      "wallMs": 19406.1038,
+      "metrics": {
+        "bytes": 303129443470,
+        "digest": null,
+        "directories": 1658085,
+        "errors": 4,
+        "files": 636821,
+        "ms": 19324.9283,
+        "peak": 283029504,
+        "rootEntries": 8,
+        "skipped": 0,
+        "topEntries": 100
+      },
+      "volumeReadBytes": 626688,
+      "volumeReadRequests": 49
+    },
+    {
+      "drive": "Q",
+      "case": "volume-scan",
+      "engine": "CSharp",
+      "condition": "after verified standby purge",
+      "round": 6,
+      "at": "2026-12-02T01:55:35.3651724+08:00",
+      "wallMs": 20224.246,
+      "metrics": {
+        "ms": 20067.9301,
+        "peak": 334647296,
+        "files": 636821,
+        "directories": 1658085,
+        "bytes": 303129487592,
+        "errors": 4,
+        "skipped": 0,
+        "topEntries": 100,
+        "rootEntries": 8,
+        "digest": null
+      },
+      "standby": {
+        "after": 5652480,
+        "before": 3693408256
+      },
+      "volumeReadBytes": 3273543680,
+      "volumeReadRequests": 746762
+    },
+    {
+      "drive": "Q",
+      "case": "volume-scan",
+      "engine": "CSharp",
+      "condition": "immediate repeat",
+      "round": 6,
+      "at": "2026-12-02T01:55:50.4859175+08:00",
+      "wallMs": 15085.8759,
+      "metrics": {
+        "ms": 14972.8237,
+        "peak": 340213760,
+        "files": 636821,
+        "directories": 1658085,
+        "bytes": 303129487592,
+        "errors": 4,
+        "skipped": 0,
+        "topEntries": 100,
+        "rootEntries": 8,
+        "digest": null
+      },
+      "volumeReadBytes": 176128,
+      "volumeReadRequests": 16
+    },
+    {
+      "drive": "D",
+      "case": "volume-scan",
+      "engine": "CSharp",
+      "condition": "after verified standby purge",
+      "round": 1,
+      "at": "2026-12-02T01:55:57.1255709+08:00",
+      "wallMs": 5241.3109,
+      "metrics": {
+        "ms": 5099.5286,
+        "peak": 210554880,
+        "files": 899882,
+        "directories": 98187,
+        "bytes": 297874247819,
+        "errors": 5,
+        "skipped": 1,
+        "topEntries": 100,
+        "rootEntries": 40,
+        "digest": null
+      },
+      "standby": {
+        "after": 245760,
+        "before": 3675922432
+      },
+      "volumeReadBytes": 460488704,
+      "volumeReadRequests": 77202
+    },
+    {
+      "drive": "D",
+      "case": "volume-scan",
+      "engine": "CSharp",
+      "condition": "immediate repeat",
+      "round": 1,
+      "at": "2026-12-02T01:55:58.0435432+08:00",
+      "wallMs": 894.168,
+      "metrics": {
+        "ms": 789.3431,
+        "peak": 210042880,
+        "files": 899882,
+        "directories": 98187,
+        "bytes": 297874247819,
+        "errors": 5,
+        "skipped": 1,
+        "topEntries": 100,
+        "rootEntries": 40,
+        "digest": null
+      },
+      "volumeReadBytes": 0,
+      "volumeReadRequests": 0
+    },
+    {
+      "drive": "D",
+      "case": "volume-scan",
+      "engine": "Rust",
+      "condition": "after verified standby purge",
+      "round": 1,
+      "at": "2026-12-02T01:56:01.5420706+08:00",
+      "wallMs": 3390.1213,
+      "metrics": {
+        "bytes": 297874247819,
+        "digest": null,
+        "directories": 98187,
+        "errors": 5,
+        "files": 899882,
+        "ms": 3329.1661,
+        "peak": 137736192,
+        "rootEntries": 40,
+        "skipped": 1,
+        "topEntries": 100
+      },
+      "standby": {
+        "after": 2285568,
+        "before": 300896256
+      },
+      "volumeReadBytes": 223928320,
+      "volumeReadRequests": 24676
+    },
+    {
+      "drive": "D",
+      "case": "volume-scan",
+      "engine": "Rust",
+      "condition": "immediate repeat",
+      "round": 1,
+      "at": "2026-12-02T01:56:02.2428285+08:00",
+      "wallMs": 676.9407,
+      "metrics": {
+        "bytes": 297874247819,
+        "digest": null,
+        "directories": 98187,
+        "errors": 5,
+        "files": 899882,
+        "ms": 621.7084000000001,
+        "peak": 137064448,
+        "rootEntries": 40,
+        "skipped": 1,
+        "topEntries": 100
+      },
+      "volumeReadBytes": 0,
+      "volumeReadRequests": 0
+    },
+    {
+      "drive": "D",
+      "case": "volume-scan",
+      "engine": "Rust",
+      "condition": "after verified standby purge",
+      "round": 2,
+      "at": "2026-12-02T01:56:05.7765050+08:00",
+      "wallMs": 3417.4469,
+      "metrics": {
+        "bytes": 297874247819,
+        "digest": null,
+        "directories": 98187,
+        "errors": 5,
+        "files": 899882,
+        "ms": 3356.2218000000003,
+        "peak": 128217088,
+        "rootEntries": 40,
+        "skipped": 1,
+        "topEntries": 100
+      },
+      "standby": {
+        "after": 1572864,
+        "before": 247791616
+      },
+      "volumeReadBytes": 220119040,
+      "volumeReadRequests": 24053
+    },
+    {
+      "drive": "D",
+      "case": "volume-scan",
+      "engine": "Rust",
+      "condition": "immediate repeat",
+      "round": 2,
+      "at": "2026-12-02T01:56:06.4526282+08:00",
+      "wallMs": 651.3552,
+      "metrics": {
+        "bytes": 297874247819,
+        "digest": null,
+        "directories": 98187,
+        "errors": 5,
+        "files": 899882,
+        "ms": 595.7966,
+        "peak": 130187264,
+        "rootEntries": 40,
+        "skipped": 1,
+        "topEntries": 100
+      },
+      "volumeReadBytes": 0,
+      "volumeReadRequests": 0
+    },
+    {
+      "drive": "D",
+      "case": "volume-scan",
+      "engine": "CSharp",
+      "condition": "after verified standby purge",
+      "round": 2,
+      "at": "2026-12-02T01:56:10.3723992+08:00",
+      "wallMs": 3811.9903,
+      "metrics": {
+        "ms": 3672.7311,
+        "peak": 210513920,
+        "files": 899882,
+        "directories": 98187,
+        "bytes": 297874247819,
+        "errors": 5,
+        "skipped": 1,
+        "topEntries": 100,
+        "rootEntries": 40,
+        "digest": null
+      },
+      "standby": {
+        "after": 3379200,
+        "before": 235978752
+      },
+      "volumeReadBytes": 243134464,
+      "volumeReadRequests": 29931
+    },
+    {
+      "drive": "D",
+      "case": "volume-scan",
+      "engine": "CSharp",
+      "condition": "immediate repeat",
+      "round": 2,
+      "at": "2026-12-02T01:56:11.4422205+08:00",
+      "wallMs": 1036.2693,
+      "metrics": {
+        "ms": 930.0705,
+        "peak": 209686528,
+        "files": 899882,
+        "directories": 98187,
+        "bytes": 297874247819,
+        "errors": 5,
+        "skipped": 1,
+        "topEntries": 100,
+        "rootEntries": 40,
+        "digest": null
+      },
+      "volumeReadBytes": 0,
+      "volumeReadRequests": 0
+    },
+    {
+      "drive": "D",
+      "case": "volume-scan",
+      "engine": "CSharp",
+      "condition": "after verified standby purge",
+      "round": 3,
+      "at": "2026-12-02T01:56:15.8547586+08:00",
+      "wallMs": 4274.3534,
+      "metrics": {
+        "ms": 4136.5657,
+        "peak": 210227200,
+        "files": 899882,
+        "directories": 98187,
+        "bytes": 297874247819,
+        "errors": 5,
+        "skipped": 1,
+        "topEntries": 100,
+        "rootEntries": 40,
+        "digest": null
+      },
+      "standby": {
+        "after": 6434816,
+        "before": 441339904
+      },
+      "volumeReadBytes": 229167104,
+      "volumeReadRequests": 24954
+    },
+    {
+      "drive": "D",
+      "case": "volume-scan",
+      "engine": "CSharp",
+      "condition": "immediate repeat",
+      "round": 3,
+      "at": "2026-12-02T01:56:16.8026631+08:00",
+      "wallMs": 922.9595,
+      "metrics": {
+        "ms": 815.1455,
+        "peak": 209108992,
+        "files": 899882,
+        "directories": 98187,
+        "bytes": 297874247819,
+        "errors": 5,
+        "skipped": 1,
+        "topEntries": 100,
+        "rootEntries": 40,
+        "digest": null
+      },
+      "volumeReadBytes": 0,
+      "volumeReadRequests": 0
+    },
+    {
+      "drive": "D",
+      "case": "volume-scan",
+      "engine": "Rust",
+      "condition": "after verified standby purge",
+      "round": 3,
+      "at": "2026-12-02T01:56:21.3764452+08:00",
+      "wallMs": 4453.0815,
+      "metrics": {
+        "bytes": 297874247819,
+        "digest": null,
+        "directories": 98187,
+        "errors": 5,
+        "files": 899882,
+        "ms": 4386.9464,
+        "peak": 145104896,
+        "rootEntries": 40,
+        "skipped": 1,
+        "topEntries": 100
+      },
+      "standby": {
+        "after": 11079680,
+        "before": 302784512
+      },
+      "volumeReadBytes": 273883136,
+      "volumeReadRequests": 34913
+    },
+    {
+      "drive": "D",
+      "case": "volume-scan",
+      "engine": "Rust",
+      "condition": "immediate repeat",
+      "round": 3,
+      "at": "2026-12-02T01:56:22.0809079+08:00",
+      "wallMs": 678.5422,
+      "metrics": {
+        "bytes": 297874247819,
+        "digest": null,
+        "directories": 98187,
+        "errors": 5,
+        "files": 899882,
+        "ms": 623.5195,
+        "peak": 134946816,
+        "rootEntries": 40,
+        "skipped": 1,
+        "topEntries": 100
+      },
+      "volumeReadBytes": 0,
+      "volumeReadRequests": 0
+    },
+    {
+      "drive": "D",
+      "case": "volume-scan",
+      "engine": "Rust",
+      "condition": "after verified standby purge",
+      "round": 4,
+      "at": "2026-12-02T01:56:25.6884100+08:00",
+      "wallMs": 3498.5833,
+      "metrics": {
+        "bytes": 297874247819,
+        "digest": null,
+        "directories": 98187,
+        "errors": 5,
+        "files": 899882,
+        "ms": 3437.4409,
+        "peak": 130228224,
+        "rootEntries": 40,
+        "skipped": 1,
+        "topEntries": 100
+      },
+      "standby": {
+        "after": 4165632,
+        "before": 253317120
+      },
+      "volumeReadBytes": 222396416,
+      "volumeReadRequests": 24412
+    },
+    {
+      "drive": "D",
+      "case": "volume-scan",
+      "engine": "Rust",
+      "condition": "immediate repeat",
+      "round": 4,
+      "at": "2026-12-02T01:56:26.3791647+08:00",
+      "wallMs": 665.8206,
+      "metrics": {
+        "bytes": 297874247819,
+        "digest": null,
+        "directories": 98187,
+        "errors": 5,
+        "files": 899882,
+        "ms": 601.3214999999999,
+        "peak": 130285568,
+        "rootEntries": 40,
+        "skipped": 1,
+        "topEntries": 100
+      },
+      "volumeReadBytes": 0,
+      "volumeReadRequests": 0
+    },
+    {
+      "drive": "D",
+      "case": "volume-scan",
+      "engine": "CSharp",
+      "condition": "after verified standby purge",
+      "round": 4,
+      "at": "2026-12-02T01:56:30.2340764+08:00",
+      "wallMs": 3749.288,
+      "metrics": {
+        "ms": 3601.9917,
+        "peak": 210333696,
+        "files": 899882,
+        "directories": 98187,
+        "bytes": 297874247819,
+        "errors": 5,
+        "skipped": 1,
+        "topEntries": 100,
+        "rootEntries": 40,
+        "digest": null
+      },
+      "standby": {
+        "after": 2342912,
+        "before": 246980608
+      },
+      "volumeReadBytes": 281468928,
+      "volumeReadRequests": 36776
+    },
+    {
+      "drive": "D",
+      "case": "volume-scan",
+      "engine": "CSharp",
+      "condition": "immediate repeat",
+      "round": 4,
+      "at": "2026-12-02T01:56:31.1806226+08:00",
+      "wallMs": 923.2483,
+      "metrics": {
+        "ms": 820.1374,
+        "peak": 209051648,
+        "files": 899882,
+        "directories": 98187,
+        "bytes": 297874247819,
+        "errors": 5,
+        "skipped": 1,
+        "topEntries": 100,
+        "rootEntries": 40,
+        "digest": null
+      },
+      "volumeReadBytes": 0,
+      "volumeReadRequests": 0
+    },
+    {
+      "drive": "D",
+      "case": "volume-scan",
+      "engine": "CSharp",
+      "condition": "after verified standby purge",
+      "round": 5,
+      "at": "2026-12-02T01:56:35.2239134+08:00",
+      "wallMs": 3933.9242,
+      "metrics": {
+        "ms": 3808.7707,
+        "peak": 208113664,
+        "files": 899882,
+        "directories": 98187,
+        "bytes": 297874247819,
+        "errors": 5,
+        "skipped": 1,
+        "topEntries": 100,
+        "rootEntries": 40,
+        "digest": null
+      },
+      "standby": {
+        "after": 5824512,
+        "before": 237383680
+      },
+      "volumeReadBytes": 246599680,
+      "volumeReadRequests": 29667
+    },
+    {
+      "drive": "D",
+      "case": "volume-scan",
+      "engine": "CSharp",
+      "condition": "immediate repeat",
+      "round": 5,
+      "at": "2026-12-02T01:56:36.1842259+08:00",
+      "wallMs": 935.8776,
+      "metrics": {
+        "ms": 828.1239,
+        "peak": 210485248,
+        "files": 899882,
+        "directories": 98187,
+        "bytes": 297874247819,
+        "errors": 5,
+        "skipped": 1,
+        "topEntries": 100,
+        "rootEntries": 40,
+        "digest": null
+      },
+      "volumeReadBytes": 0,
+      "volumeReadRequests": 0
+    },
+    {
+      "drive": "D",
+      "case": "volume-scan",
+      "engine": "Rust",
+      "condition": "after verified standby purge",
+      "round": 5,
+      "at": "2026-12-02T01:56:40.3711537+08:00",
+      "wallMs": 4080.2877,
+      "metrics": {
+        "bytes": 297874247819,
+        "digest": null,
+        "directories": 98187,
+        "errors": 5,
+        "files": 899882,
+        "ms": 4019.7036,
+        "peak": 143826944,
+        "rootEntries": 40,
+        "skipped": 1,
+        "topEntries": 100
+      },
+      "standby": {
+        "after": 3801088,
+        "before": 250695680
+      },
+      "volumeReadBytes": 239403008,
+      "volumeReadRequests": 28538
+    },
+    {
+      "drive": "D",
+      "case": "volume-scan",
+      "engine": "Rust",
+      "condition": "immediate repeat",
+      "round": 5,
+      "at": "2026-12-02T01:56:41.0321217+08:00",
+      "wallMs": 638.7276,
+      "metrics": {
+        "bytes": 297874247819,
+        "digest": null,
+        "directories": 98187,
+        "errors": 5,
+        "files": 899882,
+        "ms": 584.8072,
+        "peak": 138252288,
+        "rootEntries": 40,
+        "skipped": 1,
+        "topEntries": 100
+      },
+      "volumeReadBytes": 0,
+      "volumeReadRequests": 0
+    },
+    {
+      "drive": "D",
+      "case": "volume-scan",
+      "engine": "Rust",
+      "condition": "after verified standby purge",
+      "round": 6,
+      "at": "2026-12-02T01:56:44.9123708+08:00",
+      "wallMs": 3776.7919,
+      "metrics": {
+        "bytes": 297874247819,
+        "digest": null,
+        "directories": 98187,
+        "errors": 5,
+        "files": 899882,
+        "ms": 3717.6895999999997,
+        "peak": 139673600,
+        "rootEntries": 40,
+        "skipped": 1,
+        "topEntries": 100
+      },
+      "standby": {
+        "after": 671744,
+        "before": 230084608
+      },
+      "volumeReadBytes": 217178112,
+      "volumeReadRequests": 23606
+    },
+    {
+      "drive": "D",
+      "case": "volume-scan",
+      "engine": "Rust",
+      "condition": "immediate repeat",
+      "round": 6,
+      "at": "2026-12-02T01:56:45.6364243+08:00",
+      "wallMs": 699.0069,
+      "metrics": {
+        "bytes": 297874247819,
+        "digest": null,
+        "directories": 98187,
+        "errors": 5,
+        "files": 899882,
+        "ms": 643.6658,
+        "peak": 135675904,
+        "rootEntries": 40,
+        "skipped": 1,
+        "topEntries": 100
+      },
+      "volumeReadBytes": 0,
+      "volumeReadRequests": 0
+    },
+    {
+      "drive": "D",
+      "case": "volume-scan",
+      "engine": "CSharp",
+      "condition": "after verified standby purge",
+      "round": 6,
+      "at": "2026-12-02T01:56:49.9566740+08:00",
+      "wallMs": 4207.673,
+      "metrics": {
+        "ms": 4081.7475,
+        "peak": 209723392,
+        "files": 899882,
+        "directories": 98187,
+        "bytes": 297874247819,
+        "errors": 5,
+        "skipped": 1,
+        "topEntries": 100,
+        "rootEntries": 40,
+        "digest": null
+      },
+      "standby": {
+        "after": 24576,
+        "before": 249860096
+      },
+      "volumeReadBytes": 235515904,
+      "volumeReadRequests": 27917
+    },
+    {
+      "drive": "D",
+      "case": "volume-scan",
+      "engine": "CSharp",
+      "condition": "immediate repeat",
+      "round": 6,
+      "at": "2026-12-02T01:56:50.9024345+08:00",
+      "wallMs": 921.8597,
+      "metrics": {
+        "ms": 815.5043,
+        "peak": 210345984,
+        "files": 899882,
+        "directories": 98187,
+        "bytes": 297874247819,
+        "errors": 5,
+        "skipped": 1,
+        "topEntries": 100,
+        "rootEntries": 40,
+        "digest": null
+      },
+      "volumeReadBytes": 0,
+      "volumeReadRequests": 0
+    }
+  ],
+  "ramMapSha256": "E970913798481432CD590991577089E68510B861DC669DCAB24FEB06AAE0DF52"
+}
