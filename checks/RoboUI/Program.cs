@@ -26,6 +26,59 @@ internal static class Program
         if (!condition) throw new Exception(description);
     }
 
+    private static async Task CheckCase(TransferView view, string root)
+    {
+        string sensitive = Directory.CreateDirectory(Path.Combine(root, "sensitive")).FullName;
+        using var setup = Process.Start(new ProcessStartInfo("fsutil.exe")
+        {
+            UseShellExecute = false, CreateNoWindow = true,
+            ArgumentList = { "file", "setCaseSensitiveInfo", sensitive, "enable" }
+        })!;
+        await setup.WaitForExitAsync();
+        if (setup.ExitCode != 0)
+        {
+            Console.WriteLine("SKIP case-sensitive fixture unavailable");
+            return;
+        }
+
+        string upper = Path.Combine(sensitive, "A.txt"), lower = Path.Combine(sensitive, "a.txt");
+        File.WriteAllText(upper, "upper");
+        File.WriteAllText(lower, "lower");
+        string[] sources = [upper, lower, upper];
+        view.Prepare([upper], null);
+        view.AddSources(sources);
+        Require(view.SourcesBox.Text == upper + Environment.NewLine + lower, "case-sensitive selection");
+        view.Prepare([], null);
+
+        void Verify(string destination)
+        {
+            Require(File.ReadAllText(Path.Combine(destination, "A.txt")) == "upper" &&
+                    File.ReadAllText(Path.Combine(destination, "a.txt")) == "lower", "case-sensitive contents");
+        }
+
+        string alias = Path.Combine(root, "Mixed.txt");
+        File.WriteAllText(alias, "mixed");
+        string[] aliases = [alias, Path.Combine(root, "mixed.txt")];
+        string safe = Directory.CreateDirectory(Path.Combine(sensitive, "safe")).FullName;
+        var copy = await TransferEngine.RunAsync(new(sources, safe, true, true), _ => { }, default);
+        Require(copy.Files == 2 && copy.Errors == 0, $"Safe copied {copy.Files}: {string.Join(", ", copy.Notes)}");
+        Verify(safe);
+        copy = await TransferEngine.RunAsync(new(sources, root, true, true), _ => { }, default);
+        Require(copy.Errors == 1 && !copy.Changed && copy.Notes.Any(n => n.Contains("大小写")), "Safe case conflict");
+
+        string robo = Directory.CreateDirectory(Path.Combine(sensitive, "robo")).FullName;
+        var result = await RobocopyEngine.RunAsync(new(sources, robo), _ => { }, default);
+        Require(result.CompletedBatches == 2 && result.Errors == 0, $"Robo batches {result.CompletedBatches}");
+        Verify(robo);
+        copy = await TransferEngine.RunAsync(new(aliases, safe, true, true), _ => { }, default);
+        Require(copy.Files == 1 && copy.Errors == 0, "ordinary case aliases");
+        result = await RobocopyEngine.RunAsync(new(aliases, robo), _ => { }, default);
+        Require(result.CompletedBatches == 1 && result.Errors == 0, "ordinary Robo aliases");
+        result = await RobocopyEngine.RunAsync(new(sources, root), _ => { }, default);
+        Require(result.Errors == 1 && !result.Changed && result.Notes.Any(n => n.Contains("同一目标")), "Robo case conflict");
+        Console.WriteLine("PASS WPF selection, Safe and Robocopy case-sensitive files and conflicts");
+    }
+
     private static async Task CheckQueue()
     {
         string temp = Path.TrimEndingDirectorySeparator(Path.GetFullPath(Path.GetTempPath()));
@@ -57,6 +110,7 @@ internal static class Program
         try
         {
             window.Show();
+            await CheckCase(view, fixture.FullName);
             Require(engine.SelectedIndex == 0 && verify.IsEnabled, "default Atlas verification");
             verify.IsChecked = true;
             engine.SelectedIndex = 1;
