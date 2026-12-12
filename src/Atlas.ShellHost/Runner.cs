@@ -58,7 +58,10 @@ static class Runner
             [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
             try {
                 {{r.command}}
-                if (!$?) { if ($LASTEXITCODE) { exit $LASTEXITCODE }; exit 1 }
+                if (!$?) { exit 1 }
+            } catch {
+                [Console]::Error.WriteLine($_.Exception.Message)
+                exit 1
             } finally {
                 if ($PWD.Provider.Name -eq 'FileSystem') { [Console]::Error.WriteLine('{{marker}}' + $PWD.ProviderPath) }
             }

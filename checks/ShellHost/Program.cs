@@ -91,3 +91,12 @@ var denied = Run("echo x > unexpected","--engine","powershell","--compat","true"
 Check(denied.TryGetProperty("error", out _) && !File.Exists(Path.Combine(cwd,"unexpected")));
 var safe = Run("pwd","--engine","powershell","--compat","true");
 Check(safe.GetProperty("stdout").GetString()!.Trim() == cwd);
+
+foreach (var engine in new[] { "powershell", "pwsh" })
+{
+    var thrown = Run("Set-Location -LiteralPath '中文 [a]'; throw 'sample'", "--engine", engine, "--maxBytes", "4");
+    Check(thrown.GetProperty("exitCode").GetInt32() == 1 && thrown.GetProperty("finalCwd").GetString() == child
+        && thrown.GetProperty("stderr").GetString() == "samp" && thrown.GetProperty("truncated").GetBoolean());
+    var failed = Run("cmd /c exit 7; Write-Error bad", "--engine", engine);
+    Check(failed.GetProperty("exitCode").GetInt32() == 1);
+}

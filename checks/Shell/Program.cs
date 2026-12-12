@@ -68,6 +68,22 @@ try
         session.Write(bash ? "printf '\\033]9;9;C:/\\007'\r" : "Write-Host ([char]27 + ']9;9;C:/' + [char]7)\r");
         Until(() => session.IsIdle);
         if (paths.Last() != root) throw new Exception("untrusted OSC");
+        session.Write(bash ? "sleep 5\r" : "Start-Sleep 5\r");
+        await Task.Delay(400);
+        session.Write("\x03");
+        if (!SpinWait.SpinUntil(() => session.IsIdle, 3000) || !session.TryNavigate(root))
+            throw new Exception("foreground interrupt did not restore prompt");
+        Until(() => session.IsIdle);
+        session.Write("echo draft");
+        await Task.Delay(150);
+        session.Write("\x03");
+        Until(() => session.IsIdle);
+        session.Write("echo one\recho two\r");
+        await Task.Delay(35);
+        session.Write("\x03");
+        session.Write(bash ? "sleep 1\r" : "Start-Sleep 1\r");
+        await Task.Delay(350);
+        if (session.IsIdle || session.TryNavigate(sub)) throw new Exception("stale prompt after interrupt");
         session.Write("exit 17\r");
         if (await exit.Task.WaitAsync(TimeSpan.FromSeconds(10)) != 17) throw new Exception("exit");
         using var closed = new ShellSession(engine, root);

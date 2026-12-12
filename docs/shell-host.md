@@ -23,7 +23,7 @@ cwd 必须是已存在的 Windows 盘符绝对目录。command 使用所选引�
 
 默认 compat 为 false，原样使用所选引擎语法。显式开启后仅接受两个 PowerShell 引擎中的精确命令 pwd 和 ls，分别输出当前路径及子项名称。其他输入一律拒绝，包括参数、组合命令和重定向。
 
-输出一行 UTF-8 JSON。engine 和 executable 标识启动引擎和程序，stdout 和 stderr 分别按 UTF-8 解码，exitCode 是进程退出码，CLI 同步返回该值。启动或参数失败返回 error，CLI 返回 1。finalCwd 是退出时上报的目录，WSL 返回 Linux 路径，其他返回 Windows 路径。覆盖退出钩子、重定向错误流、非文件系统位置或异常退出可能导致目录缺失或不准确。没有报告时返回 null。
+输出一行 UTF-8 JSON。engine 和 executable 标识启动引擎和程序，stdout 和 stderr 分别按 UTF-8 解码，exitCode 是进程退出码，CLI 同步返回该值。启动或参数失败返回 error，CLI 返回 1。PowerShell 的最后一条命令失败时返回 1，终止性异常的消息写入 stderr。要保留原生程序的具体退出码，请在其后显式执行 `exit $LASTEXITCODE`。finalCwd 是退出时上报的目录，WSL 返回 Linux 路径，其他返回 Windows 路径。覆盖退出钩子、重定向错误流、非文件系统位置或异常退出可能导致目录缺失或不准确。没有报告时返回 null。
 
 每个流各保留前 maxBytes 字节（默认 1048576，范围 1 到 4194304），超出时 truncated 为 true，截断处可能有替换字符。timeoutMs 默认 30000，范围 1 到 3600000。超时或取消时 timedOut 或 cancelled 为 true，exitCode 为 null，CLI 返回 1。支持 Ctrl+C。宿主在退出或中止调用时结束 Windows 作业中的进程，不保证终止已脱离作业或 WSL 内的后台任务，无法撤销已生效的改动。
 

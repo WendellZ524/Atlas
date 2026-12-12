@@ -126,7 +126,7 @@ internal sealed class ShellSession(string engine, string directory) : IDisposabl
     private async Task Watch()
     {
         var prefix = Path.Combine(workspace, "prompt");
-        int sequence = 1;
+
         string? previous = null;
         while (true)
         {
@@ -146,6 +146,7 @@ internal sealed class ShellSession(string engine, string directory) : IDisposabl
                 sequence++;
                 if (--pending > 0) continue;
                 pending = 0;
+                interrupting = false;
                 atPrompt = true;
                 idle = !editing;
                 var mapped = Map(path);
@@ -158,13 +159,11 @@ internal sealed class ShellSession(string engine, string directory) : IDisposabl
     }
 
     // Each submitted line may produce a prompt. Never navigate on an intermediate one.
-    private int pending = 1;
+    private int pending = 1, sequence = 1;
+    private bool interrupting;
     private bool editing, navigating, atPrompt;
     private static readonly string WslRoot = @"\\wsl.localhost\" + Distro;
-    private static bool Local(string path) => path.Length >= 3 && char.IsAsciiLetter(path[0]) &&
-        path[1..3] == @":\" && new DriveInfo(path[..3]).DriveType is DriveType.Fixed or DriveType.Removable or DriveType.Ram;
-
-    private bool Supported(string path) => !path.Any(char.IsControl) && (Local(path) ||
+    private bool Supported(string path) => !path.Any(char.IsControl) && (ShellPath.IsLocal(path) ||
         engine == Wsl && path.StartsWith(WslRoot + "\\", StringComparison.OrdinalIgnoreCase));
 
     private string? Map(string path)
@@ -187,7 +186,7 @@ internal sealed class ShellSession(string engine, string directory) : IDisposabl
         return engine switch
         {
             Git => BashQuote(path.Replace('\\','/')),
-            Wsl => BashQuote(Local(path) ? Linux(path) : path[WslRoot.Length..].Replace('\\','/')),
+            Wsl => BashQuote(ShellPath.IsLocal(path) ? Linux(path) : path[WslRoot.Length..].Replace('\\','/')),
             _ => "'" + System.Text.RegularExpressions.Regex.Replace(path, "['‘’‚‛]", "$0$0") + "'"
         };
     }
@@ -235,8 +234,14 @@ internal sealed class ShellSession(string engine, string directory) : IDisposabl
             int submit = input.LastIndexOfAny(['\r', '\n', '\x03']);
             foreach (char key in input)
             {
-                if (key == '\x03') pending = 1;
-                if (key is '\r' or '\n') pending++;
+                if (key is not ('\r' or '\n' or '\x03')) continue;
+                // A foreground interrupt normally shares the running command's prompt.
+                // Already published prompts and queued commands cannot acknowledge it.
+                // If more input is submitted before recovery, count both possible prompts.
+                if (interrupting) pending++;
+                interrupting = key == '\x03' && pending == 1 && !editing &&
+                    !File.Exists(Path.Combine(workspace, "prompt" + sequence));
+                if (!interrupting) pending++;
             }
             if (submit >= 0) atPrompt = false;
             editing = submit != input.Length - 1;

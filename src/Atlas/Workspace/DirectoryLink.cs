@@ -69,9 +69,7 @@ internal sealed class DirectoryLink : IDisposable
         const string wslRoot = @"\\wsl.localhost\";
         if (wsl && path.StartsWith(wslRoot, StringComparison.OrdinalIgnoreCase))
             return path[wslRoot.Length..].Split('\\')[0] is not ("" or "." or "..");
-        if (!char.IsAsciiLetter(path[0]) || path[1] != ':') return false;
-        try { return new DriveInfo(path[..1]).DriveType is DriveType.Fixed or DriveType.Removable or DriveType.Ram; }
-        catch (IOException) { return false; }
+        return Atlas.ShellPath.IsLocal(path);
     }
 
     private void BrowserMoved(string path)
