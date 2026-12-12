@@ -65,8 +65,26 @@ internal static class Program
             Click(toggle);
             await tabs.NavigateAsync(folder);
             await Wait(() => dock.CurrentPath == folder && first.IsIdle, "file navigation to shell");
-            first.Write("cd ..\r");
+            var screen = (TerminalSurface)dock.Screens.Children[0];
+            var web = ((Microsoft.Web.WebView2.Wpf.WebView2)screen.Content).CoreWebView2;
+            Task Key(string type) => web.CallDevToolsProtocolMethodAsync("Input.dispatchKeyEvent",
+                System.Text.Json.JsonSerializer.Serialize(new { type, key = "Enter", code = "Enter", windowsVirtualKeyCode = 13 }));
+            await web.CallDevToolsProtocolMethodAsync("Input.insertText", """{"text":"cd .."}""");
+            await Wait(() => !first.IsIdle, "keyboard input did not reach shell");
+            await Key("keyDown");
+            await Key("keyUp");
             await Wait(() => tabs.CurrentDirectory == root.FullName && first.IsIdle, "shell navigation to browser");
+            foreach (var type in new[] { "dragEnter", "dragOver", "drop" })
+            {
+                var data = new { items = Array.Empty<object>(), files = new[] { folder }, dragOperationsMask = 1 };
+                await web.CallDevToolsProtocolMethodAsync("Input.dispatchDragEvent",
+                    System.Text.Json.JsonSerializer.Serialize(new { type, x = 40, y = 40, data }));
+            }
+            await Wait(() => !first.IsIdle, "drop did not insert a path");
+            await Task.Delay(200);
+            Check(tabs.CurrentDirectory == root.FullName && !first.IsIdle, "drop submitted the command");
+            first.Write("\u0003");
+            await Wait(() => first.IsIdle, "Ctrl+C did not restore a prompt");
             await tabs.OpenNewTabAsync();
             Check(tabs.Active.DockHost.Content is null, "new page inherited a terminal");
             Click(toggle);
