@@ -65,7 +65,8 @@ export function compare({ source, records }) {
     for (const pair of Object.values(Object.groupBy(rows, r => r.pair))) {
       const a = pair.find(r => r.engine === 'Native')
       const b = pair.find(r => r.engine === 'Sibling')
-      if (pair.length !== 2 || !a || !b || !a.pair ||
+      if (pair.length !== 2 || !a || !b || !a.pair || a.round !== b.round ||
+          !Number.isInteger(a.round) || a.round < 1 || a.round > source.rounds ||
           !pair.every(r => Number.isFinite(r.wallMs) && r.wallMs > 0)) continue
       native.push(a.wallMs)
       sibling.push(b.wallMs)

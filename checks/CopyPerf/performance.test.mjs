@@ -36,7 +36,7 @@ test('mismatches or partial runs cannot pass and 20 pairs report nearest-rank P9
   assert.equal(perf.compare(run).filter(g => g.status === 'INCONCLUSIVE').length, 2)
   const full = reports()[0]
   full.source.rounds = 20
-  full.records.push(...full.records.map(r => ({ ...r, pair: r.pair + '-repeat' })))
+  full.records.push(...full.records.map(r => ({ ...r, round: r.round + 10, pair: r.pair + '-repeat' })))
   assert.ok(perf.compare(full).every(g => Number.isFinite(g.p95DeltaMs)))
   full.source.complete = false
   assert.ok(perf.compare(full).every(g => g.status === 'INCONCLUSIVE'))
@@ -45,4 +45,10 @@ test('mismatches or partial runs cannot pass and 20 pairs report nearest-rank P9
 test('markdown identifies the report and displays verdicts', () => {
   const md = perf.markdown([{file:'bulk.json', ...perf.compare(reports()[1])[0]}])
   assert.match(md, /bulk.json.*18.02.*REGRESSION.*PASS/)
+})
+
+test('a missing round replaced by an out-of-range pair cannot pass', () => {
+  const raw = load('copy-desktop-tiny')
+  for (const r of raw.observations) if (r.round === 1) r.round = 11
+  assert.ok(perf.compare(perf.normalize(raw)).every(g => g.status === 'INCONCLUSIVE'))
 })
