@@ -163,3 +163,32 @@ internal static class NativeTransfer
         }
     }
 }
+
+// Conservative overlap protection is independent of case-sensitive selection.
+internal sealed class SourceOverlap
+{
+    private readonly HashSet<string> names;
+    private readonly string[] sorted;
+
+    internal SourceOverlap(IEnumerable<string> sources)
+    {
+        names = sources.ToHashSet(StringComparer.OrdinalIgnoreCase);
+        sorted = names.Order(StringComparer.OrdinalIgnoreCase).ToArray();
+    }
+
+    internal bool ContainsAncestor(string target)
+    {
+        for (string? path = target; path != null; path = Path.GetDirectoryName(path))
+            if (names.Contains(path)) return true;
+        return false;
+    }
+
+    internal bool ContainsChild(string target)
+    {
+        string prefix = Path.EndsInDirectorySeparator(target) ? target : target + Path.DirectorySeparatorChar;
+        int index = Array.BinarySearch(sorted, prefix, StringComparer.OrdinalIgnoreCase);
+        if (index >= 0) return true;
+        index = ~index;
+        return index < sorted.Length && sorted[index].StartsWith(prefix, StringComparison.OrdinalIgnoreCase);
+    }
+}

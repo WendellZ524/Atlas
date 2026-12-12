@@ -21,7 +21,7 @@ internal static class RobocopyPlan
         if (!Directory.Exists(destination)) throw new IOException("目标须为已有文件夹。");
         string actualDestination = NativeTransfer.FinalPath(destination);
         var sourceNames = new HashSet<string>(StringComparer.Ordinal);
-        var targetNames = new HashSet<string>(NativeTransfer.TargetComparer(destination));
+        var targetNames = new Dictionary<string, RobocopyRoot>(NativeTransfer.TargetComparer(destination));
         var plan = new List<RobocopyRoot>();
         foreach (string input in request.Sources)
         {
@@ -45,20 +45,19 @@ internal static class RobocopyPlan
                     throw new IOException($"目标有同名的不同类型项目：{target}");
             }
             string actualTarget = attributes.HasValue ? NativeTransfer.FinalPath(target) : Path.Combine(actualDestination, name);
-            if (!targetNames.Add(actualTarget)) throw new IOException($"多个来源会写入同一目标：{target}");
-            plan.Add(new(source, target, directory));
+            var root = new RobocopyRoot(source, target, directory);
+            if (!targetNames.TryAdd(actualTarget, root))
+            {
+                var prior = targetNames[actualTarget];
+                throw new IOException($"多个来源会写入同一目标，均未写入：{prior.Source} → {prior.Target}，{source} → {target}");
+            }
+            plan.Add(root);
         }
-        var overlapNames = sourceNames.ToHashSet(StringComparer.OrdinalIgnoreCase);
-        var sortedSources = overlapNames.Order(StringComparer.OrdinalIgnoreCase).ToArray();
-        foreach (string target in targetNames)
+        var overlap = new SourceOverlap(sourceNames);
+        foreach (string target in targetNames.Keys)
         {
-            // Includes canonical paths for DOS short-name aliases and mount-point spellings.
-            for (string? ancestor = target; ancestor is not null; ancestor = Path.GetDirectoryName(ancestor))
-                if (overlapNames.Contains(ancestor)) throw new IOException($"复制目标与来源重叠：{target}");
-            string prefix = Path.EndsInDirectorySeparator(target) ? target : target + Path.DirectorySeparatorChar;
-            int firstChild = Array.BinarySearch(sortedSources, prefix, StringComparer.OrdinalIgnoreCase);
-            if (firstChild < 0) firstChild = ~firstChild;
-            if (firstChild < sortedSources.Length && sortedSources[firstChild].StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
+            if (overlap.ContainsAncestor(target)) throw new IOException($"复制目标与来源重叠：{target}");
+            if (overlap.ContainsChild(target))
                 throw new IOException($"目标目录包含另一个来源：{target}");
         }
         foreach (var root in plan)

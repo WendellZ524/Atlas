@@ -52,3 +52,9 @@ test('a missing round replaced by an out-of-range pair cannot pass', () => {
   for (const r of raw.observations) if (r.round === 1) r.round = 11
   assert.ok(perf.compare(perf.normalize(raw)).every(g => g.status === 'INCONCLUSIVE'))
 })
+
+test('a drive letter alone cannot establish disk identity', () => {
+  const raw = load('copy-desktop-tiny')
+  delete raw.volumes
+  assert.ok(perf.compare(perf.normalize(raw)).every(g => g.status === 'INCONCLUSIVE'))
+})

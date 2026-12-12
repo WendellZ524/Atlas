@@ -70,4 +70,4 @@ node --test checks/CopyPerf/performance.test.mjs
 node checks/CopyPerf/performance.mjs compare acceptance docs/copy-desktop-tiny.json docs/copy-desktop-bulk.json docs/copy-desktop-mixed.json
 ```
 
-支持原始报告或统一记录（从 source 重算）。仅在同一报告内按轮次配对 Native 和 Sibling，旧报告假设单机。正式观测须覆盖全部声明轮次且至少十对。wallMs 分别给出双方中位数、候选减原生的配对差中位数、配对降幅中位数及候选严格更快的百分比。至少二十对才给出差值 P95（最近秩）。按[桌面验收](../../docs/desktop-safe-copy-acceptance.md)使用未舍入值，单文件差值最多 5 ms，混合降幅至少 20%。correctness 为整份报告的候选元数据核对结果，含预热，与性能判定分列。
+支持原始报告或统一记录（从 source 重算）。仅在同一报告内按轮次配对 Native 和 Sibling，旧报告假设单机。仅有盘符且缺少磁盘信息时判为 INCONCLUSIVE。正式观测须覆盖全部声明轮次且至少十对。wallMs 分别给出双方中位数、候选减原生的配对差中位数、配对降幅中位数及候选严格更快的百分比。至少二十对才给出差值 P95（最近秩）。按[桌面验收](../../docs/desktop-safe-copy-acceptance.md)使用未舍入值，单文件差值最多 5 ms，混合降幅至少 20%。correctness 为整份报告的候选元数据核对结果，含预热，与性能判定分列。

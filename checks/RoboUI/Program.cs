@@ -7,13 +7,13 @@ using Atlas;
 internal static class Program
 {
     [STAThread]
-    private static int Main()
+    private static int Main(string[] args)
     {
         var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
         int code = 0;
         app.Dispatcher.InvokeAsync(async () =>
         {
-            try { await CheckQueue(); }
+            try { await CheckQueue(args); }
             catch (Exception ex) { Console.Error.WriteLine(ex); code = 1; }
             finally { app.Shutdown(); }
         });
@@ -64,7 +64,7 @@ internal static class Program
         Require(copy.Files == 2 && copy.Errors == 0, $"Safe copied {copy.Files}: {string.Join(", ", copy.Notes)}");
         Verify(safe);
         copy = await TransferEngine.RunAsync(new(sources, root, true, true), _ => { }, default);
-        Require(copy.Errors == 1 && !copy.Changed && copy.Notes.Any(n => n.Contains("大小写")), "Safe case conflict");
+        Require(copy.Errors == 1 && !copy.Changed && copy.Notes.Any(n => n.Contains("大小写") && n.Contains(upper) && n.Contains(lower) && n.Contains("未写入")), "Safe case conflict");
 
         string robo = Directory.CreateDirectory(Path.Combine(sensitive, "robo")).FullName;
         var result = await RobocopyEngine.RunAsync(new(sources, robo), _ => { }, default);
@@ -75,11 +75,11 @@ internal static class Program
         result = await RobocopyEngine.RunAsync(new(aliases, robo), _ => { }, default);
         Require(result.CompletedBatches == 1 && result.Errors == 0, "ordinary Robo aliases");
         result = await RobocopyEngine.RunAsync(new(sources, root), _ => { }, default);
-        Require(result.Errors == 1 && !result.Changed && result.Notes.Any(n => n.Contains("同一目标")), "Robo case conflict");
+        Require(result.Errors == 1 && !result.Changed && result.Notes.Any(n => n.Contains("同一目标") && n.Contains(upper) && n.Contains(lower) && n.Contains("未写入")), "Robo case conflict");
         Console.WriteLine("PASS WPF selection, Safe and Robocopy case-sensitive files and conflicts");
     }
 
-    private static async Task CheckQueue()
+    private static async Task CheckQueue(string[] args)
     {
         string temp = Path.TrimEndingDirectorySeparator(Path.GetFullPath(Path.GetTempPath()));
         var fixture = Directory.CreateDirectory(Path.Combine(temp, "AtlasRoboUI-" + Guid.NewGuid().ToString("N")));
@@ -110,7 +110,8 @@ internal static class Program
         try
         {
             window.Show();
-            await CheckCase(view, fixture.FullName);
+            if (!args.Contains("--queue-only")) await CheckCase(view, fixture.FullName);
+            if (args.Contains("--case-only")) return;
             Require(engine.SelectedIndex == 0 && verify.IsEnabled, "default Atlas verification");
             verify.IsChecked = true;
             engine.SelectedIndex = 1;

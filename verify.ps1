@@ -17,7 +17,13 @@ function Invoke-AtlasCheck {
     } else {
         Write-Host "Running $Name"
         try {
-            & $Run | Out-Host
+            & $Run | ForEach-Object {
+                if ($_ -is [string] -and $_ -match '^SKIP (.+)$') {
+                    $state = 'SKIP'
+                    $detail = $Matches[1]
+                }
+                $_
+            } | Out-Host
         } catch {
             $state = 'FAIL'
             $detail = $_.Exception.Message
@@ -44,9 +50,14 @@ try {
     Invoke-AtlasCheck 'WPF build' {
         Invoke-AtlasTool dotnet @('build','src/Atlas/Atlas.csproj','-c','Release')
     }
-    foreach ($suite in 'Browser','Transfer','Robocopy','RoboUI','Scan','MftTree','MftReader','MftPipe') {
+    foreach ($suite in 'Browser','Transfer','Robocopy','Scan','MftTree','MftReader','MftPipe') {
         Invoke-AtlasCheck $suite {
             Invoke-AtlasTool dotnet @('run','--project',"checks/$suite/$($suite)Checks.csproj",'-c','Release')
+        }
+    }
+    foreach ($mode in 'case','queue') {
+        Invoke-AtlasCheck "RoboUI $mode" {
+            Invoke-AtlasTool dotnet @('run','--project','checks/RoboUI/RoboUIChecks.csproj','-c','Release','--',"--$mode-only")
         }
     }
     $cargo = (Get-Command cargo -ErrorAction SilentlyContinue | Select-Object -First 1).Source

@@ -78,7 +78,7 @@ export function compare({ source, records }) {
     const deltaMs = median(deltas)
     const improvementPct = median(improvements)
     if (n >= 10 && n === source.rounds && rows.length === 2*n && source.complete &&
-        drive && sample && cache && typeof verify === 'boolean' &&
+        drive && rows[0].disk?.disk && sample && cache && typeof verify === 'boolean' &&
         (workload === 'mixed' ? source.inputType === 'directory'
           : ['bulk','tiny'].includes(workload) && source.inputType === 'file')) {
       const pass = workload === 'mixed' ? improvementPct >= 20 : deltaMs <= 5

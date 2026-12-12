@@ -48,22 +48,21 @@ internal static class TransferEngine
                 catch (Exception ex) when (IsFileError(ex)) { status.Note(input, ex.Message, true); }
             }
             if (request.Sources.Length == 0) throw new IOException("请选择至少一个来源");
-            var overlapNames = sourceNames.ToHashSet(StringComparer.OrdinalIgnoreCase);
-            var sortedSources = overlapNames.Order(StringComparer.OrdinalIgnoreCase).ToArray();
+            var overlap = new SourceOverlap(sourceNames);
             // Check every root before writing; aliases such as short names resolve through file handles.
-            var targets = new HashSet<string>(NativeTransfer.TargetComparer(destination));
+            var targets = new Dictionary<string, (string Source, string Target)>(NativeTransfer.TargetComparer(destination));
             foreach (var root in roots)
             {
                 // Exact duplicate targets still follow the requested skip/overwrite order.
-                if (!targets.Add(root.Target) && targets.TryGetValue(root.Target, out var prior) && prior != root.Target)
-                    throw new IOException($"目标不区分大小写：{prior} / {root.Target}");
+                if (!targets.TryAdd(root.Target, root) && targets[root.Target].Target != root.Target)
+                    throw new IOException($"目标不区分大小写，均未写入：{targets[root.Target].Source} → {targets[root.Target].Target}，{root.Source} → {root.Target}");
                 var targetAttrs = AttributesOrMissing(root.Target);
                 if (targetAttrs.HasValue && (targetAttrs.Value & FileAttributes.ReparsePoint) != 0)
                     throw new IOException($"目标包含重解析点 {root.Target}");
                 string actualTarget = targetAttrs.HasValue
                     ? NativeTransfer.FinalPath(root.Target)
                     : Path.Combine(destinationFinal, Path.GetFileName(root.Target));
-                if (OverlapsSource(actualTarget, overlapNames, sortedSources))
+                if (overlap.ContainsAncestor(actualTarget) || overlap.ContainsChild(actualTarget))
                     throw new IOException($"复制目标与来源重叠 {root.Target}");
             }
 
@@ -268,17 +267,6 @@ internal static class TransferEngine
         try { return File.GetAttributes(path); }
         catch (FileNotFoundException) { return null; }
         catch (DirectoryNotFoundException) { return null; }
-    }
-
-    private static bool OverlapsSource(string target, HashSet<string> sourceNames, string[] sortedSources)
-    {
-        for (string? path = target; path != null; path = Path.GetDirectoryName(path))
-            if (sourceNames.Contains(path)) return true;
-        string prefix = Path.EndsInDirectorySeparator(target) ? target : target + Path.DirectorySeparatorChar;
-        int index = Array.BinarySearch(sortedSources, prefix, StringComparer.OrdinalIgnoreCase);
-        if (index >= 0) return true;
-        index = ~index;
-        return index < sortedSources.Length && sortedSources[index].StartsWith(prefix, StringComparison.OrdinalIgnoreCase);
     }
 
     private static string Normalize(string input)
