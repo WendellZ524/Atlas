@@ -225,6 +225,13 @@ internal sealed class ShellSession(string engine, string directory) : IDisposabl
         {
             if (stopped || !started) return;
             if (input.Length == 0) return;
+            // xterm sends focus notifications when ConPTY enables mode 1004.
+            // They belong to the terminal protocol and never edit the command line.
+            if (input is "\u001b[I" or "\u001b[O")
+            {
+                inputQueue.Writer.TryWrite(input);
+                return;
+            }
             int submit = input.LastIndexOfAny(['\r', '\n', '\x03']);
             foreach (char key in input)
             {

@@ -17,6 +17,7 @@ internal static class Program
             try
             {
                 await CheckLinks(temp.FullName);
+                if (args.Contains("--desktop")) await CheckDock();
                 code = 0;
             }
             catch (Exception e) { Console.Error.WriteLine(e); }
@@ -29,6 +30,67 @@ internal static class Program
     static void Check(bool condition, string message)
     {
         if (!condition) throw new InvalidOperationException(message);
+    }
+
+    private static async Task Wait(Func<bool> ready, string message)
+    {
+        for (int i = 0; i < 400; i++)
+        {
+            if (ready()) return;
+            await Task.Delay(50);
+        }
+        throw new TimeoutException(message);
+    }
+
+    static async Task CheckDock()
+    {
+        var root = Directory.CreateTempSubdirectory("AtlasDockUI-");
+        string folder = root.CreateSubdirectory("中文 [1] & 100%TEMP%").FullName;
+        var window = new MainWindow(root.FullName);
+        window.Show();
+        try
+        {
+            var tabs = (BrowserTabs)((ContentControl)window.FindName("Surface")).Content;
+            await Wait(() => tabs.CurrentDirectory == root.FullName, "initial navigation");
+            var tab = tabs.Active;
+            Check(tab.DockHost.Content is null, "Shell process created eagerly");
+            var toggle = (Button)window.FindName("TerminalButton");
+            void Click(Button b) => b.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Click(toggle);
+            var dock = (TerminalPane)tab.DockHost.Content!;
+            await Wait(() => dock.CurrentSession?.IsIdle == true && dock.CurrentPath == root.FullName, "terminal prompt");
+            var first = dock.CurrentSession!;
+            Click(toggle);
+            Check(!dock.Expanded && first.IsIdle, "collapse stopped the process");
+            Click(toggle);
+            await tabs.NavigateAsync(folder);
+            await Wait(() => dock.CurrentPath == folder && first.IsIdle, "file navigation to shell");
+            first.Write("cd ..\r");
+            await Wait(() => tabs.CurrentDirectory == root.FullName && first.IsIdle, "shell navigation to browser");
+            await tabs.OpenNewTabAsync();
+            Check(tabs.Active.DockHost.Content is null, "new page inherited a terminal");
+            Click(toggle);
+            var other = (TerminalPane)tabs.Active.DockHost.Content!;
+            await Wait(() => other.CurrentSession?.IsIdle == true, "second terminal prompt");
+            Check(other.CurrentSession != first, "tabs share terminal sessions");
+            await tabs.NavigateAsync(folder);
+            await Wait(() => other.CurrentPath == folder && other.CurrentSession!.IsIdle, "second page sync");
+            Check(dock.CurrentPath == root.FullName, "first terminal changed directory");
+            tabs.CloseActiveTab();
+            Check(other.CurrentSession is null && tabs.Active == tab, "closing a tab leaked the terminal");
+            Click((Button)dock.FindName("NewSession"));
+            await Wait(() => dock.CurrentSession != first && dock.CurrentSession?.IsIdle == true, "second shell");
+            Click((Button)dock.FindName("EndSession"));
+            Check(dock.CurrentSession == first, "previous session not restored");
+            Console.WriteLine("PASS real WPF terminal, two-way navigation, collapse, session selection and tab lifetime");
+        }
+        finally
+        {
+            window.DisposeTerminals();
+            window.Close();
+            Directory.Delete(folder);
+            root.Delete();
+        }
     }
 
     static async Task CheckLinks(string root)

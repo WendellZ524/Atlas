@@ -22,6 +22,9 @@ try
         }
         Until(() => session.IsIdle && string.Equals(paths.LastOrDefault(),root,StringComparison.OrdinalIgnoreCase));
         session.Resize(120, 30);
+        session.Write("\u001b[O");
+        session.Write("\u001b[I");
+        if (!session.IsIdle) throw new Exception("focus notifications changed prompt state");
         var sub = Directory.CreateDirectory(Path.Combine(root, "路径 a' b[2] $x & !")).FullName;
         if (!session.TryNavigate(sub)) throw new Exception("navigate");
         Until(() => session.IsIdle && paths.Last() == sub);

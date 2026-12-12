@@ -30,6 +30,22 @@ try {
             Invoke-AtlasTool dotnet @('run','--project','checks/RoboUI/RoboUIChecks.csproj','-c','Release','--',"--$mode-only")
         }
     }
+    Invoke-AtlasCheck 'Directory link' {
+        Invoke-AtlasTool dotnet @('run','--project','checks/Workspace','-c','Release')
+    }
+    Invoke-AtlasCheck 'Shell sessions' {
+        Invoke-AtlasTool dotnet @('run','--project','checks/Shell','-c','Release')
+    }
+    Invoke-AtlasCheck 'Agent shell' {
+        Invoke-AtlasTool dotnet @('run','--project','checks/ShellHost','-c','Release')
+    }
+    $skipSurface = if (!$Full) { 'Use -Full on Windows with WebView2 and an interactive desktop' }
+    Invoke-AtlasCheck 'Terminal renderer' {
+        Invoke-AtlasTool dotnet @('run','--project','checks/Terminal','-c','Release')
+    } -Skip $skipSurface
+    Invoke-AtlasCheck 'Terminal workspace' {
+        Invoke-AtlasTool dotnet @('run','--project','checks/Workspace','-c','Release','--','--desktop')
+    } -Skip $skipSurface
     $cargo = (Get-Command cargo -ErrorAction SilentlyContinue | Select-Object -First 1).Source
     if (!$cargo) { $cargo = Join-Path $env:USERPROFILE '.cargo/bin/cargo.exe' }
     $rustTests = @('test','--release','--locked','--manifest-path','rust/Cargo.toml')
@@ -50,6 +66,7 @@ try {
             try { $hash = (Get-FileHash -InputStream $stream).Hash } finally { $stream.Dispose() }
             if ($hash -ne (Get-FileHash 'dist/Atlas-win-x64/Atlas.exe').Hash) { throw 'Packaged Atlas.exe differs' }
         } finally { $zip.Dispose() }
+        Invoke-AtlasTool pwsh @('-NoProfile','-File','checks/Test-ShellPackage.ps1')
     } -Skip $skipPackage
     Invoke-AtlasCheck 'Rust packages' {
         Invoke-AtlasTool pwsh @('-NoProfile','-File','checks/Test-RustPackages.ps1')

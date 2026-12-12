@@ -11,6 +11,8 @@ internal sealed class DirectoryLink : IDisposable
     private readonly BrowserView page;
     private readonly Func<string, bool> navigate;
     private readonly bool wsl;
+    private bool received;
+    internal bool Received => received;
     private bool follow = true, active = true, disposed;
     private string browserPath, shellPath = "";
     private string? requested;
@@ -55,7 +57,7 @@ internal sealed class DirectoryLink : IDisposable
     internal Task ActivateAsync()
     {
         Active = true;
-        return ReportAsync(shellPath);
+        return received ? ReportAsync(shellPath) : Task.CompletedTask;
     }
 
     private static bool Same(string a, string b) =>
@@ -93,7 +95,8 @@ internal sealed class DirectoryLink : IDisposable
     internal async Task ReportAsync(string path)
     {
         if (disposed) return;
-        bool initial = shellPath.Length == 0;
+        bool initial = !received;
+        received = true;
         bool response = requested != null;
         requested = null;
         shellPath = path;

@@ -27,6 +27,16 @@ public partial class MainWindow : Window
         Width = Math.Min(Width, workArea.Width);
         Height = Math.Min(Height, workArea.Height);
 
+        browser.CanCloseTab = page => page.DockHost.Content is not TerminalPane { HasWork: true } pane || pane.ConfirmStop();
+        browser.TabClosed += page =>
+        {
+            if (page.DockHost.Content is TerminalPane pane)
+            {
+                terminals.Remove(pane);
+                pane.Dispose();
+            }
+        };
+        Closed += (_, _) => DisposeTerminals();
         browser.LocationChanged += _ => UpdateHeading();
         browser.CopyRequested += (sources, destination) =>
         {
@@ -179,9 +189,35 @@ public partial class MainWindow : Window
         finally { ReloadDrives.IsEnabled = true; }
     }
 
+    private readonly HashSet<TerminalPane> terminals = [];
+
+    internal void DisposeTerminals()
+    {
+        foreach (var pane in terminals) pane.Dispose();
+        terminals.Clear();
+    }
+
+    private void ToggleTerminal(object sender, RoutedEventArgs e)
+    {
+        BrowserMode.IsChecked = true;
+        var page = browser.Active;
+        if (page.DockHost.Content is not TerminalPane pane)
+        {
+            pane = new TerminalPane(page);
+            terminals.Add(pane);
+        }
+        pane.Toggle();
+    }
+
     private async void WindowKeyDown(object sender, KeyEventArgs e)
     {
         if (Keyboard.Modifiers != ModifierKeys.Control) return;
+        if (e.Key == Key.Oem3)
+        {
+            e.Handled = true;
+            ToggleTerminal(sender, e);
+            return;
+        }
         if (BrowserMode.IsChecked == true && e.Key is Key.T or Key.W)
         {
             e.Handled = true;
@@ -194,7 +230,7 @@ public partial class MainWindow : Window
     }
 
     private void ShowKeys(object sender, RoutedEventArgs e) => MessageBox.Show(this,
-        "Ctrl + 1　文件浏览\nCtrl + 2　传输队列\nCtrl + 3　空间分析\nCtrl + 4　磁盘信息\n\n在文件浏览中\nCtrl + T / W　新建、关闭标签\nCtrl + C / X / V　复制、剪切、粘贴\nF2　重命名\nF5　刷新\nDelete　移至回收站",
+        "Ctrl + 1　文件浏览\nCtrl + 2　传输队列\nCtrl + 3　空间分析\nCtrl + 4　磁盘信息\n\n在文件浏览中\nCtrl + T / W　新建、关闭标签\nCtrl + `　打开、收起终端\nCtrl + C / X / V　复制、剪切、粘贴\nF2　重命名\nF5　刷新\nDelete　移至回收站",
         "Atlas 快捷键", MessageBoxButton.OK, MessageBoxImage.Information);
 
     private async void WindowClosing(object? sender, CancelEventArgs e)
@@ -205,6 +241,13 @@ public partial class MainWindow : Window
         {
             e.Cancel = true;
             MessageBox.Show(this, "Windows 正在移动或回收文件。请先在文件操作窗口中完成或取消操作。", "文件操作进行中");
+            return;
+        }
+        if (terminals.Any(t => t.HasWork) && MessageBox.Show(this,
+            "有终端正在运行程序或编辑命令。退出将结束所有会话。继续吗？", "退出 Atlas",
+            MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) != MessageBoxResult.Yes)
+        {
+            e.Cancel = true;
             return;
         }
         if (!transfer.IsBusy) { scan.Cancel(); return; }

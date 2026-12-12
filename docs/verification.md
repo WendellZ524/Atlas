@@ -8,6 +8,12 @@
 - `./verify.ps1 -Package` 另做 WPF 与两种 Rust 包的解压验证。Windows CI 使用这条命令。打包会更新本地 dist 目录下的同名 ZIP。
 - `./verify.ps1 -Full` 还会读取本机磁盘清单。真实桌面联测、管理员整卷扫描和性能计时按下方说明单独运行。
 
+### 终端验证
+
+本地需安装 Git for Windows 和 PowerShell 7。默认检查运行真实 ConPTY 会话、目录联动与 [ShellHost](shell-host.md) 的命令行、MCP 及取消测试。测试使用独立临时目录。WSL 可用时会启动默认发行版。要额外测试 Agent 的可选引擎，请把 ATLAS_TEST_WSL 设为 1，并把 ATLAS_SILL_BASH 指向本机已验证的 Sill bash.exe。缺少可选引擎时记录跳过项。
+
+`-Package` 检查终端许可文件并解出 Agent 程序验证输出和退出码。`-Full` 还需有可交互 Windows 桌面和 WebView2 Runtime，运行[显示控件测试](../checks/Terminal/README.md)以及真实 WPF 文件标签联动。解包后启动 Atlas.exe 的验收另见下方 Desktop 命令。
+
 检查结果写入 `artifacts/verification.json`。任一必跑项失败会让命令以非零状态退出。SKIP 表示该项未执行，原因见 reason。历史测量的复算见[配对回归](../checks/CopyPerf/README.md#配对回归)。
 
 ## 1.3 NTFS 主文件表

@@ -10,6 +10,14 @@ $output = Join-Path $PSScriptRoot 'dist/Atlas-win-x64'
     -p:RestoreSources=https://api.nuget.org/v3/index.json -p:NuGetAudit=false
 if ($LASTEXITCODE -ne 0) { throw 'Publish failed.' }
 
+# The opt-in stdio agent runs separately and needs no installed .NET SDK.
+$agent = Join-Path $PSScriptRoot 'src/Atlas.ShellHost/Atlas.ShellHost.csproj'
+& dotnet publish $agent -c Release -r win-x64 --self-contained true -o (Join-Path $output 'Agent') `
+    -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true `
+    -p:EnableCompressionInSingleFile=true -p:DebugType=None -p:DebugSymbols=false `
+    -p:RestoreSources=https://api.nuget.org/v3/index.json -p:NuGetAudit=false
+if ($LASTEXITCODE -ne 0) { throw 'Agent publish failed.' }
+
 # Distribute the notices from the exact runtime packs selected by the installed SDK.
 $assets = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'src/Atlas/obj/project.assets.json') -Raw | ConvertFrom-Json
 $notices = Join-Path $output 'licenses'

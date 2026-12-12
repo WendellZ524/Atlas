@@ -231,6 +231,11 @@ internal static class Program
                 return app.MainWindowHandle == 0 ? null : AutomationElement.FromHandle(app.MainWindowHandle);
             }, "main window");
             Until(() => Value("BrowserAddress") == workspace.FullName, "command-line directory navigation");
+            Invoke("TerminalButton");
+            Until(() => Element("TerminalLocation").Current.Name.Equals(workspace.FullName, StringComparison.OrdinalIgnoreCase),
+                "packaged terminal prompt in the requested directory");
+            Invoke("EndSession");
+            Console.WriteLine("PASS packaged terminal startup and shutdown");
             SetValue("BrowserSearch", "说明.txt");
             Until(() => Element("BrowserList").FindAll(TreeScope.Children,
                 new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.DataItem)).Count == 1, "filename filter");

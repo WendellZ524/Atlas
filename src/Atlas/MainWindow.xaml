@@ -83,6 +83,11 @@
           <Button DockPanel.Dock="Right" Click="ShowKeys" VerticalAlignment="Center" Padding="10,5" ToolTip="显示快捷键" AutomationProperties.Name="快捷键">
             <StackPanel Orientation="Horizontal"><TextBlock FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Text="&#xE765;" Margin="0,0,6,0" VerticalAlignment="Center"/><TextBlock Text="快捷键"/></StackPanel>
           </Button>
+          <Button DockPanel.Dock="Right" x:Name="TerminalButton" AutomationProperties.AutomationId="TerminalButton" Click="ToggleTerminal" Padding="11,5" Margin="0,0,8,0"
+                  AutomationProperties.Name="终端" VerticalAlignment="Center" ToolTip="打开或收起终端 (Ctrl + &#96;)">
+            <StackPanel Orientation="Horizontal"><TextBlock FontFamily="Cascadia Mono, Consolas" Foreground="#00786D"
+                        FontWeight="Bold" Text="&gt;_" Margin="0,0,6,0"/><TextBlock Text="终端"/></StackPanel>
+          </Button>
           <StackPanel><TextBlock x:Name="ContextLine" FontSize="12" Foreground="{StaticResource Muted}" Text="文件浏览"/>
             <TextBlock x:Name="PageTitle" FontWeight="SemiBold" FontSize="25" TextTrimming="CharacterEllipsis" Text="文件浏览"/></StackPanel>
         </DockPanel>
