@@ -264,7 +264,7 @@ fn copy_file(
         match copied {
             Ok(Some(bytes)) => {
                 progress.sent(length, job);
-                return finish_file(job, entry, bytes, route, Ok(()));
+                return finish_file(job, entry, bytes, route, replace, Ok(()));
             }
             Ok(None) => route = FileRoute::Fallback("文件属性或数据流需要原生复制"),
             Err(e) if super::sibling::is_target_conflict(&e) => {
