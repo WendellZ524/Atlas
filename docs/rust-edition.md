@@ -27,7 +27,7 @@
 
 从仓库根目录用 PowerShell 7 执行。需要 Windows x64、Rust 的 `x86_64-pc-windows-msvc` 工具链、Visual C++ 构建工具和 Windows SDK。两种实现的对照驱动还需要 .NET 10 SDK。首次构建会按 Cargo.lock 下载依赖，已缓存的环境可向打包脚本传 `-Offline`。普通候选包位于 `dist/Atlas-rust-win-x64.zip`。
 
-下列命令使用 Cargo 默认输出位置。显式设置 `CARGO_BUILD_TARGET` 时，当前脚本可能打入旧程序。请在使用默认目标配置的干净检出中构建，并核对解压后实际可用的选项。[打包复现与验收条件](main-review-2026-12-09.md)
+打包脚本从本次 Cargo 构建报告读取两个 EXE 的路径。运行 `.\checks\Test-RustPackages.ps1` 可在保留另一版本旧产物的情况下，显式指定 Windows x64 MSVC 目标，双向切换普通版与实验版，解压核对两个程序的 SHA-256，并验证普通版拒绝 `--sibling`、实验版成功复制。检查会重建 dist 中的两个 ZIP。
 
 ```powershell
 .\build-rust.ps1

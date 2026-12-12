@@ -9,7 +9,9 @@ if (!(Test-Path -LiteralPath $cargo)){throw 'Install Rust for x86_64-pc-windows-
 $common = @('--locked', '--manifest-path', $manifest)
 if ($Offline) { $common += '--offline' }
 if ($SiblingCopyLab) { $common += @('--features', 'sibling-copy-lab') }
-& $cargo build --release @common
+$artifacts = & $cargo build --release --message-format=json-render-diagnostics @common |
+    ConvertFrom-Json -AsHashtable |
+    Where-Object { $_.reason -eq 'compiler-artifact' -and $_.target.kind -contains 'bin' -and $_.executable }
 if ($LASTEXITCODE) { throw 'Rust release build failed' }
 $metadata = & $cargo metadata --format-version 1 --filter-platform x86_64-pc-windows-msvc @common | ConvertFrom-Json
 if ($LASTEXITCODE -or !$metadata.resolve.root) { throw 'Could not read the locked dependency graph' }
@@ -21,7 +23,11 @@ $archive = Join-Path $stage ($name + '.zip')
 $destination = Join-Path $dist ($name + '.zip')
 try {
     foreach($exe in 'atlas-rust.exe','atlas-bench.exe'){
-        Copy-Item -LiteralPath (Join-Path $metadata.target_directory "release/$exe") -Destination $payload
+        $matchesForExe = @($artifacts | Where-Object {
+            $_.package_id -eq $metadata.resolve.root -and [IO.Path]::GetFileName($_.executable) -eq $exe
+        })
+        if ($matchesForExe.Count -ne 1) { throw "Expected one Cargo build artifact for $exe" }
+        Copy-Item -LiteralPath $matchesForExe[0].executable -Destination $payload
     }
     foreach($file in 'LICENSE','THIRD-PARTY-NOTICES.txt'){
         Copy-Item -LiteralPath (Join-Path $PSScriptRoot $file) -Destination $payload
