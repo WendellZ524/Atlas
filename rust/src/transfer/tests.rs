@@ -641,11 +641,14 @@ fn safe_cancel_reports_blocked_stage() {
         }
     });
     let (path, _lock) = held.into_inner().unwrap().unwrap();
+    // Windows TEMP may use a different case or short names than the resolved destination.
+    let path = fs::canonicalize(path).unwrap();
     assert!(report.canceled && report.errors == 1, "{report:?}");
     assert!(
         report
             .notes
             .iter()
-            .any(|s| s.contains(&*path.to_string_lossy()) && s.contains("清理"))
+            .any(|s| s.contains(&*path.to_string_lossy()) && s.contains("清理")),
+        "{report:?}"
     );
 }
