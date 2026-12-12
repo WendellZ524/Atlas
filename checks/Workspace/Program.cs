@@ -100,6 +100,18 @@ internal static class Program
             await Wait(() => dock.CurrentSession != first && dock.CurrentSession?.IsIdle == true, "second shell");
             Click((Button)dock.FindName("EndSession"));
             Check(dock.CurrentSession == first, "previous session not restored");
+            foreach (string name in ShellSession.Available)
+            {
+                Check(dock.Open(name), "failed to open " + name);
+                var current = dock.CurrentSession!;
+                await Wait(() => current.IsIdle && dock.CurrentPath == root.FullName, "real prompt " + name);
+                await tabs.NavigateAsync(folder);
+                await Wait(() => dock.CurrentPath == folder && current.IsIdle, "reverse sync " + name);
+                current.Write("cd ..\r");
+                await Wait(() => tabs.CurrentDirectory == root.FullName && current.IsIdle, "forward sync " + name);
+                Click(dock.EndSession);
+                Console.WriteLine("PASS integrated " + name);
+            }
             Console.WriteLine("PASS real WPF terminal, two-way navigation, collapse, session selection and tab lifetime");
         }
         finally
