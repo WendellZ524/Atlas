@@ -37,6 +37,10 @@ function Invoke-AtlasTool {
 Push-Location $PSScriptRoot
 try {
     [void][IO.Directory]::CreateDirectory((Split-Path $report))
+    Invoke-AtlasCheck 'Markdown links' { ./checks/Test-Markdown.ps1 }
+    Invoke-AtlasCheck 'Performance reports' {
+        Invoke-AtlasTool node @('--test','checks/CopyPerf/performance.test.mjs')
+    }
     Invoke-AtlasCheck 'WPF build' {
         Invoke-AtlasTool dotnet @('build','src/Atlas/Atlas.csproj','-c','Release')
     }

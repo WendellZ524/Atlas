@@ -1,5 +1,15 @@
 # 验证记录
 
+## 当前主线的统一检查
+
+从 Windows x64 的 Git 检出根目录运行。使用 PowerShell 7、.NET 10 SDK、Node.js 22 以上、Rust MSVC 工具链，以及 Visual C++ 构建工具和 Windows SDK。
+
+- `./verify.ps1` 检查本地 Markdown 路径、性能报告、WPF 构建、浏览、传输、扫描、MFT 夹具和 Rust 两种构建的测试。
+- `./verify.ps1 -Package` 另做 WPF 与两种 Rust 包的解压验证。Windows CI 使用这条命令。打包会更新本地 dist 目录下的同名 ZIP。
+- `./verify.ps1 -Full` 还会读取本机磁盘清单。真实桌面联测、管理员整卷扫描和性能计时按下方说明单独运行。
+
+检查结果写入 `artifacts/verification.json`。任一必跑项失败会让命令以非零状态退出。SKIP 表示该项未执行，原因见 reason。历史测量的复算见[配对回归](../checks/CopyPerf/README.md#配对回归)。
+
 ## 1.3 NTFS 主文件表
 
 普通权限窗口在 C、D 两块本地 NTFS 卷上通过 Windows 管理员辅助进程完成 MFT 扫描，并显示文件数、逻辑大小和前 100 个大文件。单独验证文件记录解码、分片和扩展记录、硬链接构树、双进程流式传输、用户取消、父进程退出，以及拒绝授权后明确退回普通扫描。[实盘耗时及复现命令](ntfs-mft.md)
