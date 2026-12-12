@@ -37,7 +37,12 @@ try {
         Invoke-AtlasTool dotnet @('run','--project','checks/Shell','-c','Release')
     }
     Invoke-AtlasCheck 'Agent shell' {
-        Invoke-AtlasTool dotnet @('run','--project','checks/ShellHost','-c','Release')
+        Invoke-AtlasTool dotnet @('run','--project','checks/ShellHost','-c','Release','--','--required')
+    }
+    foreach ($engine in 'sill','wsl') {
+        Invoke-AtlasCheck "Agent $engine" {
+            Invoke-AtlasTool dotnet @('run','--project','checks/ShellHost','-c','Release','--no-build','--','--optional',$engine)
+        }
     }
     $skipSurface = if (!$Full) { 'Use -Full on Windows with WebView2 and an interactive desktop' }
     Invoke-AtlasCheck 'Terminal renderer' {
