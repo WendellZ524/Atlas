@@ -30,18 +30,31 @@ void Check(bool ok)
     if (!ok) throw new Exception("Unexpected result");
 }
 
+if (args is ["--optional", "sill" or "wsl"])
+{
+    CheckEngine(args[1]);
+    return;
+}
+
 var bash = Run("cd '中文 [a]' && printf ok; printf err >&2; exit 7");
 Check(bash.GetProperty("engine").GetString() == "bash" && bash.GetProperty("stdout").GetString() == "ok"
     && bash.GetProperty("stderr").GetString() == "err" && bash.GetProperty("exitCode").GetInt32() == 7
     && bash.GetProperty("finalCwd").GetString() == child);
 
-foreach (var engine in new[]{"powershell","pwsh","sill","wsl"})
+foreach (var engine in new[] { "powershell", "pwsh" }) CheckEngine(engine);
+if (!args.Contains("--required"))
+{
+    CheckEngine("sill");
+    CheckEngine("wsl");
+}
+
+void CheckEngine(string engine)
 {
     if (engine == "sill" && Environment.GetEnvironmentVariable("ATLAS_SILL_BASH") == null ||
         engine == "wsl" && Environment.GetEnvironmentVariable("ATLAS_TEST_WSL") != "1")
     {
         Console.WriteLine($"SKIP {engine}");
-        continue;
+        return;
     }
     var result = Run(engine is "sill" or "wsl" ? "cd '中文 [a]'; echo 中文; exit 3"
         : "Set-Location -LiteralPath '中文 [a]'; '中文'; exit 3", "--engine", engine);

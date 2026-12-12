@@ -3,7 +3,6 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 
-
 namespace Atlas;
 
 internal partial class TerminalPane : UserControl, IDisposable
@@ -15,9 +14,6 @@ internal partial class TerminalPane : UserControl, IDisposable
     private GridLength height = new(0.82, GridUnitType.Star);
     private GridLength files = new(1, GridUnitType.Star);
     private bool disposed;
-    private static readonly string Preference = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Atlas", "terminal.txt");
-
     internal bool Expanded => page.DockHost.Visibility == Visibility.Visible;
     internal ShellSession? CurrentSession => current?.Session;
     internal string CurrentPath => current?.Link.ShellPath ?? "";
@@ -33,18 +29,6 @@ internal partial class TerminalPane : UserControl, IDisposable
         page.FilesGrid.PreviewMouseLeftButtonUp += EndDrag;
     }
 
-    private static string? Preferred()
-    {
-        var names = ShellSession.Available;
-        try
-        {
-            string saved = File.ReadAllText(Preference).Trim();
-            if (names.Contains(saved)) return saved;
-        }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
-        return names.FirstOrDefault();
-    }
-
     internal void Toggle()
     {
         if (Expanded) { Collapse(); return; }
@@ -53,7 +37,7 @@ internal partial class TerminalPane : UserControl, IDisposable
         page.FilesRow.Height = files;
         page.DockRow.Height = height;
         page.DockGrip.Visibility = page.DockHost.Visibility = Visibility.Visible;
-        if (current == null) Open(Preferred());
+        if (current == null) Open(ShellPreference.Current.Read(ShellSession.Available));
         else current.Screen.FocusTerminal();
     }
 
@@ -74,16 +58,16 @@ internal partial class TerminalPane : UserControl, IDisposable
     private void ChooseEngine(object sender, RoutedEventArgs e)
     {
         var menu = new ContextMenu { PlacementTarget = Engines, Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom };
+        var selected = ShellPreference.Current.Read(ShellSession.Available);
         foreach (string name in ShellSession.Available)
         {
-            var item = new MenuItem { Header = name, IsChecked = name == Preferred() };
+            var item = new MenuItem { Header = name, IsChecked = name == selected };
             item.Click += (_, _) =>
             {
                 if (!Open(name)) return;
                 try
                 {
-                    Directory.CreateDirectory(Path.GetDirectoryName(Preference)!);
-                    File.WriteAllText(Preference, name);
+                    ShellPreference.Current.Save(name);
                 }
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
                 {
@@ -95,7 +79,7 @@ internal partial class TerminalPane : UserControl, IDisposable
         menu.IsOpen = true;
     }
 
-    private void Duplicate(object sender, RoutedEventArgs e) => Open(current?.Engine ?? Preferred());
+    private void Duplicate(object sender, RoutedEventArgs e) => Open(current?.Engine ?? ShellPreference.Current.Read(ShellSession.Available));
 
     internal bool Open(string? engine)
     {

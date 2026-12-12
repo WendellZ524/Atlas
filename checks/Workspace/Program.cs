@@ -125,6 +125,18 @@ internal static class Program
 
     static async Task CheckLinks(string root)
     {
+        var preferencePath = Path.Combine(root, "prefs", "terminal.txt");
+        var choices = new[] { "Git Bash", "PowerShell 7" };
+        var preference = new ShellPreference(preferencePath);
+        Check(preference.Read(choices) == "Git Bash", "First run did not prefer Bash");
+        preference.Save("PowerShell 7");
+        Check(new ShellPreference(preferencePath).Read(choices) == "PowerShell 7", "Provider choice not remembered");
+        Check(preference.Read(["Git Bash"]) == "Git Bash", "Missing shell did not fall back");
+        File.WriteAllText(preferencePath, "C:/untrusted.exe");
+        Check(preference.Read(choices) == "Git Bash", "Unrecognized engine accepted");
+        File.Delete(preferencePath);
+        Directory.Delete(Path.GetDirectoryName(preferencePath)!);
+        Console.WriteLine("PASS saved engine preference, fallback and rejection of unrecognized settings");
         var tabs = new BrowserTabs();
         await tabs.NavigateAsync(root);
         var page = tabs.Active;

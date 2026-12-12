@@ -18,6 +18,15 @@ try {
         $result.stdout.Trim() -cne 'Atlas 中文' -or $result.finalCwd -ne $temp.FullName) {
         throw "Packaged CLI returned $code and $data"
     }
+    foreach ($engine in 'powershell','pwsh') {
+        $data = & $hostExe run --engine $engine --cwd $temp.FullName --command 'throw "example"' --maxBytes 4
+        $code = $LASTEXITCODE
+        $result = $data | ConvertFrom-Json
+        if ($code -ne 1 -or $result.exitCode -ne 1 -or $result.finalCwd -ne $temp.FullName -or
+            !$result.truncated -or !$result.stderr -or $result.stderr.Length -gt 4) {
+            throw "Incorrect error boundary for $engine"
+        }
+    }
     Write-Output 'PASS packaged ShellHost, directory, exit code, output and terminal notices'
 } finally {
     $zip.Dispose()
