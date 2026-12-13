@@ -30,8 +30,10 @@
             AutomationProperties.Name="选择 Shell" Click="ChooseEngine" ToolTip="使用指定 Shell 新建会话并记住选择"/>
     <Button x:Name="NewSession" DockPanel.Dock="Right" Content="&#xE710;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
             Click="Duplicate" ToolTip="新建同类型会话" AutomationProperties.Name="新建终端会话"/>
+    <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="100*" MaxWidth="240"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
     <ComboBox x:Name="Sessions" HorizontalAlignment="Stretch" Height="28" VerticalContentAlignment="Center" Margin="1,0,4,0"
               AutomationProperties.Name="切换终端会话" SelectionChanged="SelectSession"/>
+    </Grid>
    </DockPanel>
   </Border>
   <Grid Grid.Row="1" x:Name="Screens" ClipToBounds="True"/>

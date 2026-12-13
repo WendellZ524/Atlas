@@ -98,6 +98,14 @@ internal static class Program
             window.Width = 1240;
             window.Height = 810;
             await panes.Current.NavigateAsync(folder);
+            var ancestor = (Button)panes.Current.Active.FindName("Ancestors");
+            Click(ancestor);
+            var menu = ancestor.ContextMenu!;
+            Check(menu.IsOpen && menu.Items.Count >= 2, "Missing parent folder in address menu");
+            ((MenuItem)menu.Items[1]).RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+            menu.IsOpen = false;
+            await Wait(() => panes.Current.CurrentDirectory == root.FullName, "address menu navigation");
+            await panes.Current.NavigateAsync(folder);
             panes.SwitchFocus();
             tabs.Active.FilesGrid.SelectedIndex = 0;
             Click((Button)tabs.Active.FindName("CopyTo"));
