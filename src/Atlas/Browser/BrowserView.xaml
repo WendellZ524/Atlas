@@ -20,7 +20,7 @@
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="12"/>
+            <RowDefinition Height="8"/>
             <RowDefinition Name="FilesRow" Height="*"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Name="DockRow" Height="0"/>
@@ -37,28 +37,32 @@
                 <Button Name="Up" Style="{StaticResource NavButton}" Content="&#xE74A;" ToolTip="上一级 (Alt+↑)" AutomationProperties.Name="上一级" Click="OnUp"/>
             </StackPanel>
             <TextBox Name="Address" Grid.Column="1" Margin="6,0" Height="36"
-                     Padding="10,0" VerticalContentAlignment="Center" AutomationProperties.AutomationId="BrowserAddress"
+                     Padding="34,0,10,0" VerticalContentAlignment="Center" AutomationProperties.AutomationId="BrowserAddress"
                      AutomationProperties.Name="目录地址" ToolTip="输入目录路径后按 Enter" KeyDown="OnAddressKey"/>
+            <TextBlock Grid.Column="1" Text="&#xE8B7;" Foreground="{DynamicResource AccentInk}"
+                       FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Margin="18,0,0,0"
+                       VerticalAlignment="Center" IsHitTestVisible="False"/>
             <Button Grid.Column="2" Style="{StaticResource NavButton}" Content="&#xE72C;" ToolTip="刷新 (F5)" AutomationProperties.Name="刷新" Click="OnRefresh"/>
         </Grid>
 
-        <Border Grid.Row="2" Background="White" BorderBrush="#DDE4E7" BorderThickness="1" CornerRadius="8" ClipToBounds="True">
+        <Border Grid.Row="2" Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="6" ClipToBounds="True">
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="*"/>
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
-                <DockPanel LastChildFill="True" Margin="14,12">
+                <DockPanel LastChildFill="True" Margin="10,9">
                     <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
                         <Button Name="NewFolder" Style="{StaticResource PrimaryButton}" AutomationProperties.AutomationId="BrowserNewFolder"
-                                Content="新建文件夹" Click="OnNewFolder" Margin="0,0,6,0"/>
-                        <Button Name="CopyTo" Content="复制到…" Click="OnCopyTo" AutomationProperties.AutomationId="BrowserCopyTo" Margin="0,0,6,0"/>
-                        <Button Name="Analyze" Content="分析空间" Click="OnAnalyze" AutomationProperties.AutomationId="BrowserAnalyze" Margin="0,0,6,0"/>
-                        <Button Name="More" Content="•••" ToolTip="更多操作" AutomationProperties.Name="更多操作" AutomationProperties.AutomationId="BrowserMore"
-                                Padding="8,0" Click="OnMore">
+                                Content="新建文件夹" Click="OnNewFolder" Margin="0,0,4,0" Padding="7,4"/>
+                        <Button Name="CopyTo" Content="复制到…" Click="OnCopyTo" AutomationProperties.AutomationId="BrowserCopyTo" Margin="0,0,4,0" Padding="7,4"/>
+                        <Button Name="Analyze" Content="分析空间" Click="OnAnalyze" AutomationProperties.AutomationId="BrowserAnalyze" Margin="0,0,4,0" Padding="7,4"/>
+                        <Button Name="More" Content="&#xE712;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" ToolTip="更多操作" AutomationProperties.Name="更多操作" AutomationProperties.AutomationId="BrowserMore"
+                                Padding="7,4" Click="OnMore">
                             <Button.ContextMenu>
                                 <ContextMenu>
+                                    <MenuItem Header="快速预览" Click="OnPreview" InputGestureText="Space" Tag="single"/>
                                     <MenuItem Header="重命名" Click="OnRename" InputGestureText="F2" AutomationProperties.AutomationId="BrowserRename" Tag="single"/>
                                     <MenuItem Header="剪切" Click="OnCut" InputGestureText="Ctrl+X" Tag="selection"/>
                                     <MenuItem Header="复制" Click="OnCopy" InputGestureText="Ctrl+C" Tag="selection"/>
@@ -70,13 +74,19 @@
                             </Button.ContextMenu>
                         </Button>
                     </StackPanel>
-                    <Grid HorizontalAlignment="Right" Width="174" Margin="8,0,0,0">
-                        <TextBox Name="Search" Height="33" Padding="30,0,8,0" VerticalContentAlignment="Center"
-                                 AutomationProperties.AutomationId="BrowserSearch" AutomationProperties.Name="筛选当前目录" TextChanged="OnSearch"/>
-                        <TextBlock Text="&#xE721;" Foreground="#6A7A81" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
-                                   FontSize="13" VerticalAlignment="Center" Margin="10,0,0,0" IsHitTestVisible="False"/>
-                        <TextBlock Name="SearchHint" Text="筛选当前目录" Foreground="#667980" VerticalAlignment="Center"
-                                   Margin="31,0,0,0" IsHitTestVisible="False"/>
+                    <Grid Margin="8,0,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="100*" MaxWidth="240"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid Grid.Column="1">
+                            <TextBox Name="Search" Height="33" Padding="30,0,8,0" VerticalContentAlignment="Center"
+                                     AutomationProperties.AutomationId="BrowserSearch" AutomationProperties.Name="筛选当前目录" TextChanged="OnSearch"/>
+                            <TextBlock Text="&#xE721;" Foreground="{DynamicResource Muted}" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                                       FontSize="13" VerticalAlignment="Center" Margin="10,0,0,0" IsHitTestVisible="False"/>
+                            <TextBlock Name="SearchHint" Text="筛选当前目录" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource Muted}" VerticalAlignment="Center"
+                                       Margin="31,0,0,0" IsHitTestVisible="False"/>
+                        </Grid>
                     </Grid>
                 </DockPanel>
                 <Grid Grid.Row="1">
@@ -85,8 +95,8 @@
                         CanUserAddRows="False" CanUserDeleteRows="False" CanUserReorderColumns="True"
                         CanUserResizeRows="False" HeadersVisibility="Column" GridLinesVisibility="None"
                         EnableRowVirtualization="True" EnableColumnVirtualization="True"
-                        HorizontalScrollBarVisibility="Auto" Background="White" BorderThickness="0,1,0,1" BorderBrush="#E1E7EA"
-                        RowHeight="41" ColumnHeaderHeight="34" SelectionChanged="OnSelection"
+                        HorizontalScrollBarVisibility="Auto" Background="{DynamicResource Surface}" BorderThickness="0,1,0,1" BorderBrush="{DynamicResource Line}"
+                        RowHeight="36" ColumnHeaderHeight="34" SelectionChanged="OnSelection"
                         MouseDoubleClick="OnDoubleClick" Sorting="OnSort" ContextMenuOpening="OnListContextMenu"
                         PreviewMouseRightButtonDown="OnRightClick">
                         <DataGrid.Columns>
@@ -111,6 +121,7 @@
                         </DataGrid.Columns>
                         <DataGrid.ContextMenu>
                             <ContextMenu>
+                                <MenuItem Header="快速预览" Click="OnPreview" InputGestureText="Space" Tag="single"/>
                                 <MenuItem Header="打开" Click="OnOpen" Tag="single"/>
                                 <MenuItem Header="复制到…" Click="OnCopyTo" Tag="selection"/>
                                 <MenuItem Header="分析空间" Click="OnAnalyze"/>
@@ -124,10 +135,10 @@
                         </DataGrid.ContextMenu>
                     </DataGrid>
                     <TextBlock Name="EmptyLabel" HorizontalAlignment="Center" VerticalAlignment="Center"
-                        Margin="0,34,0,0" Foreground="#677B83" IsHitTestVisible="False"/>
+                        Margin="0,34,0,0" Foreground="{DynamicResource Muted}" IsHitTestVisible="False"/>
                 </Grid>
                 <TextBlock Name="Status" Grid.Row="2" AutomationProperties.AutomationId="BrowserStatus"
-                    Margin="14,9" FontSize="12" Foreground="#5E7078" TextWrapping="Wrap"/>
+                    Margin="12,7" FontSize="12" Foreground="{DynamicResource Muted}" TextWrapping="Wrap"/>
             </Grid>
         </Border>
         <GridSplitter x:Name="DockGrip" Grid.Row="3" Visibility="Collapsed" Height="9" ResizeDirection="Rows"
@@ -136,7 +147,7 @@
             <GridSplitter.Template>
                 <ControlTemplate TargetType="GridSplitter">
                     <Grid Background="Transparent">
-                        <Border Width="48" Height="3" Background="#95B2AD" CornerRadius="2"/>
+                        <Border Width="48" Height="3" Background="{DynamicResource Muted}" CornerRadius="2"/>
                     </Grid>
                 </ControlTemplate>
             </GridSplitter.Template>

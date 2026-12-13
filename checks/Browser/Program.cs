@@ -45,6 +45,17 @@ internal static class Program
             string second = Path.Combine(source, "file2.txt");
             File.WriteAllText(selected, "十");
             File.WriteAllText(second, "二");
+            Require(QuickPreview.Read(selected).Text == "十", "中文文本预览异常");
+            string sample = Path.Combine(root, "sample.txt");
+            File.WriteAllText(sample, new string('a', 100_000));
+            Require(QuickPreview.Read(sample) is { Text.Length: 32768, Truncated: true }, "长文本必须限制预览");
+            File.WriteAllBytes(sample, [0,1,2]);
+            Require(QuickPreview.Read(sample).Text is null, "二进制文件不能当文本显示");
+            string png = Path.Combine(root, "pixel.png");
+            File.WriteAllBytes(png, Convert.FromBase64String("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="));
+            Require(QuickPreview.Read(png).Image is { PixelWidth: 1, IsFrozen: true }, "PNG 预览异常");
+            File.WriteAllBytes(png, [1,2,3]);
+            Require(QuickPreview.Read(png).Image is null, "损坏图片应回退到文件信息");
             string hidden = Path.Combine(source, "隐藏.txt");
             File.WriteAllText(hidden, "隐藏");
             File.SetAttributes(hidden, FileAttributes.Hidden);
@@ -60,6 +71,25 @@ internal static class Program
             var grid = (DataGrid)browser.FindName("FilesGrid");
             var filter = (TextBox)browser.FindName("Search");
             await browser.NavigateAsync(source, selected);
+            browser.Measure(new Size(460, 480));
+            browser.Arrange(new Rect(0, 0, 460, 480));
+            Require(filter.ActualWidth >= 125 && filter.TranslatePoint(new Point(filter.ActualWidth, 0), browser).X <= 460,
+                "窄窗筛选框不可裁切");
+            var preview = grid.ContextMenu!.Items.OfType<MenuItem>().Single(item => item.InputGestureText == "Space");
+            var checkPreview = browser.Dispatcher.InvokeAsync(async () =>
+            {
+                var dialog = Application.Current.Windows.OfType<PreviewWindow>().Single();
+                try
+                {
+                    var content = (TextBox)dialog.FindName("Contents");
+                    for (int i = 0; i < 100 && !content.IsVisible; i++) await Task.Delay(20);
+                    Require(content.IsVisible && content.Text == "十", "预览窗口未显示选中内容");
+                }
+                finally { dialog.Close(); }
+            });
+            preview.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+            await await checkPreview;
+            Console.WriteLine("PASS: narrow browser, preview dialog, text limit, binary fallback and PNG decoding");
             BrowserItem[] Items() => grid.Items.Cast<BrowserItem>().ToArray();
             Require(Items().Select(x => x.Name).SequenceEqual(new[] { "待更名", "file2.txt", "file10.txt" }), "名称排序或隐藏项过滤异常");
             Require(((BrowserItem?)grid.SelectedItem)?.FullPath == selected, "定位选择异常");
