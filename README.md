@@ -2,7 +2,11 @@
 
 Atlas 是独立运行的中文 Windows 文件管理器。可以在多个标签间整理文件，在后台复制目录，或从空间分布图定位到需要处理的文件。
 
-## 启动 Atlas 1.3.1（C# / WPF）
+## Atlas 1.4.0 发布候选（Windows x64 · WPF）
+
+当前源码包含内置终端和独立的 Agent 命令行工具。运行 `./build.ps1` 后，将 `dist/Atlas-win-x64.zip` 解压到新目录，双击 `Atlas.exe`。终端需要 WebView2 Runtime 和本机已有的 Shell。[发布前验证](docs/verification.md)
+
+## 已发布版本 1.3.1
 
 下载便携包，解压后双击 `Atlas.exe`。包内自带 .NET 桌面运行时，适用于 Windows x64。常用时可将程序固定到任务栏。[下载 Atlas 1.3.1 · Windows x64 ZIP](https://github.com/WendellZ524/Atlas/releases/download/v1.3.1/Atlas-win-x64.zip)
 
@@ -32,9 +36,9 @@ Atlas 是独立运行的中文 Windows 文件管理器。可以在多个标签�
 
 空间分析默认对本地 NTFS 整盘直接读取主文件表（MFT）。普通权限窗口按次向 Windows 申请管理员授权。选择“普通目录扫描”可用当前账户枚举整盘，扫描文件夹、共享和 exFAT 时也会采用目录枚举。两种方式都按逻辑大小汇总，硬链接按路径计数，并提供全树前 100 个大文件。[MFT 使用与统计口径](docs/ntfs-mft.md) · [普通目录扫描与 WizTree 的实测](docs/directory-scan-1.3.1.md)
 
-## 主线新增功能 · 内置终端
+## 1.4.0 新功能 · 内置终端
 
-从源码构建当前 WPF 版后，在文件浏览右上角点“终端”或按 Ctrl + 反引号。终端输入 `cd` 后文件列表会跟随，双击文件夹时空闲终端也会切换目录。支持每个文件标签多会话、路径拖入及联动开关。需要 WebView2 Runtime 和本机已有的 Shell。已发布的 1.3.1 下载包不包含此功能。
+在 1.4.0 中，在文件浏览右上角点“终端”或按 Ctrl + 反引号。终端输入 `cd` 后文件列表会跟随，双击文件夹时空闲终端也会切换目录。支持每个文件标签多会话、路径拖入及联动开关。启动或反向同步时紧接着输入的 `cd` 也会更新文件列表。已发布的 1.3.1 下载包不包含此功能。
 
 [终端使用说明](docs/terminal.md) · [Agent 命令行与 MCP](docs/shell-host.md)
 

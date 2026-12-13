@@ -143,12 +143,21 @@ internal sealed class ShellSession(string engine, string directory) : IDisposabl
                     File.Delete(file);
                 }
                 catch (IOException) { continue; }
+                // DirectoryLink consumes startup and navigation acknowledgements separately
+                // from user cd reports. Keep these prompts even when more input is queued.
+                bool acknowledgement = sequence == 1 || navigating;
                 sequence++;
-                if (--pending > 0) continue;
-                pending = 0;
-                interrupting = false;
-                atPrompt = true;
-                idle = !editing;
+                if (--pending > 0)
+                {
+                    if (!acknowledgement) continue;
+                }
+                else
+                {
+                    pending = 0;
+                    interrupting = false;
+                    atPrompt = true;
+                    idle = !editing;
+                }
                 var mapped = Map(path);
                 path = mapped == null ? "" : mapped != previous || navigating ? mapped : null;
                 navigating = false;

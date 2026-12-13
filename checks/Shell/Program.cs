@@ -4,7 +4,7 @@ using System.Collections.Concurrent;
 var root = Directory.CreateTempSubdirectory("AtlasShell").FullName;
 try
 {
-    string[] cases = ["startup","special-path","editing","busy","failed-cd","command-failure","native-location","queued-input","untrusted-output","interrupt","queued-interrupt","exit","dispose"];
+    string[] cases = ["startup","queued-cd","special-path","editing","busy","failed-cd","command-failure","native-location","queued-input","untrusted-output","interrupt","queued-interrupt","exit","dispose"];
     var matrix = new List<Result>();
     var errors = new List<Exception>();
     foreach (var engine in new[] { "Git Bash", "PowerShell 7", "Windows PowerShell 5.1", "WSL Bash" }
@@ -55,6 +55,21 @@ try
             session.Write("\u001b[I");
             if (!session.IsIdle) throw new Exception("focus notifications changed prompt state");
             Pass("startup");
+            using (var queued = new ShellSession(engine, root))
+            {
+                var child = Directory.CreateDirectory(Path.Combine(root, "queued")).FullName;
+                var reports = new ConcurrentQueue<string>();
+                queued.DirectoryChanged += reports.Enqueue;
+                queued.Start(96, 25);
+                queued.Write("cd queued\r");
+                Until(() => queued.IsIdle && reports.LastOrDefault() == child);
+                if (!reports.SequenceEqual([root, child])) throw new Exception("startup swallowed queued cd");
+                if (!queued.TryNavigate(root)) throw new Exception("reverse sync");
+                queued.Write("cd queued\r");
+                Until(() => queued.IsIdle && reports.Count >= 3 && reports.LastOrDefault() == child);
+                if (!reports.SequenceEqual([root, child, root, child])) throw new Exception("sync swallowed queued cd");
+            }
+            Pass("queued-cd");
             var sub = Directory.CreateDirectory(Path.Combine(root, "路径 a' b[2] $x & !")).FullName;
             if (!session.TryNavigate(sub)) throw new Exception("navigate");
             Until(() => session.IsIdle && paths.Last() == sub);
