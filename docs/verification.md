@@ -13,6 +13,8 @@
 
 ### 终端验证
 
+每次统一检查生成 `artifacts/shell-matrix.json`，发布候选报告同时嵌入 `shellMatrix`。按 engine、scenario 查看状态和原因。每个引擎按顺序共享真实会话，失败后该引擎剩余场景标为 SKIP，其他引擎继续。缺少引擎和 Git Bash 不适用的原生位置测试单独标注。所有引擎均不可用或任一场景失败时整项失败。
+
 本地需安装 Git for Windows 和 PowerShell 7。默认检查运行真实 ConPTY 会话、目录联动与 [ShellHost](shell-host.md) 的命令行、MCP 及取消测试。测试使用独立临时目录。WSL 可用时会启动默认发行版。要额外测试 Agent 的可选引擎，请把 ATLAS_TEST_WSL 设为 1，并把 ATLAS_SILL_BASH 指向本机已验证的 Sill bash.exe。缺少可选引擎时记录跳过项。
 
 `-Package` 检查终端许可文件并解出 Agent 程序验证输出和退出码。`-Full` 还需有可交互 Windows 桌面和 WebView2 Runtime，运行[显示控件测试](../checks/Terminal/README.md)以及真实 WPF 文件标签联动。解包后启动 Atlas.exe 的验收另见下方 Desktop 命令。

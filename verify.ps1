@@ -50,7 +50,15 @@ try {
         Invoke-AtlasTool dotnet @('run','--project','checks/Workspace','-c','Release')
     }
     Invoke-AtlasCheck 'Shell sessions' {
-        Invoke-AtlasTool dotnet @('run','--project','checks/Shell','-c','Release')
+        $matrixPath = Join-Path $PSScriptRoot 'artifacts/shell-matrix.json'
+        '[]' | Set-Content -LiteralPath $matrixPath
+        try {
+            Invoke-AtlasTool dotnet @('run','--project','checks/Shell','-c','Release','--','--matrix',$matrixPath)
+        } finally {
+            $rows = @(Get-Content -Raw -LiteralPath $matrixPath | ConvertFrom-Json)
+            if ($ReleaseCandidate) { $candidate.shellMatrix = $rows }
+        }
+        if (!$rows.Count -or $rows.status -contains 'FAIL') { throw 'Shell matrix missing or failed' }
     }
     Invoke-AtlasCheck 'Agent shell' {
         Invoke-AtlasTool dotnet @('run','--project','checks/ShellHost','-c','Release','--','--required')
