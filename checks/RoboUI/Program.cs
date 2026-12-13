@@ -91,6 +91,8 @@ internal static class Program
         };
         var refreshed = new List<string>();
         view.FilesChanged += refreshed.Add;
+        var activity = new List<string>();
+        view.ActivityChanged += activity.Add;
         T Element<T>(string name) where T : FrameworkElement => (T)view.FindName(name);
         void Click(string name) => Element<Button>(name).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         string Detail() => Element<TextBlock>("Details").Text;
@@ -110,6 +112,7 @@ internal static class Program
         try
         {
             window.Show();
+            Require(view.FindName("QueueHint") is TextBlock { IsVisible: true }, "empty queue shows guidance");
             if (!args.Contains("--queue-only")) await CheckCase(view, fixture.FullName);
             if (args.Contains("--case-only")) return;
             Require(engine.SelectedIndex == 0 && verify.IsEnabled, "default Atlas verification");
@@ -155,6 +158,9 @@ internal static class Program
                 Click("CancelButton");
                 await WaitForDrain();
             }
+            Require(!Element<TextBlock>("QueueHint").IsVisible, "jobs replace guidance");
+            Require(activity[0].Contains("锁定.txt") && activity.Any(a => a.Contains("已取消")) &&
+                activity[^1].Contains("已完成"), "queue activity follows jobs across engines");
             Require(State(0) == "已取消" && State(1) == "已完成" && State(2) == "已完成", "mixed-backend queue state");
             Require(!view.IsRobocopyRunning && refreshed.Contains(targetB.FullName) && refreshed.Contains(nativeTarget.FullName),
                 "refresh destinations after both backends");
@@ -175,6 +181,7 @@ internal static class Program
             view.Prepare([Path.Combine(source.FullName, "missing")], targetB.FullName);
             Click("QueueButton");
             await WaitForDrain();
+            Require(activity[^1].Contains("失败"), "failure remains visible outside transfer view");
             Require(State(4) == "失败" && Notes().Length > 0, "error state with details");
             string sibling = Path.Combine(source.FullName, "同批.txt");
             await File.WriteAllTextAsync(sibling, "batched");

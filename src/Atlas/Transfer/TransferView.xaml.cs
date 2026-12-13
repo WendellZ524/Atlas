@@ -41,6 +41,10 @@ public partial class TransferView : UserControl
     public bool IsBusy => jobs.Any(j => j.Waiting || j.Active);
     public bool IsRobocopyRunning => jobs.Any(j => j.Active && j.Robo != null);
     public event Action<string>? FilesChanged;
+    public event Action<string>? ActivityChanged;
+
+    private void Announce(Job job) =>
+        ActivityChanged?.Invoke($"复制 · {job.State} · {job.Name}");
 
     public TransferView()
     {
@@ -141,6 +145,7 @@ public partial class TransferView : UserControl
             try
             {
                 Refresh(job);
+                Announce(job);
                 bool changed = job.Robo is { } robo
                     ? await RunRobocopy(job, robo, cts.Token)
                     : await RunNative(job, job.Native!, cts.Token);
@@ -163,6 +168,7 @@ public partial class TransferView : UserControl
                 job.Cancellation = null;
                 job.Active = false;
                 Refresh(job);
+                Announce(job);
             }
         }
     }
@@ -270,6 +276,7 @@ public partial class TransferView : UserControl
             job.Waiting = false;
             job.State = "已取消";
             job.Detail = "在开始复制前取消";
+            Announce(job);
         }
         else if (job.Active)
         {
