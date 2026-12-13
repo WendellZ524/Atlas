@@ -17,6 +17,7 @@ internal static class Program
             try
             {
                 await CheckLinks(temp.FullName);
+                await CheckPanes(temp.FullName);
                 if (args.Contains("--desktop")) await CheckDock();
                 code = 0;
             }
@@ -42,6 +43,29 @@ internal static class Program
         throw new TimeoutException(message);
     }
 
+    static async Task CheckPanes(string root)
+    {
+        Directory.CreateDirectory(root);
+        var panes = new BrowserPanes();
+        var first = panes.Current;
+        await first.NavigateAsync(root);
+        await panes.ToggleAsync();
+        var second = panes.Current;
+        Check(second != first && second.CurrentDirectory == root, "Second pane must start at current folder");
+        string sub = Directory.CreateDirectory(Path.Combine(root, "pane 2")).FullName;
+        await second.NavigateAsync(sub);
+        Check(first.CurrentDirectory == root, "Pane navigation leaked");
+        await panes.ToggleAsync();
+        Check(!panes.Split && panes.Current == second && second.CurrentDirectory == sub, "Collapse lost active pane");
+        await panes.ToggleAsync();
+        Check(panes.Split && panes.Current == first && first.CurrentDirectory == root, "Restore lost hidden pane");
+        panes.SwitchFocus();
+        Check(panes.Current == second && second.CurrentDirectory == sub, "Focus did not move to other folder");
+        Directory.Delete(sub);
+        Directory.Delete(root);
+        Console.WriteLine("PASS independent panes, active folder, collapse and restore");
+    }
+
     static async Task CheckDock()
     {
         var root = Directory.CreateTempSubdirectory("AtlasDockUI-");
@@ -60,6 +84,12 @@ internal static class Program
             var dock = (TerminalPane)tab.DockHost.Content!;
             await Wait(() => dock.CurrentSession?.IsIdle == true && dock.CurrentPath == root.FullName, "terminal prompt");
             var first = dock.CurrentSession!;
+            var previous = tab.FilesRow.Height;
+            Click(dock.MaximizeSession);
+            Check(tab.FilesRow.Height.Value == 0 && dock.Expanded, "Terminal did not maximize");
+            Click(dock.MaximizeSession);
+            Check(tab.FilesRow.Height == previous, "Terminal did not restore split ratio");
+            Click(dock.MaximizeSession);
             Click(toggle);
             Check(!dock.Expanded && first.IsIdle, "collapse stopped the process");
             Click(toggle);

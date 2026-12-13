@@ -41,9 +41,40 @@ internal partial class TerminalPane : UserControl, IDisposable
         else current.Screen.FocusTerminal();
     }
 
+    private bool maximized;
+    private void ToggleSize(object sender, RoutedEventArgs e)
+    {
+        if (maximized) RestoreSize();
+        else
+        {
+            files = page.FilesRow.Height;
+            height = page.DockRow.Height;
+            page.FilesRow.MinHeight = 0;
+            page.FilesRow.Height = new(0);
+            page.DockRow.Height = new(1, GridUnitType.Star);
+            page.DockGrip.Visibility = Visibility.Collapsed;
+            MaximizeSession.Content = "\uE73F";
+            MaximizeSession.ToolTip = "还原文件列表";
+            maximized = true;
+        }
+        current?.Screen.FocusTerminal();
+    }
+
+    private void RestoreSize()
+    {
+        page.FilesRow.MinHeight = 132;
+        page.FilesRow.Height = files;
+        page.DockRow.Height = height;
+        page.DockGrip.Visibility = Visibility.Visible;
+        MaximizeSession.Content = "\uE740";
+        MaximizeSession.ToolTip = "最大化终端";
+        maximized = false;
+    }
+
     private void Collapse()
     {
         if (!Expanded) return;
+        if (maximized) RestoreSize();
         files = page.FilesRow.Height;
         height = page.DockRow.Height;
         page.DockGrip.Visibility = page.DockHost.Visibility = Visibility.Collapsed;
