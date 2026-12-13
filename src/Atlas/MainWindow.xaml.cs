@@ -17,10 +17,15 @@ public partial class MainWindow : Window
     private bool shuttingDown;
     private bool allowClose;
 
-    public MainWindow(string? startPath)
+    public MainWindow(string? startPath) : this(startPath, Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Atlas", "theme.txt")) { }
+
+    public MainWindow(string? startPath, string themePath)
     {
         this.startPath = startPath;
+        this.themePath = themePath;
         InitializeComponent();
+        ApplyTheme(ReadDarkMode());
         var workArea = SystemParameters.WorkArea;
         MinWidth = Math.Min(MinWidth, workArea.Width);
         MinHeight = Math.Min(MinHeight, workArea.Height);
