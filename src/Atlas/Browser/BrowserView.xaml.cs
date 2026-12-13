@@ -37,6 +37,23 @@ public partial class BrowserView : UserControl
     public BrowserView()
     {
         InitializeComponent();
+        SizeChanged += (_, e) =>
+        {
+            double width = e.NewSize.Width;
+            bool compact = width < 436;
+            CopyTo.Visibility = Analyze.Visibility = compact ? Visibility.Collapsed : Visibility.Visible;
+            CompactCopy.Visibility = CompactScan.Visibility = compact ? Visibility.Visible : Visibility.Collapsed;
+            FilesGrid.Columns[3].Visibility = width < 460 ? Visibility.Collapsed : Visibility.Visible;
+            FilesGrid.Columns[1].Visibility = width < 340 ? Visibility.Collapsed : Visibility.Visible;
+        };
+        PreviewMouseDown += (_, e) =>
+        {
+            if (DockHost.IsMouseOver) return;
+            if (e.ChangedButton == MouseButton.XButton1) OnBack(this, e);
+            else if (e.ChangedButton == MouseButton.XButton2) OnForward(this, e);
+            else return;
+            e.Handled = true;
+        };
         UpdateControls();
     }
 
@@ -282,9 +299,9 @@ public partial class BrowserView : UserControl
         if (DockHost.IsKeyboardFocusWithin) return;
         var key = e.Key == Key.System ? e.SystemKey : e.Key;
         var mods = Keyboard.Modifiers;
-        if (mods == ModifierKeys.Control && key is Key.L or Key.F)
+        if ((mods == ModifierKeys.Control && key is Key.L or Key.F) || (mods == ModifierKeys.Alt && key == Key.D))
         {
-            var field = key == Key.L ? Address : Search;
+            var field = key == Key.F ? Search : Address;
             field.Focus();
             field.SelectAll();
         }
@@ -292,6 +309,11 @@ public partial class BrowserView : UserControl
         else if (mods == ModifierKeys.Alt && key == Key.Right) OnForward(sender, e);
         else if (mods == ModifierKeys.Alt && key == Key.Up) OnUp(sender, e);
         else if (mods == ModifierKeys.None && key == Key.F5) OnRefresh(sender, e);
+        else if (mods == ModifierKeys.None && key == Key.Escape && Search.IsKeyboardFocusWithin)
+        {
+            Search.Clear();
+            FilesGrid.Focus();
+        }
         else if (Address.IsKeyboardFocusWithin || Search.IsKeyboardFocusWithin) return;
         else if (mods == ModifierKeys.Control && key == Key.C) OnCopy(sender, e);
         else if (mods == ModifierKeys.Control && key == Key.X) OnCut(sender, e);
@@ -419,7 +441,7 @@ public partial class BrowserView : UserControl
         {
             Owner = owner, Title = title, Width = 400, SizeToContent = SizeToContent.Height,
             WindowStartupLocation = WindowStartupLocation.CenterOwner, ResizeMode = ResizeMode.NoResize,
-            ShowInTaskbar = false, Background = Brushes.White, FontFamily = FontFamily
+            ShowInTaskbar = false, Background = (Brush)FindResource("Surface"), Foreground = (Brush)FindResource("Ink"), FontFamily = FontFamily
         };
         var panel = new StackPanel { Margin = new Thickness(20) };
         panel.Children.Add(new TextBlock { Text = label, Margin = new Thickness(0, 0, 0, 7) });

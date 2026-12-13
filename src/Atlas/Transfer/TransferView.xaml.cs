@@ -43,8 +43,15 @@ public partial class TransferView : UserControl
     public event Action<string>? FilesChanged;
     public event Action<string>? ActivityChanged;
 
-    private void Announce(Job job) =>
-        ActivityChanged?.Invoke($"复制 · {job.State} · {job.Name}");
+    private long lastProgress;
+    private void Announce(Job job)
+    {
+        lastProgress = Environment.TickCount64;
+        var progress = job.Active
+            ? job.Robo != null ? job.Amount : $"{job.Percent:F0}%"
+            : job.State;
+        ActivityChanged?.Invoke($"复制 · {progress} · {job.Name}");
+    }
 
     public TransferView()
     {
@@ -191,6 +198,7 @@ public partial class TransferView : UserControl
                         : $"　剩余约 {Math.Ceiling(seconds):N0} 秒";
             }
             Refresh(job);
+            if (Environment.TickCount64 - lastProgress >= 500) Announce(job);
         });
         var result = await TransferEngine.RunAsync(request, updates.Report, token);
         job.Amount = Bytes(result.Bytes);
@@ -213,6 +221,7 @@ public partial class TransferView : UserControl
             job.Amount = u.TotalBatches == 0 ? "准备中" : $"{u.CompletedBatches} / {u.TotalBatches} 批";
             job.Detail = $"{u.Phase}　{u.Source}";
             Refresh(job);
+            if (Environment.TickCount64 - lastProgress >= 500) Announce(job);
         });
         var result = await RobocopyEngine.RunAsync(request, updates.Report, token);
         job.Amount = result.TotalBatches == 0 ? "0 批" : $"{result.CompletedBatches} / {result.TotalBatches} 批";

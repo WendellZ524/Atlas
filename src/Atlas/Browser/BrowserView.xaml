@@ -62,6 +62,8 @@
                                 Padding="7,4" Click="OnMore">
                             <Button.ContextMenu>
                                 <ContextMenu>
+                                    <MenuItem Name="CompactCopy" Header="复制到…" Click="OnCopyTo" Tag="selection" Visibility="Collapsed"/>
+                                    <MenuItem Name="CompactScan" Header="分析空间" Click="OnAnalyze" Visibility="Collapsed"/>
                                     <MenuItem Header="快速预览" Click="OnPreview" InputGestureText="Space" Tag="single"/>
                                     <MenuItem Header="重命名" Click="OnRename" InputGestureText="F2" AutomationProperties.AutomationId="BrowserRename" Tag="single"/>
                                     <MenuItem Header="剪切" Click="OnCut" InputGestureText="Ctrl+X" Tag="selection"/>

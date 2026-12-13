@@ -36,7 +36,7 @@ internal sealed class BrowserPanes : Grid
         AddPane(left, 0, "左栏");
         AddPane(right, 2, "右栏");
         LayoutPanes(false);
-        SizeChanged += (_, _) => UpdateMinimums();
+
     }
 
     private void AddPane(Border frame, int column, string name)
@@ -71,7 +71,7 @@ internal sealed class BrowserPanes : Grid
 
     private void UpdateMinimums()
     {
-        double min = Split ? Math.Clamp((ActualWidth - 8) / 2, 0, 450) : 0;
+        double min = Split ? 300 : 0;
         ColumnDefinitions[0].MinWidth = ColumnDefinitions[2].MinWidth = min;
     }
 

@@ -69,6 +69,9 @@ try {
             Invoke-AtlasTool dotnet @('run','--project','checks/RoboUI/RoboUIChecks.csproj','-c','Release','--',"--$mode-only")
         }
     }
+    Invoke-AtlasCheck 'Theme' {
+        Invoke-AtlasTool dotnet @('run','--project','checks/Theme','-c','Release')
+    }
     Invoke-AtlasCheck 'Directory link' {
         Invoke-AtlasTool dotnet @('run','--project','checks/Workspace','-c','Release')
     }

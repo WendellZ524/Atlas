@@ -27,7 +27,7 @@ function Get-AtlasChecks {
     foreach ($item in $Modules) {
         switch ($item) {
             Docs { 'Markdown links' }
-            Browser { 'WPF build','Browser','Directory link' }
+            Browser { 'WPF build','Browser','Theme','Directory link' }
             Transfer { 'WPF build','Transfer','Robocopy','RoboUI case','RoboUI queue','Performance reports' }
             Storage { 'WPF build','Scan','MftTree','MftReader','MftPipe','Live storage' }
             Shell { 'WPF build','Directory link','Shell sessions','Agent shell','Agent sill','Agent wsl','Terminal renderer','Terminal workspace' }

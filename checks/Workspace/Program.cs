@@ -74,12 +74,38 @@ internal static class Program
         window.Show();
         try
         {
-            var tabs = (BrowserTabs)((ContentControl)window.FindName("Surface")).Content;
+            var panes = (BrowserPanes)((ContentControl)window.FindName("Surface")).Content;
+            var tabs = panes.Current;
             await Wait(() => tabs.CurrentDirectory == root.FullName, "initial navigation");
             var tab = tabs.Active;
             Check(tab.DockHost.Content is null, "Shell process created eagerly");
             var toggle = (Button)window.FindName("TerminalButton");
             void Click(Button b) => b.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            var split = (Button)window.FindName("SplitButton");
+            Click(split);
+            await Wait(() => panes.Split && panes.Current != tabs && panes.Current.CurrentDirectory == root.FullName, "split button");
+            window.Width = 920;
+            window.Height = 640;
+            window.UpdateLayout();
+            Check(panes.ActualWidth <= ((ContentControl)window.FindName("Surface")).ActualWidth + 1,
+                "Split layout overflowed the smaller window");
+            foreach (var side in panes.Both)
+            {
+                var search = (TextBox)side.Active.FindName("Search");
+                Check(search.ActualWidth > 80 && search.TranslatePoint(new Point(search.ActualWidth,0), window).X < window.ActualWidth,
+                    "Narrow pane clipped its filter");
+            }
+            window.Width = 1240;
+            window.Height = 810;
+            await panes.Current.NavigateAsync(folder);
+            panes.SwitchFocus();
+            tabs.Active.FilesGrid.SelectedIndex = 0;
+            Click((Button)tabs.Active.FindName("CopyTo"));
+            var copy = (TransferView)window.Surface.Content;
+            Check(copy.DestinationBox.Text == folder && !copy.IsBusy, "Opposite folder should be proposed without copying");
+            window.BrowserMode.IsChecked = true;
+            Click(split);
+            Check(!panes.Split && panes.Current == tabs && tabs.CurrentDirectory == root.FullName, "split collapsed wrong side");
             Click(toggle);
             var dock = (TerminalPane)tab.DockHost.Content!;
             await Wait(() => dock.CurrentSession?.IsIdle == true && dock.CurrentPath == root.FullName, "terminal prompt");

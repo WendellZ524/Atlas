@@ -52,7 +52,7 @@
       </Button>
     </DataTemplate>
   </Window.Resources>
-  <Grid>
+  <Grid Background="{DynamicResource CanvasBrush}">
     <Grid.ColumnDefinitions><ColumnDefinition Width="190"/><ColumnDefinition/></Grid.ColumnDefinitions>
     <Border Background="{DynamicResource Sidebar}" Padding="10,0" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,1,0">
       <DockPanel>

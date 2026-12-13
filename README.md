@@ -2,11 +2,20 @@
 
 Atlas 是独立运行的中文 Windows 文件管理器。可以在多个标签间整理文件，在后台复制目录，或从空间分布图定位到需要处理的文件。
 
-## Atlas 1.4.0 发布候选（Windows x64 · WPF）
+## 主线体验版 1.5.0 · Windows x64
+
+- 点“双栏”或按 F6 打开并排文件夹，Shift + F6 切换左右栏。拖动分隔线可调宽度。收起时保留当前栏，另一栏的标签和终端仍在运行。双栏时点“复制到…”会尝试填入另一栏目录，确认后才开始。窄栏的复制、分析入口在“更多”里。
+- 在文件列表选中一项后按空格快速预览，Esc 关闭。常用文本最多显示 32,768 个字符。PNG 和 JPEG 限 12 MiB、1,600 万像素。其他项目显示基本信息。
+- Ctrl + L 或 Alt + D 编辑地址，Ctrl + F 筛选当前目录，筛选框内按 Esc 清除。鼠标侧键可后退、前进。
+- 右上角切换浅色和深色，偏好保存在当前用户的 `%LOCALAPPDATA%\Atlas\theme.txt`。后台复制时点顶部进度可查看详情。终端工具栏可最大化或还原当前会话。
 
 当前源码包含内置终端和独立的 Agent 命令行工具。运行 `./build.ps1` 后，将 `dist/Atlas-win-x64.zip` 解压到新目录，双击 `Atlas.exe`。终端需要 WebView2 Runtime 和本机已有的 Shell。[发布前验证](docs/verification.md)
 
-## 已发布版本 1.3.1
+## 已发布版本 1.4.0
+
+[下载 Atlas 1.4.0 · Windows x64 ZIP](https://github.com/WendellZ524/Atlas/releases/download/v1.4.0/Atlas-win-x64.zip)。此版本尚未包含上方 1.5.0 的界面改动。
+
+### 历史版本 1.3.1
 
 下载便携包，解压后双击 `Atlas.exe`。包内自带 .NET 桌面运行时，适用于 Windows x64。常用时可将程序固定到任务栏。[下载 Atlas 1.3.1 · Windows x64 ZIP](https://github.com/WendellZ524/Atlas/releases/download/v1.3.1/Atlas-win-x64.zip)
 

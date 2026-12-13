@@ -9,7 +9,8 @@ namespace Atlas;
 
 public partial class MainWindow : Window
 {
-    private readonly BrowserTabs browser = new();
+    private readonly BrowserPanes panes = new();
+    private BrowserTabs browser => panes.Current;
     private readonly TransferView transfer = new();
     private readonly ScanView scan = new();
     private readonly StorageView storage = new();
@@ -32,23 +33,21 @@ public partial class MainWindow : Window
         Width = Math.Min(Width, workArea.Width);
         Height = Math.Min(Height, workArea.Height);
 
-        browser.CanCloseTab = page => page.DockHost.Content is not TerminalPane { HasWork: true } pane || pane.ConfirmStop();
-        browser.TabClosed += page =>
-        {
-            if (page.DockHost.Content is TerminalPane pane)
-            {
-                terminals.Remove(pane);
-                pane.Dispose();
-            }
-        };
+        foreach (var tabs in panes.Both) WireTabs(tabs);
         Closed += (_, _) => DisposeTerminals();
-        browser.LocationChanged += _ => UpdateHeading();
-        browser.CopyRequested += (sources, destination) =>
+        panes.Changed += UpdateHeading;
+        SplitButton.Click += async (_, _) => await TogglePanesAsync();
+        ActivityButton.Click += (_, _) =>
         {
-            transfer.Prepare(sources, destination);
             TransferMode.IsChecked = true;
+            ActivityButton.Visibility = Visibility.Collapsed;
         };
-        browser.ScanRequested += StartScan;
+        transfer.ActivityChanged += status =>
+        {
+            ActivityButton.Content = new TextBlock { Text = status, TextTrimming = TextTrimming.CharacterEllipsis };
+            ActivityButton.ToolTip = status + " · 打开传输详情";
+            ActivityButton.Visibility = TransferMode.IsChecked == true ? Visibility.Collapsed : Visibility.Visible;
+        };
         storage.ScanRequested += StartScan;
         storage.BrowseRequested += async path =>
         {
@@ -63,10 +62,41 @@ public partial class MainWindow : Window
         transfer.FilesChanged += async destination =>
         {
             if (shuttingDown) return;
-            await browser.TargetChangedAsync(destination, BrowserMode.IsChecked == true);
+            await panes.TargetChangedAsync(destination, BrowserMode.IsChecked == true);
         };
         Places.ItemsSource = GetPlaces();
         BrowserMode.IsChecked = true;
+    }
+
+    private void WireTabs(BrowserTabs tabs)
+    {
+        tabs.CanCloseTab = page => page.DockHost.Content is not TerminalPane { HasWork: true } pane || pane.ConfirmStop();
+        tabs.TabClosed += page =>
+        {
+            if (page.DockHost.Content is TerminalPane pane)
+            {
+                terminals.Remove(pane);
+                pane.Dispose();
+            }
+        };
+        tabs.CopyRequested += (sources, destination) =>
+        {
+            if (destination == null && panes.Split)
+            {
+                var opposite = panes.Both.First(t => t != tabs).CurrentDirectory;
+                if (!string.Equals(opposite, tabs.CurrentDirectory, StringComparison.OrdinalIgnoreCase))
+                    destination = opposite;
+            }
+            transfer.Prepare(sources, destination);
+            TransferMode.IsChecked = true;
+        };
+        tabs.ScanRequested += StartScan;
+    }
+
+    private async Task TogglePanesAsync()
+    {
+        BrowserMode.IsChecked = true;
+        await panes.ToggleAsync();
     }
 
     private async void StartScan(string path)
@@ -102,20 +132,24 @@ public partial class MainWindow : Window
 
     private async void ModeChecked(object sender, RoutedEventArgs e)
     {
-        Surface.Content = sender == BrowserMode ? browser : sender == TransferMode ? transfer : sender == StorageMode ? storage : scan;
+        Surface.Content = sender == BrowserMode ? panes : sender == TransferMode ? transfer : sender == StorageMode ? storage : scan;
         UpdateHeading();
-        if (sender == BrowserMode) await browser.RefreshActiveIfNeededAsync();
+        if (sender == BrowserMode) await panes.RefreshAsync();
+        if (sender == TransferMode) ActivityButton.Visibility = Visibility.Collapsed;
+        else if (transfer.IsBusy) ActivityButton.Visibility = Visibility.Visible;
         if (sender == StorageMode) await storage.RefreshAsync();
     }
 
     private void UpdateHeading()
     {
-        if (Surface.Content == browser)
+        SplitButton.Visibility = Surface.Content == panes ? Visibility.Visible : Visibility.Collapsed;
+        SplitButton.SetResourceReference(BackgroundProperty, panes.Split ? "Selected" : "Surface");
+        if (Surface.Content == panes)
         {
             string current = browser.CurrentDirectory ?? "";
             string leaf = Path.GetFileName(Path.TrimEndingDirectorySeparator(current));
             PageTitle.Text = string.IsNullOrEmpty(leaf) ? (current.Length > 0 ? current : "文件浏览") : leaf;
-            ContextLine.Text = "工作区  /  文件浏览";
+            ContextLine.Text = panes.Split ? (browser == panes.Both.First() ? "双栏  /  左侧" : "双栏  /  右侧") : "文件浏览";
             PageTitle.ToolTip = current;
         }
         else
@@ -216,6 +250,15 @@ public partial class MainWindow : Window
 
     private async void WindowKeyDown(object sender, KeyEventArgs e)
     {
+        if (BrowserMode.IsChecked == true && e.Key == Key.F6 &&
+            Keyboard.Modifiers is ModifierKeys.None or ModifierKeys.Shift)
+        {
+            e.Handled = true;
+            if (e.IsRepeat) return;
+            if (Keyboard.Modifiers == ModifierKeys.Shift) panes.SwitchFocus();
+            else await TogglePanesAsync();
+            return;
+        }
         if (Keyboard.Modifiers != ModifierKeys.Control) return;
         if (e.Key == Key.Oem3)
         {
@@ -235,14 +278,14 @@ public partial class MainWindow : Window
     }
 
     private void ShowKeys(object sender, RoutedEventArgs e) => MessageBox.Show(this,
-        "Ctrl + 1　文件浏览\nCtrl + 2　传输队列\nCtrl + 3　空间分析\nCtrl + 4　磁盘信息\n\n在文件浏览中\nCtrl + T / W　新建、关闭标签\nCtrl + `　打开、收起终端\nCtrl + C / X / V　复制、剪切、粘贴\nF2　重命名\nF5　刷新\nDelete　移至回收站",
+        "Ctrl + 1　文件浏览\nCtrl + 2　传输队列\nCtrl + 3　空间分析\nCtrl + 4　磁盘信息\n\n在文件浏览中\nF6　打开、收起双栏\nShift + F6　切换左右栏\n空格　快速预览\nCtrl + L / F　地址、筛选\nCtrl + T / W　新建、关闭标签\nCtrl + `　打开、收起终端\nCtrl + C / X / V　复制、剪切、粘贴\nF2　重命名\nF5　刷新\nDelete　移至回收站",
         "Atlas 快捷键", MessageBoxButton.OK, MessageBoxImage.Information);
 
     private async void WindowClosing(object? sender, CancelEventArgs e)
     {
         if (allowClose) return;
         if (shuttingDown) { e.Cancel = true; return; }
-        if (browser.IsShellBusy)
+        if (panes.IsShellBusy)
         {
             e.Cancel = true;
             MessageBox.Show(this, "Windows 正在移动或回收文件。请先在文件操作窗口中完成或取消操作。", "文件操作进行中");
