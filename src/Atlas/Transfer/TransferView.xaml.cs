@@ -285,7 +285,7 @@ public partial class TransferView : UserControl
             job.Waiting = false;
             job.State = "已取消";
             job.Detail = "在开始复制前取消";
-            Announce(job);
+            Announce(jobs.FirstOrDefault(j => j.Active) ?? job);
         }
         else if (job.Active)
         {

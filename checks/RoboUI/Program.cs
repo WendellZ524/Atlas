@@ -154,6 +154,11 @@ internal static class Program
                 Click("QueueButton");
                 grid.SelectedIndex = 1;
                 Require(Detail().Contains("差异更新") && Detail().Contains("/Z"), "queued options were snapshotted");
+                view.Prepare([file], targetA.FullName);
+                Click("QueueButton");
+                grid.SelectedIndex = 3;
+                Click("CancelButton");
+                Require(State(3) == "已取消" && activity[^1].Contains("锁定.txt"), "queued cancellation must preserve active header");
                 grid.SelectedIndex = 0;
                 Click("CancelButton");
                 await WaitForDrain();
@@ -177,18 +182,18 @@ internal static class Program
             view.Prepare([file], targetB.FullName);
             Click("QueueButton");
             await WaitForDrain();
-            Require(State(3) == "完成（未复制文件）" && !Detail().Contains("/Z"), "skip state and per-engine settings");
+            Require(State(4) == "完成（未复制文件）" && !Detail().Contains("/Z"), "skip state and per-engine settings");
             view.Prepare([Path.Combine(source.FullName, "missing")], targetB.FullName);
             Click("QueueButton");
             await WaitForDrain();
             Require(activity[^1].Contains("失败"), "failure remains visible outside transfer view");
-            Require(State(4) == "失败" && Notes().Length > 0, "error state with details");
+            Require(State(5) == "失败" && Notes().Length > 0, "error state with details");
             string sibling = Path.Combine(source.FullName, "同批.txt");
             await File.WriteAllTextAsync(sibling, "batched");
             view.Prepare([file, sibling], targetB.FullName);
             Click("QueueButton");
             await WaitForDrain();
-            Require(State(5) == "已完成" && Detail().Contains("1 / 1 批") &&
+            Require(State(6) == "已完成" && Detail().Contains("1 / 1 批") &&
                 File.ReadAllText(Path.Combine(targetB.FullName, Path.GetFileName(sibling))) == "batched",
                 "same-parent skip+copy reports one successful batch");
             Console.WriteLine("PASS WPF queue: Robo differential /Z, skip and batched progress, cancellation, errors, per-job options, native SHA-256, destination refresh.");
