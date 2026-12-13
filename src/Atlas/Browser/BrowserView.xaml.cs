@@ -181,7 +181,8 @@ public partial class BrowserView : UserControl
     private void StatusMessage(string message, bool error = false)
     {
         Status.Text = message;
-        Status.Foreground = error ? Brushes.Firebrick : new SolidColorBrush(Color.FromRgb(0x5E, 0x70, 0x78));
+        if (error) Status.Foreground = Brushes.Firebrick;
+        else Status.SetResourceReference(TextBlock.ForegroundProperty, "Muted");
     }
 
     private string[] SelectedPaths() => FilesGrid.SelectedItems.Cast<BrowserItem>().Select(i => i.FullPath).ToArray();
@@ -270,6 +271,12 @@ public partial class BrowserView : UserControl
             };
     }
 
+    private void OnPreview(object sender, RoutedEventArgs e)
+    {
+        if (SingleItem is { } item)
+            new PreviewWindow(item) { Owner = Window.GetWindow(this) }.ShowDialog();
+    }
+
     private void OnShortcut(object sender, KeyEventArgs e)
     {
         if (DockHost.IsKeyboardFocusWithin) return;
@@ -292,6 +299,11 @@ public partial class BrowserView : UserControl
         else if (mods == (ModifierKeys.Control | ModifierKeys.Shift) && key == Key.N) OnNewFolder(sender, e);
         else if (mods == ModifierKeys.None && key == Key.F2) OnRename(sender, e);
         else if (mods == ModifierKeys.None && key == Key.Delete) OnDelete(sender, e);
+        else if (mods == ModifierKeys.None && key == Key.Space && FilesGrid.IsKeyboardFocusWithin && SingleItem != null)
+        {
+            e.Handled = true;
+            if (!e.IsRepeat) OnPreview(sender, e);
+        }
         else if (mods == ModifierKeys.None && key == Key.Enter && FilesGrid.IsKeyboardFocusWithin) OnOpen(sender, e);
         else return;
         e.Handled = true;
