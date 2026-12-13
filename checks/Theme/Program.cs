@@ -32,6 +32,16 @@ internal static class Program
             grid.Style = (Style)app.FindResource(typeof(DataGrid));
             if (ColorOf(grid.Foreground).R < 200 || ColorOf(grid.RowBackground).R > 80)
                 throw new Exception("New tables should display light text on dark rows");
+            var help = new ShortcutsWindow();
+            var filter = (TextBox)help.FindName("Filter");
+            var rows = (ItemsControl)help.FindName("Rows");
+            filter.Text = "ctrl+c";
+            if (rows.Items.Count != 1) throw new Exception("Shortcut search should ignore case and spaces");
+            filter.Text = "双栏";
+            if (rows.Items.Count != 1) throw new Exception("Chinese action search failed");
+            filter.Clear();
+            if (rows.Items.Count < 20) throw new Exception("Clearing the filter lost shortcuts");
+            help.Close();
             var reopened = new MainWindow(null, path);
             if (ColorOf(reopened.Background).R > 80) throw new Exception("Dark mode lost on restart");
             Toggle(reopened);

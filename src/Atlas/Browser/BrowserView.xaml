@@ -36,12 +36,13 @@
                 <Button Name="Forward" Style="{StaticResource NavButton}" Content="&#xE72A;" ToolTip="前进 (Alt+→)" AutomationProperties.Name="前进" Click="OnForward"/>
                 <Button Name="Up" Style="{StaticResource NavButton}" Content="&#xE74A;" ToolTip="上一级 (Alt+↑)" AutomationProperties.Name="上一级" Click="OnUp"/>
             </StackPanel>
-            <TextBox Name="Address" Grid.Column="1" Margin="6,0" Height="36"
+            <TextBox Name="Address" TextChanged="RevealPathEnd" SizeChanged="RevealPathEnd" Grid.Column="1" Margin="6,0" Height="36"
                      Padding="34,0,10,0" VerticalContentAlignment="Center" AutomationProperties.AutomationId="BrowserAddress"
                      AutomationProperties.Name="目录地址" ToolTip="输入目录路径后按 Enter" KeyDown="OnAddressKey"/>
-            <TextBlock Grid.Column="1" Text="&#xE8B7;" Foreground="{DynamicResource AccentInk}"
-                       FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Margin="18,0,0,0"
-                       VerticalAlignment="Center" IsHitTestVisible="False"/>
+            <Button Name="Ancestors" Grid.Column="1" Content="&#xE8B7;" Foreground="{DynamicResource AccentInk}"
+                    FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Margin="9,0,0,0" Padding="5" Width="28" Height="28"
+                    HorizontalAlignment="Left" VerticalAlignment="Center" Background="Transparent" BorderThickness="0"
+                    AutomationProperties.Name="跳转到上级目录" ToolTip="跳转到任意上级目录" Click="ShowAncestors"/>
             <Button Grid.Column="2" Style="{StaticResource NavButton}" Content="&#xE72C;" ToolTip="刷新 (F5)" AutomationProperties.Name="刷新" Click="OnRefresh"/>
         </Grid>
 
@@ -102,7 +103,7 @@
                         MouseDoubleClick="OnDoubleClick" Sorting="OnSort" ContextMenuOpening="OnListContextMenu"
                         PreviewMouseRightButtonDown="OnRightClick">
                         <DataGrid.Columns>
-                            <DataGridTemplateColumn Header="名称" Width="2.4*" MinWidth="165" SortMemberPath="Name">
+                            <DataGridTemplateColumn Header="名称" Width="2.4*" MinWidth="150" SortMemberPath="Name">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <Grid Margin="10,0,6,0">
@@ -118,7 +119,7 @@
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
                             <DataGridTextColumn Header="类型" Binding="{Binding Kind}" SortMemberPath="Kind" Width="*" MinWidth="70" ElementStyle="{StaticResource RowText}"/>
-                            <DataGridTextColumn Header="大小" Binding="{Binding Size}" SortMemberPath="Bytes" Width="0.8*" MinWidth="68" ElementStyle="{StaticResource RowText}"/>
+                            <DataGridTextColumn Header="大小" Binding="{Binding Size}" SortMemberPath="Bytes" Width="0.9*" MinWidth="89" ElementStyle="{StaticResource RowText}"/>
                             <DataGridTextColumn Header="修改时间" Binding="{Binding Timestamp}" SortMemberPath="Modified" Width="1.2*" MinWidth="125" ElementStyle="{StaticResource RowText}"/>
                         </DataGrid.Columns>
                         <DataGrid.ContextMenu>

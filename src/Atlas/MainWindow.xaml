@@ -86,7 +86,7 @@
         <DockPanel LastChildFill="True">
           <Button x:Name="ThemeButton" DockPanel.Dock="Right" Click="ToggleTheme" AutomationProperties.Name="切换主题"
                   FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="15" Padding="8,6" Margin="8,0,0,0" VerticalAlignment="Center"/>
-          <Button DockPanel.Dock="Right" Click="ShowKeys" VerticalAlignment="Center" Padding="10,5" ToolTip="显示快捷键" AutomationProperties.Name="快捷键">
+          <Button DockPanel.Dock="Right" Click="ShowKeys" VerticalAlignment="Center" Padding="10,5" ToolTip="显示快捷键 (F1)" AutomationProperties.Name="快捷键">
             <StackPanel Orientation="Horizontal"><TextBlock FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Text="&#xE765;" Margin="0,0,6,0" VerticalAlignment="Center"/><TextBlock Text="快捷键"/></StackPanel>
           </Button>
           <Button DockPanel.Dock="Right" x:Name="ActivityButton" Visibility="Collapsed" VerticalAlignment="Center"

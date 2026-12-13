@@ -250,6 +250,12 @@ public partial class MainWindow : Window
 
     private async void WindowKeyDown(object sender, KeyEventArgs e)
     {
+        if (e.Key == Key.F1 && Keyboard.Modifiers == ModifierKeys.None)
+        {
+            e.Handled = true;
+            if (!e.IsRepeat) ShowKeys(sender, e);
+            return;
+        }
         if (BrowserMode.IsChecked == true && e.Key == Key.F6 &&
             Keyboard.Modifiers is ModifierKeys.None or ModifierKeys.Shift)
         {
@@ -277,9 +283,8 @@ public partial class MainWindow : Window
         if (mode != null) { mode.IsChecked = true; e.Handled = true; }
     }
 
-    private void ShowKeys(object sender, RoutedEventArgs e) => MessageBox.Show(this,
-        "Ctrl + 1　文件浏览\nCtrl + 2　传输队列\nCtrl + 3　空间分析\nCtrl + 4　磁盘信息\n\n在文件浏览中\nF6　打开、收起双栏\nShift + F6　切换左右栏\n空格　快速预览\nCtrl + L / F　地址、筛选\nCtrl + T / W　新建、关闭标签\nCtrl + `　打开、收起终端\nCtrl + C / X / V　复制、剪切、粘贴\nF2　重命名\nF5　刷新\nDelete　移至回收站",
-        "Atlas 快捷键", MessageBoxButton.OK, MessageBoxImage.Information);
+    private void ShowKeys(object sender, RoutedEventArgs e) =>
+        new ShortcutsWindow { Owner = this }.ShowDialog();
 
     private async void WindowClosing(object? sender, CancelEventArgs e)
     {

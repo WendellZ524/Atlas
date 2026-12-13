@@ -44,7 +44,7 @@ public partial class BrowserView : UserControl
             CopyTo.Visibility = Analyze.Visibility = compact ? Visibility.Collapsed : Visibility.Visible;
             CompactCopy.Visibility = CompactScan.Visibility = compact ? Visibility.Visible : Visibility.Collapsed;
             FilesGrid.Columns[3].Visibility = width < 460 ? Visibility.Collapsed : Visibility.Visible;
-            FilesGrid.Columns[1].Visibility = width < 340 ? Visibility.Collapsed : Visibility.Visible;
+            FilesGrid.Columns[1].Visibility = width < 355 ? Visibility.Collapsed : Visibility.Visible;
         };
         PreviewMouseDown += (_, e) =>
         {
@@ -90,6 +90,7 @@ public partial class BrowserView : UserControl
                 historyIndex = history.Count - 1;
             }
             CurrentDirectory = path;
+            Address.ToolTip = path;
             if (!backgroundRefresh) Address.Text = path;
             if (changed || selectPath is not null) Search.Clear();
             skipped = result.Skipped;
@@ -228,6 +229,31 @@ public partial class BrowserView : UserControl
         showHidden = HiddenMenu.IsChecked;
         if (CurrentDirectory.Length > 0) await NavigateAsync(CurrentDirectory);
     }
+    private void RevealPathEnd(object sender, RoutedEventArgs e)
+    {
+        if (sender is TextBox { IsKeyboardFocusWithin: false } field)
+        {
+            field.ScrollToHorizontalOffset(double.MaxValue);
+        }
+    }
+
+    private void ShowAncestors(object sender, RoutedEventArgs e)
+    {
+        if (string.IsNullOrEmpty(CurrentDirectory)) return;
+        var menu = new ContextMenu { PlacementTarget = Ancestors, Placement = PlacementMode.Bottom };
+        for (var folder = new DirectoryInfo(CurrentDirectory); folder != null; folder = folder.Parent)
+        {
+            var path = folder.FullName;
+            var item = new MenuItem { Header = new TextBlock { Text = folder.Name, MaxWidth = 440,
+                TextTrimming = TextTrimming.CharacterEllipsis }, ToolTip = path, IsEnabled = menu.Items.Count > 0 };
+            item.Click += async (_, _) => await NavigateAsync(path);
+            menu.Items.Add(item);
+        }
+        Ancestors.ContextMenu = menu;
+        menu.Closed += (_, _) => Ancestors.ContextMenu = null;
+        menu.IsOpen = true;
+    }
+
     private async void OnAddressKey(object sender, KeyEventArgs e)
     {
         if (e.Key == Key.Enter)
