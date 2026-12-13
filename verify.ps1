@@ -1,6 +1,13 @@
 #requires -Version 7
-[CmdletBinding()]
-param([switch]$Full, [switch]$Package, [switch]$ReleaseCandidate)
+[CmdletBinding(DefaultParameterSetName='Standard')]
+param(
+    [Parameter(ParameterSetName='Standard')][switch]$Full,
+    [Parameter(ParameterSetName='Standard')][switch]$Package,
+    [Parameter(ParameterSetName='Standard')][switch]$ReleaseCandidate,
+    [Parameter(ParameterSetName='Modules',Mandatory)]
+    [ValidateSet('Shell','Browser','Transfer','Storage','Rust','Docs')][string[]]$Module,
+    [Parameter(ParameterSetName='Changes',Mandatory)][switch]$Changed
+)
 
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $false
@@ -9,9 +16,25 @@ $results = [Collections.Generic.List[object]]::new()
 
 . "$PSScriptRoot/checks/Verification.ps1"
 
+. "$PSScriptRoot/checks/Selection.ps1"
+$selectedChecks = $null
 Push-Location $PSScriptRoot
 try {
     [void][IO.Directory]::CreateDirectory((Split-Path $report))
+    $requested = $Module
+    if ($Changed) {
+        $requested = @(Get-AtlasChangedModules -Paths @(Get-AtlasWorktreePaths) | Sort-Object -Unique)
+        if ($requested -contains 'All') {
+            Write-Host 'Shared or unknown change. Running default verification.'
+            $requested = $null
+        } elseif (!$requested) {
+            Write-Host 'No local changes. Checking verification runner only.'
+        }
+    }
+    if ($null -ne $requested) {
+        $selectedChecks = @(Get-AtlasChecks $requested | Sort-Object -Unique)
+        Write-Host "Selected checks: $($selectedChecks -join ', ')"
+    }
     $cargo = (Get-Command cargo -ErrorAction SilentlyContinue | Select-Object -First 1).Source
     if (!$cargo) { $cargo = Join-Path $env:USERPROFILE '.cargo/bin/cargo.exe' }
     if ($ReleaseCandidate) {
@@ -106,7 +129,7 @@ try {
     } -Skip $skipPackage
     Invoke-AtlasCheck 'Live storage' {
         Invoke-AtlasTool dotnet @('run','--project','checks/Storage/StorageChecks.csproj','-c','Release')
-    } -Skip $(if (!$Full) { 'Use -Full on a local Windows host' })
+    } -Skip $(if (!$Full -and $requested -notcontains 'Storage') { 'Use -Full on a local Windows host' })
     if ($ReleaseCandidate) {
         Invoke-AtlasCheck 'Desktop' {
             if (($results | Where-Object name -eq 'WPF package').status -ne 'PASS') {

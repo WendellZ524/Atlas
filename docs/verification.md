@@ -11,6 +11,14 @@
 
 每次候选验收覆盖 `artifacts/release-candidate.json`。核对最终 status、commit、dirty（包含未跟踪文件）、UTC 起止时间、工具和 Shell 版本、ZIP 与解压 EXE 的 SHA-256，以及 checks 中各项状态、原因和 durationMs。Shell 版本表示本机探测结果，实际覆盖以检查输出为准。只有 PASS 表示验收通过，工作区有改动时提交号不能完整代表构建输入。保留历史时请将报告随对应 ZIP 归档。
 
+### 开发时按需验证
+
+在 PowerShell 7 里运行 `./verify.ps1 -Module Browser,Transfer` 可合并多个模块并去重。可选 Shell、Browser、Transfer、Storage、Rust、Docs。Storage 包含本机磁盘清单读取，Shell 的交互式控件检查仍需使用 -Full。每次都会运行验证器自检。
+
+`./verify.ps1 -Changed` 汇总本地暂存、未暂存及未跟踪的非忽略文件，不含已经提交的改动。移动文件同时检查新旧路径。无变更时只运行自检，共享或未识别路径回退到默认检查。映射见 [Selection.ps1](../checks/Selection.ps1)。
+
+按需模式仅将选中的检查写入 `artifacts/verification.json`，不能与彼此或 -Package、-Full、-ReleaseCandidate 组合。发布前仍单独运行 -ReleaseCandidate。
+
 ### 终端验证
 
 每次统一检查生成 `artifacts/shell-matrix.json`，发布候选报告同时嵌入 `shellMatrix`。按 engine、scenario 查看状态和原因。每个引擎按顺序共享真实会话，失败后该引擎剩余场景标为 SKIP，其他引擎继续。缺少引擎和 Git Bash 不适用的原生位置测试单独标注。所有引擎均不可用或任一场景失败时整项失败。

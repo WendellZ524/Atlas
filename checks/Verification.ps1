@@ -1,5 +1,6 @@
 function Invoke-AtlasCheck {
     param([string]$Name, [scriptblock]$Run, [string]$Skip, [switch]$Required)
+    if ($selectedChecks -and $Name -notin $selectedChecks) { return }
     $timer = [Diagnostics.Stopwatch]::StartNew()
     $state = 'PASS'
     $detail = ''

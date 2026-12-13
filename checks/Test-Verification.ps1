@@ -1,6 +1,15 @@
 #requires -Version 7
 param([switch]$Fixture, [string]$ReportPath)
 $ErrorActionPreference = 'Stop'
+$selectedChecks = $null
+. "$PSScriptRoot/Selection.ps1"
+$modules = @(Get-AtlasChangedModules @('src/Atlas/Shell/foo.cs','checks/Robocopy/Program.cs','docs/中文.md'))
+$plan = @(Get-AtlasChecks $modules)
+if (($modules -join ',') -ne 'Shell,Transfer,Docs' -or 'Shell sessions' -notin $plan -or
+    'RoboUI queue' -notin $plan -or 'Markdown links' -notin $plan -or 'Rust default' -in $plan) {
+    throw 'Unexpected combined selection'
+}
+if ((Get-AtlasChangedModules @('src/Atlas/MainWindow.xaml')) -ne 'All') { throw 'Shared change missed' }
 $PSNativeCommandUseErrorActionPreference = $false
 if ($Fixture) {
     . "$PSScriptRoot/Verification.ps1"
@@ -37,10 +46,18 @@ try {
         Invoke-AtlasTool git @('init','--quiet')
         Invoke-AtlasTool git @('config','--local','status.showUntrackedFiles','no')
         Set-Content -LiteralPath 'new.cs' -Value 'untracked'
+        Set-Content -LiteralPath 'tracked.cs' -Value 'first'
+        Invoke-AtlasTool git @('add','tracked.cs')
+        Set-Content -LiteralPath 'tracked.cs' -Value 'edited'
+        $paths = @(Get-AtlasWorktreePaths)
+        if (($paths -join ',') -ne 'tracked.cs,tracked.cs,new.cs') { throw "Incorrect change layers: $paths" }
+        Invoke-AtlasTool git @('rm','--cached','-q','-f','tracked.cs')
         if (!(Test-AtlasDirty)) { throw 'Hidden untracked source was ignored' }
     } finally {
         Pop-Location
-        $repo.Delete($true)
+        if ($repo.Parent.FullName -ne [IO.Path]::TrimEndingDirectorySeparator([IO.Path]::GetTempPath()) -or
+            !$repo.Name.StartsWith('Atlas-Dirty-')) { throw 'Unexpected fixture directory' }
+        Remove-Item -LiteralPath $repo.FullName -Recurse -Force
     }
     $invalid = $false
     try { Invoke-AtlasDesktopPackage $file ('0' * 64) @{} }
