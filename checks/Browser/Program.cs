@@ -56,6 +56,8 @@ internal static class Program
             Require(QuickPreview.Read(png).Image is { PixelWidth: 1, IsFrozen: true }, "PNG 预览异常");
             File.WriteAllBytes(png, [1,2,3]);
             Require(QuickPreview.Read(png).Image is null, "损坏图片应回退到文件信息");
+            File.WriteAllBytes(png, [137,80,78,71,13,10,26,10,0,0]);
+            Require(QuickPreview.Read(png).Image is null, "损坏图片应回退到文件信息");
             string hidden = Path.Combine(source, "隐藏.txt");
             File.WriteAllText(hidden, "隐藏");
             File.SetAttributes(hidden, FileAttributes.Hidden);

@@ -9,7 +9,7 @@ internal sealed record QuickPreview(string? Text = null, bool Truncated = false,
     public static QuickPreview Read(string path)
     {
         try { return Load(path); }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException or NotSupportedException
+        catch (Exception e) when (e is FileFormatException or IOException or UnauthorizedAccessException or NotSupportedException
             or ArgumentException or InvalidOperationException or System.Runtime.InteropServices.COMException)
         {
             return new();
