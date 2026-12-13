@@ -19,7 +19,13 @@ internal static class Program
             var terminal = (Button)window.FindName("TerminalButton");
             window.Measure(new Size(920, 640));
             if (ColorOf(window.Background).R < 200) throw new Exception("Expected light default");
+            var browser = new BrowserView();
+            ((ContentControl)window.FindName("Surface")).Content = browser;
+            browser.NavigateAsync("").GetAwaiter().GetResult();
+            var status = (TextBlock)browser.FindName("Status");
+            if (ColorOf(status.Foreground).G > 100) throw new Exception("Expected dark red on light theme");
             Toggle(window);
+            if (ColorOf(status.Foreground).G < 130) throw new Exception("Error text should brighten on dark theme");
             if (ColorOf(window.Background).R > 80 || ColorOf(terminal.Background).R > 80)
                 throw new Exception("Existing controls should switch to dark");
             var grid = new DataGrid();

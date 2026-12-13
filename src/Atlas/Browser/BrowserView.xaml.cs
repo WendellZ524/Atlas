@@ -198,7 +198,8 @@ public partial class BrowserView : UserControl
     private void StatusMessage(string message, bool error = false)
     {
         Status.Text = message;
-        if (error) Status.Foreground = Brushes.Firebrick;
+        if (error && TryFindResource("Error") is Brush) Status.SetResourceReference(TextBlock.ForegroundProperty, "Error");
+        else if (error) Status.Foreground = Brushes.Firebrick;
         else Status.SetResourceReference(TextBlock.ForegroundProperty, "Muted");
     }
 
