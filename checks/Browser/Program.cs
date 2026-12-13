@@ -54,6 +54,23 @@ internal static class Program
             string png = Path.Combine(root, "pixel.png");
             File.WriteAllBytes(png, Convert.FromBase64String("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="));
             Require(QuickPreview.Read(png).Image is { PixelWidth: 1, IsFrozen: true }, "PNG 预览异常");
+            var icon = await Task.Run(() => FileThumbnail.Read(png, 96));
+            Require(icon is { IsFrozen: true }, "Windows PNG thumbnail missing");
+            Require(await Task.Run(() => FileThumbnail.Read(selected, 48)) is { IsFrozen: true }, "File icon missing");
+            var photo = new BrowserItem("pixel.png", png, false, new FileInfo(png).Length, File.GetLastWriteTime(png));
+            var pictureWindow = new PreviewWindow(photo);
+            pictureWindow.Show();
+            try
+            {
+                for (int i = 0; i < 100 && !(pictureWindow.Picture.Width > 0); i++) await Task.Delay(20);
+                double fit = pictureWindow.Picture.Width;
+                Require(fit > 0, "Image failed to fit viewport");
+                pictureWindow.Larger.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                Require(pictureWindow.Picture.Width > fit && pictureWindow.Viewport.ScrollableHeight > 0, "No image scroll after zoom");
+                pictureWindow.Fit.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                Require(pictureWindow.Picture.Width == fit, "Image reset failed");
+            }
+            finally { pictureWindow.Close(); }
             File.WriteAllBytes(png, [1,2,3]);
             Require(QuickPreview.Read(png).Image is null, "损坏图片应回退到文件信息");
             File.WriteAllBytes(png, [137,80,78,71,13,10,26,10,0,0]);
@@ -77,6 +94,33 @@ internal static class Program
             browser.Arrange(new Rect(0, 0, 460, 480));
             Require(filter.ActualWidth >= 125 && filter.TranslatePoint(new Point(filter.ActualWidth, 0), browser).X <= 460,
                 "窄窗筛选框不可裁切");
+            void Click(string name) => ((Button)browser.FindName(name)).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Click("ZoomIn");
+            Require(grid.RowHeight > 36 && literalPage.FilesGrid.RowHeight == 36, "Zoom leaked between folders");
+            Click("ZoomReset");
+            Click("ZoomOut");
+            Require(grid.RowHeight < 36, "Zoom out failed");
+            Click("ZoomReset");
+            Require(grid.RowHeight == 36, "Zoom reset failed");
+            var host = new Window { Content = browser, Width = 720, Height = 540, ShowActivated = false };
+            host.Show();
+            try
+            {
+                Click("ZoomIn"); Click("ZoomIn");
+                static IEnumerable<FileThumbnail> Thumbs(DependencyObject node)
+                {
+                    if (node is FileThumbnail thumb) yield return thumb;
+                    for (int n = 0; n < System.Windows.Media.VisualTreeHelper.GetChildrenCount(node); n++)
+                        foreach (var t in Thumbs(System.Windows.Media.VisualTreeHelper.GetChild(node, n))) yield return t;
+                }
+                for (int i = 0; i < 100 && !Thumbs(grid).Any(t => t.Snippet == "十"); i++) await Task.Delay(20);
+                Require(Thumbs(grid).Any(t => t.Snippet == "十" && ((Grid)t.Parent).ActualWidth > 0), "Text thumbnail missing in row");
+                Click("ZoomReset");
+                for (int i = 0; i < 100 && !Thumbs(grid).Any(t => t.Source != null && t.ActualWidth > 0); i++) await Task.Delay(20);
+                Require(Thumbs(grid).Any(t => t.Source != null && t.ActualWidth > 0), "File thumbnail missing in row");
+            }
+            finally { host.Content = null; host.Close(); }
+            Console.WriteLine("PASS zoom, image viewport, visible thumbnail and text snippet");
             var preview = grid.ContextMenu!.Items.OfType<MenuItem>().Single(item => item.InputGestureText == "Space");
             var checkPreview = browser.Dispatcher.InvokeAsync(async () =>
             {
@@ -86,6 +130,11 @@ internal static class Program
                     var content = (TextBox)dialog.FindName("Contents");
                     for (int i = 0; i < 100 && !content.IsVisible; i++) await Task.Delay(20);
                     Require(content.IsVisible && content.Text == "十", "预览窗口未显示选中内容");
+                    var original = content.FontSize;
+                    dialog.Larger.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    Require(content.FontSize > original, "Text zoom failed");
+                    dialog.Fit.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    Require(content.FontSize == original, "Text zoom reset failed");
                 }
                 finally { dialog.Close(); }
             });

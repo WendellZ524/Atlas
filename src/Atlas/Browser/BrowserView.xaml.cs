@@ -326,6 +326,7 @@ public partial class BrowserView : UserControl
     private void OnShortcut(object sender, KeyEventArgs e)
     {
         if (DockHost.IsKeyboardFocusWithin) return;
+        if (ZoomKeys.Step(e) is int step) { Zoom(step); e.Handled = true; return; }
         var key = e.Key == Key.System ? e.SystemKey : e.Key;
         var mods = Keyboard.Modifiers;
         if ((mods == ModifierKeys.Control && key is Key.L or Key.F) || (mods == ModifierKeys.Alt && key == Key.D))

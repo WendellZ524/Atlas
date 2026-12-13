@@ -5,7 +5,7 @@
         MaxWidth="{Binding Source={x:Static SystemParameters.WorkArea}, Path=Width}"
         MaxHeight="{Binding Source={x:Static SystemParameters.WorkArea}, Path=Height}"
         Background="{DynamicResource CanvasBrush}" Foreground="{DynamicResource Ink}"
-        WindowStartupLocation="CenterOwner" PreviewKeyDown="OnKey" Loaded="OnLoad">
+        WindowStartupLocation="CenterOwner" PreviewKeyDown="OnKey" PreviewMouseWheel="OnWheel" Loaded="OnLoad">
     <DockPanel Margin="18">
         <TextBlock DockPanel.Dock="Top" Text="{Binding Name}" FontWeight="SemiBold" FontSize="18"
                    TextTrimming="CharacterEllipsis" ToolTip="{Binding FullPath}"/>
@@ -14,7 +14,12 @@
         </TextBlock>
         <DockPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
             <Button DockPanel.Dock="Right" Content="关闭 (Esc)" IsCancel="True"/>
-            <TextBlock Name="Hint" VerticalAlignment="Center" Foreground="{DynamicResource Muted}"/>
+            <StackPanel Name="ZoomBar" DockPanel.Dock="Right" Orientation="Horizontal" Margin="4,0,8,0" Visibility="Collapsed">
+                <Button Name="Smaller" Content="−" Padding="7,2" Click="ChangeZoom" ToolTip="缩小"/>
+                <Button Name="Fit" Content="适应" Width="60" Padding="2" Click="ChangeZoom" ToolTip="恢复默认 (Ctrl + 0)"/>
+                <Button Name="Larger" Content="＋" Padding="7,2" Click="ChangeZoom" ToolTip="放大"/>
+            </StackPanel>
+            <TextBlock Name="Hint" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Foreground="{DynamicResource Muted}"/>
         </DockPanel>
         <Border Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="6" Padding="10">
             <Grid>
@@ -22,7 +27,11 @@
                            TextWrapping="Wrap" Foreground="{DynamicResource Muted}"/>
                 <TextBox Name="Contents" Visibility="Collapsed" IsReadOnly="True" TextWrapping="Wrap" BorderThickness="0"
                          FontFamily="Cascadia Mono, Consolas" VerticalScrollBarVisibility="Auto" AutomationProperties.Name="文本预览"/>
-                <Image Name="Picture" Visibility="Collapsed" Stretch="Uniform" AutomationProperties.Name="{Binding Name}"/>
+                <ScrollViewer Name="Viewport" Visibility="Collapsed" HorizontalScrollBarVisibility="Auto"
+                              VerticalScrollBarVisibility="Auto" SizeChanged="ResizeImage">
+                    <Image Name="Picture" HorizontalAlignment="Center" VerticalAlignment="Center"
+                           Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" AutomationProperties.Name="{Binding Name}"/>
+                </ScrollViewer>
             </Grid>
         </Border>
     </DockPanel>

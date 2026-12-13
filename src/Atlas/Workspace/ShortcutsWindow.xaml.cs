@@ -12,6 +12,8 @@ public partial class ShortcutsWindow : Window
         new("文件浏览", "Ctrl + 1"), new("传输队列", "Ctrl + 2"),
         new("空间分析", "Ctrl + 3"), new("磁盘信息", "Ctrl + 4"),
         new("打开或收起双栏", "F6"), new("切换左右栏", "Shift + F6"),
+        new("放大或缩小列表、预览", "Ctrl + 滚轮"),
+        new("放大或缩小", "Ctrl + 加号 / 减号"), new("还原缩放", "Ctrl + 0"),
         new("快速预览", "空格"), new("打开或收起终端", "Ctrl + `"),
         new("新建标签", "Ctrl + T"), new("关闭标签", "Ctrl + W"),
         new("编辑地址", "Ctrl + L / Alt + D"), new("筛选当前目录", "Ctrl + F"),
