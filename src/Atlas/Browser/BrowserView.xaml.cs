@@ -26,6 +26,8 @@ public partial class BrowserView : UserControl
     private bool descending, showHidden;
     public bool IsShellBusy { get; private set; }
     internal event Action? ShellBusyChanged;
+    internal Func<HashSet<string>, Task>? FoldersChanged { get; set; }
+
     internal void CancelNavigation() => loading?.Cancel();
     internal Task PendingNavigation { get; private set; } = Task.CompletedTask;
     internal Task RefreshInPlaceAsync() => LoadAsync(CurrentDirectory, null, null, backgroundRefresh: true);
@@ -413,7 +415,24 @@ public partial class BrowserView : UserControl
             await ShellAction(paths, null, "回收");
     }
 
-    private async Task<bool> ShellAction(string[] paths, string? destination, string verb)
+    private async Task RefreshAfterEditAsync(string parent, string? select = null, string[]? sources = null)
+    {
+        var folders = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { parent };
+        foreach (var source in sources ?? [])
+            if (Path.GetDirectoryName(Path.TrimEndingDirectorySeparator(source)) is { Length: > 0 } folder)
+                folders.Add(folder);
+
+        var others = FoldersChanged?.Invoke(folders) ?? Task.CompletedTask;
+        while (!PendingNavigation.IsCompleted) await PendingNavigation;
+        if (BrowserFiles.SamePath(parent, CurrentDirectory))
+        {
+            if (select is null) await RefreshInPlaceAsync();
+            else await NavigateAsync(parent, select);
+        }
+        await others;
+    }
+
+    internal async Task<bool> ShellAction(string[] paths, string? destination, string verb)
     {
         string origin = CurrentDirectory;
         IsShellBusy = true;
@@ -428,7 +447,7 @@ public partial class BrowserView : UserControl
         }
         catch (Exception ex) { feedback = $"{verb}失败 · {ex.Message}"; }
         finally { IsShellBusy = false; ShellBusyChanged?.Invoke(); }
-        if (BrowserFiles.SamePath(origin, CurrentDirectory)) await NavigateAsync(origin);
+        await RefreshAfterEditAsync(destination ?? origin, sources: paths);
         StatusMessage(feedback, !complete);
         return complete;
     }
@@ -442,7 +461,7 @@ public partial class BrowserView : UserControl
         try
         {
             string created = await Task.Run(() => BrowserFiles.CreateFolder(parent, name));
-            if (BrowserFiles.SamePath(CurrentDirectory, parent)) await NavigateAsync(parent, created);
+            await RefreshAfterEditAsync(parent, created);
         }
         catch (Exception ex) { StatusMessage("创建失败 · " + ex.Message, true); }
     }
@@ -456,7 +475,7 @@ public partial class BrowserView : UserControl
         try
         {
             string renamed = await Task.Run(() => BrowserFiles.Rename(item, name));
-            if (BrowserFiles.SamePath(CurrentDirectory, parent)) await NavigateAsync(parent, renamed);
+            await RefreshAfterEditAsync(parent, renamed);
         }
         catch (Exception ex) { StatusMessage("重命名失败 · " + ex.Message, true); }
     }

@@ -43,6 +43,7 @@ internal sealed class BrowserPanes : Grid
     {
         var tabs = new BrowserTabs();
         frame.Child = tabs;
+        tabs.FoldersChanged = (sender, folders) => Task.WhenAll(Both.Select(t => t.RefreshFoldersAsync(sender, folders)));
         frame.CornerRadius = new CornerRadius(5);
         SetColumn(frame, column);
         AutomationProperties.SetName(tabs, name);

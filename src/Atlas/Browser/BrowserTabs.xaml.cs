@@ -9,6 +9,18 @@ public partial class BrowserTabs : UserControl
 {
     private readonly Dictionary<BrowserView, string> dirtyLocations = [];
     private bool foreground = true;
+    internal Func<BrowserView, HashSet<string>, Task>? FoldersChanged { get; set; }
+
+    internal Task RefreshFoldersAsync(BrowserView sender, HashSet<string> folders)
+    {
+        foreach (TabItem tab in Tabs.Items)
+        {
+            var page = (BrowserView)tab.Content;
+            if (page != sender && folders.Contains(ComparablePath(page.CurrentDirectory)))
+                dirtyLocations[page] = page.CurrentDirectory;
+        }
+        return IsVisible ? RefreshActiveIfNeededAsync() : Task.CompletedTask;
+    }
     internal Func<BrowserView, bool>? CanCloseTab { get; set; }
     internal event Action<BrowserView>? TabClosed;
     internal BrowserView Active => (BrowserView)((TabItem)Tabs.SelectedItem).Content;
@@ -40,6 +52,11 @@ public partial class BrowserTabs : UserControl
         };
         page.CopyRequested += (sources, destination) => CopyRequested?.Invoke(sources, destination);
         page.ScanRequested += directory => ScanRequested?.Invoke(directory);
+        page.FoldersChanged = paths =>
+        {
+            var folders = paths.Select(ComparablePath).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            return FoldersChanged?.Invoke(page, folders) ?? RefreshFoldersAsync(page, folders);
+        };
         page.ShellBusyChanged += UpdateCloseButton;
         Tabs.Items.Add(tab);
         Tabs.SelectedItem = tab;
