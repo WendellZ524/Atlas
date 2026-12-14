@@ -7,7 +7,7 @@
     <Nullable>enable</Nullable>
     <RestoreAdditionalProjectSources>https://api.nuget.org/v3/index.json</RestoreAdditionalProjectSources>
     <AssemblyName>Atlas</AssemblyName>
-    <Version>1.5.0-preview.2</Version>
+    <Version>1.5.0-preview.3</Version>
     <Product>Atlas 文件工作台</Product>
     <Description>Windows 文件浏览、传输队列与空间分析</Description>
     <ApplicationManifest>app.manifest</ApplicationManifest>
@@ -22,5 +22,8 @@
     <Content Include="Terminal/*-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" ExcludeFromSingleFile="true"/>
     <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4370.26" GeneratePathProperty="true" />
     <Content Include="$(PkgMicrosoft_Web_WebView2)/LICENSE.txt;$(PkgMicrosoft_Web_WebView2)/NOTICE.txt" Link="Terminal/WebView2-%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" ExcludeFromSingleFile="true" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="VirtualizingWrapPanel" Version="2.5.4" />
   </ItemGroup>
 </Project>

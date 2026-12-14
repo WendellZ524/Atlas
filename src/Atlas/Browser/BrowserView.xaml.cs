@@ -39,6 +39,7 @@ public partial class BrowserView : UserControl
     public BrowserView()
     {
         InitializeComponent();
+        Tiles.ContextMenu = FilesGrid.ContextMenu;
         SizeChanged += (_, e) =>
         {
             double width = e.NewSize.Width;
@@ -99,20 +100,20 @@ public partial class BrowserView : UserControl
             view = new ListCollectionView(result.Items);
             view.Filter = MatchesFilter;
             SetSorting();
-            FilesGrid.ItemsSource = view;
+            FileList.ItemsSource = view;
             if (selectPath is not null)
             {
                 var selected = result.Items.FirstOrDefault(i => BrowserFiles.SamePath(i.FullPath, selectPath));
                 if (selected is not null)
                 {
-                    FilesGrid.SelectedItem = selected;
-                    FilesGrid.ScrollIntoView(selected);
+                    FileList.SelectedItem = selected;
+                    Reveal(selected);
                 }
             }
             else if (retainSelection is { Count: > 0 })
             {
                 foreach (BrowserItem item in view)
-                    if (retainSelection.Contains(item.FullPath)) FilesGrid.SelectedItems.Add(item);
+                    if (retainSelection.Contains(item.FullPath)) Selection.Add(item);
             }
             UpdateControls();
             LocationChanged?.Invoke(path);
@@ -182,7 +183,7 @@ public partial class BrowserView : UserControl
     private void UpdateControls()
     {
         if (FilesGrid is null || Status is null) return;
-        int count = FilesGrid.SelectedItems.Count;
+        int count = Selection.Count;
         Back.IsEnabled = historyIndex > 0;
         Forward.IsEnabled = historyIndex >= 0 && historyIndex + 1 < history.Count;
         Up.IsEnabled = CurrentDirectory.Length > 0 && Directory.GetParent(CurrentDirectory) is not null;
@@ -206,8 +207,8 @@ public partial class BrowserView : UserControl
         else Status.SetResourceReference(TextBlock.ForegroundProperty, "Muted");
     }
 
-    private string[] SelectedPaths() => FilesGrid.SelectedItems.Cast<BrowserItem>().Select(i => i.FullPath).ToArray();
-    private BrowserItem? SingleItem => FilesGrid.SelectedItems.Count == 1 ? FilesGrid.SelectedItem as BrowserItem : null;
+    private string[] SelectedPaths() => Selection.Cast<BrowserItem>().Select(i => i.FullPath).ToArray();
+    private BrowserItem? SingleItem => Selection.Count == 1 ? FileList.SelectedItem as BrowserItem : null;
 
     private async void OnBack(object sender, RoutedEventArgs e)
     {
@@ -264,7 +265,7 @@ public partial class BrowserView : UserControl
             await NavigateAsync(Address.Text == CurrentDirectory ? CurrentDirectory :
                 Environment.ExpandEnvironmentVariables(Address.Text.Trim().Trim('"')));
         }
-        else if (e.Key == Key.Escape) { Address.Text = CurrentDirectory; FilesGrid.Focus(); }
+        else if (e.Key == Key.Escape) { Address.Text = CurrentDirectory; FileList.Focus(); }
     }
 
     private async void OnOpen(object sender, RoutedEventArgs e)
@@ -277,7 +278,7 @@ public partial class BrowserView : UserControl
     private void OnDoubleClick(object sender, MouseButtonEventArgs e)
     {
         if (e.ChangedButton == MouseButton.Left && e.OriginalSource is DependencyObject source
-            && ItemsControl.ContainerFromElement(FilesGrid, source) is DataGridRow) OnOpen(sender, e);
+            && ItemsControl.ContainerFromElement(FileList, source) is DataGridRow or ListBoxItem) OnOpen(sender, e);
     }
     private void OnCopyTo(object sender, RoutedEventArgs e)
     {
@@ -301,10 +302,10 @@ public partial class BrowserView : UserControl
     private void OnRightClick(object sender, MouseButtonEventArgs e)
     {
         if (e.OriginalSource is not DependencyObject source) return;
-        if (ItemsControl.ContainerFromElement(FilesGrid, source) is not DataGridRow row)
-            FilesGrid.UnselectAll();
-        else if (!row.IsSelected)
-            FilesGrid.SelectedItem = row.Item;
+        if (ItemsControl.ContainerFromElement(FileList, source) is not FrameworkElement row || row.DataContext is not BrowserItem)
+            Selection.Clear();
+        else if (!Selection.Contains(row.DataContext))
+            FileList.SelectedItem = row.DataContext;
     }
     private void UpdateMenu(ContextMenu menu)
     {
@@ -312,7 +313,7 @@ public partial class BrowserView : UserControl
             entry.IsEnabled = entry.Tag switch
             {
                 "single" => SingleItem is not null,
-                "selection" => FilesGrid.SelectedItems.Count > 0,
+                "selection" => Selection.Count > 0,
                 _ => CurrentDirectory.Length > 0
             };
     }
@@ -342,7 +343,7 @@ public partial class BrowserView : UserControl
         else if (mods == ModifierKeys.None && key == Key.Escape && Search.IsKeyboardFocusWithin)
         {
             Search.Clear();
-            FilesGrid.Focus();
+            FileList.Focus();
         }
         else if (Address.IsKeyboardFocusWithin || Search.IsKeyboardFocusWithin) return;
         else if (mods == ModifierKeys.Control && key == Key.C) OnCopy(sender, e);
@@ -351,12 +352,12 @@ public partial class BrowserView : UserControl
         else if (mods == (ModifierKeys.Control | ModifierKeys.Shift) && key == Key.N) OnNewFolder(sender, e);
         else if (mods == ModifierKeys.None && key == Key.F2) OnRename(sender, e);
         else if (mods == ModifierKeys.None && key == Key.Delete) OnDelete(sender, e);
-        else if (mods == ModifierKeys.None && key == Key.Space && FilesGrid.IsKeyboardFocusWithin && SingleItem != null)
+        else if (mods == ModifierKeys.None && key == Key.Space && FileList.IsKeyboardFocusWithin && SingleItem != null)
         {
             e.Handled = true;
             if (!e.IsRepeat) OnPreview(sender, e);
         }
-        else if (mods == ModifierKeys.None && key == Key.Enter && FilesGrid.IsKeyboardFocusWithin) OnOpen(sender, e);
+        else if (mods == ModifierKeys.None && key == Key.Enter && FileList.IsKeyboardFocusWithin) OnOpen(sender, e);
         else return;
         e.Handled = true;
     }

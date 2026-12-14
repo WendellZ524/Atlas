@@ -25,8 +25,11 @@ internal partial class TerminalPane : UserControl, IDisposable
         InitializeComponent();
         page.DockHost.Content = this;
         page.FilesGrid.PreviewMouseLeftButtonDown += BeginDrag;
+        page.Tiles.PreviewMouseLeftButtonDown += BeginDrag;
         page.FilesGrid.PreviewMouseMove += DragPaths;
+        page.Tiles.PreviewMouseMove += DragPaths;
         page.FilesGrid.PreviewMouseLeftButtonUp += EndDrag;
+        page.Tiles.PreviewMouseLeftButtonUp += EndDrag;
     }
 
     internal void Toggle()
@@ -81,7 +84,7 @@ internal partial class TerminalPane : UserControl, IDisposable
         page.DockRow.MinHeight = page.FilesRow.MinHeight = 0;
         page.DockRow.Height = new(0);
         page.FilesRow.Height = new(1, GridUnitType.Star);
-        page.FilesGrid.Focus();
+        page.FileList.Focus();
     }
 
     private void HidePanel(object sender, RoutedEventArgs e) => Collapse();
@@ -211,8 +214,8 @@ internal partial class TerminalPane : UserControl, IDisposable
     {
         drag = null;
         if (!Expanded || e.ClickCount != 1 || e.OriginalSource is not DependencyObject element) return;
-        if (ItemsControl.ContainerFromElement(page.FilesGrid, element) is DataGridRow)
-            drag = e.GetPosition(page.FilesGrid);
+        if (ItemsControl.ContainerFromElement(page.FileList, element) is DataGridRow or ListBoxItem)
+            drag = e.GetPosition(page.FileList);
     }
 
     private void EndDrag(object sender, MouseButtonEventArgs e) => drag = null;
@@ -220,14 +223,14 @@ internal partial class TerminalPane : UserControl, IDisposable
     private void DragPaths(object sender, MouseEventArgs e)
     {
         if (drag is not Point start || e.LeftButton != MouseButtonState.Pressed || !Expanded) return;
-        Vector delta = e.GetPosition(page.FilesGrid) - start;
+        Vector delta = e.GetPosition(page.FileList) - start;
         if (Math.Abs(delta.X) < SystemParameters.MinimumHorizontalDragDistance &&
             Math.Abs(delta.Y) < SystemParameters.MinimumVerticalDragDistance) return;
         drag = null;
-        string[] paths = page.FilesGrid.SelectedItems.Cast<BrowserItem>().Select(i => i.FullPath).ToArray();
+        string[] paths = page.Selection.Cast<BrowserItem>().Select(i => i.FullPath).ToArray();
         if (paths.Length == 0) return;
         e.Handled = true;
-        DragDrop.DoDragDrop(page.FilesGrid, new DataObject(DataFormats.FileDrop, paths), DragDropEffects.Copy);
+        DragDrop.DoDragDrop(page.FileList, new DataObject(DataFormats.FileDrop, paths), DragDropEffects.Copy);
     }
 
     public void Dispose()
@@ -235,8 +238,11 @@ internal partial class TerminalPane : UserControl, IDisposable
         if (disposed) return;
         disposed = true;
         page.FilesGrid.PreviewMouseLeftButtonDown -= BeginDrag;
+        page.Tiles.PreviewMouseLeftButtonDown -= BeginDrag;
         page.FilesGrid.PreviewMouseMove -= DragPaths;
+        page.Tiles.PreviewMouseMove -= DragPaths;
         page.FilesGrid.PreviewMouseLeftButtonUp -= EndDrag;
+        page.Tiles.PreviewMouseLeftButtonUp -= EndDrag;
         current = null;
         foreach (var session in sessions) session.Dispose();
         sessions.Clear();

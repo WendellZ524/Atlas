@@ -95,27 +95,39 @@ internal static class Program
             Require(filter.ActualWidth >= 125 && filter.TranslatePoint(new Point(filter.ActualWidth, 0), browser).X <= 460,
                 "窄窗筛选框不可裁切");
             void Click(string name) => ((Button)browser.FindName(name)).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-            Click("ZoomIn");
-            Require(grid.RowHeight > 36 && literalPage.FilesGrid.RowHeight == 36, "Zoom leaked between folders");
-            Click("ZoomReset");
-            Click("ZoomOut");
-            Require(grid.RowHeight < 36, "Zoom out failed");
-            Click("ZoomReset");
-            Require(grid.RowHeight == 36, "Zoom reset failed");
             var host = new Window { Content = browser, Width = 720, Height = 540, ShowActivated = false };
             host.Show();
             try
             {
-                Click("ZoomIn"); Click("ZoomIn");
+                grid.SelectedItems.Add(grid.Items[0]);
+                foreach (var mode in new[] { "列表", "小图标", "大图标", "超大图标", "大图标" })
+                {
+                    Click(mode == "大图标" && !browser.ZoomIn.IsEnabled ? "ZoomOut" : "ZoomIn");
+                    host.UpdateLayout();
+                    var first = (ListBoxItem)browser.Tiles.ItemContainerGenerator.ContainerFromIndex(0);
+                    var next = (ListBoxItem)browser.Tiles.ItemContainerGenerator.ContainerFromIndex(1);
+                    var delta = next.TranslatePoint(new Point(), first);
+                    Require(mode == "列表" ? delta.Y > 0 && delta.X == 0 : delta.X > 0 && delta.Y == 0,
+                        "Wrong item flow " + mode);
+                    Require(browser.ZoomReset.Content.Equals(mode) && browser.Tiles.IsVisible && !grid.IsVisible &&
+                        browser.Selection.Count == 2 && literalPage.FileList == literalPage.FilesGrid, "Mode or selection lost " + mode);
+                }
                 static IEnumerable<FileThumbnail> Thumbs(DependencyObject node)
                 {
                     if (node is FileThumbnail thumb) yield return thumb;
                     for (int n = 0; n < System.Windows.Media.VisualTreeHelper.GetChildrenCount(node); n++)
                         foreach (var t in Thumbs(System.Windows.Media.VisualTreeHelper.GetChild(node, n))) yield return t;
                 }
-                for (int i = 0; i < 100 && !Thumbs(grid).Any(t => t.Snippet == "十"); i++) await Task.Delay(20);
-                Require(Thumbs(grid).Any(t => t.Snippet == "十" && ((Grid)t.Parent).ActualWidth > 0), "Text thumbnail missing in row");
+                for (int i = 0; i < 100 && !Thumbs(browser.Tiles).Any(t => t.Snippet == "十"); i++) await Task.Delay(20);
+                Require(Thumbs(browser.Tiles).Any(t => t.Snippet == "十" && ((Grid)t.Parent).ActualWidth > 0), "Text thumbnail missing in row");
+                Click("ZoomOut"); Click("ZoomOut"); Click("ZoomOut");
+                Require(grid.IsVisible && grid.SelectedItems.Count == 2, "Reset lost selection");
+                grid.SelectedItems.Remove(grid.Items[0]);
+                filter.Text = "10";
+                Click("ZoomIn"); Click("ZoomIn");
+                Require(browser.Tiles.Items.Count == 1 && browser.Tiles.SelectedItem is BrowserItem { Name: "file10.txt" }, "Filter or selection lost");
                 Click("ZoomReset");
+                filter.Clear();
                 for (int i = 0; i < 100 && !Thumbs(grid).Any(t => t.Source != null && t.ActualWidth > 0); i++) await Task.Delay(20);
                 Require(Thumbs(grid).Any(t => t.Source != null && t.ActualWidth > 0), "File thumbnail missing in row");
             }

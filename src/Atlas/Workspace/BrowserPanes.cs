@@ -96,7 +96,7 @@ internal sealed class BrowserPanes : Grid
     {
         if (!Split) return;
         Activate(active == left ? right : left);
-        Current.Active.FilesGrid.Focus();
+        Current.Active.FileList.Focus();
     }
 
     internal async Task ToggleAsync()
@@ -106,7 +106,7 @@ internal sealed class BrowserPanes : Grid
             sizes[0] = ColumnDefinitions[0].Width;
             sizes[1] = ColumnDefinitions[2].Width;
             LayoutPanes(false);
-            Current.Active.FilesGrid.Focus();
+            Current.Active.FileList.Focus();
             return;
         }
         var path = Current.CurrentDirectory;
