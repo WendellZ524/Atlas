@@ -66,6 +66,7 @@ public sealed class FileThumbnail : Image
         var key = (file, pixels);
         bool showText = Width >= 60;
         if (Cache.TryGetValue(key, out var cached)) { Source = cached; return; }
+        Source = BrowserIcons.Document;
         await Task.Delay(90);
         if (ticket != version) return;
         await Workers.WaitAsync();
@@ -76,7 +77,7 @@ public sealed class FileThumbnail : Image
             {
                 var text = await Task.Run(() => FirstLines(file.FullPath));
                 if (ticket != version) return;
-                if (text != null) { Snippet = text; return; }
+                if (text != null) { Source = null; Snippet = text; return; }
             }
             var bitmap = await Task.Run(() => Read(file.FullPath, pixels));
             if (ticket != version || bitmap == null) return;

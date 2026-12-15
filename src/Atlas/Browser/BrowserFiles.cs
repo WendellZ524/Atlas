@@ -12,9 +12,6 @@ internal sealed record BrowserItem(string Name, string FullPath, bool IsFolder, 
         ? ext.ToUpperInvariant() + " 文件" : "文件";
     public string Size => IsFolder ? "—" : FormatSize(Bytes);
     public string Timestamp => Modified.ToString("yyyy-MM-dd  HH:mm", CultureInfo.InvariantCulture);
-    public string Icon => IsFolder ? "\uE8B7" : "\uE7C3";
-    public string IconColor => IsFolder ? "#BA7627" : "#517A96";
-    public string TileColor => IsFolder ? "#FCF1DD" : "#EAF2F7";
 
     internal static string FormatSize(long bytes)
     {

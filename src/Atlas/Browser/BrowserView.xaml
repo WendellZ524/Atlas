@@ -5,49 +5,37 @@
     <UserControl.Resources>
         <ItemsPanelTemplate x:Key="ListPanel"><wrap:VirtualizingWrapPanel Orientation="Vertical" SpacingMode="None"/></ItemsPanelTemplate>
         <ItemsPanelTemplate x:Key="IconPanel"><wrap:VirtualizingWrapPanel Orientation="Horizontal" SpacingMode="None"/></ItemsPanelTemplate>
-        <DataTemplate x:Key="Thumbnail">
-        <Grid Name="Tile">
-            <Border Background="{Binding TileColor}" CornerRadius="5">
-                <Border.Style>
-                    <Style TargetType="Border">
-                        <Setter Property="Visibility" Value="Collapsed"/>
-                        <Style.Triggers>
-                            <DataTrigger Binding="{Binding Source, ElementName=Thumb}" Value="{x:Null}">
-                                <Setter Property="Visibility" Value="Visible"/>
-                            </DataTrigger>
-                        </Style.Triggers>
-                    </Style>
-                </Border.Style>
-                <Viewbox Margin="3">
-                    <TextBlock Text="{Binding Icon}" Foreground="{Binding IconColor}" FontSize="15"
-                        FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"/>
-                </Viewbox>
-            </Border>
-            <local:FileThumbnail x:Name="Thumb" Width="{Binding ActualWidth, ElementName=Tile}" Height="{Binding ActualHeight, ElementName=Tile}" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
-            <Border Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="3" Margin="4,0" Padding="4" ClipToBounds="True">
-                <Border.Style>
-                    <Style TargetType="Border">
-                        <Style.Triggers>
-                            <DataTrigger Binding="{Binding Snippet, ElementName=Thumb}" Value="{x:Null}">
-                                <Setter Property="Visibility" Value="Collapsed"/>
-                            </DataTrigger>
-                        </Style.Triggers>
-                    </Style>
-                </Border.Style>
-                <TextBlock FontFamily="Consolas, Microsoft YaHei UI" FontSize="8" TextWrapping="Wrap"
-                           Foreground="{DynamicResource Ink}" Text="{Binding Snippet, ElementName=Thumb}"/>
-            </Border>
-        </Grid>
+        <DataTemplate x:Key="FolderThumbnail">
+            <Image Source="{x:Static local:BrowserIcons.Folder}" Stretch="Uniform"/>
         </DataTemplate>
+        <DataTemplate x:Key="DocumentThumbnail">
+            <Grid Name="Tile">
+                <local:FileThumbnail x:Name="Thumb" Width="{Binding ActualWidth, ElementName=Tile}" Height="{Binding ActualHeight, ElementName=Tile}" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
+                <Border Background="{DynamicResource Surface}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="3" Margin="4,0" Padding="4" ClipToBounds="True">
+                    <Border.Style>
+                        <Style TargetType="Border">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Snippet, ElementName=Thumb}" Value="{x:Null}">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                    <TextBlock FontFamily="Consolas, Microsoft YaHei UI" FontSize="8" TextWrapping="Wrap"
+                               Foreground="{DynamicResource Ink}" Text="{Binding Snippet, ElementName=Thumb}"/>
+                </Border>
+            </Grid>
+        </DataTemplate>
+        <local:ThumbnailSelector x:Key="Thumbnail" Folder="{StaticResource FolderThumbnail}" File="{StaticResource DocumentThumbnail}"/>
         <DataTemplate x:Key="Compact">
             <DockPanel Width="204" Height="26" ToolTip="{Binding Name}">
-                <ContentControl Width="20" Height="20" Margin="3,0,6,0" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" Content="{Binding}" ContentTemplate="{StaticResource Thumbnail}"/>
+                <ContentPresenter Width="20" Height="20" Margin="3,0,6,0" Content="{Binding}" ContentTemplateSelector="{StaticResource Thumbnail}"/>
                 <TextBlock VerticalAlignment="Center" Text="{Binding Name}" TextTrimming="CharacterEllipsis"/>
             </DockPanel>
         </DataTemplate>
         <DataTemplate x:Key="Icons">
             <StackPanel Margin="4,5" Width="{Binding Tag.Width, RelativeSource={RelativeSource AncestorType=ListBox}}" ToolTip="{Binding Name}">
-                <ContentControl HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" Content="{Binding}" ContentTemplate="{StaticResource Thumbnail}"
+                <ContentPresenter Content="{Binding}" ContentTemplateSelector="{StaticResource Thumbnail}"
                     Width="{Binding Tag.Icon, RelativeSource={RelativeSource AncestorType=ListBox}}" Height="{Binding Tag.Icon, RelativeSource={RelativeSource AncestorType=ListBox}}"/>
                 <TextBlock Margin="0,5,0,0" Height="36" TextAlignment="Center" Text="{Binding Name}" TextWrapping="Wrap" TextTrimming="CharacterEllipsis"/>
             </StackPanel>
@@ -157,7 +145,7 @@
                                     <DataTemplate>
                                         <Grid Margin="10,0,6,0">
                                             <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                                            <ContentControl Width="26" Height="26" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" Content="{Binding}" ContentTemplate="{StaticResource Thumbnail}"/>
+                                            <ContentPresenter Width="26" Height="26" Content="{Binding}" ContentTemplateSelector="{StaticResource Thumbnail}"/>
                                             <TextBlock Grid.Column="1" Margin="9,0,0,0" VerticalAlignment="Center" Text="{Binding Name}"
                                                 ToolTip="{Binding Name}" TextTrimming="CharacterEllipsis"/>
                                         </Grid>

@@ -2,6 +2,8 @@ using Atlas;
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 
 internal static class Program
@@ -99,11 +101,31 @@ internal static class Program
             host.Show();
             try
             {
+                static IEnumerable<Image> Images(DependencyObject node)
+                {
+                    if (node is Image image) yield return image;
+                    for (int n = 0; n < VisualTreeHelper.GetChildrenCount(node); n++)
+                        foreach (var child in Images(VisualTreeHelper.GetChild(node, n))) yield return child;
+                }
+                static IEnumerable<FileThumbnail> Thumbs(DependencyObject node) => Images(node).OfType<FileThumbnail>();
+                DrawingImage? folderIcon = null;
+                void CheckFolder(DependencyObject view, int size)
+                {
+                    var image = Images(view).Single(i => i.DataContext is BrowserItem { IsFolder: true });
+                    Require(image is not FileThumbnail && image.Source is DrawingImage { IsFrozen: true, Width: > 0 },
+                        "Folder must use a frozen vector without a file preview control");
+                    folderIcon ??= (DrawingImage)image.Source;
+                    Require(ReferenceEquals(image.Source, folderIcon) && image.ActualWidth == size && image.ActualHeight == size,
+                        $"Folder drawing not shared or wrong size at {size}");
+                }
+                host.UpdateLayout();
+                CheckFolder(grid, 26);
                 grid.SelectedItems.Add(grid.Items[0]);
                 foreach (var mode in new[] { "列表", "小图标", "大图标", "超大图标", "大图标" })
                 {
                     Click(mode == "大图标" && !browser.ZoomIn.IsEnabled ? "ZoomOut" : "ZoomIn");
                     host.UpdateLayout();
+                    CheckFolder(browser.Tiles, mode switch { "列表" => 20, "小图标" => 40, "大图标" => 96, _ => 168 });
                     var first = (ListBoxItem)browser.Tiles.ItemContainerGenerator.ContainerFromIndex(0);
                     var next = (ListBoxItem)browser.Tiles.ItemContainerGenerator.ContainerFromIndex(1);
                     var delta = next.TranslatePoint(new Point(), first);
@@ -112,14 +134,8 @@ internal static class Program
                     Require(browser.ZoomReset.Content.Equals(mode) && browser.Tiles.IsVisible && !grid.IsVisible &&
                         browser.Selection.Count == 2 && literalPage.FileList == literalPage.FilesGrid, "Mode or selection lost " + mode);
                 }
-                static IEnumerable<FileThumbnail> Thumbs(DependencyObject node)
-                {
-                    if (node is FileThumbnail thumb) yield return thumb;
-                    for (int n = 0; n < System.Windows.Media.VisualTreeHelper.GetChildrenCount(node); n++)
-                        foreach (var t in Thumbs(System.Windows.Media.VisualTreeHelper.GetChild(node, n))) yield return t;
-                }
                 for (int i = 0; i < 100 && !Thumbs(browser.Tiles).Any(t => t.Snippet == "十"); i++) await Task.Delay(20);
-                Require(Thumbs(browser.Tiles).Any(t => t.Snippet == "十" && ((Grid)t.Parent).ActualWidth > 0), "Text thumbnail missing in row");
+                Require(Thumbs(browser.Tiles).Any(t => t.Snippet == "十" && t.Source == null && ((Grid)t.Parent).ActualWidth > 0), "Text thumbnail missing in row");
                 Click("ZoomOut"); Click("ZoomOut"); Click("ZoomOut");
                 Require(grid.IsVisible && grid.SelectedItems.Count == 2, "Reset lost selection");
                 grid.SelectedItems.Remove(grid.Items[0]);
@@ -128,11 +144,18 @@ internal static class Program
                 Require(browser.Tiles.Items.Count == 1 && browser.Tiles.SelectedItem is BrowserItem { Name: "file10.txt" }, "Filter or selection lost");
                 Click("ZoomReset");
                 filter.Clear();
-                for (int i = 0; i < 100 && !Thumbs(grid).Any(t => t.Source != null && t.ActualWidth > 0); i++) await Task.Delay(20);
-                Require(Thumbs(grid).Any(t => t.Source != null && t.ActualWidth > 0), "File thumbnail missing in row");
+                for (int i = 0; i < 100 && !Thumbs(grid).Any(t => t.Source is BitmapSource && t.ActualWidth > 0); i++) await Task.Delay(20);
+                Require(Thumbs(grid).Any(t => t.Source is BitmapSource && t.ActualWidth > 0), "File thumbnail missing in row");
+                CheckFolder(grid, 26);
+                var recycled = Thumbs(grid).First(t => t.Source is BitmapSource);
+                recycled.DataContext = photo with { FullPath = Path.Combine(root, "missing.png") };
+                Require(recycled.Source is DrawingImage { IsFrozen: true } && recycled.Source != folderIcon,
+                    "A recycled file row must replace the previous bitmap with a document icon");
+                recycled.ClearValue(FrameworkElement.DataContextProperty);
+                Require(recycled.Source is BitmapSource, "Cached thumbnail did not replace the document icon");
             }
             finally { host.Content = null; host.Close(); }
-            Console.WriteLine("PASS zoom, image viewport, visible thumbnail and text snippet");
+            Console.WriteLine("PASS shared folder vectors, zoom, image viewport, visible thumbnail and text snippet");
             var preview = grid.ContextMenu!.Items.OfType<MenuItem>().Single(item => item.InputGestureText == "Space");
             var checkPreview = browser.Dispatcher.InvokeAsync(async () =>
             {
