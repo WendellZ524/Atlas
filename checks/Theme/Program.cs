@@ -36,7 +36,9 @@ internal static class Program
             var filter = (TextBox)help.FindName("Filter");
             var rows = (ItemsControl)help.FindName("Rows");
             filter.Text = "ctrl+c";
-            if (rows.Items.Count != 1) throw new Exception("Shortcut search should ignore case and spaces");
+            if (rows.Items.Count != 2) throw new Exception("Ctrl+C should show both file copy and terminal interrupt");
+            filter.Text = "右键";
+            if (rows.Items.Count != 1) throw new Exception("Missing terminal context click shortcut");
             filter.Text = "双栏";
             if (rows.Items.Count != 1) throw new Exception("Chinese action search failed");
             filter.Clear();

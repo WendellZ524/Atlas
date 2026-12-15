@@ -9,7 +9,7 @@ namespace Atlas;
 
 internal sealed class TerminalSurface : UserControl, IDisposable
 {
-    public event Action<string>? Input, Failed;
+    public event Action<string>? Input, Failed, CopyRequested;
     public event Action<int, int>? Resized;
     public event Action? ToggleRequested;
     public event Action<string[]>? FilesDropped;
@@ -94,6 +94,8 @@ internal sealed class TerminalSurface : UserControl, IDisposable
                 .Where(p => Path.IsPathFullyQualified(p) && !p.Any(char.IsControl)).ToArray();
             if (paths.Length > 0) FilesDropped?.Invoke(paths);
         }
+        if (message.StartsWith("copy:", StringComparison.Ordinal) && message.Length > 5)
+            CopyRequested?.Invoke(message[5..]);
         if (message == "paste")
         {
             try { view.CoreWebView2.PostWebMessageAsString("p" + Clipboard.GetText()); }

@@ -18,7 +18,8 @@ public partial class ShortcutsWindow : Window
         new("新建标签", "Ctrl + T"), new("关闭标签", "Ctrl + W"),
         new("编辑地址", "Ctrl + L / Alt + D"), new("筛选当前目录", "Ctrl + F"),
         new("后退或前进", "Alt + ← / →"), new("上一级", "Alt + ↑"),
-        new("新建文件夹", "Ctrl + Shift + N"), new("复制", "Ctrl + C"),
+        new("新建文件夹", "Ctrl + Shift + N"), new("复制选中文件", "Ctrl + C"),
+        new("终端中断命令或取消输入", "Ctrl + C"), new("复制终端选区", "右键 / Ctrl + Shift + C"),
         new("剪切", "Ctrl + X"), new("粘贴", "Ctrl + V"), new("重命名", "F2"),
         new("刷新", "F5"), new("移到回收站", "Delete"), new("快捷键帮助", "F1")
     ];

@@ -63,6 +63,15 @@ internal partial class TerminalPane
                 try { Session.Write(input); }
                 catch (IOException ex) { Post(() => End(ex.Message)); }
             };
+            Screen.CopyRequested += text =>
+            {
+                if (closed || owner.current != this) return;
+                try { Clipboard.SetText(text); }
+                catch (System.Runtime.InteropServices.ExternalException)
+                {
+                    owner.Message("无法写入剪贴板，请稍后重试。");
+                }
+            };
             Screen.ToggleRequested += () => Post(() =>
             {
                 if (owner.current == this) owner.Toggle();

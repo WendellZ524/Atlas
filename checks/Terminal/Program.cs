@@ -1,8 +1,50 @@
 using System.Windows;
+using System.Text.Json;
+using Microsoft.Web.WebView2.Core;
 using Atlas;
 
 class Program
 {
+    static async Task CheckTerminalCopy(TerminalSurface surface, CoreWebView2 browser)
+    {
+        // Capture requests before the desktop clipboard, including duplicates and accidental input.
+        var events = new List<string>();
+        var done = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        surface.CopyRequested += text => events.Add("copy:" + text);
+        surface.Input += text =>
+        {
+            events.Add("input:" + text);
+            if (text == "end") done.TrySetResult();
+        };
+        async Task RightClick()
+        {
+            foreach (string type in new[] { "mousePressed", "mouseReleased" })
+                await browser.CallDevToolsProtocolMethodAsync("Input.dispatchMouseEvent",
+                    JsonSerializer.Serialize(new { type, x = 130, y = 40, button = "right",
+                        buttons = type == "mousePressed" ? 2 : 0, clickCount = 1 }));
+        }
+        async Task CtrlC(int modifiers)
+        {
+            foreach (string type in new[] { "keyDown", "keyUp" })
+                await browser.CallDevToolsProtocolMethodAsync("Input.dispatchKeyEvent",
+                    JsonSerializer.Serialize(new { type, modifiers, key = "c", code = "KeyC", windowsVirtualKeyCode = 67 }));
+        }
+
+        await browser.ExecuteScriptAsync("term.clearSelection()");
+        await RightClick();
+        await browser.ExecuteScriptAsync("term.select(0, 0, 4)");
+        await RightClick();
+        await browser.ExecuteScriptAsync("term.select(0, 0, 2)");
+        await CtrlC(10); // Ctrl+Shift+C
+        await browser.ExecuteScriptAsync("term.select(0, 0, 4)");
+        await CtrlC(2);
+        await browser.CallDevToolsProtocolMethodAsync("Input.insertText", """{"text":"end"}""");
+        await done.Task.WaitAsync(TimeSpan.FromSeconds(3));
+        if (!events.SequenceEqual(["copy:中文", "copy:中", "input:\x03", "input:end"]))
+            throw new InvalidOperationException("Unexpected copy/input sequence " + JsonSerializer.Serialize(events));
+        Console.WriteLine("PASS right-click selection, empty selection, Ctrl+Shift+C and Ctrl+C interrupt");
+    }
+
     [STAThread]
     static int Main()
     {
@@ -42,13 +84,15 @@ class Program
             await browser.CallDevToolsProtocolMethodAsync("Input.insertText", """{"text":"中文"}""");
             await Task.WhenAny(result.Task, Task.Delay(2000));
             if (!result.Task.IsCompleted || result.Task.Result != "中文") { app.Shutdown(5); return; }
+            try { await CheckTerminalCopy(surface, browser); }
+            catch (Exception e) { Console.Error.WriteLine(e); app.Shutdown(6); return; }
             result = new(TaskCreationOptions.RunContinuationsAsynchronously);
             var file = Environment.ProcessPath!;
             foreach (var type in new[] { "dragEnter", "dragOver", "drop" })
             {
                 var data = new { items = Array.Empty<object>(), files = new[] { file }, dragOperationsMask = 1 };
                 await browser.CallDevToolsProtocolMethodAsync("Input.dispatchDragEvent",
-                    System.Text.Json.JsonSerializer.Serialize(new { type, x = 40, y = 40, data }));
+                    JsonSerializer.Serialize(new { type, x = 40, y = 40, data }));
             }
             await Task.WhenAny(dropped.Task, Task.Delay(2000));
             if (!dropped.Task.IsCompleted || !dropped.Task.Result.SequenceEqual(new[] { file }) || result.Task.IsCompleted)

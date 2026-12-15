@@ -93,7 +93,7 @@ internal static class Program
     [DllImport("user32.dll")]
     static extern bool SetKeyboardState(byte[] state);
 
-    static void CheckForwardedCtrlC(UIElement view)
+    static bool HandlesCtrlC(UIElement view)
     {
         // Only the test thread sees this modifier. Restore it before the next dispatcher turn.
         var previous = new byte[256];
@@ -106,7 +106,7 @@ internal static class Program
             var key = new KeyEventArgs(Keyboard.PrimaryDevice, PresentationSource.FromVisual(view), Environment.TickCount, Key.C)
                 { RoutedEvent = Keyboard.PreviewKeyDownEvent };
             view.RaiseEvent(key);
-            Check(!key.Handled, "Browser intercepted Ctrl+C from WebView2");
+            return key.Handled;
         }
         finally { Check(SetKeyboardState(previous), "Could not restore test keyboard state"); }
     }
@@ -180,7 +180,8 @@ internal static class Program
             // Keep the folder empty so even a regression cannot show a modal delete prompt.
             tab.FileList.Focus();
             Check(tab.Selection.Count == 0, "expected an empty test folder");
-            CheckForwardedCtrlC(view);
+            Check(HandlesCtrlC(tab.FileList), "File list did not handle Ctrl+C");
+            Check(!HandlesCtrlC(view), "Browser intercepted Ctrl+C from WebView2");
             var delete = new KeyEventArgs(Keyboard.PrimaryDevice, PresentationSource.FromVisual(view), Environment.TickCount, Key.Delete)
                 { RoutedEvent = Keyboard.PreviewKeyDownEvent };
             view.RaiseEvent(delete);

@@ -29,16 +29,35 @@ window.addEventListener("keydown", e => {
         if (!e.repeat) host.postMessage("toggle");
     }
 }, true);
+
+function copySelection() {
+    const text = term.getSelection();
+    if (text) host.postMessage('copy:' + text);
+}
+
+// Handle the press before xterm can report it to a mouse-aware shell program.
+window.addEventListener('mousedown', e => {
+    if (e.button !== 2) return;
+    e.preventDefault();
+    e.stopPropagation();
+    copySelection();
+    term.focus();
+}, true);
+window.addEventListener('contextmenu', e => {
+    e.preventDefault();
+    e.stopPropagation();
+}, true);
+
 term.attachCustomKeyEventHandler(e => {
     if (!e.ctrlKey || e.altKey || e.metaKey) return true;
 
-    const copy = e.code === 'KeyC' && (e.shiftKey || term.hasSelection());
+    // Plain Ctrl+C always follows xterm's interrupt path, even with a selection.
+    const copy = e.code === 'KeyC' && e.shiftKey;
     const paste = e.code === 'KeyV';
     if (!copy && !paste) return true;
     e.preventDefault();
     if (e.type === 'keydown' && !e.repeat) {
-
-        if (copy && term.hasSelection()) document.execCommand('copy');
+        if (copy) copySelection();
         if (paste) host.postMessage('paste');
     }
     return false;
