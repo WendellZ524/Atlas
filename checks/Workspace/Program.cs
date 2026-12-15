@@ -1,5 +1,6 @@
 using Atlas;
 using System.IO;
+using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -86,6 +87,30 @@ internal static class Program
         Console.WriteLine("PASS independent panes, active folder, collapse and restore");
     }
 
+    [DllImport("user32.dll")]
+    static extern bool GetKeyboardState([Out] byte[] state);
+
+    [DllImport("user32.dll")]
+    static extern bool SetKeyboardState(byte[] state);
+
+    static void CheckForwardedCtrlC(UIElement view)
+    {
+        // Only the test thread sees this modifier. Restore it before the next dispatcher turn.
+        var previous = new byte[256];
+        Check(GetKeyboardState(previous), "Could not read test keyboard state");
+        var ctrl = new byte[256];
+        ctrl[KeyInterop.VirtualKeyFromKey(Key.LeftCtrl)] = ctrl[0x11] = 0x80;
+        try
+        {
+            Check(SetKeyboardState(ctrl) && Keyboard.Modifiers == ModifierKeys.Control, "Could not simulate Ctrl");
+            var key = new KeyEventArgs(Keyboard.PrimaryDevice, PresentationSource.FromVisual(view), Environment.TickCount, Key.C)
+                { RoutedEvent = Keyboard.PreviewKeyDownEvent };
+            view.RaiseEvent(key);
+            Check(!key.Handled, "Browser intercepted Ctrl+C from WebView2");
+        }
+        finally { Check(SetKeyboardState(previous), "Could not restore test keyboard state"); }
+    }
+
     static async Task CheckDock()
     {
         var root = Directory.CreateTempSubdirectory("AtlasDockUI-");
@@ -155,6 +180,7 @@ internal static class Program
             // Keep the folder empty so even a regression cannot show a modal delete prompt.
             tab.FileList.Focus();
             Check(tab.Selection.Count == 0, "expected an empty test folder");
+            CheckForwardedCtrlC(view);
             var delete = new KeyEventArgs(Keyboard.PrimaryDevice, PresentationSource.FromVisual(view), Environment.TickCount, Key.Delete)
                 { RoutedEvent = Keyboard.PreviewKeyDownEvent };
             view.RaiseEvent(delete);
@@ -162,11 +188,11 @@ internal static class Program
             screen.FocusTerminal();
 
             var web = view.CoreWebView2;
-            async Task Press(string key, int windowsVirtualKeyCode)
+            async Task Press(string key, int windowsVirtualKeyCode, string? code = null, int modifiers = 0)
             {
                 foreach (string type in new[] { "keyDown", "keyUp" })
                     await web.CallDevToolsProtocolMethodAsync("Input.dispatchKeyEvent",
-                        System.Text.Json.JsonSerializer.Serialize(new { type, key, code = key, windowsVirtualKeyCode }));
+                        System.Text.Json.JsonSerializer.Serialize(new { type, key, code = code ?? key, windowsVirtualKeyCode, modifiers }));
             }
             await web.CallDevToolsProtocolMethodAsync("Input.insertText", """{"text":"cd ..x"}""");
             await Wait(() => !first.IsIdle, "keyboard input did not reach shell");
@@ -184,8 +210,28 @@ internal static class Program
             await Wait(() => !first.IsIdle, "drop did not insert a path");
             await Task.Delay(200);
             Check(tabs.CurrentDirectory == root.FullName && !first.IsIdle, "drop submitted the command");
-            first.Write("\u0003");
-            await Wait(() => first.IsIdle, "Ctrl+C did not restore a prompt");
+            // Exercise xterm keyboard translation through the live pseudoconsole.
+            int interrupts = 0;
+            screen.Input += input => interrupts += input.Count(c => c == '\x03');
+            async Task Interrupt(string scenario)
+            {
+                int before = interrupts;
+                var timer = System.Diagnostics.Stopwatch.StartNew();
+                await Press("c", 67, "KeyC", modifiers: 2);
+                await Wait(() => first.IsIdle, $"Ctrl+C did not restore a prompt during {scenario}");
+                Check(interrupts == before + 1 && timer.Elapsed < TimeSpan.FromSeconds(3),
+                    $"Expected one prompt interrupt during {scenario}");
+            }
+            await Interrupt("unsubmitted input");
+            string command = ShellPreference.Current.Read(ShellSession.Available) is "Git Bash" or "WSL Bash"
+                ? "sleep 8" : "Start-Sleep 8";
+            await web.CallDevToolsProtocolMethodAsync("Input.insertText",
+                System.Text.Json.JsonSerializer.Serialize(new { text = command }));
+            await Press("Enter", 13);
+            await Task.Delay(400);
+            Check(!first.IsIdle, "Expected a running foreground command");
+            await Interrupt("foreground command");
+            Console.WriteLine("PASS Ctrl+C cancels unsubmitted input and interrupts a foreground command");
             await tabs.OpenNewTabAsync();
             Check(tabs.Active.DockHost.Content is null, "new page inherited a terminal");
             Click(toggle);
