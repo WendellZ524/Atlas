@@ -1,0 +1,35 @@
+{
+  "exe": "atlas-gpui.exe",
+  "sha256": "D9364F414C79309A572C82B50FEE51A5EA2DFF63005E75257A5285A28A3806BB",
+  "fixture": "fixture",
+  "settings": {
+    "find": false,
+    "method": "End, Home and filter the large fixture",
+    "grid": false,
+    "source": "fixtures/100000"
+  },
+  "startedUtc": "2026-12-15T16:24:00.1206473Z",
+  "passed": true,
+  "steps": [
+    {
+      "step": "load",
+      "title": "Atlas GPUI | 100000/100000 |  | thumbs=0 | top=0 | decoded=0 | failed=0"
+    },
+    {
+      "step": "End",
+      "title": "Atlas GPUI | 100000/100000 |  | thumbs=0 | top=99984 | decoded=0 | failed=0"
+    },
+    {
+      "step": "Home",
+      "title": "Atlas GPUI | 100000/100000 |  | thumbs=0 | top=0 | decoded=0 | failed=0"
+    },
+    {
+      "step": "filter",
+      "title": "Atlas GPUI | 1/100000 | 末行 | thumbs=0 | top=0 | decoded=0 | failed=0"
+    },
+    {
+      "step": "clear",
+      "title": "Atlas GPUI | 100000/100000 |  | thumbs=0 | top=0 | decoded=0 | failed=0"
+    }
+  ]
+}

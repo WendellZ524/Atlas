@@ -1,0 +1,30 @@
+{
+  "exe": "atlas-gpui.exe",
+  "sha256": "D9364F414C79309A572C82B50FEE51A5EA2DFF63005E75257A5285A28A3806BB",
+  "fixture": "fixture",
+  "settings": {
+    "method": "Targeted keys and observable folder counts",
+    "find": false,
+    "grid": false
+  },
+  "startedUtc": "2026-12-15T16:21:02.8994677Z",
+  "passed": true,
+  "steps": [
+    {
+      "step": "open root",
+      "title": "Atlas GPUI | 2/2 |  | thumbs=0 | top=0 | decoded=0 | failed=0"
+    },
+    {
+      "step": "enter selected folder",
+      "title": "Atlas GPUI | 1/1 |  | thumbs=0 | top=0 | decoded=0 | failed=0"
+    },
+    {
+      "step": "F5 sees two new files",
+      "title": "Atlas GPUI | 3/3 |  | thumbs=0 | top=0 | decoded=0 | failed=0"
+    },
+    {
+      "step": "backspace to parent",
+      "title": "Atlas GPUI | 2/2 |  | thumbs=0 | top=0 | decoded=0 | failed=0"
+    }
+  ]
+}

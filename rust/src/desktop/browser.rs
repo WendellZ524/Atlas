@@ -12,7 +12,7 @@ use windows_sys::Win32::Foundation::{FILETIME, SYSTEMTIME};
 use windows_sys::Win32::System::Time::{FileTimeToSystemTime, SystemTimeToTzSpecificLocalTime};
 use windows_sys::Win32::UI::Shell::StrCmpLogicalW;
 
-pub(super) struct Entry {
+pub struct Entry {
     pub name: OsString,
     wide: Vec<u16>,
     pub directory: bool,
@@ -53,12 +53,12 @@ fn local_date(ticks: u64) -> String {
     }
 }
 
-pub(super) struct Listing {
+pub struct Listing {
     pub entries: Vec<Entry>,
     pub skipped: usize,
 }
 
-pub(super) fn read(
+pub fn read(
     path: &Path,
     show_hidden: bool,
     reveal: &[OsString],
@@ -109,7 +109,7 @@ pub(super) fn read(
     })
 }
 
-pub(super) fn order(entries: &[Entry], filter: &OsStr, column: i32, reverse: bool) -> Vec<usize> {
+pub fn order(entries: &[Entry], filter: &OsStr, column: i32, reverse: bool) -> Vec<usize> {
     let query = filter.to_string_lossy().to_lowercase();
     let mut ids: Vec<_> = (0..entries.len())
         .filter(|i| {

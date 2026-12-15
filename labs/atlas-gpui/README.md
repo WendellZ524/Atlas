@@ -1,0 +1,49 @@
+# Atlas 的 GPUI 浏览实验
+
+这是一份独立的 Windows x64 只读原型。[实测结果与下一步](../../docs/gpui-validation.md)记录了本机的首行可见时间、内存、缩略图和输入测试。正式入口仍见[主线决策](../../docs/adr/0002-single-main.md)。
+
+## 启动
+
+在仓库根目录使用 PowerShell 7、Rust MSVC、Visual Studio C++ 构建工具和 Windows SDK。窗口使用 [GPUI 0.3.0](https://docs.rs/gpui/0.3.0/gpui/) 的 Windows D3D11 后端。首次编译需要下载独立的依赖。
+
+```powershell
+$lab = 'labs/atlas-gpui/Cargo.toml'
+$target = '.scratch/modern-ui/target'
+cargo build --manifest-path $lab --target-dir $target --locked --release
+$exe = "$target/release/atlas-gpui.exe"
+& $exe $HOME
+& $exe ([Environment]::GetFolderPath('MyPictures')) --grid
+```
+
+可执行程序接受一个目录参数，省略时从用户主目录打开。第二个参数 `--grid` 让它以缩略图视图打开。程序不会安装到系统、注册热键或替换现有 Atlas。
+
+- 双击文件夹或按 Enter 进入，Backspace 或 Alt+↑ 返回上级，Alt+← 和 Alt+→ 遍历历史，F5 刷新。侧边栏使用系统已知文件夹和当前逻辑驱动器。
+- 使用方向键、Home、End、PageUp 和 PageDown 移动，或拖动滚动条。Ctrl+F 筛选当前目录，Esc 清空并把焦点交还列表。
+- 右上角切换详情和网格。选中文件时底栏显示信息。当前路径只供查看。未提供文件打开、编辑、复制、删除、空间扫描或内嵌终端。
+
+## 实现与边界
+
+- [浏览模型](src/model.rs)直接使用[既有 Rust 目录枚举和自然排序](../../rust/src/desktop/browser.rs)。列出非隐藏、非系统项。路径保留原生名称，展示和筛选时才转换文本。后台读取可取消，正在排序的任务会结束本轮工作，过期结果不会覆盖新目录。
+- [窗口](src/main.rs)与[视图](src/view.rs)只为当前可见行创建控件，快照与排序索引仍随目录项数增长。中文筛选使用[独立输入控件](src/filter.rs)，组合输入在提交后参与筛选。
+- [缩略图](src/thumbs.rs)处理 PNG、JPEG 和 WebP，最多同时解码 2 张，缓存 128 项，包含失败记录。仅对实际进入绘制阶段的行更新缓存。静态预览长边上限 192 像素，超出 12 MiB、1600 万像素或任一边 8192 像素的输入退回图标。遇到不支持的格式、重解析点及识别到的离线占位符也回退。128 项只限制缩略图缓存，不能据此推算整个进程的内存上限。
+
+## 验证
+
+以下命令沿用启动示例中的变量。基准另需 .NET 10 SDK 和可交互桌面。详见[窗口基准与输入探针](../../checks/ModernUIBench/README.md)。常规 Atlas 构建和验证不会自动拉取 GPUI。
+
+```powershell
+cargo test --manifest-path $lab --target-dir $target --locked --release
+./checks/ModernUIBench/Navigation.ps1 -Gpui $exe
+./checks/ModernUIBench/Input.ps1 -Gpui $exe
+./checks/ModernUIBench/Input.ps1 -Gpui $exe -ClickOnly
+./checks/ModernUIBench/Thumbnails.ps1 -Gpui $exe
+./checks/ModernUIBench/Run.ps1 -Rounds 6 -Gpui $exe
+./checks/ModernUIBench/LargeDirectory.ps1 -Gpui $exe
+```
+
+[独立 ConPTY 例子](examples/conpty.rs)要求 Git Bash 安装在 `C:\Program Files\Git\usr\bin\bash.exe`。它在临时目录启动隔离的会话，使用自建配置，检查 UTF-8 路径、窗口尺寸、命令中断、会话复用和子进程回收。第二条命令在前台命令执行期间主动结束测试作业。两项都不包含 GPUI 窗口或 xterm.js。
+
+```powershell
+cargo run --manifest-path $lab --target-dir $target --locked --release --example conpty
+cargo run --manifest-path $lab --target-dir $target --locked --release --example conpty -- --early-close
+```

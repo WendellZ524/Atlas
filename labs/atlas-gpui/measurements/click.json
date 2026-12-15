@@ -1,0 +1,78 @@
+{
+  "exe": "atlas-gpui.exe",
+  "sha256": "D9364F414C79309A572C82B50FEE51A5EA2DFF63005E75257A5285A28A3806BB",
+  "fixture": "fixture",
+  "settings": {
+    "clickFromRightTopDip": [
+      164,
+      33
+    ],
+    "method": "Optional in-app GPUI Ctrl+F. Targeted WM_CHAR, WM_KEYDOWN/UP and click. No OS IME.",
+    "find": false,
+    "grid": false
+  },
+  "startedUtc": "2026-12-15T16:21:05.9560832Z",
+  "passed": true,
+  "steps": [
+    {
+      "step": "opened",
+      "title": "Atlas GPUI | 4/4 |  | thumbs=0 | top=0 | decoded=0 | failed=0",
+      "elapsedMs": 301
+    },
+    {
+      "step": "click + WM_CHAR",
+      "title": "Atlas GPUI | 3/4 | 账 | thumbs=0 | top=0 | decoded=0 | failed=0",
+      "elapsedMs": 1104
+    },
+    {
+      "step": "Chinese",
+      "title": "Atlas GPUI | 2/4 | 账单 | thumbs=0 | top=0 | decoded=0 | failed=0",
+      "elapsedMs": 1194
+    },
+    {
+      "step": "surrogate pair",
+      "title": "Atlas GPUI | 1/4 | 账单📁 | thumbs=0 | top=0 | decoded=0 | failed=0",
+      "elapsedMs": 1244
+    },
+    {
+      "step": "left + delete",
+      "title": "Atlas GPUI | 2/4 | 账单 | thumbs=0 | top=0 | decoded=0 | failed=0",
+      "elapsedMs": 1335
+    },
+    {
+      "step": "backspace",
+      "title": "Atlas GPUI | 3/4 | 账 | thumbs=0 | top=0 | decoded=0 | failed=0",
+      "elapsedMs": 1387
+    },
+    {
+      "step": "backspace clear",
+      "title": "Atlas GPUI | 4/4 |  | thumbs=0 | top=0 | decoded=0 | failed=0",
+      "elapsedMs": 1428
+    },
+    {
+      "step": "refilter",
+      "title": "Atlas GPUI | 2/4 | 单 | thumbs=0 | top=0 | decoded=0 | failed=0",
+      "elapsedMs": 1528
+    },
+    {
+      "step": "Esc clears query",
+      "title": "Atlas GPUI | 4/4 |  | thumbs=0 | top=0 | decoded=0 | failed=0",
+      "elapsedMs": 1574
+    },
+    {
+      "step": "Esc leaves filter",
+      "title": "Atlas GPUI | 4/4 |  | thumbs=0 | top=0 | decoded=0 | failed=0",
+      "elapsedMs": 2132
+    },
+    {
+      "step": "click after Esc",
+      "title": "Atlas GPUI | 1/4 | 本 | thumbs=0 | top=0 | decoded=0 | failed=0",
+      "elapsedMs": 2432
+    },
+    {
+      "step": "Esc after click",
+      "title": "Atlas GPUI | 4/4 |  | thumbs=0 | top=0 | decoded=0 | failed=0",
+      "elapsedMs": 2481
+    }
+  ]
+}

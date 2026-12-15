@@ -1,0 +1,51 @@
+# Atlas 现代 UI 窗口基准
+
+比较正式 WPF 文件管理器与 [GPUI 浏览原型](../../labs/atlas-gpui/) 从启动进程到能看见首个文件名的时间。两边功能覆盖不同，只能据此评估两个可执行程序在这台电脑上的体验。
+
+## 复跑
+
+在 Windows x64 的交互式桌面上，从仓库根目录用 PowerShell 7 运行。需要 .NET 10 SDK、带 x64 C++ 工具的 Visual Studio、支持 C++/WinRT 的 Windows SDK，以及支持 D3D11 和窗口捕获的显卡环境。
+
+```powershell
+./checks/ModernUIBench/Run.ps1 -Rounds 6 -Report trial.json `
+    -Wpf dist/Atlas-win-x64/Atlas.exe `
+    -Gpui .scratch/modern-ui/target/release/atlas-gpui.exe
+
+./checks/ModernUIBench/Summarize.ps1 .scratch/modern-ui/bench/trial.json | Format-Table
+```
+
+- 首次运行会在 `.scratch/modern-ui/bench/fixtures/` 的两个独立目录中分别生成 16 个和 100000 个真实空文件。保留夹具以便重复使用，遇到已有文件名或类型异常会中止。每次运行请换一个报告名。
+- 基准会依次打开测试窗口，Windows 可能显示窗口捕获边框。只对新启动的窗口采样和发送翻页指令。运行期间请保持桌面解锁，避免调整窗口大小、屏幕缩放或与测试窗口交互。
+- 默认坐标适用于这次验证的 100% 缩放和详情视图。更改布局后，可通过 `-WpfX`、`-WpfY`、`-GpuiX`、`-GpuiY` 指定相对捕获窗口左上角的物理像素。首行文件名应完整落入 168 × 24 像素的区域。先跑一轮，检查与 JSON 同名目录中的 `*-template.png`、`*-matched.png` 是否显示 `00000-AtlasFirst-首行.txt`，检查 `*-step0.png` 和 `*-step1.png` 是否分别显示翻页后的文件名和回到首行的文件名。
+- 校准、翻页或窗口捕获失败时，脚本返回错误。报告保留已完成的轮次和错误。仅测启动和内存可加 `-SkipPaging`。
+
+## 读数
+
+每个目录对各程序预热一次（第 0 轮），之后交替以 WPF、GPUI 为首轮程序，每次启动新进程。夹具验证、程序哈希和采样端 D3D11 设备创建都在启动计时前。全程保留系统缓存。建议用偶数轮，并同时记录原始读数、中位数和范围。
+
+- `visibleMs` 是第一次发现可见主窗口的耗时。`firstFrameMs` 是收到首个窗口帧的耗时。两者都可能早于文件名。
+- `rowMs` 从调用 `Process.Start` 前开始计时，直到 Windows.Graphics.Capture 首次捕获和校准图块的亮度相关系数至少为 0.95 的区域。每次采样后约等 4 ms，记录上次未命中的轮询时刻 `priorPollMs`。该耗时含连接捕获会话、等待合成帧及识别的开销，是外部观察到的上界。如果首帧已命中，采集开销尤其值得关注。它不能单独测出文件枚举时间或证明程序已可以响应输入。
+- 首行命中后等 750 ms，读取该进程的 `privateBytes`、`workingSet`、`peakWorkingSet`。摘要以 MiB 给出中位数，未统计独立显存、其他进程或缓存占用。
+- 仅 100000 项的目录测试三对向下、向上翻页。WPF 使用 UI Automation 的 `ScrollPattern`，GPUI 使用定向投递的 PageDown 和 PageUp。正式轮需要命中校准过的下一页首行或原始首行。两个工具的输入路径和每页行数不同，`pageMs` 适合各自验证回归，不能据此给两个 UI 框架的滚动性能排名。
+
+早期试验发现，直接截屏容易被其他窗口遮挡，WPF 在没有鼠标焦点时也不能可靠响应定向滚轮消息。最终方案用 Windows.Graphics.Capture 直接采集测试窗口，保留 GPUI 默认的 DirectComposition 路径。
+
+## 原型交互探针
+
+在仓库根目录运行下列命令，默认寻找与窗口基准相同的 GPUI 文件。要指定另一个构建，传入 `-Gpui` 及文件路径。
+
+```powershell
+./checks/ModernUIBench/Navigation.ps1
+./checks/ModernUIBench/Input.ps1
+./checks/ModernUIBench/Input.ps1 -ClickOnly
+./checks/ModernUIBench/Thumbnails.ps1
+# 先运行 Run.ps1 准备 10 万项夹具
+./checks/ModernUIBench/LargeDirectory.ps1
+```
+
+探针创建单独的测试进程和临时夹具，仅向所属 PID 的实验窗口发送消息。只有测试子进程设有 `ATLAS_GPUI_PROBE=1` 时，标题才包含项目数、筛选词、顶部行号和缓存计数。原始 JSON 在 `.scratch/modern-ui/` 下的 navigation、inputcheck、thumbnailcheck、largecheck 子目录。
+
+- 导航检查通过键盘进入中文文件夹，在测试夹具中新建两项，按 F5 检查列表计数，最后返回上级。
+- 大目录检查复用窗口基准的 10 万项夹具，使用 End 和 Home 定位两端，再按文件名筛选并恢复完整列表。
+- 输入检查通过 `ATLAS_GPUI_PROBE_FIND=1` 在应用内部派发 Ctrl+F，或直接点击筛选框，再投递 Unicode 字符和按键。此检查不驱动系统输入法。候选窗、选词、焦点切换时取消组合输入仍需另测。
+- 缩略图检查使用 100 张 PNG、100 张 JPEG 和一张故意损坏的 PNG。通过轮询标题观察首次成功、短距离重访、缓存淘汰、远距离重访和主进程内存。默认约每 20 ms 读一次，300 ms 内计数保持不变后取样。报告中的最后变化时间不含这段稳定等待时间。耗时反映缓存计数变化，屏幕实际显示及显存需另外测量。测试按默认窗口可见容量设计。

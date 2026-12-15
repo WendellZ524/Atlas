@@ -1,0 +1,323 @@
+#![windows_subsystem = "windows"]
+mod filter;
+mod model;
+mod places;
+mod scrollbar;
+mod thumbs;
+mod view;
+
+use filter::Filter;
+use gpui::{prelude::*, *};
+use model::Listing;
+use std::{
+    path::PathBuf,
+    rc::Rc,
+    sync::{
+        Arc,
+        atomic::{AtomicBool, Ordering},
+    },
+};
+use thumbs::Thumbnails;
+
+#[derive(Clone)]
+enum Action {
+    Go(PathBuf),
+    Back,
+    Forward,
+    Up,
+    Reload,
+    Grid(bool),
+}
+
+struct Browser {
+    focus: FocusHandle,
+    filter: Entity<Filter>,
+    path: PathBuf,
+    back: Vec<PathBuf>,
+    forward: Vec<PathBuf>,
+    listing: Arc<Listing>,
+    visible: Vec<usize>,
+    selected: Option<usize>,
+    scroll: UniformListScrollHandle,
+    pending: Option<Arc<AtomicBool>>,
+    error: Option<String>,
+    query_id: u64,
+    grid: bool,
+    columns: usize,
+    shortcuts: Vec<places::Place>,
+    bar: scrollbar::Bar,
+    thumbs: Thumbnails,
+    probe: bool,
+}
+
+fn profile() -> PathBuf {
+    std::env::var_os("USERPROFILE")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| PathBuf::from(r"C:\"))
+}
+
+impl Browser {
+    fn new(path: PathBuf, window: &mut Window, cx: &mut Context<Self>) -> Self {
+        let filter = cx.new(Filter::new);
+        cx.subscribe(&filter, |this, field, _: &filter::Changed, cx| {
+            let text = field.read(cx).text().to_owned();
+            this.search(text, cx);
+        })
+        .detach();
+        let focus = cx.focus_handle();
+        window.focus(&focus, cx);
+        let shortcuts = places::places();
+        let scroll = UniformListScrollHandle::new();
+        let mut view = Self {
+            focus,
+            filter,
+            path,
+            shortcuts,
+            back: vec![],
+            forward: vec![],
+            listing: Default::default(),
+            visible: vec![],
+            bar: scrollbar::Bar::new(scroll.clone()),
+            scroll,
+            selected: None,
+            pending: None,
+            error: None,
+            query_id: 0,
+            grid: std::env::args_os().skip(2).any(|arg| arg == "--grid"),
+            columns: 1,
+            thumbs: Thumbnails::default(),
+            probe: std::env::var_os("ATLAS_GPUI_PROBE").as_deref() == Some("1".as_ref()),
+        };
+        if view.probe && std::env::var_os("ATLAS_GPUI_PROBE_FIND").as_deref() == Some("1".as_ref())
+        {
+            window.on_next_frame(|window, cx| {
+                window.dispatch_keystroke(Keystroke::parse("ctrl-f").unwrap(), cx);
+            });
+        }
+        view.act(Action::Reload, window, cx);
+        view
+    }
+
+    fn act(&mut self, action: Action, window: &mut Window, cx: &mut Context<Self>) {
+        window.focus(&self.focus, cx);
+        let target = match &action {
+            Action::Grid(grid) => {
+                self.grid = *grid;
+                self.scroll = UniformListScrollHandle::new();
+                self.bar = scrollbar::Bar::new(self.scroll.clone());
+                cx.notify();
+                return;
+            }
+            Action::Go(path) => Some(path.clone()),
+            Action::Back => self.back.last().cloned(),
+            Action::Forward => self.forward.last().cloned(),
+            Action::Up => self.path.parent().map(PathBuf::from),
+            Action::Reload => Some(self.path.clone()),
+        };
+        let Some(path) = target else { return };
+        let stop = Arc::new(AtomicBool::new(false));
+        if let Some(previous) = self.pending.replace(stop.clone()) {
+            previous.store(true, Ordering::Relaxed);
+        }
+        self.error = None;
+        cx.notify();
+        let worker = cx.background_spawn(async move {
+            let result = model::load_cancellable(&path, &stop);
+            (path, stop, result)
+        });
+        cx.spawn(async move |this, cx| {
+            let (path, stop, result) = worker.await;
+            if stop.load(Ordering::Relaxed) {
+                return;
+            }
+            let _ = this.update(cx, |this, cx| {
+                this.pending = None;
+                match result {
+                    Err(error) => {
+                        this.error = Some(format!("无法打开 {}  ·  {error}", path.display()))
+                    }
+                    Ok(files) => {
+                        if this.path != path {
+                            match action {
+                                Action::Back => {
+                                    this.back.pop();
+                                    this.forward.push(this.path.clone());
+                                }
+                                Action::Forward => {
+                                    this.forward.pop();
+                                    this.back.push(this.path.clone());
+                                }
+                                _ => {
+                                    this.back.push(this.path.clone());
+                                    this.forward.clear();
+                                }
+                            }
+                            this.path = path;
+                        }
+                        this.query_id += 1;
+                        this.thumbs.clear(cx);
+                        let old = std::mem::replace(&mut this.listing, Arc::new(files));
+                        cx.background_spawn(async move { drop(old) }).detach();
+                        this.reset((0..this.listing.len()).collect());
+                        this.filter.update(cx, |f, cx| f.clear(cx));
+                    }
+                }
+                cx.notify();
+            });
+        })
+        .detach();
+    }
+
+    fn reset(&mut self, visible: Vec<usize>) {
+        self.visible = visible;
+        self.selected = None;
+        self.scroll = UniformListScrollHandle::new();
+        self.bar = scrollbar::Bar::new(self.scroll.clone());
+    }
+
+    fn search(&mut self, text: String, cx: &mut Context<Self>) {
+        self.query_id += 1;
+        let id = self.query_id;
+        if text.is_empty() {
+            self.reset((0..self.listing.len()).collect());
+            cx.notify();
+            return;
+        }
+        let listing = self.listing.clone();
+        let result = cx.background_spawn(async move { listing.filter(&text) });
+        cx.spawn(async move |this, cx| {
+            let rows = result.await;
+            let _ = this.update(cx, |this, cx| {
+                if this.query_id == id {
+                    this.reset(rows);
+                    cx.notify();
+                }
+            });
+        })
+        .detach();
+    }
+
+    fn select(&mut self, index: usize, open: bool, window: &mut Window, cx: &mut Context<Self>) {
+        let Some(&entry_id) = self.visible.get(index) else {
+            return;
+        };
+        let entry = self.listing.entry(entry_id);
+        window.focus(&self.focus, cx);
+        if open && entry.directory {
+            self.act(Action::Go(self.path.join(&entry.name)), window, cx);
+        } else {
+            self.selected = Some(index);
+            cx.notify();
+        }
+    }
+
+    fn key_down(&mut self, event: &KeyDownEvent, window: &mut Window, cx: &mut Context<Self>) {
+        let stroke = &event.keystroke;
+        let key = stroke.key.as_str();
+        let mods = &stroke.modifiers;
+        if self.filter.read(cx).is_composing() {
+            return;
+        }
+        if mods.control && key == "f" {
+            window.focus(&self.filter.focus_handle(cx), cx);
+        } else if key == "escape" {
+            self.filter.update(cx, |f, cx| f.clear(cx));
+            window.focus(&self.focus, cx);
+        } else if self.filter.focus_handle(cx).is_focused(window) {
+            if key != "enter" {
+                return;
+            }
+            window.focus(&self.focus, cx);
+        } else {
+            let cols = self.columns;
+            let last = self.visible.len().saturating_sub(1);
+            let current = self.selected.unwrap_or(0);
+            let top = (-f32::from(self.scroll.0.borrow().base_handle.offset().y)
+                / if self.grid { 148. } else { 39. })
+            .round() as usize;
+            let page = (f32::from(self.scroll.0.borrow().base_handle.bounds().size.height)
+                / if self.grid { 148. } else { 39. })
+            .floor()
+            .max(1.) as usize;
+            let dest = match (mods.alt, key) {
+                (true, "left") => {
+                    self.act(Action::Back, window, cx);
+                    None
+                }
+                (true, "right") => {
+                    self.act(Action::Forward, window, cx);
+                    None
+                }
+                (_, "backspace") | (true, "up") => {
+                    self.act(Action::Up, window, cx);
+                    None
+                }
+                (_, "f5") => {
+                    self.act(Action::Reload, window, cx);
+                    None
+                }
+                (_, "enter") => {
+                    self.select(current, true, window, cx);
+                    None
+                }
+                (_, "home") => Some(0),
+                (_, "end") => Some(last),
+                (_, "pageup") => Some(top.saturating_sub(page) * cols),
+                (_, "pagedown") => Some((top + page) * cols),
+                (_, "down") => Some(self.selected.map_or(0, |i| i + cols)),
+                (_, "up") => Some(current.saturating_sub(cols)),
+                (_, "left") if self.grid => Some(current.saturating_sub(1)),
+                (_, "right") if self.grid => Some(current + 1),
+                _ => return,
+            };
+            if let Some(i) = dest
+                && !self.visible.is_empty()
+            {
+                self.select(i.min(last), false, window, cx);
+                let row = i.min(last) / cols;
+                if matches!(key, "pagedown" | "pageup" | "home" | "end") {
+                    self.scroll.scroll_to_item_strict(row, ScrollStrategy::Top);
+                } else {
+                    self.scroll.scroll_to_item(row, ScrollStrategy::Nearest);
+                }
+            }
+        }
+        cx.stop_propagation();
+    }
+}
+
+fn main() {
+    let path = std::env::args_os()
+        .nth(1)
+        .map(PathBuf::from)
+        .unwrap_or_else(profile);
+    let path = std::path::absolute(&path).unwrap_or(path);
+    let platform = gpui_platform_windows::WindowsPlatform::new(false).expect("D3D11 platform");
+    Application::with_platform(Rc::new(platform)).run(move |cx| {
+        cx.on_window_closed(|cx, _| {
+            if cx.windows().is_empty() {
+                cx.quit()
+            }
+        })
+        .detach();
+        let bounds = Bounds::centered(None, size(px(1240.), px(810.)), cx);
+        let open = cx.open_window(
+            WindowOptions {
+                window_bounds: Some(WindowBounds::Windowed(bounds)),
+                window_min_size: Some(size(px(830.), px(540.))),
+                ..Default::default()
+            },
+            move |window, cx| {
+                window.set_window_title("Atlas GPUI");
+                cx.new(|cx| Browser::new(path, window, cx))
+            },
+        );
+        cx.spawn(async move |cx| {
+            if let Err(error) = open.await {
+                eprintln!("Window creation failed: {error}");
+                cx.update(|cx| cx.quit());
+            }
+        })
+        .detach();
+    });
+}

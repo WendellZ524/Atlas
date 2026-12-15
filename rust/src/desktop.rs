@@ -1,6 +1,6 @@
 //! Native Windows desktop. Worker threads exchange paths and results with the UI thread.
 //! Synchronous list-view display requests only read the current immutable row snapshot.
-mod browser;
+pub mod browser;
 mod map;
 mod native;
 mod shell;
