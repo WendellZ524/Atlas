@@ -326,7 +326,8 @@ public partial class BrowserView : UserControl
 
     private void OnShortcut(object sender, KeyEventArgs e)
     {
-        if (DockHost.IsKeyboardFocusWithin) return;
+        // WebView2 forwards native keys even when WPF reports no keyboard focus in the dock.
+        if (DockHost.IsKeyboardFocusWithin || e.OriginalSource is Visual source && DockHost.IsAncestorOf(source)) return;
         if (ZoomKeys.Step(e) is int step) { Zoom(step); e.Handled = true; return; }
         var key = e.Key == Key.System ? e.SystemKey : e.Key;
         var mods = Keyboard.Modifiers;
@@ -351,7 +352,7 @@ public partial class BrowserView : UserControl
         else if (mods == ModifierKeys.Control && key == Key.V) OnPaste(sender, e);
         else if (mods == (ModifierKeys.Control | ModifierKeys.Shift) && key == Key.N) OnNewFolder(sender, e);
         else if (mods == ModifierKeys.None && key == Key.F2) OnRename(sender, e);
-        else if (mods == ModifierKeys.None && key == Key.Delete) OnDelete(sender, e);
+        else if (mods == ModifierKeys.None && key == Key.Delete && FileList.IsKeyboardFocusWithin) OnDelete(sender, e);
         else if (mods == ModifierKeys.None && key == Key.Space && FileList.IsKeyboardFocusWithin && SingleItem != null)
         {
             e.Handled = true;

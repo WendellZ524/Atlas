@@ -2,6 +2,7 @@ using Atlas;
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 
 internal static class Program
 {
@@ -149,14 +150,31 @@ internal static class Program
             await tabs.NavigateAsync(folder);
             await Wait(() => dock.CurrentPath == folder && first.IsIdle, "file navigation to shell");
             var screen = (TerminalSurface)dock.Screens.Children[0];
-            var web = ((Microsoft.Web.WebView2.Wpf.WebView2)screen.Content).CoreWebView2;
-            Task Key(string type) => web.CallDevToolsProtocolMethodAsync("Input.dispatchKeyEvent",
-                System.Text.Json.JsonSerializer.Serialize(new { type, key = "Enter", code = "Enter", windowsVirtualKeyCode = 13 }));
-            await web.CallDevToolsProtocolMethodAsync("Input.insertText", """{"text":"cd .."}""");
+            var view = (Microsoft.Web.WebView2.Wpf.WebView2)screen.Content;
+            // Simulate the native WebView forwarding a key while WPF still points at the list.
+            // Keep the folder empty so even a regression cannot show a modal delete prompt.
+            tab.FileList.Focus();
+            Check(tab.Selection.Count == 0, "expected an empty test folder");
+            var delete = new KeyEventArgs(Keyboard.PrimaryDevice, PresentationSource.FromVisual(view), Environment.TickCount, Key.Delete)
+                { RoutedEvent = Keyboard.PreviewKeyDownEvent };
+            view.RaiseEvent(delete);
+            Check(!delete.Handled, "Browser intercepted Delete from WebView2");
+            screen.FocusTerminal();
+
+            var web = view.CoreWebView2;
+            async Task Press(string key, int windowsVirtualKeyCode)
+            {
+                foreach (string type in new[] { "keyDown", "keyUp" })
+                    await web.CallDevToolsProtocolMethodAsync("Input.dispatchKeyEvent",
+                        System.Text.Json.JsonSerializer.Serialize(new { type, key, code = key, windowsVirtualKeyCode }));
+            }
+            await web.CallDevToolsProtocolMethodAsync("Input.insertText", """{"text":"cd ..x"}""");
             await Wait(() => !first.IsIdle, "keyboard input did not reach shell");
-            await Key("keyDown");
-            await Key("keyUp");
-            await Wait(() => tabs.CurrentDirectory == root.FullName && first.IsIdle, "shell navigation to browser");
+            await Press("ArrowLeft", 37);
+            await Press("Delete", 46);
+            await Press("Enter", 13);
+            await Wait(() => tabs.CurrentDirectory == root.FullName && first.IsIdle, "Delete must turn cd ..x into cd .. before shell navigation");
+            Console.WriteLine("PASS WebView2 Delete reaches shell editing without a browser shortcut");
             foreach (var type in new[] { "dragEnter", "dragOver", "drop" })
             {
                 var data = new { items = Array.Empty<object>(), files = new[] { folder }, dragOperationsMask = 1 };
