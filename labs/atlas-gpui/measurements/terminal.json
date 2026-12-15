@@ -1,0 +1,79 @@
+{
+  "exe": "atlas-gpui.exe",
+  "sha256": "4EB684782D08A1BB31AC6D2322E77BFA4B978C3233DD6D83FF8054ED228E9D35",
+  "fixture": "fixture",
+  "settings": {
+    "method": "Local xterm.js, Git Bash, private test clipboard, GPUI key dispatch",
+    "terminalCheck": true,
+    "find": false,
+    "grid": false
+  },
+  "startedUtc": "2026-12-15T17:36:19.1066763Z",
+  "passed": true,
+  "steps": [
+    {
+      "title": "Atlas GPUI | 0/0 |  | thumbs=0 | shell=starting | size=0x0 | check=start | hidden=false | confirm=false | top=0 | decoded=0 | failed=0",
+      "elapsedMs": 258
+    },
+    {
+      "title": "Atlas GPUI | 2/2 |  | thumbs=0 | shell=starting | size=0x0 | check=start | hidden=false | confirm=false | top=0 | decoded=0 | failed=0",
+      "elapsedMs": 306
+    },
+    {
+      "title": "Atlas GPUI | 2/2 |  | thumbs=0 | shell=starting | size=119x13 | check=start | hidden=false | confirm=false | top=0 | decoded=0 | failed=0",
+      "elapsedMs": 730
+    },
+    {
+      "title": "Atlas GPUI | 2/2 |  | thumbs=0 | shell=ready | size=119x13 | check=start | hidden=false | confirm=false | top=0 | decoded=0 | failed=0",
+      "elapsedMs": 918
+    },
+    {
+      "title": "Atlas GPUI | 1/1 |  | thumbs=0 | shell=ready | size=119x13 | check=linked | hidden=false | confirm=false | top=0 | decoded=0 | failed=0",
+      "elapsedMs": 1011
+    },
+    {
+      "title": "Atlas GPUI | 1/1 |  | thumbs=0 | shell=ready | size=119x13 | check=edited | hidden=false | confirm=false | top=0 | decoded=0 | failed=0",
+      "elapsedMs": 1247
+    },
+    {
+      "title": "Atlas GPUI | 1/1 |  | thumbs=0 | shell=ready | size=119x13 | check=copied | hidden=false | confirm=false | top=0 | decoded=0 | failed=0",
+      "elapsedMs": 1712
+    },
+    {
+      "title": "Atlas GPUI | 1/1 |  | thumbs=0 | shell=ready | size=119x13 | check=pasted | hidden=false | confirm=false | top=0 | decoded=0 | failed=0",
+      "elapsedMs": 2089
+    },
+    {
+      "title": "Atlas GPUI | 1/1 |  | thumbs=0 | shell=ready | size=119x13 | check=interrupted | hidden=false | confirm=false | top=0 | decoded=0 | failed=0",
+      "elapsedMs": 2885
+    },
+    {
+      "title": "Atlas GPUI | 2/2 |  | thumbs=0 | shell=ready | size=119x13 | check=interrupted | hidden=false | confirm=false | top=0 | decoded=0 | failed=0",
+      "elapsedMs": 3170
+    },
+    {
+      "title": "Atlas GPUI | 2/2 |  | thumbs=0 | shell=ready | size=119x13 | check=files | hidden=true | confirm=false | top=0 | decoded=0 | failed=0",
+      "elapsedMs": 3357
+    },
+    {
+      "step": "Ctrl+C and Ctrl+V copied without leaving destination",
+      "title": "Atlas GPUI | 2/2 |  | thumbs=0 | shell=ready | size=119x13 | check=files | hidden=true | confirm=false | top=0 | decoded=0 | failed=0"
+    },
+    {
+      "step": "reopen",
+      "title": "Atlas GPUI | 2/2 |  | thumbs=0 | shell=ready | size=119x13 | check=files | hidden=false | confirm=false | top=0 | decoded=0 | failed=0"
+    },
+    {
+      "step": "enlarge",
+      "title": "Atlas GPUI | 2/2 |  | thumbs=0 | shell=ready | size=119x21 | check=files | hidden=false | confirm=false | top=0 | decoded=0 | failed=0"
+    },
+    {
+      "step": "request end",
+      "title": "Atlas GPUI | 2/2 |  | thumbs=0 | shell=ready | size=119x21 | check=files | hidden=false | confirm=true | top=0 | decoded=0 | failed=0"
+    },
+    {
+      "step": "stop",
+      "title": "Atlas GPUI | 2/2 |  | thumbs=0 | shell=closed | top=0 | decoded=0 | failed=0"
+    }
+  ]
+}

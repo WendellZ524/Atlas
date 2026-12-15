@@ -49,3 +49,14 @@
 - 大目录检查复用窗口基准的 10 万项夹具，使用 End 和 Home 定位两端，再按文件名筛选并恢复完整列表。
 - 输入检查通过 `ATLAS_GPUI_PROBE_FIND=1` 在应用内部派发 Ctrl+F，或直接点击筛选框，再投递 Unicode 字符和按键。此检查不驱动系统输入法。候选窗、选词、焦点切换时取消组合输入仍需另测。
 - 缩略图检查使用 100 张 PNG、100 张 JPEG 和一张故意损坏的 PNG。通过轮询标题观察首次成功、短距离重访、缓存淘汰、远距离重访和主进程内存。默认约每 20 ms 读一次，300 ms 内计数保持不变后取样。报告中的最后变化时间不含这段稳定等待时间。耗时反映缓存计数变化，屏幕实际显示及显存需另外测量。测试按默认窗口可见容量设计。
+
+## 终端与进程树
+
+运行[终端实验](../../docs/gpui-terminal.md)需要本机 Git for Windows 和 WebView2 Runtime。先构建实验程序。进程树检查复用 Run.ps1 的 10 万项夹具，测试前关闭自己启动的 GPUI 实验终端以免多个窗口共用 WebView2 进程。
+
+```powershell
+./checks/ModernUIBench/Terminal.ps1
+./checks/ModernUIBench/TerminalMemory.ps1 -Rounds 4
+```
+
+窗口测试在新夹具中打开受探针环境变量和专用参数控制的测试页，运行固定的 Git Bash 命令。脚本通过 xterm 缓冲区、列表计数和实际目标内容确认结果。测试使用进程内剪贴板，不改动系统剪贴板。测试中的点击位置基于默认窗口尺寸。报告在 .scratch/modern-ui/terminalcheck 下。进程树检查使用普通浏览和 --terminal-lab 模式，报告默认在 .scratch/modern-ui/bench 下。

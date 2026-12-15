@@ -98,6 +98,7 @@ function Invoke-GpuiProbe([string]$exe, [string]$fixture, [hashtable]$settings, 
     $start.CreateNoWindow = $true
     $initialDirectory = if ($settings.ContainsKey('source')) { $settings.source } else { $fixture }
     $start.ArgumentList.Add($initialDirectory)
+    if ($settings.ContainsKey('terminalCheck')) { $start.ArgumentList.Add('--terminal-check') }
     if ($settings.grid) { $start.ArgumentList.Add('--grid') }
     $start.Environment['ATLAS_GPUI_PROBE'] = '1'
     $start.Environment['ATLAS_GPUI_PROBE_FIND'] = if ($settings.find) { '1' } else { '0' }

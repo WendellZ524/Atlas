@@ -4,6 +4,7 @@ pub mod browser;
 mod map;
 mod native;
 mod shell;
+pub use shell::copy as copy_files;
 mod shell_operation;
 mod workspace;
 

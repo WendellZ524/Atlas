@@ -1,10 +1,14 @@
 #![windows_subsystem = "windows"]
+mod file_keys;
 mod filter;
 mod model;
 mod places;
+mod pty;
 mod scrollbar;
+mod terminal;
 mod thumbs;
 mod view;
+mod webview;
 
 use filter::Filter;
 use gpui::{prelude::*, *};
@@ -48,6 +52,11 @@ struct Browser {
     bar: scrollbar::Bar,
     thumbs: Thumbnails,
     probe: bool,
+    dock: Option<terminal::Dock>,
+    dock_task: Option<Task<()>>,
+    notice: Option<String>,
+    copying: bool,
+    terminal_lab: bool,
 }
 
 fn profile() -> PathBuf {
@@ -86,6 +95,11 @@ impl Browser {
             grid: std::env::args_os().skip(2).any(|arg| arg == "--grid"),
             columns: 1,
             thumbs: Thumbnails::default(),
+            dock: None,
+            dock_task: None,
+            notice: None,
+            copying: false,
+            terminal_lab: false,
             probe: std::env::var_os("ATLAS_GPUI_PROBE").as_deref() == Some("1".as_ref()),
         };
         if view.probe && std::env::var_os("ATLAS_GPUI_PROBE_FIND").as_deref() == Some("1".as_ref())
@@ -95,6 +109,33 @@ impl Browser {
             });
         }
         view.act(Action::Reload, window, cx);
+        let check = view.probe
+            && std::env::args_os()
+                .skip(2)
+                .any(|arg| arg == "--terminal-check");
+        if check
+            || std::env::args_os()
+                .skip(2)
+                .any(|arg| arg == "--terminal-lab")
+        {
+            view.terminal_lab = true;
+            let browser = cx.weak_entity();
+            window.on_window_should_close(cx, move |_, cx| {
+                browser
+                    .update(cx, |this, cx| {
+                        if this.copying {
+                            this.notice = Some("复制结束后可关闭窗口".into());
+                            cx.notify();
+                            return false;
+                        }
+                        this.dock_task.take();
+                        this.dock.take();
+                        true
+                    })
+                    .unwrap_or(true)
+            });
+            view.start_dock(window, cx, check);
+        }
         view
     }
 
@@ -206,6 +247,9 @@ impl Browser {
         if open && entry.directory {
             self.act(Action::Go(self.path.join(&entry.name)), window, cx);
         } else {
+            if !self.copying {
+                self.notice = None;
+            }
             self.selected = Some(index);
             cx.notify();
         }
@@ -218,7 +262,17 @@ impl Browser {
         if self.filter.read(cx).is_composing() {
             return;
         }
-        if mods.control && key == "f" {
+        if self.dock.as_ref().is_some_and(|d| d.check) && matches!(key, "f7" | "f8") {
+            let shortcut = if key == "f7" { "ctrl-c" } else { "ctrl-v" };
+            window.on_next_frame(move |window, cx| {
+                window.dispatch_keystroke(Keystroke::parse(shortcut).unwrap(), cx);
+            });
+            cx.stop_propagation();
+            return;
+        }
+        if mods.control && matches!(key, "`" | "backquote") && self.terminal_lab {
+            self.toggle_dock(window, cx);
+        } else if mods.control && key == "f" {
             window.focus(&self.filter.focus_handle(cx), cx);
         } else if key == "escape" {
             self.filter.update(cx, |f, cx| f.clear(cx));
@@ -229,6 +283,18 @@ impl Browser {
             }
             window.focus(&self.focus, cx);
         } else {
+            if self.terminal_lab
+                && mods.control
+                && !mods.alt
+                && !mods.shift
+                && matches!(key, "c" | "v")
+            {
+                if self.focus.is_focused(window) {
+                    self.file_shortcut(key == "c", window, cx);
+                }
+                cx.stop_propagation();
+                return;
+            }
             let cols = self.columns;
             let last = self.visible.len().saturating_sub(1);
             let current = self.selected.unwrap_or(0);
@@ -320,4 +386,5 @@ fn main() {
         })
         .detach();
     });
+    pty::wait_for_shutdown();
 }

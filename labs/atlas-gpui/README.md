@@ -1,6 +1,6 @@
 # Atlas 的 GPUI 浏览实验
 
-这是一份独立的 Windows x64 只读原型。[实测结果与下一步](../../docs/gpui-validation.md)记录了本机的首行可见时间、内存、缩略图和输入测试。正式入口仍见[主线决策](../../docs/adr/0002-single-main.md)。
+这是独立的 Windows x64 实验程序，默认开启只读浏览。[实测结果与下一步](../../docs/gpui-validation.md)记录了本机的首行可见时间、内存、缩略图和输入测试。正式入口仍见[主线决策](../../docs/adr/0002-single-main.md)。
 
 ## 启动
 
@@ -15,11 +15,17 @@ $exe = "$target/release/atlas-gpui.exe"
 & $exe ([Environment]::GetFolderPath('MyPictures')) --grid
 ```
 
+要试用[内嵌终端和单文件复制](../../docs/gpui-terminal.md)，运行下列命令。此模式可以写入真实文件，退出会终止当前会话。
+
+```powershell
+& $exe $HOME --terminal-lab
+```
+
 可执行程序接受一个目录参数，省略时从用户主目录打开。第二个参数 `--grid` 让它以缩略图视图打开。程序不会安装到系统、注册热键或替换现有 Atlas。
 
 - 双击文件夹或按 Enter 进入，Backspace 或 Alt+↑ 返回上级，Alt+← 和 Alt+→ 遍历历史，F5 刷新。侧边栏使用系统已知文件夹和当前逻辑驱动器。
 - 使用方向键、Home、End、PageUp 和 PageDown 移动，或拖动滚动条。Ctrl+F 筛选当前目录，Esc 清空并把焦点交还列表。
-- 右上角切换详情和网格。选中文件时底栏显示信息。当前路径只供查看。未提供文件打开、编辑、复制、删除、空间扫描或内嵌终端。
+- 右上角切换详情和网格。选中文件时底栏显示信息。当前路径只供查看。默认只读模式未提供文件打开、编辑、复制、删除、空间扫描或内嵌终端。
 
 ## 实现与边界
 
@@ -41,9 +47,10 @@ cargo test --manifest-path $lab --target-dir $target --locked --release
 ./checks/ModernUIBench/LargeDirectory.ps1 -Gpui $exe
 ```
 
-[独立 ConPTY 例子](examples/conpty.rs)要求 Git Bash 安装在 `C:\Program Files\Git\usr\bin\bash.exe`。它在临时目录启动隔离的会话，使用自建配置，检查 UTF-8 路径、窗口尺寸、命令中断、会话复用和子进程回收。第二条命令在前台命令执行期间主动结束测试作业。两项都不包含 GPUI 窗口或 xterm.js。
+[独立 ConPTY 例子](examples/conpty.rs)与窗口共用 Rust 会话模块，需系统或用户默认目录中的 Git for Windows。它在临时目录启动隔离的会话，使用自建配置，检查 UTF-8 路径、窗口尺寸、命令中断、会话复用和子进程回收。第二条命令在前台命令执行期间主动结束测试作业。第三条命令验证输出积压时关闭。这些独立检查都不包含 GPUI 窗口或 xterm.js。
 
 ```powershell
 cargo run --manifest-path $lab --target-dir $target --locked --release --example conpty
 cargo run --manifest-path $lab --target-dir $target --locked --release --example conpty -- --early-close
+cargo run --manifest-path $lab --target-dir $target --locked --release --example conpty -- --drop
 ```

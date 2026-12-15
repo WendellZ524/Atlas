@@ -173,7 +173,15 @@ impl Browser {
                 .gap(px(9.))
                 .h(px(51.))
                 .child(glyph("\u{e72e}", 14., MUTED))
-                .child(label("只读预览", 12., MUTED)),
+                .child(label(
+                    if self.terminal_lab {
+                        "终端实验"
+                    } else {
+                        "只读预览"
+                    },
+                    12.,
+                    MUTED,
+                )),
         )
     }
 
@@ -246,6 +254,22 @@ impl Browser {
                     .bg(rgb(0xe3f4ef)),
             )
             .child(div().flex_1())
+            .when(self.terminal_lab, |s| {
+                s.child(
+                    row()
+                        .id("terminal-toggle")
+                        .cursor_pointer()
+                        .rounded(px(7.))
+                        .px(px(12.))
+                        .h(px(34.))
+                        .gap(px(8.))
+                        .bg(rgb(0xe3f4ef))
+                        .hover(|s| s.bg(rgb(SELECT)))
+                        .child(glyph("\u{e756}", 16., TEAL))
+                        .child(label("终端", 13., TEAL))
+                        .on_click(cx.listener(|this, _, window, cx| this.toggle_dock(window, cx))),
+                )
+            })
             .child(
                 row()
                     .bg(rgb(0xecf2f2))
@@ -351,11 +375,150 @@ impl Browser {
         }
     }
 
+    fn dock_view(&self, window: &Window, cx: &mut Context<Self>) -> Div {
+        let dock = self.dock.as_ref().unwrap();
+        let current = dock.cwd == self.path;
+        let path = dock.cwd.display().to_string();
+        let subtitle = if let Some(error) = &dock.stopped {
+            error.clone()
+        } else if !dock.ready {
+            "正在启动…".into()
+        } else {
+            path
+        };
+        let height = (f32::from(window.viewport_size().height)
+            * if dock.large { 0.54 } else { 0.36 })
+        .clamp(180., 580.);
+        let entity = cx.weak_entity();
+        div()
+            .flex()
+            .flex_col()
+            .flex_none()
+            .mb(px(12.))
+            .h(px(height))
+            .rounded(px(9.))
+            .bg(rgb(0x111827))
+            .child(
+                row()
+                    .h(px(38.))
+                    .flex_none()
+                    .px(px(13.))
+                    .gap(px(11.))
+                    .rounded_t(px(9.))
+                    .bg(rgb(0x1d2a3b))
+                    .child(glyph("\u{e756}", 15., 0x63dfbe))
+                    .child(
+                        label("Git Bash", 13., 0xf1f5fa)
+                            .flex_none()
+                            .font_weight(FontWeight::SEMIBOLD),
+                    )
+                    .child(
+                        label(
+                            subtitle,
+                            12.,
+                            if dock.stopped.is_some() {
+                                0xffbb94
+                            } else {
+                                0xa8bbcd
+                            },
+                        )
+                        .flex_1(),
+                    )
+                    .when(!current && dock.ready, |s| {
+                        s.child(
+                            label("转到终端目录", 12., 0x65e7c4)
+                                .id("goto-shell")
+                                .cursor_pointer()
+                                .on_click(cx.listener(|this, _, window, cx| {
+                                    if let Some(dock) = &this.dock {
+                                        this.act(Action::Go(dock.cwd.clone()), window, cx);
+                                    }
+                                })),
+                        )
+                    })
+                    .when(dock.stopped.is_some(), |s| {
+                        s.child(
+                            label("重新启动", 12., 0x65e7c4)
+                                .id("restart")
+                                .cursor_pointer()
+                                .on_click(cx.listener(|this, _, window, cx| {
+                                    this.start_dock(window, cx, false)
+                                })),
+                        )
+                    })
+                    .when(dock.confirm, |s| {
+                        s.child(
+                            label("取消", 12., 0xdee6ee)
+                                .id("cancel-end")
+                                .cursor_pointer()
+                                .on_click(cx.listener(|this, _, _, cx| {
+                                    if let Some(dock) = &mut this.dock {
+                                        dock.confirm = false;
+                                        cx.notify();
+                                    }
+                                })),
+                        )
+                    })
+                    .child(
+                        label(
+                            if dock.confirm {
+                                "确认结束"
+                            } else {
+                                "结束"
+                            },
+                            12.,
+                            if dock.confirm { 0xffc5a3 } else { 0xdee6ee },
+                        )
+                        .id("end")
+                        .cursor_pointer()
+                        .on_click(cx.listener(|this, _, window, cx| this.end_dock(window, cx))),
+                    )
+                    .child(
+                        label(if dock.large { "还原" } else { "展开" }, 12., 0xdee6ee)
+                            .id("enlarge")
+                            .cursor_pointer()
+                            .on_click(cx.listener(|this, _, _, cx| {
+                                if let Some(dock) = &mut this.dock {
+                                    dock.large = !dock.large;
+                                    cx.notify();
+                                }
+                            })),
+                    )
+                    .child(
+                        label("收起", 12., 0xdee6ee)
+                            .id("collapse")
+                            .cursor_pointer()
+                            .on_click(
+                                cx.listener(|this, _, window, cx| this.toggle_dock(window, cx)),
+                            ),
+                    ),
+            )
+            .child(
+                div()
+                    .flex_1()
+                    .min_h_0()
+                    .mx(px(2.))
+                    .mb(px(5.))
+                    .on_children_prepainted(move |bounds, window, cx| {
+                        if let Some(&bounds) = bounds.first() {
+                            let _ = entity.update(cx, |this, _| {
+                                if let Some(dock) = &mut this.dock {
+                                    dock.layout(bounds, window.scale_factor())
+                                }
+                            });
+                        }
+                    })
+                    .child(div().size_full()),
+            )
+    }
+
     fn status(&self) -> Div {
         let status = if let Some(err) = &self.error {
             err.clone()
         } else if self.pending.is_some() {
             "正在读取目录…".to_owned()
+        } else if let Some(notice) = &self.notice {
+            notice.clone()
         } else if let Some(i) = self.selected {
             let file = self.listing.entry(self.visible[i]);
             format!(
@@ -400,6 +563,17 @@ impl Render for Browser {
                 self.listing.len(),
                 self.filter.read(cx).text(),
                 self.thumbs.count()
+            );
+            let caption = format!(
+                "{caption}{}",
+                self.dock
+                    .as_ref()
+                    .map(|d| d.probe())
+                    .unwrap_or_else(|| if self.terminal_lab {
+                        " | shell=closed".into()
+                    } else {
+                        String::new()
+                    })
             );
             let handle = self.scroll.clone();
             let (decoded, failed) = (self.thumbs.decoded, self.thumbs.failed);
@@ -485,6 +659,11 @@ impl Render for Browser {
             .font_family("Microsoft YaHei UI")
             .text_size(px(14.))
             .track_focus(&self.focus)
+            .capture_any_mouse_down(cx.listener(|this, _, _, _| {
+                if let Some(dock) = &mut this.dock {
+                    dock.focus_files()
+                }
+            }))
             .on_key_down(cx.listener(Self::key_down))
             .on_mouse_move(
                 cx.listener(|this, event: &MouseMoveEvent, _, cx| this.bar.mouse_move(event, cx)),
@@ -509,7 +688,10 @@ impl Render for Browser {
                             .pt(px(4.))
                             .child(content),
                     )
-                    .child(self.status()),
+                    .child(self.status())
+                    .when(self.dock.as_ref().is_some_and(|d| d.visible), |s| {
+                        s.child(self.dock_view(window, cx))
+                    }),
             )
     }
 }
