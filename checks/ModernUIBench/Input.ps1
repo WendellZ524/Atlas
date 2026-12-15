@@ -26,6 +26,17 @@ public static class AtlasGpuiProbe {
     [DllImport("user32.dll", CharSet=CharSet.Unicode, SetLastError=true)] private static extern bool PostMessage(IntPtr hwnd, uint msg, IntPtr wparam, IntPtr lparam);
     [DllImport("user32.dll")] private static extern uint GetDpiForWindow(IntPtr hwnd);
     [DllImport("user32.dll")] private static extern bool GetClientRect(IntPtr hwnd, out Rect rect);
+    [DllImport("user32.dll")] private static extern bool GetWindowRect(IntPtr hwnd, out Rect rect);
+    [DllImport("user32.dll", SetLastError=true)] private static extern bool SetWindowPos(IntPtr hwnd, IntPtr after, int x, int y, int cx, int cy, uint flags);
+    public static void ResizeBy(IntPtr handle, int pid, int widthDeltaDip) {
+        Rect outer;
+        if (!Owns(handle, pid) || !Caption(handle, pid).StartsWith("Atlas GPUI | ") || !GetWindowRect(handle, out outer))
+            throw new InvalidOperationException("Probe window identity changed");
+        int width = outer.Right - outer.Left + (int)Math.Round(widthDeltaDip * GetDpiForWindow(handle) / 96.0);
+        const uint noMove = 2, noZOrder = 4, noActivate = 16;
+        if (!SetWindowPos(handle, IntPtr.Zero, 0, 0, width, outer.Bottom - outer.Top, noMove | noZOrder | noActivate))
+            throw new System.ComponentModel.Win32Exception(Marshal.GetLastWin32Error());
+    }
     [DllImport("user32.dll")] private static extern bool ShowWindowAsync(IntPtr hwnd, int cmd);
     public static void DisplayWithoutActivation(IntPtr handle, int pid) {
         if (!Owns(handle, pid)) throw new InvalidOperationException();

@@ -1,6 +1,6 @@
 {
-  "startedUtc": "2026-12-15T17:35:51.7801107Z",
-  "sha256": "4EB684782D08A1BB31AC6D2322E77BFA4B978C3233DD6D83FF8054ED228E9D35",
+  "startedUtc": "2026-12-15T17:52:27.8757363Z",
+  "sha256": "D3CA8D88E5FFF9F3331A7005CAE868A9096EF44B630648ADABFAD3D1F1B50904",
   "rounds": 4,
   "fixture": "fixtures/100000",
   "method": "Fresh GPUI process per run. One warmup pair (round 0), no cache purge. Ready by probe title. Win32_Process snapshot after 750 ms. Working set sum can count shared pages repeatedly. Sampled PID and creation time pairs checked after WM_CLOSE.",
@@ -9,415 +9,308 @@
     {
       "round": 0,
       "terminal": false,
-      "readyMs": 790,
-      "sampleMs": 1541,
-      "treePrivateMiB": 110.16,
-      "treeWorkingSetMiB": 93.39,
+      "readyMs": 521,
+      "sampleMs": 1271,
+      "treePrivateMiB": 110.35,
+      "treeWorkingSetMiB": 93.55,
       "nodes": [
         {
           "id": 0,
           "parent": null,
           "name": "atlas-gpui.exe",
-          "privateBytes": 115515392,
-          "workingSet": 97927168
+          "privateBytes": 115707904,
+          "workingSet": 98099200
         }
       ]
     },
     {
       "round": 0,
       "terminal": true,
-      "readyMs": 998,
-      "sampleMs": 1748,
-      "treePrivateMiB": 316.93,
-      "treeWorkingSetMiB": 477.39,
+      "readyMs": 905,
+      "sampleMs": 1656,
+      "treePrivateMiB": 317.19,
+      "treeWorkingSetMiB": 477.69,
       "nodes": [
         {
           "id": 0,
           "parent": null,
           "name": "atlas-gpui.exe",
-          "privateBytes": 116490240,
-          "workingSet": 104812544
+          "privateBytes": 117383168,
+          "workingSet": 105439232
         },
         {
           "id": 1,
           "parent": 0,
           "name": "msedgewebview2.exe",
-          "privateBytes": 53137408,
-          "workingSet": 134533120
-        },
-        {
-          "id": 2,
-          "parent": 0,
-          "name": "conhost.exe",
-          "privateBytes": 1654784,
-          "workingSet": 10354688
-        },
-        {
-          "id": 3,
-          "parent": 0,
-          "name": "bash.exe",
-          "privateBytes": 9539584,
-          "workingSet": 14348288
-        },
-        {
-          "id": 4,
-          "parent": 1,
-          "name": "msedgewebview2.exe",
-          "privateBytes": 2871296,
-          "workingSet": 15208448
-        },
-        {
-          "id": 5,
-          "parent": 1,
-          "name": "msedgewebview2.exe",
-          "privateBytes": 94089216,
-          "workingSet": 82284544
-        },
-        {
-          "id": 6,
-          "parent": 1,
-          "name": "msedgewebview2.exe",
-          "privateBytes": 11776000,
-          "workingSet": 40644608
-        },
-        {
-          "id": 7,
-          "parent": 1,
-          "name": "msedgewebview2.exe",
-          "privateBytes": 7733248,
-          "workingSet": 23769088
-        },
-        {
-          "id": 8,
-          "parent": 1,
-          "name": "msedgewebview2.exe",
-          "privateBytes": 35037184,
-          "workingSet": 74620928
-        }
-      ]
-    },
-    {
-      "round": 1,
-      "terminal": true,
-      "readyMs": 912,
-      "sampleMs": 1662,
-      "treePrivateMiB": 317.38,
-      "treeWorkingSetMiB": 478.3,
-      "nodes": [
-        {
-          "id": 0,
-          "parent": null,
-          "name": "atlas-gpui.exe",
-          "privateBytes": 117538816,
-          "workingSet": 105426944
-        },
-        {
-          "id": 1,
-          "parent": 0,
-          "name": "msedgewebview2.exe",
-          "privateBytes": 53477376,
-          "workingSet": 135258112
-        },
-        {
-          "id": 2,
-          "parent": 0,
-          "name": "conhost.exe",
-          "privateBytes": 1654784,
-          "workingSet": 10354688
-        },
-        {
-          "id": 3,
-          "parent": 0,
-          "name": "bash.exe",
-          "privateBytes": 9543680,
-          "workingSet": 14368768
-        },
-        {
-          "id": 4,
-          "parent": 1,
-          "name": "msedgewebview2.exe",
-          "privateBytes": 2875392,
-          "workingSet": 15220736
-        },
-        {
-          "id": 5,
-          "parent": 1,
-          "name": "msedgewebview2.exe",
-          "privateBytes": 94035968,
-          "workingSet": 82243584
-        },
-        {
-          "id": 6,
-          "parent": 1,
-          "name": "msedgewebview2.exe",
-          "privateBytes": 11337728,
-          "workingSet": 40271872
-        },
-        {
-          "id": 7,
-          "parent": 1,
-          "name": "msedgewebview2.exe",
-          "privateBytes": 7704576,
-          "workingSet": 23760896
-        },
-        {
-          "id": 8,
-          "parent": 1,
-          "name": "msedgewebview2.exe",
-          "privateBytes": 34623488,
-          "workingSet": 74629120
-        }
-      ]
-    },
-    {
-      "round": 1,
-      "terminal": false,
-      "readyMs": 382,
-      "sampleMs": 1132,
-      "treePrivateMiB": 110.32,
-      "treeWorkingSetMiB": 93.48,
-      "nodes": [
-        {
-          "id": 0,
-          "parent": null,
-          "name": "atlas-gpui.exe",
-          "privateBytes": 115683328,
-          "workingSet": 98017280
-        }
-      ]
-    },
-    {
-      "round": 2,
-      "terminal": false,
-      "readyMs": 374,
-      "sampleMs": 1124,
-      "treePrivateMiB": 110.19,
-      "treeWorkingSetMiB": 93.58,
-      "nodes": [
-        {
-          "id": 0,
-          "parent": null,
-          "name": "atlas-gpui.exe",
-          "privateBytes": 115539968,
-          "workingSet": 98127872
-        }
-      ]
-    },
-    {
-      "round": 2,
-      "terminal": true,
-      "readyMs": 1005,
-      "sampleMs": 1756,
-      "treePrivateMiB": 316.58,
-      "treeWorkingSetMiB": 477.18,
-      "nodes": [
-        {
-          "id": 0,
-          "parent": null,
-          "name": "atlas-gpui.exe",
-          "privateBytes": 116510720,
-          "workingSet": 104792064
-        },
-        {
-          "id": 1,
-          "parent": 0,
-          "name": "msedgewebview2.exe",
-          "privateBytes": 53223424,
-          "workingSet": 134471680
-        },
-        {
-          "id": 2,
-          "parent": 0,
-          "name": "conhost.exe",
-          "privateBytes": 1675264,
-          "workingSet": 10362880
-        },
-        {
-          "id": 3,
-          "parent": 0,
-          "name": "bash.exe",
-          "privateBytes": 9539584,
-          "workingSet": 14368768
-        },
-        {
-          "id": 4,
-          "parent": 1,
-          "name": "msedgewebview2.exe",
-          "privateBytes": 2875392,
-          "workingSet": 15220736
-        },
-        {
-          "id": 5,
-          "parent": 1,
-          "name": "msedgewebview2.exe",
-          "privateBytes": 94212096,
-          "workingSet": 82468864
-        },
-        {
-          "id": 6,
-          "parent": 1,
-          "name": "msedgewebview2.exe",
-          "privateBytes": 11333632,
-          "workingSet": 40284160
-        },
-        {
-          "id": 7,
-          "parent": 1,
-          "name": "msedgewebview2.exe",
-          "privateBytes": 7720960,
-          "workingSet": 23748608
-        },
-        {
-          "id": 8,
-          "parent": 1,
-          "name": "msedgewebview2.exe",
-          "privateBytes": 34865152,
-          "workingSet": 74641408
-        }
-      ]
-    },
-    {
-      "round": 3,
-      "terminal": true,
-      "readyMs": 1029,
-      "sampleMs": 1780,
-      "treePrivateMiB": 316.61,
-      "treeWorkingSetMiB": 477.4,
-      "nodes": [
-        {
-          "id": 0,
-          "parent": null,
-          "name": "atlas-gpui.exe",
-          "privateBytes": 116494336,
-          "workingSet": 104701952
-        },
-        {
-          "id": 1,
-          "parent": 0,
-          "name": "msedgewebview2.exe",
-          "privateBytes": 53772288,
-          "workingSet": 135061504
+          "privateBytes": 53252096,
+          "workingSet": 134569984
         },
         {
           "id": 2,
           "parent": 0,
           "name": "conhost.exe",
           "privateBytes": 1650688,
-          "workingSet": 10350592
+          "workingSet": 10342400
         },
         {
           "id": 3,
           "parent": 0,
           "name": "bash.exe",
           "privateBytes": 9539584,
-          "workingSet": 14352384
+          "workingSet": 14372864
         },
         {
           "id": 4,
           "parent": 1,
           "name": "msedgewebview2.exe",
-          "privateBytes": 2883584,
-          "workingSet": 15224832
+          "privateBytes": 2887680,
+          "workingSet": 15216640
         },
         {
           "id": 5,
           "parent": 1,
           "name": "msedgewebview2.exe",
-          "privateBytes": 94076928,
-          "workingSet": 82354176
+          "privateBytes": 94023680,
+          "workingSet": 82247680
         },
         {
           "id": 6,
           "parent": 1,
           "name": "msedgewebview2.exe",
-          "privateBytes": 11325440,
-          "workingSet": 40288256
+          "privateBytes": 11333632,
+          "workingSet": 40280064
         },
         {
           "id": 7,
           "parent": 1,
           "name": "msedgewebview2.exe",
-          "privateBytes": 7733248,
-          "workingSet": 23760896
+          "privateBytes": 7725056,
+          "workingSet": 23773184
         },
         {
           "id": 8,
           "parent": 1,
           "name": "msedgewebview2.exe",
-          "privateBytes": 34508800,
-          "workingSet": 74498048
+          "privateBytes": 34803712,
+          "workingSet": 74649600
         }
       ]
     },
     {
-      "round": 3,
-      "terminal": false,
-      "readyMs": 403,
-      "sampleMs": 1154,
-      "treePrivateMiB": 110.16,
-      "treeWorkingSetMiB": 93.38,
-      "nodes": [
-        {
-          "id": 0,
-          "parent": null,
-          "name": "atlas-gpui.exe",
-          "privateBytes": 115507200,
-          "workingSet": 97914880
-        }
-      ]
-    },
-    {
-      "round": 4,
-      "terminal": false,
-      "readyMs": 428,
-      "sampleMs": 1178,
-      "treePrivateMiB": 110.79,
-      "treeWorkingSetMiB": 93.91,
-      "nodes": [
-        {
-          "id": 0,
-          "parent": null,
-          "name": "atlas-gpui.exe",
-          "privateBytes": 116170752,
-          "workingSet": 98476032
-        }
-      ]
-    },
-    {
-      "round": 4,
+      "round": 1,
       "terminal": true,
-      "readyMs": 940,
-      "sampleMs": 1691,
-      "treePrivateMiB": 318.5,
-      "treeWorkingSetMiB": 478.28,
+      "readyMs": 906,
+      "sampleMs": 1657,
+      "treePrivateMiB": 317.34,
+      "treeWorkingSetMiB": 477.96,
       "nodes": [
         {
           "id": 0,
           "parent": null,
           "name": "atlas-gpui.exe",
-          "privateBytes": 117669888,
-          "workingSet": 105881600
+          "privateBytes": 117075968,
+          "workingSet": 105316352
         },
         {
           "id": 1,
           "parent": 0,
           "name": "msedgewebview2.exe",
-          "privateBytes": 54550528,
-          "workingSet": 134504448
+          "privateBytes": 53764096,
+          "workingSet": 135069696
         },
         {
           "id": 2,
           "parent": 0,
           "name": "conhost.exe",
           "privateBytes": 1667072,
-          "workingSet": 10354688
+          "workingSet": 10362880
         },
         {
           "id": 3,
           "parent": 0,
           "name": "bash.exe",
-          "privateBytes": 9543680,
-          "workingSet": 14397440
+          "privateBytes": 9555968,
+          "workingSet": 14368768
+        },
+        {
+          "id": 4,
+          "parent": 1,
+          "name": "msedgewebview2.exe",
+          "privateBytes": 2875392,
+          "workingSet": 15212544
+        },
+        {
+          "id": 5,
+          "parent": 1,
+          "name": "msedgewebview2.exe",
+          "privateBytes": 93999104,
+          "workingSet": 82219008
+        },
+        {
+          "id": 6,
+          "parent": 1,
+          "name": "msedgewebview2.exe",
+          "privateBytes": 11345920,
+          "workingSet": 40280064
+        },
+        {
+          "id": 7,
+          "parent": 1,
+          "name": "msedgewebview2.exe",
+          "privateBytes": 7700480,
+          "workingSet": 23744512
+        },
+        {
+          "id": 8,
+          "parent": 1,
+          "name": "msedgewebview2.exe",
+          "privateBytes": 34766848,
+          "workingSet": 74600448
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "terminal": false,
+      "readyMs": 339,
+      "sampleMs": 1089,
+      "treePrivateMiB": 110.31,
+      "treeWorkingSetMiB": 93.69,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "atlas-gpui.exe",
+          "privateBytes": 115671040,
+          "workingSet": 98238464
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "terminal": false,
+      "readyMs": 372,
+      "sampleMs": 1122,
+      "treePrivateMiB": 110.25,
+      "treeWorkingSetMiB": 93.52,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "atlas-gpui.exe",
+          "privateBytes": 115601408,
+          "workingSet": 98058240
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "terminal": true,
+      "readyMs": 935,
+      "sampleMs": 1686,
+      "treePrivateMiB": 318.1,
+      "treeWorkingSetMiB": 478.34,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "atlas-gpui.exe",
+          "privateBytes": 117575680,
+          "workingSet": 105697280
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "name": "msedgewebview2.exe",
+          "privateBytes": 53628928,
+          "workingSet": 134643712
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "name": "conhost.exe",
+          "privateBytes": 1662976,
+          "workingSet": 10358784
+        },
+        {
+          "id": 3,
+          "parent": 0,
+          "name": "bash.exe",
+          "privateBytes": 9539584,
+          "workingSet": 14368768
+        },
+        {
+          "id": 4,
+          "parent": 1,
+          "name": "msedgewebview2.exe",
+          "privateBytes": 2887680,
+          "workingSet": 15212544
+        },
+        {
+          "id": 5,
+          "parent": 1,
+          "name": "msedgewebview2.exe",
+          "privateBytes": 94457856,
+          "workingSet": 82620416
+        },
+        {
+          "id": 6,
+          "parent": 1,
+          "name": "msedgewebview2.exe",
+          "privateBytes": 11341824,
+          "workingSet": 40267776
+        },
+        {
+          "id": 7,
+          "parent": 1,
+          "name": "msedgewebview2.exe",
+          "privateBytes": 7725056,
+          "workingSet": 23748608
+        },
+        {
+          "id": 8,
+          "parent": 1,
+          "name": "msedgewebview2.exe",
+          "privateBytes": 34729984,
+          "workingSet": 74657792
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "terminal": true,
+      "readyMs": 902,
+      "sampleMs": 1653,
+      "treePrivateMiB": 321.09,
+      "treeWorkingSetMiB": 482.01,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "atlas-gpui.exe",
+          "privateBytes": 117706752,
+          "workingSet": 105787392
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "name": "msedgewebview2.exe",
+          "privateBytes": 54738944,
+          "workingSet": 136093696
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "name": "conhost.exe",
+          "privateBytes": 1679360,
+          "workingSet": 10358784
+        },
+        {
+          "id": 3,
+          "parent": 0,
+          "name": "bash.exe",
+          "privateBytes": 9539584,
+          "workingSet": 14368768
         },
         {
           "id": 4,
@@ -430,29 +323,136 @@
           "id": 5,
           "parent": 1,
           "name": "msedgewebview2.exe",
-          "privateBytes": 94330880,
-          "workingSet": 82571264
+          "privateBytes": 94007296,
+          "workingSet": 82198528
         },
         {
           "id": 6,
           "parent": 1,
           "name": "msedgewebview2.exe",
-          "privateBytes": 11333632,
-          "workingSet": 40292352
+          "privateBytes": 11325440,
+          "workingSet": 40255488
         },
         {
           "id": 7,
           "parent": 1,
           "name": "msedgewebview2.exe",
-          "privateBytes": 7741440,
-          "workingSet": 23769088
+          "privateBytes": 7737344,
+          "workingSet": 23752704
         },
         {
           "id": 8,
           "parent": 1,
           "name": "msedgewebview2.exe",
-          "privateBytes": 34258944,
-          "workingSet": 74530816
+          "privateBytes": 37076992,
+          "workingSet": 77393920
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "terminal": false,
+      "readyMs": 371,
+      "sampleMs": 1121,
+      "treePrivateMiB": 110.13,
+      "treeWorkingSetMiB": 93.39,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "atlas-gpui.exe",
+          "privateBytes": 115478528,
+          "workingSet": 97927168
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "terminal": false,
+      "readyMs": 369,
+      "sampleMs": 1119,
+      "treePrivateMiB": 110.03,
+      "treeWorkingSetMiB": 93.32,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "atlas-gpui.exe",
+          "privateBytes": 115372032,
+          "workingSet": 97853440
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "terminal": true,
+      "readyMs": 880,
+      "sampleMs": 1630,
+      "treePrivateMiB": 318.6,
+      "treeWorkingSetMiB": 477.87,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "atlas-gpui.exe",
+          "privateBytes": 117022720,
+          "workingSet": 105304064
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "name": "msedgewebview2.exe",
+          "privateBytes": 55320576,
+          "workingSet": 135192576
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "name": "conhost.exe",
+          "privateBytes": 1650688,
+          "workingSet": 10350592
+        },
+        {
+          "id": 3,
+          "parent": 0,
+          "name": "bash.exe",
+          "privateBytes": 9535488,
+          "workingSet": 14376960
+        },
+        {
+          "id": 4,
+          "parent": 1,
+          "name": "msedgewebview2.exe",
+          "privateBytes": 2871296,
+          "workingSet": 15208448
+        },
+        {
+          "id": 5,
+          "parent": 1,
+          "name": "msedgewebview2.exe",
+          "privateBytes": 94068736,
+          "workingSet": 82128896
+        },
+        {
+          "id": 6,
+          "parent": 1,
+          "name": "msedgewebview2.exe",
+          "privateBytes": 11321344,
+          "workingSet": 40247296
+        },
+        {
+          "id": 7,
+          "parent": 1,
+          "name": "msedgewebview2.exe",
+          "privateBytes": 7720960,
+          "workingSet": 23736320
+        },
+        {
+          "id": 8,
+          "parent": 1,
+          "name": "msedgewebview2.exe",
+          "privateBytes": 34562048,
+          "workingSet": 74534912
         }
       ]
     }
@@ -460,21 +460,21 @@
   "medians": [
     {
       "metric": "treePrivateMiB",
-      "browser": 110.25,
-      "terminal": 317.0,
-      "pairedChange": 206.75
+      "browser": 110.19,
+      "terminal": 318.35,
+      "pairedChange": 208.21
     },
     {
       "metric": "treeWorkingSetMiB",
-      "browser": 93.53,
-      "terminal": 477.84,
-      "pairedChange": 384.19
+      "browser": 93.45,
+      "terminal": 478.15,
+      "pairedChange": 384.69
     },
     {
       "metric": "readyMs",
-      "browser": 392.5,
-      "terminal": 972.5,
-      "pairedChange": 578.0
+      "browser": 370.0,
+      "terminal": 904.0,
+      "pairedChange": 547.0
     }
   ]
 }

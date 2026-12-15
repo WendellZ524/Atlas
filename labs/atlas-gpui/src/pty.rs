@@ -271,6 +271,7 @@ fn run(
     let console = Arc::new(console);
     let sizer = Arc::clone(&console);
     let stopped = Arc::clone(cancel);
+    let errors = events.clone();
     let writer = thread::Builder::new()
         .name("atlas-input".into())
         .spawn(move || {
@@ -278,8 +279,12 @@ fn run(
                 match input.recv_timeout(Duration::from_millis(30)) {
                     Ok(text) => {
                         let dimensions = size.swap(0, Ordering::AcqRel);
-                        if dimensions != 0 {
-                            sizer.resize((dimensions >> 16) as u16, dimensions as u16);
+                        if dimensions != 0
+                            && let Err(e) =
+                                sizer.resize((dimensions >> 16) as u16, dimensions as u16)
+                        {
+                            let _ = errors.send(Event::Error(e.to_string()));
+                            break;
                         }
                         if stdin.write_all(text.as_bytes()).is_err() {
                             break;

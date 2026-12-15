@@ -242,6 +242,66 @@ impl PendingCopy {
     }
 }
 
+use crate::{Action, Browser, terminal::native_handle};
+use gpui::{AppContext, Context, Window};
+
+impl Browser {
+    pub fn file_shortcut(&mut self, copying: bool, window: &mut Window, cx: &mut Context<Self>) {
+        self.error = None;
+        if self.copying || self.pending.is_some() {
+            return;
+        }
+        let result = (|| -> Result<(), String> {
+            let hwnd = native_handle(window)?;
+            if copying {
+                let Some(i) = self.selected else {
+                    return Err("请先选择一个文件".into());
+                };
+                let file = self.listing.entry(self.visible[i]);
+                copy(&self.path.join(&file.name), hwnd)?;
+                self.notice = Some(format!(
+                    "已复制到剪贴板  ·  {}",
+                    file.name.to_string_lossy()
+                ));
+            } else {
+                let task = paste(&self.path, hwnd)?;
+                self.copying = true;
+                self.notice = Some("正在复制文件…".into());
+                let worker = cx.background_spawn(async move { task.run() });
+                cx.spawn_in(window, async move |this, cx| {
+                    let result = worker.await;
+                    let _ = cx.update(|window, cx| {
+                        let _ = this.update(cx, |this, cx| {
+                            this.copying = false;
+                            match result {
+                                Ok(path) => {
+                                    this.notice = Some(format!("复制完成  ·  {}", path.display()));
+                                    if path.parent() == Some(this.path.as_path())
+                                        && this.pending.is_none()
+                                    {
+                                        this.act(Action::Reload, window, cx);
+                                    }
+                                }
+                                Err(message) => {
+                                    this.notice = None;
+                                    this.error = Some(message);
+                                }
+                            }
+                            cx.notify();
+                        });
+                    });
+                })
+                .detach();
+            }
+            Ok(())
+        })();
+        if let Err(error) = result {
+            self.error = Some(error);
+        }
+        cx.notify();
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

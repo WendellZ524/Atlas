@@ -73,6 +73,19 @@
         enter("cd .. && printf 'ATLAS_%s\\n' PARENT");
         await see("ATLAS_PARENT");
         await delay(200);
+        let resizeNo = 0;
+        term.onResize(async ({cols, rows}) => {
+            const id = ++resizeNo;
+            await delay(120);
+            if (id !== resizeNo) return;
+            enter("printf 'ATLAS_SIZE_" + id + "_%s\\n' \"$(stty size)\"");
+            try {
+                await see("ATLAS_SIZE_" + id + "_" + rows + " " + cols);
+                if (id === resizeNo) host.postMessage("test:files-stty-" + cols + "x" + rows);
+            } catch (error) {
+                if (id === resizeNo) host.postMessage("test:failed " + error.message);
+            }
+        });
         host.postMessage("test:files");
         key(String.fromCharCode(96),"Backquote",192,true);
     }

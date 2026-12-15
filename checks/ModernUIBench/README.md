@@ -59,4 +59,4 @@
 ./checks/ModernUIBench/TerminalMemory.ps1 -Rounds 4
 ```
 
-窗口测试在新夹具中打开受探针环境变量和专用参数控制的测试页，运行固定的 Git Bash 命令。脚本通过 xterm 缓冲区、列表计数和实际目标内容确认结果。测试使用进程内剪贴板，不改动系统剪贴板。测试中的点击位置基于默认窗口尺寸。报告在 .scratch/modern-ui/terminalcheck 下。进程树检查使用普通浏览和 --terminal-lab 模式，报告默认在 .scratch/modern-ui/bench 下。
+窗口测试在新夹具中打开受探针环境变量和专用参数控制的测试页，运行固定的 Git Bash 命令。脚本通过 xterm 缓冲区、同一会话的 `stty size`、列表筛选和选中项、实际目标内容确认结果。测试会缩窄和恢复探针窗口，粘贴期间终端保持可见。测试使用进程内剪贴板，不改动系统剪贴板。测试中的点击位置基于默认窗口尺寸。报告在 .scratch/modern-ui/terminalcheck 下。进程树检查使用普通浏览和 --terminal-lab 模式，报告默认在 .scratch/modern-ui/bench 下。

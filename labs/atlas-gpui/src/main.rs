@@ -119,6 +119,9 @@ impl Browser {
                 .any(|arg| arg == "--terminal-lab")
         {
             view.terminal_lab = true;
+            if view.probe {
+                file_keys::use_private_clipboard();
+            }
             let browser = cx.weak_entity();
             window.on_window_should_close(cx, move |_, cx| {
                 browser
@@ -140,7 +143,10 @@ impl Browser {
     }
 
     fn act(&mut self, action: Action, window: &mut Window, cx: &mut Context<Self>) {
-        window.focus(&self.focus, cx);
+        let reload = matches!(action, Action::Reload);
+        if !reload {
+            window.focus(&self.focus, cx);
+        }
         let target = match &action {
             Action::Grid(grid) => {
                 self.grid = *grid;
@@ -162,8 +168,16 @@ impl Browser {
         }
         self.error = None;
         cx.notify();
+        let query = if reload {
+            self.filter.read(cx).text().to_owned()
+        } else {
+            String::new()
+        };
         let worker = cx.background_spawn(async move {
-            let result = model::load_cancellable(&path, &stop);
+            let result = model::load_cancellable(&path, &stop).map(|files| {
+                let rows = files.filter(&query);
+                (files, rows, query)
+            });
             (path, stop, result)
         });
         cx.spawn(async move |this, cx| {
@@ -177,7 +191,7 @@ impl Browser {
                     Err(error) => {
                         this.error = Some(format!("无法打开 {}  ·  {error}", path.display()))
                     }
-                    Ok(files) => {
+                    Ok((files, rows, query)) => {
                         if this.path != path {
                             match action {
                                 Action::Back => {
@@ -198,9 +212,24 @@ impl Browser {
                         this.query_id += 1;
                         this.thumbs.clear(cx);
                         let old = std::mem::replace(&mut this.listing, Arc::new(files));
+                        if !reload {
+                            this.reset(rows);
+                            this.filter.update(cx, |f, cx| f.clear(cx));
+                        } else if this.filter.read(cx).text() != query {
+                            // The user typed during enumeration. Search the new snapshot.
+                            let latest = this.filter.read(cx).text().to_owned();
+                            this.reset(Vec::new());
+                            this.search(latest, cx);
+                        } else {
+                            // Inserting a file can change the selected row's index.
+                            this.selected = this.selected.and_then(|i| {
+                                let name = &old.entry(this.visible[i]).name;
+                                rows.iter()
+                                    .position(|&row| this.listing.entry(row).name == *name)
+                            });
+                            this.visible = rows;
+                        }
                         cx.background_spawn(async move { drop(old) }).detach();
-                        this.reset((0..this.listing.len()).collect());
-                        this.filter.update(cx, |f, cx| f.clear(cx));
                     }
                 }
                 cx.notify();
@@ -262,7 +291,10 @@ impl Browser {
         if self.filter.read(cx).is_composing() {
             return;
         }
-        if self.dock.as_ref().is_some_and(|d| d.check) && matches!(key, "f7" | "f8") {
+        if self.focus.is_focused(window)
+            && self.dock.as_ref().is_some_and(|d| d.check)
+            && matches!(key, "f7" | "f8")
+        {
             let shortcut = if key == "f7" { "ctrl-c" } else { "ctrl-v" };
             window.on_next_frame(move |window, cx| {
                 window.dispatch_keystroke(Keystroke::parse(shortcut).unwrap(), cx);

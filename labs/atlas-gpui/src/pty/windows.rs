@@ -39,14 +39,16 @@ fn pipe() -> io::Result<(File, File)> {
 
 pub(super) struct Console(HPCON);
 impl Console {
-    pub fn resize(&self, cols: u16, rows: u16) {
+    pub fn resize(&self, cols: u16, rows: u16) -> io::Result<()> {
         let size = COORD {
             X: cols.clamp(1, 1000) as i16,
             Y: rows.clamp(1, 1000) as i16,
         };
-        unsafe {
-            ResizePseudoConsole(self.0, size);
+        let hr = unsafe { ResizePseudoConsole(self.0, size) };
+        if hr < 0 {
+            return Err(io::Error::other(format!("ResizePseudoConsole: {hr:#x}")));
         }
+        Ok(())
     }
     pub fn open() -> io::Result<(Self, File, File)> {
         let (ir, iw) = pipe()?;

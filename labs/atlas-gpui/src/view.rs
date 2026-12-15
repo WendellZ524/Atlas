@@ -575,6 +575,12 @@ impl Render for Browser {
                         String::new()
                     })
             );
+            let caption = if self.dock.as_ref().is_some_and(|dock| dock.check) {
+                let index = self.selected.map(|i| i.to_string()).unwrap_or_default();
+                format!("{caption} | selected={index}")
+            } else {
+                caption
+            };
             let handle = self.scroll.clone();
             let (decoded, failed) = (self.thumbs.decoded, self.thumbs.failed);
             let height = if self.grid { 148. } else { 39. };

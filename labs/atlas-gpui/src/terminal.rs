@@ -27,12 +27,13 @@ pub struct Dock {
     pub large: bool,
     pub check: bool,
     pub progress: String,
+    files: FocusHandle,
     focus_pending: bool,
     warning: Option<String>,
     probe_clipboard: Option<String>,
 }
 
-fn native_handle(window: &Window) -> Result<isize, String> {
+pub(super) fn native_handle(window: &Window) -> Result<isize, String> {
     match HasWindowHandle::window_handle(window)
         .map_err(|e| e.to_string())?
         .as_raw()
@@ -43,17 +44,15 @@ fn native_handle(window: &Window) -> Result<isize, String> {
 }
 
 impl Dock {
-    fn open(window: &Window, dir: &Path, check: bool) -> Result<Self, String> {
+    fn open(window: &Window, browser: &Browser, check: bool) -> Result<Self, String> {
         let hwnd = native_handle(window)?;
         let surface = Surface::open(hwnd, check)?;
-        if check {
-            file_keys::use_private_clipboard();
-        }
         Ok(Self {
             hwnd,
             surface,
             session: None,
-            cwd: dir.to_path_buf(),
+            cwd: browser.path.clone(),
+            files: browser.focus.clone(),
             started: Instant::now(),
             visible: true,
             confirm: false,
@@ -66,7 +65,7 @@ impl Dock {
             progress: "start".into(),
             focus_pending: true,
             warning: None,
-            probe_clipboard: None,
+            probe_clipboard: browser.probe.then(String::new),
         })
     }
 
@@ -96,7 +95,7 @@ impl Dock {
         }
     }
 
-    fn toggle(&mut self, window: &Window) -> Result<(), String> {
+    fn toggle(&mut self, window: &mut Window, cx: &mut App) -> Result<(), String> {
         self.confirm = false;
         self.visible = !self.visible;
         self.surface.show(self.visible).map_err(|e| e.to_string())?;
@@ -105,6 +104,7 @@ impl Dock {
             self.focus(window)?;
         } else {
             self.focus_files();
+            window.focus(&self.files, cx);
         }
         Ok(())
     }
@@ -135,7 +135,7 @@ impl Dock {
         )
     }
 
-    fn message(&mut self, text: &str, window: &Window, cx: &mut App) -> Result<(), String> {
+    fn message(&mut self, text: &str, window: &mut Window, cx: &mut App) -> Result<(), String> {
         if text == "ack" {
             self.in_flight = self.in_flight.saturating_sub(1);
         } else if self.check && text.starts_with("test:") {
@@ -162,9 +162,12 @@ impl Dock {
                 self.focus(window)?;
             }
         } else if let Some(selection) = text.strip_prefix("copy:").filter(|t| !t.is_empty()) {
-            if self.check {
+            if let Some(contents) = &mut self.probe_clipboard {
                 file_keys::use_private_clipboard();
-                self.probe_clipboard = Some(selection.to_owned());
+                *contents = selection.to_owned();
+                if !self.check {
+                    return Ok(());
+                }
                 if selection == "ATLAS_SELECTED" {
                     self.surface
                         .post("test:copied")
@@ -179,11 +182,10 @@ impl Dock {
                 cx.write_to_clipboard(ClipboardItem::new_string(selection.to_owned()));
             }
         } else if text == "paste" {
-            let data = if self.check {
-                self.probe_clipboard.clone()
-            } else {
-                cx.read_from_clipboard().and_then(|item| item.text())
-            };
+            let data = self
+                .probe_clipboard
+                .clone()
+                .or_else(|| cx.read_from_clipboard().and_then(|item| item.text()));
             if let Some(data) = data {
                 if data.len() > 65536 {
                     self.warning = Some("粘贴内容超过 64 KiB，未发送".into());
@@ -194,12 +196,12 @@ impl Dock {
                     .map_err(|e| e.to_string())?;
             }
         } else if text == "toggle" {
-            self.toggle(window)?;
+            self.toggle(window, cx)?;
         }
         Ok(())
     }
 
-    fn tick(&mut self, window: &Window, cx: &mut App) -> Result<Option<PathBuf>, String> {
+    fn tick(&mut self, window: &mut Window, cx: &mut App) -> Result<Option<PathBuf>, String> {
         if !self.ready && self.started.elapsed() > Duration::from_secs(25) {
             return Err("启动终端超时".into());
         }
@@ -249,9 +251,19 @@ impl Dock {
     }
 }
 
+// A -> B -> A may arrive while the browser still displays A. Reloading A
+// cancels the pending B listing before it can replace the latest directory.
+fn follow_shell(displayed: &Path, target: PathBuf, loading: bool) -> Option<Action> {
+    if target == displayed {
+        loading.then_some(Action::Reload)
+    } else {
+        Some(Action::Go(target))
+    }
+}
+
 impl Browser {
     pub fn start_dock(&mut self, window: &mut Window, cx: &mut Context<Self>, check: bool) {
-        self.dock = match Dock::open(window, &self.path, check) {
+        self.dock = match Dock::open(window, self, check) {
             Ok(dock) => Some(dock),
             Err(msg) => {
                 self.error = Some(format!("终端无法启动 · {msg}"));
@@ -297,66 +309,11 @@ impl Browser {
         }
         if let Some(path) = target {
             cx.notify();
-            if self.path != path {
-                self.act(Action::Go(path), window, cx);
+            if let Some(action) = follow_shell(&self.path, path, self.pending.is_some()) {
+                self.act(action, window, cx);
             }
         }
         running
-    }
-
-    pub fn file_shortcut(&mut self, copying: bool, window: &mut Window, cx: &mut Context<Self>) {
-        self.error = None;
-        if self.copying || self.pending.is_some() {
-            return;
-        }
-        let result = (|| -> Result<(), String> {
-            let hwnd = native_handle(window)?;
-            if copying {
-                let Some(i) = self.selected else {
-                    return Err("请先选择一个文件".into());
-                };
-                let file = self.listing.entry(self.visible[i]);
-                file_keys::copy(&self.path.join(&file.name), hwnd)?;
-                self.notice = Some(format!(
-                    "已复制到剪贴板  ·  {}",
-                    file.name.to_string_lossy()
-                ));
-            } else {
-                let task = file_keys::paste(&self.path, hwnd)?;
-                self.copying = true;
-                self.notice = Some("正在复制文件…".into());
-                let worker = cx.background_spawn(async move { task.run() });
-                cx.spawn_in(window, async move |this, cx| {
-                    let result = worker.await;
-                    let _ = cx.update(|window, cx| {
-                        let _ = this.update(cx, |this, cx| {
-                            this.copying = false;
-                            match result {
-                                Ok(path) => {
-                                    this.notice = Some(format!("复制完成  ·  {}", path.display()));
-                                    if path.parent() == Some(this.path.as_path())
-                                        && this.pending.is_none()
-                                    {
-                                        this.act(Action::Reload, window, cx);
-                                    }
-                                }
-                                Err(message) => {
-                                    this.notice = None;
-                                    this.error = Some(message);
-                                }
-                            }
-                            cx.notify();
-                        });
-                    });
-                })
-                .detach();
-            }
-            Ok(())
-        })();
-        if let Err(error) = result {
-            self.error = Some(error);
-        }
-        cx.notify();
     }
 
     pub fn end_dock(&mut self, window: &mut Window, cx: &mut Context<Self>) {
@@ -374,15 +331,29 @@ impl Browser {
 
     pub fn toggle_dock(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         if let Some(dock) = &mut self.dock {
-            if let Err(err) = dock.toggle(window) {
+            if let Err(err) = dock.toggle(window, cx) {
                 dock.stop(err);
-            }
-            if !dock.visible {
-                window.focus(&self.focus, cx);
             }
             cx.notify();
         } else if self.terminal_lab {
             self.start_dock(window, cx, false);
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{Action, Path, follow_shell};
+
+    #[test]
+    fn shell_return_supersedes_a_slow_navigation() {
+        let a = Path::new(r"C:\A");
+        let b = Path::new(r"C:\B");
+        assert!(matches!(follow_shell(a,b.into(),false),Some(Action::Go(path)) if path == b));
+        assert!(matches!(
+            follow_shell(a, a.into(), true),
+            Some(Action::Reload)
+        ));
+        assert!(follow_shell(a, a.into(), false).is_none());
     }
 }
