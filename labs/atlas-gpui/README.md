@@ -15,7 +15,7 @@ $exe = "$target/release/atlas-gpui.exe"
 & $exe ([Environment]::GetFolderPath('MyPictures')) --grid
 ```
 
-要试用[内嵌终端和单文件复制](../../docs/gpui-terminal.md)，运行下列命令。此模式可以写入真实文件，退出会终止当前会话。
+要试用[原生终端和单文件复制](../../docs/gpui-terminal.md)，请安装 Git for Windows，运行下列命令。GPUI 实验程序不依赖 WebView2。此模式可以写入真实文件，退出会终止当前会话。
 
 ```powershell
 & $exe $HOME --terminal-lab
@@ -33,6 +33,8 @@ $exe = "$target/release/atlas-gpui.exe"
 - [窗口](src/main.rs)与[视图](src/view.rs)只为当前可见行创建控件，快照与排序索引仍随目录项数增长。中文筛选使用[独立输入控件](src/filter.rs)，组合输入在提交后参与筛选。
 - [缩略图](src/thumbs.rs)处理 PNG、JPEG 和 WebP，最多同时解码 2 张，缓存 128 项，包含失败记录。仅对实际进入绘制阶段的行更新缓存。静态预览长边上限 192 像素，超出 12 MiB、1600 万像素或任一边 8192 像素的输入退回图标。遇到不支持的格式、重解析点及识别到的离线占位符也回退。128 项只限制缩略图缓存，不能据此推算整个进程的内存上限。
 
+- [终端](src/terminal.rs)连接 Git Bash 与 ConPTY，由 alacritty_terminal 解析控制序列，[GPUI 绘制层](src/terminal/paint.rs)绘制可见字符、选区和光标。详见[两版进程树对照](../../docs/gpui-terminal.md)。
+
 ## 验证
 
 以下命令沿用启动示例中的变量。基准另需 .NET 10 SDK 和可交互桌面。详见[窗口基准与输入探针](../../checks/ModernUIBench/README.md)。常规 Atlas 构建和验证不会自动拉取 GPUI。
@@ -45,9 +47,11 @@ cargo test --manifest-path $lab --target-dir $target --locked --release
 ./checks/ModernUIBench/Thumbnails.ps1 -Gpui $exe
 ./checks/ModernUIBench/Run.ps1 -Rounds 6 -Gpui $exe
 ./checks/ModernUIBench/LargeDirectory.ps1 -Gpui $exe
+./checks/ModernUIBench/Terminal.ps1 -Gpui $exe
+./checks/ModernUIBench/TerminalMemory.ps1 -Gpui $exe -Rounds 4
 ```
 
-[独立 ConPTY 例子](examples/conpty.rs)与窗口共用 Rust 会话模块，需系统或用户默认目录中的 Git for Windows。它在临时目录启动隔离的会话，使用自建配置，检查 UTF-8 路径、窗口尺寸、命令中断、会话复用和子进程回收。第二条命令在前台命令执行期间主动结束测试作业。第三条命令验证输出积压时关闭。这些独立检查都不包含 GPUI 窗口或 xterm.js。
+[独立 ConPTY 例子](examples/conpty.rs)与窗口共用 Rust 会话模块，需系统或用户默认目录中的 Git for Windows。它在临时目录启动隔离的会话，使用自建配置，检查 UTF-8 路径、窗口尺寸、命令中断、会话复用和子进程回收。第二条命令在前台命令执行期间主动结束测试作业。第三条命令验证输出积压时关闭。这些独立检查不包含 GPUI 窗口。
 
 ```powershell
 cargo run --manifest-path $lab --target-dir $target --locked --release --example conpty

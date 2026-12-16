@@ -8,7 +8,6 @@ mod scrollbar;
 mod terminal;
 mod thumbs;
 mod view;
-mod webview;
 
 use filter::Filter;
 use gpui::{prelude::*, *};
@@ -52,7 +51,7 @@ struct Browser {
     bar: scrollbar::Bar,
     thumbs: Thumbnails,
     probe: bool,
-    dock: Option<terminal::Dock>,
+    dock: Option<Entity<terminal::Dock>>,
     dock_task: Option<Task<()>>,
     notice: Option<String>,
     copying: bool,
@@ -288,22 +287,25 @@ impl Browser {
         let stroke = &event.keystroke;
         let key = stroke.key.as_str();
         let mods = &stroke.modifiers;
-        if self.filter.read(cx).is_composing() {
+        if self
+            .dock
+            .as_ref()
+            .is_some_and(|d| d.read(cx).focus.is_focused(window))
+            || self.filter.read(cx).is_composing()
+        {
             return;
         }
         if self.focus.is_focused(window)
-            && self.dock.as_ref().is_some_and(|d| d.check)
-            && matches!(key, "f7" | "f8")
+            && self.dock.as_ref().is_some_and(|d| d.read(cx).check)
+            && terminal::dispatch_probe_key(event, window)
         {
-            let shortcut = if key == "f7" { "ctrl-c" } else { "ctrl-v" };
-            window.on_next_frame(move |window, cx| {
-                window.dispatch_keystroke(Keystroke::parse(shortcut).unwrap(), cx);
-            });
             cx.stop_propagation();
             return;
         }
         if mods.control && matches!(key, "`" | "backquote") && self.terminal_lab {
-            self.toggle_dock(window, cx);
+            if !event.is_held {
+                self.toggle_dock(window, cx);
+            }
         } else if mods.control && key == "f" {
             window.focus(&self.filter.focus_handle(cx), cx);
         } else if key == "escape" {

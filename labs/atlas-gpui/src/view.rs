@@ -376,7 +376,8 @@ impl Browser {
     }
 
     fn dock_view(&self, window: &Window, cx: &mut Context<Self>) -> Div {
-        let dock = self.dock.as_ref().unwrap();
+        let terminal = self.dock.as_ref().unwrap().clone();
+        let dock = terminal.read(cx);
         let current = dock.cwd == self.path;
         let path = dock.cwd.display().to_string();
         let subtitle = if let Some(error) = &dock.stopped {
@@ -389,7 +390,6 @@ impl Browser {
         let height = (f32::from(window.viewport_size().height)
             * if dock.large { 0.54 } else { 0.36 })
         .clamp(180., 580.);
-        let entity = cx.weak_entity();
         div()
             .flex()
             .flex_col()
@@ -431,7 +431,8 @@ impl Browser {
                                 .cursor_pointer()
                                 .on_click(cx.listener(|this, _, window, cx| {
                                     if let Some(dock) = &this.dock {
-                                        this.act(Action::Go(dock.cwd.clone()), window, cx);
+                                        let path = dock.read(cx).cwd.clone();
+                                        this.act(Action::Go(path), window, cx);
                                     }
                                 })),
                         )
@@ -453,7 +454,7 @@ impl Browser {
                                 .cursor_pointer()
                                 .on_click(cx.listener(|this, _, _, cx| {
                                     if let Some(dock) = &mut this.dock {
-                                        dock.confirm = false;
+                                        dock.update(cx, |d, _| d.confirm = false);
                                         cx.notify();
                                     }
                                 })),
@@ -479,7 +480,7 @@ impl Browser {
                             .cursor_pointer()
                             .on_click(cx.listener(|this, _, _, cx| {
                                 if let Some(dock) = &mut this.dock {
-                                    dock.large = !dock.large;
+                                    dock.update(cx, |d, _| d.large = !d.large);
                                     cx.notify();
                                 }
                             })),
@@ -493,23 +494,7 @@ impl Browser {
                             ),
                     ),
             )
-            .child(
-                div()
-                    .flex_1()
-                    .min_h_0()
-                    .mx(px(2.))
-                    .mb(px(5.))
-                    .on_children_prepainted(move |bounds, window, cx| {
-                        if let Some(&bounds) = bounds.first() {
-                            let _ = entity.update(cx, |this, _| {
-                                if let Some(dock) = &mut this.dock {
-                                    dock.layout(bounds, window.scale_factor())
-                                }
-                            });
-                        }
-                    })
-                    .child(div().size_full()),
-            )
+            .child(terminal)
     }
 
     fn status(&self) -> Div {
@@ -568,14 +553,14 @@ impl Render for Browser {
                 "{caption}{}",
                 self.dock
                     .as_ref()
-                    .map(|d| d.probe())
+                    .map(|d| d.read(cx).probe(window))
                     .unwrap_or_else(|| if self.terminal_lab {
                         " | shell=closed".into()
                     } else {
                         String::new()
                     })
             );
-            let caption = if self.dock.as_ref().is_some_and(|dock| dock.check) {
+            let caption = if self.dock.as_ref().is_some_and(|dock| dock.read(cx).check) {
                 let index = self.selected.map(|i| i.to_string()).unwrap_or_default();
                 format!("{caption} | selected={index}")
             } else {
@@ -665,11 +650,6 @@ impl Render for Browser {
             .font_family("Microsoft YaHei UI")
             .text_size(px(14.))
             .track_focus(&self.focus)
-            .capture_any_mouse_down(cx.listener(|this, _, _, _| {
-                if let Some(dock) = &mut this.dock {
-                    dock.focus_files()
-                }
-            }))
             .on_key_down(cx.listener(Self::key_down))
             .on_mouse_move(
                 cx.listener(|this, event: &MouseMoveEvent, _, cx| this.bar.mouse_move(event, cx)),
@@ -695,9 +675,10 @@ impl Render for Browser {
                             .child(content),
                     )
                     .child(self.status())
-                    .when(self.dock.as_ref().is_some_and(|d| d.visible), |s| {
-                        s.child(self.dock_view(window, cx))
-                    }),
+                    .when(
+                        self.dock.as_ref().is_some_and(|d| d.read(cx).visible),
+                        |s| s.child(self.dock_view(window, cx)),
+                    ),
             )
     }
 }

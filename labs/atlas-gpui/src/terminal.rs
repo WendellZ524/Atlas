@@ -1,37 +1,53 @@
+//! Native GPUI terminal. ConPTY IO stays on its bounded worker queues. All
+//! parsing, input routing and painting use the same terminal grid on the UI thread.
+mod input;
+mod paint;
+mod screen;
+
 use crate::{
     Action, Browser, file_keys,
     pty::{Event, Session},
-    webview::{Message, Surface},
+};
+use alacritty_terminal::{
+    grid::Scroll,
+    selection::{Selection, SelectionType},
+    term::TermMode,
 };
 use gpui::{prelude::*, *};
+use input::Command;
+use paint::{CELL_HEIGHT, CELL_WIDTH};
 use raw_window_handle::{HasWindowHandle, RawWindowHandle};
+use screen::{Screen, Size};
 use std::{
     path::{Path, PathBuf},
     time::{Duration, Instant},
 };
-use windows::Win32::Foundation::RECT;
-use windows_sys::Win32::UI::Input::KeyboardAndMouse::SetFocus;
 
 pub struct Dock {
-    hwnd: isize,
-    surface: Surface,
-    session: Option<Session>,
+    pub focus: FocusHandle,
+    files: FocusHandle,
     pub cwd: PathBuf,
-    started: Instant,
     pub visible: bool,
     pub confirm: bool,
-    in_flight: u8,
+    pub large: bool,
     pub ready: bool,
     pub stopped: Option<String>,
-    pub size: (u16, u16),
-    pub large: bool,
     pub check: bool,
-    pub progress: String,
-    files: FocusHandle,
-    focus_pending: bool,
+    prompts: u64,
+    session: Option<Session>,
+    started: Instant,
+    screen: Screen,
+    input: input::Composition,
+    bounds: Bounds<Pixels>,
+    caret: Bounds<Pixels>,
+    dragging: bool,
+    scroll_delta: f32,
     warning: Option<String>,
     probe_clipboard: Option<String>,
 }
+
+struct HeaderChanged;
+impl EventEmitter<HeaderChanged> for Dock {}
 
 pub(super) fn native_handle(window: &Window) -> Result<isize, String> {
     match HasWindowHandle::window_handle(window)
@@ -44,211 +60,348 @@ pub(super) fn native_handle(window: &Window) -> Result<isize, String> {
 }
 
 impl Dock {
-    fn open(window: &Window, browser: &Browser, check: bool) -> Result<Self, String> {
-        let hwnd = native_handle(window)?;
-        let surface = Surface::open(hwnd, check)?;
-        Ok(Self {
-            hwnd,
-            surface,
-            session: None,
-            cwd: browser.path.clone(),
+    fn open(browser: &Browser, check: bool, window: &mut Window, cx: &mut Context<Self>) -> Self {
+        let focus = cx.focus_handle();
+        cx.on_blur(&focus, window, |this, _, cx| {
+            this.input.clear();
+            this.dragging = false;
+            cx.notify();
+        })
+        .detach();
+        cx.on_focus(&focus, window, |_, _, cx| cx.notify()).detach();
+        window.focus(&focus, cx);
+        let (session, stopped) = match Session::start(&browser.path) {
+            Ok(session) => (Some(session), None),
+            Err(error) => (None, Some(error)),
+        };
+        Self {
+            focus,
             files: browser.focus.clone(),
-            started: Instant::now(),
+            cwd: browser.path.clone(),
             visible: true,
             confirm: false,
-            in_flight: 0,
-            ready: false,
-            stopped: None,
-            size: (0, 0),
             large: false,
+            ready: false,
+            stopped,
             check,
-            progress: "start".into(),
-            focus_pending: true,
+            prompts: 0,
+            session,
+            started: Instant::now(),
+            screen: Screen::new(),
+            input: Default::default(),
+            bounds: Default::default(),
+            caret: Default::default(),
+            dragging: false,
+            scroll_delta: 0.,
             warning: None,
             probe_clipboard: browser.probe.then(String::new),
-        })
-    }
-
-    pub fn layout(&mut self, bounds: Bounds<Pixels>, scale: f32) {
-        let to_px = |v: Pixels| (f32::from(v) * scale).round() as i32;
-        let rect = RECT {
-            left: to_px(bounds.left()),
-            top: to_px(bounds.top()),
-            right: to_px(bounds.right()),
-            bottom: to_px(bounds.bottom()),
-        };
-        if let Err(e) = self.surface.layout(rect) {
-            self.stop(e.to_string());
         }
     }
 
-    fn stop(&mut self, message: String) {
-        self.stopped = Some(message);
-        self.ready = false;
-        self.session.take();
-    }
-
-    pub fn focus_files(&mut self) {
-        self.focus_pending = false;
-        unsafe {
-            SetFocus(self.hwnd as _);
-        }
-    }
-
-    fn toggle(&mut self, window: &mut Window, cx: &mut App) -> Result<(), String> {
+    fn toggle(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         self.confirm = false;
         self.visible = !self.visible;
-        self.surface.show(self.visible).map_err(|e| e.to_string())?;
-        if self.visible {
-            self.focus_pending = true;
-            self.focus(window)?;
-        } else {
-            self.focus_files();
-            window.focus(&self.files, cx);
-        }
-        Ok(())
-    }
-
-    fn focus(&mut self, window: &Window) -> Result<(), String> {
-        if self.visible && self.focus_pending && self.session.is_some() {
-            if window.is_window_active() && !self.check {
-                self.surface.focus().map_err(|e| e.to_string())?;
+        window.focus(
+            if self.visible {
+                &self.focus
             } else {
-                self.surface.post("f").map_err(|e| e.to_string())?;
-            }
-            self.focus_pending = false;
-        }
-        Ok(())
+                &self.files
+            },
+            cx,
+        );
+        cx.emit(HeaderChanged);
+        cx.notify();
     }
 
-    pub fn probe(&self) -> String {
-        let state = if let Some(e) = &self.stopped {
-            format!("failed {e}")
+    fn write(&mut self, data: &str) {
+        if !data.is_empty()
+            && let Some(session) = &self.session
+            && let Err(e) = session.write(data)
+        {
+            self.warning = Some(e);
+        }
+    }
+
+    fn send(&mut self, data: &str) {
+        if data.is_empty() {
+            return;
+        }
+        self.screen.term.selection = None;
+        self.screen.term.scroll_display(Scroll::Bottom);
+        self.write(data);
+    }
+
+    fn copy(&mut self, cx: &mut App) {
+        let Some(text) = self
+            .screen
+            .term
+            .selection_to_string()
+            .filter(|t| !t.is_empty())
+        else {
+            return;
+        };
+        if let Some(clipboard) = &mut self.probe_clipboard {
+            file_keys::use_private_clipboard();
+            *clipboard = text;
+        } else {
+            cx.write_to_clipboard(ClipboardItem::new_string(text));
+        }
+    }
+
+    fn paste(&mut self, cx: &mut App) {
+        let data = self
+            .probe_clipboard
+            .clone()
+            .or_else(|| cx.read_from_clipboard().and_then(|x| x.text()));
+        if let Some(text) = data {
+            match self.screen.paste(&text) {
+                Ok(data) => self.send(&data),
+                Err(e) => self.warning = Some(e.into()),
+            }
+        }
+    }
+
+    fn key_down(&mut self, event: &KeyDownEvent, window: &mut Window, cx: &mut Context<Self>) {
+        if self.check && dispatch_probe_key(event, window) {
+            cx.stop_propagation();
+            return;
+        }
+        let app_cursor = self.screen.term.mode().contains(TermMode::APP_CURSOR);
+        // Do not consume printable keys. Windows still has to translate them into
+        // WM_CHAR / IME results for our EntityInputHandler.
+        let Some(command) = input::key(event, app_cursor) else {
+            return;
+        };
+        if self.input.is_composing() {
+            if !matches!(&command,Command::Input(text) if text=="\x03") {
+                return;
+            }
+            self.input.clear();
+        }
+        match command {
+            Command::Input(text) => self.send(&text),
+            Command::Copy => self.copy(cx),
+            Command::Paste => self.paste(cx),
+            Command::Toggle => self.toggle(window, cx),
+            Command::Scroll(n) => self.screen.term.scroll_display(if n > 0 {
+                Scroll::PageUp
+            } else {
+                Scroll::PageDown
+            }),
+        }
+        cx.stop_propagation();
+        cx.notify();
+    }
+
+    fn pointer_down(
+        &mut self,
+        event: &MouseDownEvent,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        window.focus(&self.focus, cx);
+        if event.button == MouseButton::Right {
+            self.copy(cx);
+        } else {
+            let pos = event.position - self.bounds.origin;
+            let (point, side) = self.screen.hit(pos.x.into(), pos.y.into());
+            let kind = match event.click_count {
+                2 => SelectionType::Semantic,
+                3.. => SelectionType::Lines,
+                _ => SelectionType::Simple,
+            };
+            self.screen.term.selection = Some(Selection::new(kind, point, side));
+            self.dragging = true;
+        }
+        cx.stop_propagation();
+        cx.notify();
+    }
+
+    fn extend_selection(&mut self, pos: Point<Pixels>, cx: &mut Context<Self>) {
+        if !self.dragging {
+            return;
+        }
+        let delta = pos - self.bounds.origin;
+        let (point, side) = self.screen.hit(delta.x.into(), delta.y.into());
+        if let Some(selection) = &mut self.screen.term.selection {
+            selection.update(point, side);
+        }
+        cx.notify();
+    }
+
+    fn pointer_up(&mut self, event: &MouseUpEvent, _: &mut Window, cx: &mut Context<Self>) {
+        self.extend_selection(event.position, cx);
+        self.dragging = false;
+    }
+
+    fn wheel(&mut self, event: &ScrollEvent, _: &mut Window, cx: &mut Context<Self>) {
+        let dy = event.delta.pixel_delta(px(CELL_HEIGHT)).y;
+        self.scroll_delta += f32::from(dy) / CELL_HEIGHT;
+        let rows = self.scroll_delta.trunc() as i32;
+        self.scroll_delta -= rows as f32;
+        if rows != 0 {
+            let alt = TermMode::ALT_SCREEN | TermMode::ALTERNATE_SCROLL;
+            if self.screen.term.mode().contains(alt) && !event.modifiers.shift {
+                let arrow = if rows > 0 { "\x1bOA" } else { "\x1bOB" };
+                self.send(&arrow.repeat(rows.unsigned_abs().min(64) as usize));
+            } else {
+                self.screen.term.scroll_display(Scroll::Delta(rows));
+            }
+            cx.notify();
+        }
+        cx.stop_propagation();
+    }
+
+    fn draw(&mut self, bounds: Bounds<Pixels>, window: &mut Window, cx: &mut Context<Self>) {
+        self.bounds = bounds;
+        let size = Size::fit(bounds.size.width.into(), bounds.size.height.into());
+        if self.screen.resize(size)
+            && let Some(session) = &self.session
+        {
+            session.resize(size.cols, size.rows);
+            if self.check {
+                let dock = cx.weak_entity();
+                window.on_next_frame(move |_, cx| {
+                    let _ = dock.update(cx, |_, cx| cx.notify());
+                });
+            }
+        }
+        let focused = self.focus.is_focused(window);
+        self.caret = paint::paint(
+            &self.screen.term,
+            bounds,
+            focused,
+            self.input.text(),
+            window,
+            cx,
+        );
+    }
+
+    // Limit work per frame even when a command produces unbounded output.
+    fn poll(&mut self, cx: &mut Context<Self>) -> Result<Option<PathBuf>, String> {
+        if !self.ready && self.started.elapsed() > Duration::from_secs(25) {
+            return Err("启动终端超时".into());
+        }
+        let mut target = None;
+        let mut bytes = 0;
+        while bytes < 65536 {
+            match self.session.as_ref().and_then(Session::try_event) {
+                None => break,
+                Some(Event::Output(data)) => {
+                    bytes += data.len();
+                    self.screen.feed(&data);
+                }
+                Some(Event::Directory(path)) => {
+                    self.prompts += 1;
+                    if self.cwd != path {
+                        self.cwd = path.clone();
+                        target = Some(path);
+                    }
+                    if self.check || !self.ready || target.is_some() {
+                        cx.emit(HeaderChanged);
+                    }
+                    self.ready = true;
+                }
+                Some(Event::Error(err)) => return Err(err),
+                Some(Event::Exited(code)) => return Err(format!("Git Bash 已退出（{code}）")),
+            }
+        }
+        if self.screen.flush_timeout() || bytes != 0 {
+            let replies = self.screen.replies();
+            self.write(&replies);
+            if self.visible {
+                cx.notify();
+            }
+        }
+        Ok(target)
+    }
+
+    pub fn probe(&self, window: &Window) -> String {
+        let state = if let Some(error) = &self.stopped {
+            format!("failed {error}")
         } else if self.ready {
             "ready".into()
         } else {
             "starting".into()
         };
-        format!(
-            " | shell={state} | size={}x{} | check={} | hidden={} | confirm={}",
-            self.size.0, self.size.1, self.progress, !self.visible, self.confirm
-        )
+        let size = self.screen.size();
+        let mut result = format!(
+            " | shell={state} | size={}x{} | hidden={} | confirm={}",
+            size.cols, size.rows, !self.visible, self.confirm
+        );
+        if self.check {
+            let (marker, row) = self.screen.marker();
+            let xy = |x: f32| (x * window.scale_factor()).round() as i32;
+            let x = xy(f32::from(self.bounds.left()) + CELL_WIDTH * 0.2);
+            let y = xy(f32::from(self.bounds.top()) + CELL_HEIGHT * (row as f32 + 0.5));
+            let right =
+                xy(f32::from(self.bounds.left()) + CELL_WIDTH * (marker.len() as f32 - 0.2));
+            let selection = self
+                .screen
+                .term
+                .selection_to_string()
+                .unwrap_or_default()
+                .len();
+            let prompts = self.prompts;
+            let clipboard = self.probe_clipboard.as_ref().map_or(0, String::len);
+            result.push_str(&format!(" | focus={} | out={marker} | hit={x},{y},{right} | sel={selection} | clip={clipboard} | prompts={prompts}",self.focus.is_focused(window)));
+        }
+        result
     }
+}
 
-    fn message(&mut self, text: &str, window: &mut Window, cx: &mut App) -> Result<(), String> {
-        if text == "ack" {
-            self.in_flight = self.in_flight.saturating_sub(1);
-        } else if self.check && text.starts_with("test:") {
-            self.progress = text[5..].into();
-        } else if let Some(data) = text.strip_prefix('i') {
-            if let Some(session) = &self.session
-                && let Err(e) = session.write(data)
-            {
-                self.warning = Some(e);
-            }
-        } else if let Some(dim) = text.strip_prefix('r') {
-            if let Some((cols, rows)) = dim.split_once(',')
-                && let (Ok(cols), Ok(rows)) = (cols.parse::<u16>(), rows.parse::<u16>())
-                && cols > 0
-                && rows > 0
-            {
-                self.size = (cols, rows);
-                if self.session.is_none() {
-                    self.session = Some(Session::start(&self.cwd)?);
+impl Render for Dock {
+    fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        let entity = cx.entity();
+        div()
+            .flex_1()
+            .min_h_0()
+            .mx(px(13.))
+            .my(px(9.))
+            .overflow_hidden()
+            .track_focus(&self.focus)
+            .cursor(CursorStyle::IBeam)
+            .on_key_down(cx.listener(Self::key_down))
+            .on_mouse_down(MouseButton::Left, cx.listener(Self::pointer_down))
+            .on_mouse_down(MouseButton::Right, cx.listener(Self::pointer_down))
+            .on_mouse_move(cx.listener(|this, event: &MouseMoveEvent, _, cx| {
+                if event.pressed_button == Some(MouseButton::Left) {
+                    this.extend_selection(event.position, cx);
                 }
-                if let Some(session) = &self.session {
-                    session.resize(cols, rows);
-                }
-                self.focus(window)?;
-            }
-        } else if let Some(selection) = text.strip_prefix("copy:").filter(|t| !t.is_empty()) {
-            if let Some(contents) = &mut self.probe_clipboard {
-                file_keys::use_private_clipboard();
-                *contents = selection.to_owned();
-                if !self.check {
-                    return Ok(());
-                }
-                if selection == "ATLAS_SELECTED" {
-                    self.surface
-                        .post("test:copied")
-                        .map_err(|e| e.to_string())?;
-                }
-                self.progress = if selection == "ATLAS_SELECTED" {
-                    "copied".into()
-                } else {
-                    "failed selection".into()
-                };
-            } else {
-                cx.write_to_clipboard(ClipboardItem::new_string(selection.to_owned()));
-            }
-        } else if text == "paste" {
-            let data = self
-                .probe_clipboard
-                .clone()
-                .or_else(|| cx.read_from_clipboard().and_then(|item| item.text()));
-            if let Some(data) = data {
-                if data.len() > 65536 {
-                    self.warning = Some("粘贴内容超过 64 KiB，未发送".into());
-                    return Ok(());
-                }
-                self.surface
-                    .post(&format!("p{data}"))
-                    .map_err(|e| e.to_string())?;
-            }
-        } else if text == "toggle" {
-            self.toggle(window, cx)?;
-        }
-        Ok(())
+            }))
+            .on_mouse_up(MouseButton::Left, cx.listener(Self::pointer_up))
+            .on_mouse_up_out(MouseButton::Left, cx.listener(Self::pointer_up))
+            .on_scroll(cx.listener(Self::wheel))
+            .child(
+                canvas(
+                    |_, _, _| (),
+                    move |bounds, (), window, cx| {
+                        let focus = entity.read(cx).focus.clone();
+                        window.handle_input(
+                            &focus,
+                            ElementInputHandler::new(bounds, entity.clone()),
+                            cx,
+                        );
+                        entity.update(cx, |dock, cx| dock.draw(bounds, window, cx));
+                    },
+                )
+                .size_full(),
+            )
     }
+}
 
-    fn tick(&mut self, window: &mut Window, cx: &mut App) -> Result<Option<PathBuf>, String> {
-        if !self.ready && self.started.elapsed() > Duration::from_secs(25) {
-            return Err("启动终端超时".into());
-        }
-        for _ in 0..128 {
-            match self.surface.next() {
-                None => break,
-                Some(Message::Opened(controller, web)) => self
-                    .surface
-                    .attach(controller, web)
-                    .map_err(|e| e.to_string())?,
-                Some(Message::Failed(reason)) => return Err(reason),
-                Some(Message::Text(text)) => self.message(&text, window, cx)?,
-            }
-        }
-        let mut navigate = None;
-        let mut output = String::new();
-        // Bound both the pipe queue and the number of output messages awaiting xterm parsing.
-        while self.in_flight < 4 && output.len() < 64 * 1024 {
-            match self.session.as_ref().and_then(Session::try_event) {
-                None => break,
-                Some(Event::Output(vt)) => output.push_str(&vt),
-                Some(Event::Directory(path)) => {
-                    let changed = self.cwd != path;
-                    if !self.ready && self.check {
-                        self.surface.post("test:start").map_err(|e| e.to_string())?;
-                    }
-                    self.ready = true;
-                    if changed {
-                        self.cwd = path.clone();
-                        navigate = Some(path);
-                    }
-                }
-                Some(Event::Error(reason)) => return Err(reason),
-                Some(Event::Exited(code)) => {
-                    self.stop(format!("Git Bash 已退出（{code}）"));
-                    break;
-                }
-            }
-        }
-        if !output.is_empty() {
-            self.surface
-                .post(&format!("w{output}"))
-                .map_err(|e| e.to_string())?;
-            self.in_flight += 1;
-        }
-        Ok(navigate)
-    }
+// Only the isolated test window maps function keys to GPUI shortcuts.
+pub(super) fn dispatch_probe_key(event: &KeyDownEvent, window: &mut Window) -> bool {
+    let shortcut = match event.keystroke.key.as_str() {
+        "f7" => "ctrl-c",
+        "f8" => "ctrl-v",
+        "f9" => "ctrl-\x60",
+        _ => return false,
+    };
+    window.on_next_frame(move |window, cx| {
+        window.dispatch_keystroke(Keystroke::parse(shortcut).unwrap(), cx);
+    });
+    true
 }
 
 // A -> B -> A may arrive while the browser still displays A. Reloading A
@@ -263,14 +416,13 @@ fn follow_shell(displayed: &Path, target: PathBuf, loading: bool) -> Option<Acti
 
 impl Browser {
     pub fn start_dock(&mut self, window: &mut Window, cx: &mut Context<Self>, check: bool) {
-        self.dock = match Dock::open(window, self, check) {
-            Ok(dock) => Some(dock),
-            Err(msg) => {
-                self.error = Some(format!("终端无法启动 · {msg}"));
-                cx.notify();
-                return;
-            }
-        };
+        let dock = cx.new(|cx| Dock::open(self, check, window, cx));
+        cx.subscribe(&dock, |_, _, _: &HeaderChanged, cx| cx.notify())
+            .detach();
+        if check {
+            cx.observe(&dock, |_, _, cx| cx.notify()).detach();
+        }
+        self.dock = Some(dock);
         let executor = cx.background_executor().clone();
         self.dock_task = Some(cx.spawn_in(window, async move |this, cx| {
             loop {
@@ -288,41 +440,50 @@ impl Browser {
     }
 
     fn tick_dock(&mut self, window: &mut Window, cx: &mut Context<Self>) -> bool {
-        let Some(dock) = &mut self.dock else {
-            return false;
-        };
-        let previous = (dock.size, dock.visible, dock.ready, dock.progress.clone());
-        let target = match dock.tick(window, cx) {
-            Ok(target) => target,
-            Err(error) => {
-                dock.stop(error);
+        let Some(dock) = &self.dock else { return false };
+        let (target, warning, running) = dock.update(cx, |d, cx| {
+            let target = if d.stopped.is_none() {
+                match d.poll(cx) {
+                    Ok(target) => target,
+                    Err(error) => {
+                        d.ready = false;
+                        d.stopped = Some(error);
+                        d.session.take();
+                        cx.emit(HeaderChanged);
+                        cx.notify();
+                        None
+                    }
+                }
+            } else {
                 None
-            }
-        };
-        let running = dock.stopped.is_none();
-        if let Some(warning) = dock.warning.take() {
+            };
+            (target, d.warning.take(), d.stopped.is_none())
+        });
+        if let Some(warning) = warning {
             self.notice = Some(warning);
             cx.notify();
         }
-        if !running || previous != (dock.size, dock.visible, dock.ready, dock.progress.clone()) {
-            cx.notify();
-        }
-        if let Some(path) = target {
-            cx.notify();
-            if let Some(action) = follow_shell(&self.path, path, self.pending.is_some()) {
-                self.act(action, window, cx);
+        if let Some(path) = target
+            && let Some(action) = follow_shell(&self.path, path, self.pending.is_some())
+        {
+            // A prompt following cd must not move subsequent typing to the file list.
+            let focus = dock.read(cx).focus.clone();
+            let in_shell = focus.is_focused(window);
+            self.act(action, window, cx);
+            if in_shell {
+                window.focus(&focus, cx);
             }
         }
         running
     }
 
     pub fn end_dock(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        let Some(dock) = &mut self.dock else { return };
-        if !dock.confirm && dock.stopped.is_none() {
-            dock.confirm = true;
+        let Some(dock) = &self.dock else { return };
+        if !dock.read(cx).confirm && dock.read(cx).stopped.is_none() {
+            dock.update(cx, |d, _| d.confirm = true);
         } else {
-            dock.focus_files();
             self.dock_task.take();
+            dock.update(cx, |d, _| d.session.take());
             self.dock.take();
             window.focus(&self.focus, cx);
         }
@@ -330,11 +491,8 @@ impl Browser {
     }
 
     pub fn toggle_dock(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        if let Some(dock) = &mut self.dock {
-            if let Err(err) = dock.toggle(window, cx) {
-                dock.stop(err);
-            }
-            cx.notify();
+        if let Some(dock) = &self.dock {
+            dock.update(cx, |d, cx| d.toggle(window, cx));
         } else if self.terminal_lab {
             self.start_dock(window, cx, false);
         }

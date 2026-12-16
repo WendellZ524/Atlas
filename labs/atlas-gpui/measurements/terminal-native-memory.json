@@ -1,0 +1,282 @@
+{
+  "startedUtc": "2026-12-16T01:43:20.1899737Z",
+  "mode": "native-toggle",
+  "sha256": "508ACC50E5AF21DE9C8D320219D45E8C76BED6356746043B78B89CD28BD688BA",
+  "pairedChange": "Median of native minus browser within each measured round.",
+  "rounds": 4,
+  "fixture": "fixtures/100000",
+  "method": "Fresh GPUI process per run. One warmup pair (round 0), no cache purge. Ready by probe title. Win32_Process snapshot after 750 ms. Working set sum can count shared pages repeatedly. Sampled PID and creation time pairs checked after WM_CLOSE.",
+  "passed": true,
+  "runs": [
+    {
+      "round": 0,
+      "variant": "browser",
+      "terminal": false,
+      "readyMs": 349,
+      "sampleMs": 1099,
+      "treePrivateMiB": 110.3,
+      "treeWorkingSetMiB": 93.67,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "atlas-gpui.exe",
+          "privateBytes": 115662848,
+          "workingSet": 98217984
+        }
+      ]
+    },
+    {
+      "round": 0,
+      "variant": "native",
+      "terminal": true,
+      "readyMs": 507,
+      "sampleMs": 1257,
+      "treePrivateMiB": 126.82,
+      "treeWorkingSetMiB": 122.28,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "atlas-gpui.exe",
+          "privateBytes": 121761792,
+          "workingSet": 103493632
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "name": "conhost.exe",
+          "privateBytes": 1658880,
+          "workingSet": 10350592
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "name": "bash.exe",
+          "privateBytes": 9555968,
+          "workingSet": 14372864
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "variant": "native",
+      "terminal": true,
+      "readyMs": 493,
+      "sampleMs": 1243,
+      "treePrivateMiB": 127.34,
+      "treeWorkingSetMiB": 122.41,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "atlas-gpui.exe",
+          "privateBytes": 122331136,
+          "workingSet": 103641088
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "name": "conhost.exe",
+          "privateBytes": 1650688,
+          "workingSet": 10346496
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "name": "bash.exe",
+          "privateBytes": 9539584,
+          "workingSet": 14372864
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "variant": "browser",
+      "terminal": false,
+      "readyMs": 343,
+      "sampleMs": 1093,
+      "treePrivateMiB": 110.15,
+      "treeWorkingSetMiB": 93.39,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "atlas-gpui.exe",
+          "privateBytes": 115503104,
+          "workingSet": 97927168
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "variant": "browser",
+      "terminal": false,
+      "readyMs": 376,
+      "sampleMs": 1127,
+      "treePrivateMiB": 110.49,
+      "treeWorkingSetMiB": 93.86,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "atlas-gpui.exe",
+          "privateBytes": 115859456,
+          "workingSet": 98414592
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "variant": "native",
+      "terminal": true,
+      "readyMs": 507,
+      "sampleMs": 1258,
+      "treePrivateMiB": 126.63,
+      "treeWorkingSetMiB": 122.0,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "atlas-gpui.exe",
+          "privateBytes": 121597952,
+          "workingSet": 103215104
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "name": "conhost.exe",
+          "privateBytes": 1638400,
+          "workingSet": 10346496
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "name": "bash.exe",
+          "privateBytes": 9543680,
+          "workingSet": 14368768
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "variant": "native",
+      "terminal": true,
+      "readyMs": 502,
+      "sampleMs": 1253,
+      "treePrivateMiB": 126.89,
+      "treeWorkingSetMiB": 122.17,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "atlas-gpui.exe",
+          "privateBytes": 121843712,
+          "workingSet": 103383040
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "name": "conhost.exe",
+          "privateBytes": 1646592,
+          "workingSet": 10350592
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "name": "bash.exe",
+          "privateBytes": 9560064,
+          "workingSet": 14368768
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "variant": "browser",
+      "terminal": false,
+      "readyMs": 376,
+      "sampleMs": 1126,
+      "treePrivateMiB": 110.24,
+      "treeWorkingSetMiB": 93.73,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "atlas-gpui.exe",
+          "privateBytes": 115597312,
+          "workingSet": 98283520
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "variant": "browser",
+      "terminal": false,
+      "readyMs": 350,
+      "sampleMs": 1100,
+      "treePrivateMiB": 109.99,
+      "treeWorkingSetMiB": 93.87,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "atlas-gpui.exe",
+          "privateBytes": 115335168,
+          "workingSet": 98430976
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "variant": "native",
+      "terminal": true,
+      "readyMs": 505,
+      "sampleMs": 1256,
+      "treePrivateMiB": 127.16,
+      "treeWorkingSetMiB": 122.14,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "atlas-gpui.exe",
+          "privateBytes": 122122240,
+          "workingSet": 103358464
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "name": "conhost.exe",
+          "privateBytes": 1658880,
+          "workingSet": 10350592
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "name": "bash.exe",
+          "privateBytes": 9555968,
+          "workingSet": 14368768
+        }
+      ]
+    }
+  ],
+  "medians": [
+    {
+      "metric": "treePrivateMiB",
+      "browser": 110.19,
+      "terminal": 127.03,
+      "pairedChange": 16.91
+    },
+    {
+      "metric": "treeWorkingSetMiB",
+      "browser": 93.8,
+      "terminal": 122.16,
+      "pairedChange": 28.35
+    },
+    {
+      "metric": "readyMs",
+      "browser": 363.0,
+      "terminal": 503.5,
+      "pairedChange": 140.5
+    }
+  ]
+}

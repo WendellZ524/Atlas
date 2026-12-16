@@ -52,11 +52,19 @@
 
 ## 终端与进程树
 
-运行[终端实验](../../docs/gpui-terminal.md)需要本机 Git for Windows 和 WebView2 Runtime。先构建实验程序。进程树检查复用 Run.ps1 的 10 万项夹具，测试前关闭自己启动的 GPUI 实验终端以免多个窗口共用 WebView2 进程。
+运行[原生终端实验](../../docs/gpui-terminal.md)需要本机 Git for Windows。先按[实验说明](../../labs/atlas-gpui/README.md)构建程序。进程树检查复用 Run.ps1 的 10 万项夹具。
 
 ```powershell
 ./checks/ModernUIBench/Terminal.ps1
 ./checks/ModernUIBench/TerminalMemory.ps1 -Rounds 4
 ```
 
-窗口测试在新夹具中打开受探针环境变量和专用参数控制的测试页，运行固定的 Git Bash 命令。脚本通过 xterm 缓冲区、同一会话的 `stty size`、列表筛选和选中项、实际目标内容确认结果。测试会缩窄和恢复探针窗口，粘贴期间终端保持可见。测试使用进程内剪贴板，不改动系统剪贴板。测试中的点击位置基于默认窗口尺寸。报告在 .scratch/modern-ui/terminalcheck 下。进程树检查使用普通浏览和 --terminal-lab 模式，报告默认在 .scratch/modern-ui/bench 下。
+窗口测试仅在探针环境变量和专用参数同时启用时运行。脚本向自己启动的 GPUI 窗口投递字符、鼠标和按键消息，用 F7、F8、F9 分别派发 Ctrl+C、Ctrl+V 和 Ctrl 加反引号。通过终端网格中实际的命令输出、同一会话的 `stty size`、文件筛选、选区和目标内容验证行为。测试使用进程内剪贴板，点击以默认窗口尺寸为起点。报告在 `.scratch/modern-ui/terminalcheck` 下。
+
+进程树检查默认交替启动只读浏览和原生终端，要求两种模式均无 WebView2 子进程，终端模式还须有 Bash。若另有提交 `db0bf6b` 构建的旧版程序，可复测两版都打开终端的差异。将 `$oldExe` 设为可信旧版实验程序的路径。仅该旧版需要 WebView2 Runtime，测试前关闭自己启动的旧实验终端，避免共用浏览器进程。
+
+```powershell
+./checks/ModernUIBench/TerminalMemory.ps1 -Gpui $exe -WebViewBaseline $oldExe -Rounds 4
+```
+
+两种模式报告分别写入 `.scratch/modern-ui/bench` 下的 terminal-memory 和 terminal-renderers 系列 JSON。每份报告记录可执行程序摘要、逐轮采样和配对中位数。
