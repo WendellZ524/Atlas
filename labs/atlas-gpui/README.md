@@ -31,7 +31,8 @@ $exe = "$target/release/atlas-gpui.exe"
 
 - [浏览模型](src/model.rs)直接使用[既有 Rust 目录枚举和自然排序](../../rust/src/desktop/browser.rs)。列出非隐藏、非系统项。路径保留原生名称，展示和筛选时才转换文本。后台读取可取消，正在排序的任务会结束本轮工作，过期结果不会覆盖新目录。
 - [窗口](src/main.rs)与[视图](src/view.rs)只为当前可见行创建控件，快照与排序索引仍随目录项数增长。中文筛选使用[独立输入控件](src/filter.rs)，组合输入在提交后参与筛选。
-- [缩略图](src/thumbs.rs)处理 PNG、JPEG 和 WebP，最多同时解码 2 张，缓存 128 项，包含失败记录。仅对实际进入绘制阶段的行更新缓存。静态预览长边上限 192 像素，超出 12 MiB、1600 万像素或任一边 8192 像素的输入退回图标。遇到不支持的格式、重解析点及识别到的离线占位符也回退。128 项只限制缩略图缓存，不能据此推算整个进程的内存上限。
+- [图标](src/icons.rs)在详情和网格中显示本地 EXE 和 ICO 的图标。LNK 优先使用指定的图标路径与资源索引，资源无效时尝试从目标程序提取。URL 快捷方式只读取本地 IconFile 和 IconIndex，不访问网页。跳过网络路径、重解析点、离线占位符以及超过 1 MiB 的快捷方式。无可用资源时显示类型图标。
+- [预览缓存](src/thumbs.rs)由程序图标和图片共用，最多同时处理 2 项，缓存 128 项（包括失败记录）。只在实际绘制可见行时请求，F5 和切换目录会清空缓存。图标上限 128×128 像素，程序大小不受图片限制。网格额外解码 PNG、JPEG 和 WebP，预览长边上限 192 像素，超过 12 MiB、1600 万像素或任一边 8192 像素的图片退回类型图标。
 
 - [终端](src/terminal.rs)连接 Git Bash 与 ConPTY，由 alacritty_terminal 解析控制序列，[GPUI 绘制层](src/terminal/paint.rs)绘制可见字符、选区和光标。详见[两版进程树对照](../../docs/gpui-terminal.md)。
 
@@ -45,6 +46,7 @@ cargo test --manifest-path $lab --target-dir $target --locked --release
 ./checks/ModernUIBench/Input.ps1 -Gpui $exe
 ./checks/ModernUIBench/Input.ps1 -Gpui $exe -ClickOnly
 ./checks/ModernUIBench/Thumbnails.ps1 -Gpui $exe
+./checks/ModernUIBench/Icons.ps1 -Gpui $exe
 ./checks/ModernUIBench/Run.ps1 -Rounds 6 -Gpui $exe
 ./checks/ModernUIBench/LargeDirectory.ps1 -Gpui $exe
 ./checks/ModernUIBench/Terminal.ps1 -Gpui $exe

@@ -59,9 +59,12 @@ fn pictogram(path: &Path, directory: bool, large: bool) -> Div {
         .unwrap_or("")
         .to_ascii_lowercase();
     let (symbol, color) = match ext.as_str() {
-        "jpg" | "jpeg" | "png" | "webp" | "bmp" | "gif" => ("\u{eb9f}", 0x9870bf),
+        "jpg" | "jpeg" | "png" | "webp" | "bmp" | "gif" | "ico" => ("\u{eb9f}", 0x9870bf),
         "mp4" | "webm" | "mov" => ("\u{e714}", 0xb36e95),
         "rs" | "ts" | "cs" | "js" | "ps1" | "html" => ("\u{e943}", TEAL),
+        "lnk" => ("\u{e71b}", 0x5785ab),
+        "url" => ("\u{e774}", 0x5785ab),
+        "exe" => ("\u{e71d}", 0x5785ab),
         "pdf" => ("\u{ea90}", 0xc55b43),
         "zip" | "7z" | "rar" => ("\u{f012}", 0xc18a32),
         _ => ("\u{e8a5}", 0x5785ab),
@@ -317,11 +320,6 @@ impl Browser {
 
     fn item(&mut self, i: usize, wide: bool, cx: &mut Context<Self>) -> AnyElement {
         let id = self.visible[i];
-        let preview = if self.grid {
-            self.thumbs.preview(id)
-        } else {
-            None
-        };
         let file = self.listing.entry(id);
         let name = file.name.to_string_lossy().into_owned();
         let selected = self.selected == Some(i);
@@ -335,23 +333,29 @@ impl Browser {
             .on_click(cx.listener(move |this, event: &ClickEvent, window, cx| {
                 this.select(i, event.click_count() >= 2, window, cx)
             }));
-        let icon = pictogram(Path::new(&file.name), file.directory, self.grid);
-        if self.grid {
-            let preview = match preview {
-                Some(data) => img(data)
-                    .w(px(114.))
-                    .h(px(91.))
+        let icon = match self.thumbs.preview(id, self.grid) {
+            Some((data, is_icon)) => {
+                let (width, height) = match (self.grid, is_icon) {
+                    (false, _) => (18., 18.),
+                    (true, true) => (72., 72.),
+                    (true, false) => (114., 91.),
+                };
+                img(data)
+                    .w(px(width))
+                    .h(px(height))
                     .object_fit(ObjectFit::Contain)
-                    .into_any_element(),
-                None => icon.into_any_element(),
-            };
+                    .into_any_element()
+            }
+            None => pictogram(Path::new(&file.name), file.directory, self.grid).into_any_element(),
+        };
+        if self.grid {
             base.flex_col()
                 .flex_none()
                 .w(relative(1. / self.columns as f32))
                 .h(px(144.))
                 .px(px(8.))
                 .pt(px(5.))
-                .child(row().justify_center().h(px(103.)).child(preview))
+                .child(row().justify_center().h(px(103.)).child(icon))
                 .child(label(name, 13., INK).max_w_full())
                 .into_any_element()
         } else {
@@ -584,12 +588,17 @@ impl Render for Browser {
                 };
             let handle = self.scroll.clone();
             let (decoded, failed) = (self.thumbs.decoded, self.thumbs.failed);
+            let icons = if self.terminal_lab {
+                String::new()
+            } else {
+                self.thumbs.icon_report()
+            };
             let height = if self.grid { 148. } else { 39. };
             window.on_next_frame(move |window, _| {
                 let top = (-f32::from(handle.0.borrow().base_handle.offset().y) / height).floor()
                     as usize;
                 window.set_window_title(&format!(
-                    "{caption} | top={top} | decoded={decoded} | failed={failed}"
+                    "{caption} | top={top} | decoded={decoded} | failed={failed}{icons}"
                 ));
             });
         }
@@ -630,9 +639,6 @@ impl Render for Browser {
                 cx.processor(move |this, range: std::ops::Range<usize>, _, cx| {
                     range
                         .map(|r| {
-                            if !this.grid {
-                                return this.item(r, wide, cx);
-                            }
                             let end = ((r + 1) * columns).min(this.visible.len());
                             // GPUI lays out row zero for measurement even when it is offscreen.
                             // Only prepainted rows should trigger decoding or update the LRU.
@@ -645,7 +651,7 @@ impl Render for Browser {
                                         }
                                     });
                                 })
-                                .h(px(148.))
+                                .h(px(if this.grid { 148. } else { 39. }))
                                 .w_full()
                                 .children((r * columns..end).map(|i| this.item(i, wide, cx)))
                                 .into_any_element()

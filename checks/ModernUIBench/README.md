@@ -39,15 +39,17 @@
 ./checks/ModernUIBench/Input.ps1
 ./checks/ModernUIBench/Input.ps1 -ClickOnly
 ./checks/ModernUIBench/Thumbnails.ps1
+./checks/ModernUIBench/Icons.ps1
 # 先运行 Run.ps1 准备 10 万项夹具
 ./checks/ModernUIBench/LargeDirectory.ps1
 ```
 
-探针创建单独的测试进程和临时夹具，仅向所属 PID 的实验窗口发送消息。只有测试子进程设有 `ATLAS_GPUI_PROBE=1` 时，标题才包含项目数、筛选词、顶部行号和缓存计数。原始 JSON 在 `.scratch/modern-ui/` 下的 navigation、inputcheck、thumbnailcheck、largecheck 子目录。
+探针创建单独的测试进程和临时夹具，仅向所属 PID 的实验窗口发送消息。只有测试子进程设有 `ATLAS_GPUI_PROBE=1` 时，标题才包含项目数、筛选词、顶部行号和缓存计数。原始 JSON 在 `.scratch/modern-ui/` 下的 navigation、inputcheck、thumbnailcheck、iconcheck、largecheck 子目录。
 
 - 导航检查通过键盘进入中文文件夹，在测试夹具中新建两项，按 F5 检查列表计数，最后返回上级。
 - 大目录检查复用窗口基准的 10 万项夹具，使用 End 和 Home 定位两端，再按文件名筛选并恢复完整列表。
 - 输入检查通过 `ATLAS_GPUI_PROBE_FIND=1` 在应用内部派发 Ctrl+F，或直接点击筛选框，再投递 Unicode 字符和按键。此检查不驱动系统输入法。候选窗、选词和焦点切换时取消组合输入由下方独立脚本检查。
+- [图标检查](Icons.ps1)在网格和详情各验证一次。测试只读取夹具的图标资源，不启动样例程序和快捷方式。首轮 5 个条目应有 3 种不同的图标，另有 1 个未指定图标的 URL 触发回退。筛选再清除应复用缓存。把 URL 改为使用与自定义快捷方式相同的资源后按 F5，缓存应只有 2 种图标。探针使用像素摘要判断差异，不保存桌面内容。
 - 缩略图检查使用 100 张 PNG、100 张 JPEG 和一张故意损坏的 PNG。通过轮询标题观察首次成功、短距离重访、缓存淘汰、远距离重访和主进程内存。默认约每 20 ms 读一次，300 ms 内计数保持不变后取样。报告中的最后变化时间不含这段稳定等待时间。耗时反映缓存计数变化，屏幕实际显示及显存需另外测量。测试按默认窗口可见容量设计。
 
 ## 终端与进程树

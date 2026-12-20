@@ -175,6 +175,7 @@ dependencies = [
  "image",
  "raw-window-handle",
  "unicode-segmentation",
+ "windows",
  "windows-sys 0.59.0",
 ]
 

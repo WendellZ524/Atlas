@@ -1,6 +1,7 @@
 #![windows_subsystem = "windows"]
 mod file_keys;
 mod filter;
+mod icons;
 mod model;
 mod places;
 mod pty;

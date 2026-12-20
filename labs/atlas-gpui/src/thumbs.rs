@@ -1,8 +1,10 @@
+use crate::icons;
 use gpui::{App, AppContext, Context, RenderImage};
 use image::{DynamicImage, Frame, ImageDecoder, ImageFormat, ImageReader, Limits};
 use std::{
-    collections::VecDeque,
+    collections::{HashSet, VecDeque},
     fs::{self, File},
+    hash::{DefaultHasher, Hash, Hasher},
     io::{Cursor, Read},
     os::windows::fs::MetadataExt,
     path::Path,
@@ -15,34 +17,90 @@ const MAX_PIXELS: u64 = 16_000_000;
 const CAPACITY: usize = 128;
 const PARALLEL: usize = 2;
 
+#[derive(Clone, Copy)]
+enum Source {
+    Photo(ImageFormat),
+    Icon(icons::Kind),
+}
+
+impl Source {
+    fn for_entry(path: &Path, length: u64, grid: bool) -> Option<Self> {
+        if let Some(kind) = icons::Kind::from_path(path) {
+            return Some(Self::Icon(kind));
+        }
+        if !grid || !(1..=MAX_BYTES).contains(&length) {
+            return None;
+        }
+        match ImageFormat::from_extension(path.extension()?)? {
+            format @ (ImageFormat::Png | ImageFormat::Jpeg | ImageFormat::WebP) => {
+                Some(Self::Photo(format))
+            }
+            _ => None,
+        }
+    }
+
+    fn load(self, path: &Path) -> Option<Arc<RenderImage>> {
+        match self {
+            Self::Photo(format) => load(path, format),
+            Self::Icon(kind) => icons::load(path, kind).map(Arc::new),
+        }
+    }
+}
+
+struct Preview {
+    id: usize,
+    icon: bool,
+    image: Option<Arc<RenderImage>>,
+    probe_hash: Option<u64>,
+}
+
 #[derive(Default)]
 pub struct Thumbnails {
     generation: u64,
     requested: usize,
     pub decoded: usize,
     pub failed: usize,
+    icons: usize,
+    icon_failed: usize,
     pending: Vec<(u64, usize)>,
     // Keep failures too, so corrupt files don't trigger continuous retries.
-    cache: VecDeque<(usize, Option<Arc<RenderImage>>)>,
+    cache: VecDeque<Preview>,
 }
 
 impl Thumbnails {
     pub fn clear(&mut self, cx: &mut App) {
         self.generation += 1;
         // Old jobs still occupy worker slots until they finish.
-        for (_, image) in self.cache.drain(..) {
-            if let Some(image) = image {
+        for item in self.cache.drain(..) {
+            if let Some(image) = item.image {
                 cx.drop_image(image, None);
             }
         }
     }
 
-    pub fn preview(&self, id: usize) -> Option<Arc<RenderImage>> {
-        self.cache.iter().find(|(key, _)| *key == id)?.1.clone()
+    pub fn preview(&self, id: usize, grid: bool) -> Option<(Arc<RenderImage>, bool)> {
+        let p = self.cache.iter().find(|p| p.id == id && (grid || p.icon))?;
+        Some((p.image.clone()?, p.icon))
     }
 
     pub fn count(&self) -> usize {
-        self.cache.iter().filter(|(_, img)| img.is_some()).count()
+        self.cache
+            .iter()
+            .filter(|p| !p.icon && p.image.is_some())
+            .count()
+    }
+
+    pub fn icon_report(&self) -> String {
+        let unique = self
+            .cache
+            .iter()
+            .filter_map(|p| p.probe_hash)
+            .collect::<HashSet<_>>()
+            .len();
+        format!(
+            " | icons={} | iconfailed={} | unique={unique}",
+            self.icons, self.icon_failed
+        )
     }
 }
 
@@ -50,21 +108,12 @@ impl crate::Browser {
     pub(super) fn request_thumbnail(&mut self, id: usize, cx: &mut Context<Self>) {
         let thumbs = &mut self.thumbs;
         let entry = self.listing.entry(id);
-        if entry.directory || !(1..=MAX_BYTES).contains(&entry.bytes) {
+        if entry.directory {
             return;
         }
-        let Some(format) = Path::new(&entry.name)
-            .extension()
-            .and_then(ImageFormat::from_extension)
-        else {
+        let Some(source) = Source::for_entry(Path::new(&entry.name), entry.bytes, self.grid) else {
             return;
         };
-        if !matches!(
-            format,
-            ImageFormat::Png | ImageFormat::Jpeg | ImageFormat::WebP
-        ) {
-            return;
-        }
 
         // A large viewport can fit more thumbnails than our LRU. Budget the current
         // paint so its last rows never evict the first and cause an endless repaint.
@@ -78,7 +127,7 @@ impl crate::Browser {
             return;
         }
         thumbs.requested += 1;
-        if let Some(index) = thumbs.cache.iter().position(|(key, _)| *key == id) {
+        if let Some(index) = thumbs.cache.iter().position(|p| p.id == id) {
             let item = thumbs.cache.remove(index).unwrap();
             thumbs.cache.push_back(item);
             return;
@@ -90,7 +139,7 @@ impl crate::Browser {
         }
         let path = self.path.join(&entry.name);
         thumbs.pending.push(key);
-        let job = cx.background_spawn(async move { load(&path, format) });
+        let job = cx.background_spawn(async move { source.load(&path) });
         cx.spawn(async move |this, cx| {
             let image = job.await;
             let _ = this.update(cx, |this, cx| {
@@ -98,16 +147,35 @@ impl crate::Browser {
                 thumbs.pending.retain(|k| *k != key);
                 if thumbs.generation == key.0 {
                     if thumbs.cache.len() >= CAPACITY
-                        && let Some((_, Some(old))) = thumbs.cache.pop_front()
+                        && let Some(old) = thumbs.cache.pop_front().and_then(|item| item.image)
                     {
                         cx.drop_image(old, None);
                     }
-                    if image.is_some() {
-                        thumbs.decoded += 1;
-                    } else {
-                        thumbs.failed += 1;
+                    let icon = matches!(source, Source::Icon(_));
+                    match (icon, image.is_some()) {
+                        (true, true) => thumbs.icons += 1,
+                        (true, false) => thumbs.icon_failed += 1,
+                        (false, true) => thumbs.decoded += 1,
+                        (false, false) => thumbs.failed += 1,
                     }
-                    thumbs.cache.push_back((id, image));
+                    let probe_hash = if this.probe && icon {
+                        image
+                            .as_ref()
+                            .and_then(|img| img.as_bytes(0))
+                            .map(|pixels| {
+                                let mut hasher = DefaultHasher::new();
+                                pixels.hash(&mut hasher);
+                                hasher.finish()
+                            })
+                    } else {
+                        None
+                    };
+                    thumbs.cache.push_back(Preview {
+                        id,
+                        icon,
+                        image,
+                        probe_hash,
+                    });
                 }
                 cx.notify();
             });
@@ -169,6 +237,26 @@ fn decode(bytes: &[u8], format: ImageFormat) -> Option<RenderImage> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn program_icons_ignore_photo_limits_and_pictures_stay_grid_only() {
+        for name in ["test.ExE", "示例.LNK", "test.URL", "test.ICO"] {
+            for grid in [false, true] {
+                assert!(matches!(
+                    Source::for_entry(Path::new(name), MAX_BYTES + 1, grid),
+                    Some(Source::Icon(_))
+                ));
+            }
+        }
+        let photo = Path::new("test.png");
+        assert!(Source::for_entry(photo, MAX_BYTES + 1, true).is_none());
+        assert!(Source::for_entry(photo, 100, false).is_none());
+        assert!(matches!(
+            Source::for_entry(photo, 100, true),
+            Some(Source::Photo(_))
+        ));
+        assert!(Source::for_entry(Path::new("fake.exe.txt"), 100, true).is_none());
+    }
 
     #[test]
     fn png_scales_proportionally_and_uses_gpui_channel_order() {
