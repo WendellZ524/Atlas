@@ -1,86 +1,50 @@
 # Atlas 文件工作台
 
-Atlas 是独立运行的中文 Windows 文件管理器。可以在多个标签间整理文件，在后台复制目录，或从空间分布图定位到需要处理的文件。
+Atlas 是一个中文 Windows 文件管理器。用两个文件夹并排整理文件，在同一窗口复制、校验、切换终端，或者从磁盘空间分布图回到占用空间最大的文件。
 
-## Atlas 1.5.0 · Windows x64
+**[下载 Atlas 1.6.0 · Windows x64](https://github.com/WendellZ524/Atlas/releases/download/v1.6.0/Atlas-win-x64.zip)**　[SHA-256](https://github.com/WendellZ524/Atlas/releases/download/v1.6.0/SHA256SUMS.txt)　[发行说明](https://github.com/WendellZ524/Atlas/releases/tag/v1.6.0)
 
-**[下载 Atlas 1.5.0 · Windows x64 ZIP](https://github.com/WendellZ524/Atlas/releases/download/v1.5.0/Atlas-win-x64.zip)**　[SHA-256 校验值](https://github.com/WendellZ524/Atlas/releases/download/v1.5.0/SHA256SUMS.txt) · [发行说明](https://github.com/WendellZ524/Atlas/releases/tag/v1.5.0)
-
-将便携包解压到新目录，双击 `Atlas.exe`。Atlas 自带 .NET 桌面运行时，内置终端需要 WebView2 Runtime 和本机已安装的 Shell。程序不会自动接管 Win + E。
-
-在 PowerShell 中运行 `Get-FileHash .\Atlas-win-x64.zip -Algorithm SHA256`，可与上方校验值核对。运行 `Atlas.exe "D:\项目"` 可直接打开目录，传入文件路径会在所属目录中选中它。
-
-### 这一版的新功能
-
-- 在列表或空格预览里按 Ctrl 并滚动鼠标，或按 Ctrl 加号、减号缩放。Ctrl + 0 还原。文件浏览按详情 → 列表 → 小图标 → 大图标 → 超大图标切换。列表由上向下排列，图标视图横向铺开。右下角显示当前模式，点模式名回到详情。每个标签独立。图片预览默认适应窗口，放大后可滚动查看；文本预览调整字号。
-- 文件夹在各档缩放下复用矢量图标。本地文件按需读取 Windows 缩略图，缺少提供程序时显示文件图标。大图标下，常见文本和代码文件会显示开头最多 384 个字符。网络路径、脱机文件和重解析点等不主动加载缩略图。
-- 点“双栏”或按 F6 打开并排文件夹，Shift + F6 切换左右栏。拖动分隔线可调宽度。收起时保留当前栏，另一栏的标签和终端仍在运行。双栏时点“复制到…”会尝试填入另一栏目录，确认后才开始。窄栏的复制、分析入口在“更多”里。
-- 在文件列表按 Ctrl+C 复制选中的文件。在终端按 Ctrl+C 中断命令或取消当前输入，选中文字时也一样。要复制终端文字，选中后点右键或按 Ctrl+Shift+C。
-- 在文件列表选中一项后按空格快速预览，Esc 关闭。常用文本最多显示 32,768 个字符。PNG 和 JPEG 限 12 MiB、1,600 万像素。其他项目显示基本信息。
-- Ctrl + L 或 Alt + D 编辑地址，Ctrl + F 筛选当前目录，筛选框内按 Esc 清除。鼠标侧键可后退、前进，地址栏左侧的文件夹图标可跳转到任意上级目录。
-- 修复 Git Bash 调整终端尺寸后偶尔丢失命令首字符的问题。
-- 右上角切换浅色和深色，偏好保存在当前用户的 `%LOCALAPPDATA%\Atlas\theme.txt`。后台复制时点顶部进度可查看详情。终端工具栏可最大化或还原当前会话。
+解压到新目录，双击 `Atlas.exe`。需要支持 Direct3D 11 的 Windows x64 和 Microsoft Visual C++ x64 运行库。无需 .NET 或 WebView2。便携包不会自动改动 Win + E。你也可以从 PowerShell 执行 `& '.\Atlas.exe' 'D:\项目'`，传入文件路径时会在所属目录中定位。
 
 ## 常用操作
 
-| 目的 | 在 Atlas 中操作 |
+| 想做什么 | 操作 |
 |---|---|
-| 在两个目录间整理 | 进入来源目录，按 `Ctrl+T` 新开一个标签，输入目标路径。每个标签单独保留历史、筛选和选区 |
-| 创建或移动文件夹 | 工具栏可新建文件夹；在列表中用 `F2` 重命名，`Ctrl+X` 后到目标目录 `Ctrl+V` 移动，`Delete` 弹出回收确认 |
-| 复制并核对内容 | 选中文件按 `Ctrl+C`，到目标目录按 `Ctrl+V`，传输页会填入来源和目标。也可以点“复制到…”。选好同名策略，按需勾选“校验 SHA-256”，点“加入复制队列”开始复制 |
-| 使用 Windows Robocopy | 在传输队列把“传输引擎”选为“Windows Robocopy”。默认跳过同名文件。选择差异更新后可勾选“可续传 /Z”，再点“加入复制队列” |
-| 复制期间继续浏览 | 用侧栏或 `Ctrl+1/2/3/4` 切换页面。在传输页查看进度、取消所选任务或读取跳过与错误明细 |
-| 确认一个盘符是什么硬盘 | 点“磁盘信息”或按 `Ctrl+4`。列表显示盘符、介质、总线、型号、文件系统与容量。选中一行可查看物理磁盘号、分区与存储空间成员。设备变动后点“重新检测” |
-| 查看磁盘空间 | 在浏览页点“分析空间”，或在分析页选择驱动器。点图中目录下钻，切到“最大文件 · 前 100”查看整个扫描范围的大文件。选中一项，点“在文件浏览中定位” |
-
-![Atlas 对测试目录进行空间分析](docs/images/space.png)
-
-图为 WPF 版的空间分析页，影像工作室测试目录含 20 个文件，共 249.5 MiB。
+| 跳转和筛选 | Ctrl+L 编辑地址，Ctrl+F 筛选当前目录，Alt+左右键后退或前进，Alt+↑ 回上级，F5 刷新，Ctrl+H 显示或收起隐藏项。点详情表头可按名称、类型、大小和修改日期排序 |
+| 双栏整理 | Ctrl+T 新建标签，Ctrl+Tab 切换，Ctrl+W 关闭额外标签。F6 展开或收起双栏，Shift+F6 切换焦点。收起时另一栏的标签和终端会保留 |
+| 看清图片和程序图标 | Ctrl+滚轮或 Ctrl+加减号切换详情、列表、小图标、大图标和超大图标。Ctrl+0 回到详情。空格预览文本或 PNG、JPEG、WebP，Esc 退出 |
+| 操作文件 | 双击或 Enter 打开，用工具栏新建目录，F2 重命名。Ctrl、Shift 选择多项，Ctrl+A 全选。Delete 弹出回收确认 |
+| 立即复制 | 在同一窗口按 Ctrl+C，进入目标目录按 Ctrl+V，或点击双栏中的“复制到另一栏”。复制在后台开始，默认跳过同名项，可继续浏览 |
+| 移动 | 在同一窗口、同一本地卷内 Ctrl+X 后到目标目录 Ctrl+V，点击确认才移动。已有同名项时拒绝移动。跨卷请用复制 |
+| 选择复制方式 | 在“传输”中选安全复制、SHA-256 校验或 Windows Robocopy。可查看进度、取消当前任务、查看错误和跳过的明细 |
+| 确认磁盘类型 | Ctrl+4 或“磁盘信息”查看盘符、容量、介质、总线和型号。F5 重新检测。USB 转接器可能遮蔽真实型号或介质 |
+| 找大文件 | 点击磁盘容量条旁的图表分析整盘，或用“分析空间”扫描当前目录。点击矩形下钻目录，双击最大文件中的项目回到文件夹定位 |
+| 运行命令 | 点“终端”或按 Ctrl+反引号。支持本机 Git Bash、PowerShell 7 和 Windows PowerShell。Shell 中执行 `cd` 后浏览区跟随。Ctrl+C 中断命令，拖选文字后右键复制，Delete 编辑命令 |
 
 ## 文件和大小的口径
 
-**Atlas 安全复制**为默认引擎，按文件提交。默认跳过同名文件。覆盖模式先写目标目录中的临时文件，按需校验后替换。取消保留已提交的文件和已创建的目录，清理正在传输的暂存文件。程序或电脑异常断电时，暂存文件可能留在目标目录。SHA-256 涵盖主数据流。
+**安全复制**按文件提交，支持本机文件与文件夹混选，可校验主数据流 SHA-256。同名差异更新和覆盖需要逐次确认。取消时保留已提交的文件和已创建的目录。Windows Robocopy 直接写入目标，取消后可能留下不完整文件。需要续传时从第一次差异更新就启用 `/Z`。
 
-**Windows Robocopy** 以普通用户权限调用系统目录中的程序。目录与同目录的多选文件使用 `/MT:8`，目录包含空目录。复制失败最多重试两次，每次等待一秒。差异更新按大小或修改时间判断，直接写目标。取消时可能留下部分文件，包括被更新的同名文件。若任务从开始就启用 `/Z`，可用相同来源、目标和选项重新入队恢复。任务明细显示原生退出码。两种引擎的队列记录都保存在当次会话。[系统调用与验证](docs/windows-integration.md)
+**整盘分析**对支持的本地 NTFS 卷根优先尝试 MFT，按需单独请求管理员授权。无法读取时回退到目录枚举，并显示原因。统计使用逻辑大小，硬链接按路径计数。[MFT 口径](docs/ntfs-mft.md) · [与 WizTree 的早期对照](docs/directory-scan-1.3.1.md)
 
-空间分析默认对本地 NTFS 整盘直接读取主文件表（MFT）。普通权限窗口按次向 Windows 申请管理员授权。选择“普通目录扫描”可用当前账户枚举整盘，扫描文件夹、共享和 exFAT 时也会采用目录枚举。两种方式都按逻辑大小汇总，硬链接按路径计数，并提供全树前 100 个大文件。[MFT 使用与统计口径](docs/ntfs-mft.md) · [普通目录扫描与 WizTree 的实测](docs/directory-scan-1.3.1.md)
+## 从 1.5 升级
 
-## 内置终端
+1.6 起只发布 Rust + GPUI 桌面。每个标签可开一个终端，切换 Shell 会提示结束旧会话。文件粘贴仅接受同一窗口中明确选取的本地项目。默认不接收外部剪贴板路径。预览会限制文件大小和像素，遇到离线文件、目录联接等只显示基本信息。
 
-在文件浏览右上角点“终端”或按 Ctrl + 反引号。终端输入 `cd` 后文件列表会跟随，双击文件夹时空闲终端也会切换目录。支持每个文件标签多会话、路径拖入及联动开关。启动或反向同步时紧接着输入的 `cd` 也会更新文件列表。已发布的 1.3.1 下载包不包含此功能。
+WPF 的深色主题、可拖动分栏、同标签多终端、WSL 和文件区反向同步到 Shell 尚未移植。使用这些功能前请先查看[迁移清单和测量结果](docs/gpui-migration.md)。历史版本保留在 [Releases](https://github.com/WendellZ524/Atlas/releases)。
 
-[终端使用说明](docs/terminal.md) · [Agent 命令行与 MCP](docs/shell-host.md)
+## 开发和验证
 
-## 历史版本
-
-[1.4.0](https://github.com/WendellZ524/Atlas/releases/tag/v1.4.0) · [1.3.1](https://github.com/WendellZ524/Atlas/releases/tag/v1.3.1)
-
-## 开发与性能实验
-
-Atlas 只发布 WPF 桌面。Rust 引擎、Win32 测试程序和交互原型用于开发验证。[桌面选型](docs/adr/0002-single-main.md) · [Rust 测试说明](docs/rust-edition.md) · [同目录安全复制实验](docs/desktop-safe-copy-acceptance.md) · [交互原型](docs/desktop-flow-prototype.html)
-
-## 需求、选型与实现
-
-- [主线、正式版与 Rust 候选的评审决定](docs/main-review-2026-12-09.md) · [语言选型与两版实测](docs/rust-comparison.md) · [Rust 重写评估](docs/rust-rewrite-assessment.md)
-- [需求与验收](docs/spec.md) · [领域词汇](GLOSSARY.md) · [分解后的工单](docs/issues) · [架构决策](docs/adr/0001-windows-app.md)
-- [取回的六个候选项目](research/README.md) · [浏览模块比较](docs/research-browser.md) · [复制模块比较与基准](docs/research-transfer.md) · [空间分析模块比较与基准](docs/research-scan.md)
-- [实现与模块接口](docs/architecture.md) · [验证结果与复现](docs/verification.md)
-- [NVMe、SATA SSD 与机械硬盘测试矩阵](docs/media-benchmarks.md) · [磁盘识别与 Robocopy 接入](docs/windows-integration.md)
-
-浏览、传输和分析各自维护状态，通过“选中的路径”“目标目录已更新”“在浏览页定位”等事件连接。扫描使用已引入项目的上游源码，构建时只需产品目录。
-
-1.3.1 在 Windows 11 x64 上验证了浏览、复制与空间分析。普通权限整卷扫描和 Robocopy 与 FastCopy 的对照测试覆盖 NVMe SSD 和 SATA SSD，机械硬盘的性能待实盘验证。[普通扫描逐轮结果](docs/directory-scan-1.3.1.md) · [复制实测范围](docs/media-benchmarks.md)
-
-## 从源码构建
-
-Windows x64，.NET 10 SDK，PowerShell。在 Atlas 目录运行以下命令。
+Windows x64 需要 PowerShell 7.2+、Rust stable MSVC（含 rust-docs）、Visual Studio C++ 构建工具和 Windows SDK。在仓库根目录运行以下命令。
 
 ```powershell
-dotnet run -c Release --project src/Atlas/Atlas.csproj
+rustup component add rust-docs
+./build.ps1
+./verify.ps1 -Package
 ```
 
-运行 `./build.ps1` 生成便携包和可执行文件。首次打包从 NuGet 获取 Windows x64 运行时包；详细验证命令见验证记录。
+`dist/Atlas-win-x64.zip` 是唯一桌面包。验证还需要 .NET 10 SDK 和 Node.js 22，用于对照测试及性能报告。可交互桌面运行 `./verify.ps1 -ReleaseCandidate`，测试解压后的实际程序。[验证说明](docs/verification.md) · [GPUI 源码](labs/atlas-gpui/) · [终端](docs/gpui-terminal.md) · [主线决策](docs/adr/0002-single-main.md)
 
-## 许可证
-
-Atlas 原创代码使用 MIT 许可证。扫描与树图模块包含改编的 DriveVisualizer 代码，其版权与许可声明随包保留。WPF 包的 `licenses/` 收录 .NET 运行时许可及第三方声明，[MIT 许可证](LICENSE) · [第三方代码声明](THIRD-PARTY-NOTICES.txt)
+- [需求](docs/spec.md) · [领域词汇](GLOSSARY.md) · [工单](docs/issues) · [架构决策](docs/adr/)
+- [候选项目比较](research/README.md) · [Rust 重写评估](docs/rust-rewrite-assessment.md) · [复制实测](docs/media-benchmarks.md) · [同目录安全复制实验](docs/desktop-safe-copy-acceptance.md)
+- [MIT 许可](LICENSE) · 第三方依赖说明随包提供

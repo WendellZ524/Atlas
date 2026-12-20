@@ -1,0 +1,24 @@
+Atlas 1.6.0  ·  Windows x64
+
+解压到新目录，双击 Atlas.exe。需要 D3D11 和 Microsoft Visual C++ x64 运行库。
+不需要 .NET 或 WebView2。程序不会自动更改 Win + E。
+
+Ctrl+L 编辑路径，Ctrl+F 筛选，Ctrl+H 切换隐藏项，F5 刷新。Ctrl+滚轮调整视图，Ctrl+0 回到详情。
+Ctrl+T 新建标签，Ctrl+Tab 切换标签，Ctrl+W 关闭额外标签。
+F6 打开或收起双栏，Shift+F6 切换焦点。收起后仍保留另一栏的标签。
+空格预览，F2 重命名，Delete 请求移入回收站。请核对所选项目再确认。
+
+在文件区按 Ctrl+C 复制，进入目标目录后按 Ctrl+V 直接开始。默认跳过同名项。
+同一窗口、同一本地卷内可按 Ctrl+X、Ctrl+V 移动。请核对目标，点击确认才会移动。
+点“传输”设置校验、同名处理和 Windows Robocopy。请先核对目标目录。
+取消不会撤回已完成的文件。Robocopy 可能留下部分文件。
+
+点侧栏磁盘旁的图表分析整盘，或点“分析空间”查看当前目录。整盘读取 MFT 时
+可能请求一次管理员权限。点击矩形下钻，双击最大文件中的项目返回文件夹定位。
+Ctrl+4 查看磁盘信息。外接硬盘盒可能无法报告真实介质。
+
+点“终端”或按 Ctrl+反引号，可按本机安装情况使用 Git Bash、PowerShell 7、
+Windows PowerShell。cd 到文件夹后浏览区跟随。终端内 Ctrl+C 中断，选中文字
+后右键复制。切换 Shell 或关闭标签会结束对应进程，请先保存工作。
+
+项目与版本说明 https://github.com/WendellZ524/Atlas

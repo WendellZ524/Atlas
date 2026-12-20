@@ -1,6 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <OutputType>WinExe</OutputType>
+    <!-- Frozen v1.5 test fixture. Only the GPUI crate builds the desktop executable. -->
+    <OutputType>Library</OutputType>
+    <EnableDefaultApplicationDefinition>false</EnableDefaultApplicationDefinition>
     <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -10,8 +12,6 @@
     <Version>1.5.0</Version>
     <Product>Atlas 文件工作台</Product>
     <Description>Windows 文件浏览、传输队列与空间分析</Description>
-    <ApplicationManifest>app.manifest</ApplicationManifest>
-    <ApplicationIcon>Atlas.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
     <EmbeddedResource Include="Storage/ReadVolumes.ps1" LogicalName="Atlas.ReadVolumes.ps1" />

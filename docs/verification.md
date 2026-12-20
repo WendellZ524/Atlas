@@ -4,10 +4,10 @@
 
 从 Windows x64 的 Git 检出根目录运行。使用 PowerShell 7、.NET 10 SDK、Node.js 22 以上、Rust MSVC 工具链，以及 Visual C++ 构建工具和 Windows SDK。
 
-- `./verify.ps1` 检查本地 Markdown 路径、性能报告、WPF 构建、浏览、传输、扫描、MFT 夹具和 Rust 两种构建的测试。
-- `./verify.ps1 -Package` 另做 WPF 与两种 Rust 包的解压验证。Windows CI 使用这条命令。打包会更新本地 dist 目录下的同名 ZIP。
+- `./verify.ps1` 检查本地 Markdown 路径、性能报告、GPUI 桌面单测、WPF 历史测试库、浏览、传输、扫描、MFT 夹具和 Rust 两种构建的测试。
+- `./verify.ps1 -Package` 构建唯一 GPUI ZIP，核对文件清单、版本、EXE 和 ZIP 哈希。Windows CI 使用这条命令。打包会更新本地 dist 目录下的同名 ZIP。
 - `./verify.ps1 -Full` 还会读取本机磁盘清单。真实桌面联测、管理员整卷扫描和性能计时按下方说明单独运行。
-- 本地发布前运行 `./verify.ps1 -ReleaseCandidate`。它包含 `-Full`，并将本次验证的 WPF ZIP 解压到新的临时目录，运行下方 Desktop 检查。打包失败、ZIP 变化、桌面检查失败或跳过均导致非零退出。临时目录随后清理。此命令不会发布或运行实盘基准。
+- 本地发布前运行 `./verify.ps1 -ReleaseCandidate`。它将 GPUI ZIP 解压到新临时目录，运行 [真实窗口测试](../checks/Verification.ps1)，包括双栏与缩放、文件操作、预览、磁盘、分析、传输、图标、缩略图和终端。它读取本机存储清单，跳过历史 WebView2 控件测试。打包失败、ZIP 变化、桌面检查失败或跳过均导致非零退出。临时目录随后清理。此命令不会发布或运行实盘基准。
 
 每次候选验收覆盖 `artifacts/release-candidate.json`。核对最终 status、commit、dirty（包含未跟踪文件）、UTC 起止时间、工具和 Shell 版本、ZIP 与解压 EXE 的 SHA-256，以及 checks 中各项状态、原因和 durationMs。Shell 版本表示本机探测结果，实际覆盖以检查输出为准。只有 PASS 表示验收通过，工作区有改动时提交号不能完整代表构建输入。保留历史时请将报告随对应 ZIP 归档。
 
@@ -25,9 +25,13 @@
 
 本地需安装 Git for Windows 和 PowerShell 7。默认检查运行真实 ConPTY 会话、目录联动与 [ShellHost](shell-host.md) 的命令行、MCP 及取消测试。测试使用独立临时目录。WSL 可用时会启动默认发行版。要额外测试 Agent 的可选引擎，请把 ATLAS_TEST_WSL 设为 1，并把 ATLAS_SILL_BASH 指向本机已验证的 Sill bash.exe。缺少可选引擎时记录跳过项。
 
-`-Package` 检查终端许可文件并解出 Agent 程序验证输出和退出码。`-Full` 还需有可交互 Windows 桌面和 WebView2 Runtime，运行[显示控件测试](../checks/Terminal/README.md)以及真实 WPF 文件标签联动。解包后启动 Atlas.exe 的验收另见下方 Desktop 命令。
+`-Package` 检查 GPUI 终端和依赖许可文件。`-Full` 还需有可交互 Windows 桌面和 WebView2 Runtime，运行[显示控件测试](../checks/Terminal/README.md)以及真实 WPF 文件标签联动。1.6 的解包验收使用上方 ReleaseCandidate 命令。
 
 检查结果写入 `artifacts/verification.json`。任一必跑项失败会让命令以非零状态退出。SKIP 表示该项未执行，原因见 reason。历史测量的复算见[配对回归](../checks/CopyPerf/README.md#配对回归)。
+
+## 历史版本记录
+
+以下 WPF 包、Desktop 命令及实测只用于回看相应版本。
 
 ## 1.3 NTFS 主文件表
 

@@ -53,7 +53,9 @@ function Invoke-AtlasDesktopPackage {
             $exe = Join-Path $temp.FullName 'Atlas-win-x64/Atlas.exe'
             $Evidence.executable = $exe
             $Evidence.exeSha256 = (Get-FileHash -LiteralPath $exe).Hash
-            Invoke-AtlasTool dotnet @('run','--project','checks/Desktop','-c','Release','--',$exe)
+            foreach ($test in 'Input','Navigation','Workspace','Thumbnails','Icons','Space','FileOps','Cut','Preview','Storage','Transfer','Terminal','Shells') {
+                Invoke-AtlasTool pwsh @('-NoProfile','-File',"$PSScriptRoot/ModernUIBench/$test.ps1",'-Gpui',$exe)
+            }
         } finally {
             $temp.Delete($true)
         }

@@ -4,7 +4,7 @@ pub mod browser;
 mod map;
 mod native;
 mod shell;
-pub use shell::copy as copy_files;
+pub use shell::{copy as copy_files, open as open_file};
 mod shell_operation;
 mod workspace;
 
@@ -98,7 +98,20 @@ struct App {
     disk_busy: bool,
 }
 
-fn valid_file_name(name: &OsStr) -> bool {
+/// Recycle through the shell's IFileOperation on an STA worker. No fallback to unlink.
+pub fn recycle_files(owner: usize, paths: &[PathBuf]) -> Result<(), String> {
+    shell::operate(owner, paths, None)
+}
+
+pub fn move_files(owner: usize, paths: &[PathBuf], target: &Path) -> Result<(), String> {
+    shell::operate(owner, paths, Some(target))
+}
+
+pub fn clear_completed_cut(owner: usize, sequence: u32) -> bool {
+    shell::clear_completed_cut(owner as _, sequence)
+}
+
+pub fn valid_file_name(name: &OsStr) -> bool {
     let p = Path::new(name);
     let text = name.to_string_lossy();
     let stem = text

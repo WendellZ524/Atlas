@@ -56,7 +56,11 @@ try {
     Invoke-AtlasCheck 'Performance reports' {
         Invoke-AtlasTool node @('--test','checks/CopyPerf/performance.test.mjs')
     }
-    Invoke-AtlasCheck 'WPF build' {
+    $env:Path = "$(Split-Path $cargo);$env:Path"
+    Invoke-AtlasCheck 'GPUI' {
+        Invoke-AtlasTool $cargo @('test','--release','--locked','--manifest-path','labs/atlas-gpui/Cargo.toml')
+    }
+    Invoke-AtlasCheck 'Reference library' {
         Invoke-AtlasTool dotnet @('build','src/Atlas/Atlas.csproj','-c','Release')
     }
     foreach ($suite in 'Browser','Transfer','Robocopy','Scan','MftTree','MftReader','MftPipe') {
@@ -94,7 +98,7 @@ try {
             Invoke-AtlasTool dotnet @('run','--project','checks/ShellHost','-c','Release','--no-build','--','--optional',$engine)
         }
     }
-    $skipSurface = if (!$Full) { 'Use -Full on Windows with WebView2 and an interactive desktop' }
+    $skipSurface = if (!$Full -or $ReleaseCandidate) { 'Historical WPF surface only. Use -Full for comparison.' }
     Invoke-AtlasCheck 'Terminal renderer' {
         Invoke-AtlasTool dotnet @('run','--project','checks/Terminal','-c','Release')
     } -Skip $skipSurface
@@ -110,33 +114,34 @@ try {
         Invoke-AtlasTool $cargo ($rustTests + @('--features','sibling-copy-lab','--','--test-threads=1'))
     }
     $skipPackage = if (!$Full -and !$Package) { 'Use -Package or -Full' }
-    Invoke-AtlasCheck 'WPF package' {
+    Invoke-AtlasCheck 'GPUI package' {
+        $archive = Join-Path $PWD 'dist/Atlas-win-x64.zip'
+        if ($env:GITHUB_ACTIONS -eq 'true') { Invoke-AtlasTool rustup @('component','add','rust-docs') }
         ./build.ps1
-        if ($ReleaseCandidate) { $zipHash = (Get-FileHash -LiteralPath $archive).Hash }
-        $zip = [IO.Compression.ZipFile]::OpenRead((Join-Path $PWD 'dist/Atlas-win-x64.zip'))
+        $zipHash = (Get-FileHash -LiteralPath $archive).Hash
+        if ((Get-Content -LiteralPath 'dist/SHA256SUMS.txt') -ne "$zipHash  Atlas-win-x64.zip") {throw 'ZIP checksum mismatch'}
+        $zip = [IO.Compression.ZipFile]::OpenRead($archive)
         try {
-            $entry = $zip.GetEntry('Atlas-win-x64/Atlas.exe')
-            if (!$entry) { throw 'Missing Atlas.exe in WPF package' }
-            $stream = $entry.Open()
+            $expected = @('Atlas.exe','使用说明.txt','LICENSE','GPUI-NOTICES.txt','rust-COPYRIGHT-library.html') | ForEach-Object { "Atlas-win-x64/$_" }
+            if (Compare-Object $expected $zip.Entries.FullName -CaseSensitive) { throw 'Unexpected package contents' }
+            if ($zip.Entries.Length -contains 0) {throw 'Empty file in package'}
+            $stream = $zip.GetEntry('Atlas-win-x64/Atlas.exe').Open()
             try { $hash = (Get-FileHash -InputStream $stream).Hash } finally { $stream.Dispose() }
-            if ($hash -ne (Get-FileHash 'dist/Atlas-win-x64/Atlas.exe').Hash) { throw 'Packaged Atlas.exe differs' }
+            $meta = Invoke-AtlasTool $cargo @('metadata','--manifest-path','labs/atlas-gpui/Cargo.toml','--locked','--no-deps','--format-version','1') | ConvertFrom-Json
+            if ($hash -ne (Get-FileHash (Join-Path $meta.target_directory 'release/atlas-gpui.exe')).Hash) {throw 'Packaged executable differs'}
         } finally { $zip.Dispose() }
-        Invoke-AtlasTool pwsh @('-NoProfile','-File','checks/Test-ShellPackage.ps1')
         if ($ReleaseCandidate) {
             $candidate.package.archive = $archive
             $candidate.package.zipSha256 = $zipHash
         }
-    } -Skip $skipPackage
-    Invoke-AtlasCheck 'Rust packages' {
-        Invoke-AtlasTool pwsh @('-NoProfile','-File','checks/Test-RustPackages.ps1')
     } -Skip $skipPackage
     Invoke-AtlasCheck 'Live storage' {
         Invoke-AtlasTool dotnet @('run','--project','checks/Storage/StorageChecks.csproj','-c','Release')
     } -Skip $(if (!$Full -and $requested -notcontains 'Storage') { 'Use -Full on a local Windows host' })
     if ($ReleaseCandidate) {
         Invoke-AtlasCheck 'Desktop' {
-            if (($results | Where-Object name -eq 'WPF package').status -ne 'PASS') {
-                throw 'Cannot run Desktop without a verified WPF package'
+            if (($results | Where-Object name -eq 'GPUI package').status -ne 'PASS') {
+                throw 'Cannot run Desktop without a verified GPUI package'
             }
             Invoke-AtlasDesktopPackage $archive $candidate.package.zipSha256 $candidate.package
         } -Required

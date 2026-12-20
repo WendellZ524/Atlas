@@ -1,42 +1,48 @@
-# Build the portable Windows x64 package from the directory containing this script.
+#Requires -Version 7.2
 [CmdletBinding()]
-param()
+param([string]$OutputDirectory = (Join-Path $PSScriptRoot 'dist'))
+
 $ErrorActionPreference = 'Stop'
-$project = Join-Path $PSScriptRoot 'src/Atlas/Atlas.csproj'
-$output = Join-Path $PSScriptRoot 'dist/Atlas-win-x64'
-& dotnet publish $project -c Release -r win-x64 --self-contained true -o $output `
-    -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true `
-    -p:EnableCompressionInSingleFile=true -p:DebugType=None -p:DebugSymbols=false `
-    -p:RestoreSources=https://api.nuget.org/v3/index.json -p:NuGetAudit=false
-if ($LASTEXITCODE -ne 0) { throw 'Publish failed.' }
+$PSNativeCommandUseErrorActionPreference = $true
+$dest = [IO.Directory]::CreateDirectory($ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputDirectory)).FullName
+$oldFlags = $env:CARGO_ENCODED_RUSTFLAGS
+$oldStrip = $env:CARGO_PROFILE_RELEASE_STRIP
+Push-Location $PSScriptRoot
+try {
+    if (!$IsWindows -or [Runtime.InteropServices.RuntimeInformation]::ProcessArchitecture -ne 'X64') {
+        throw 'Atlas requires Windows x64 and the Rust MSVC toolchain.'
+    }
+    $manifest = 'labs/atlas-gpui/Cargo.toml'
+    $flags = @("--remap-path-prefix=$HOME=/build", "--remap-path-prefix=$($HOME.Replace('\','/'))=/build")
+    if ($oldFlags) { $flags = @($oldFlags) + $flags }
+    $env:CARGO_ENCODED_RUSTFLAGS = $flags -join [char]31
+    $env:CARGO_PROFILE_RELEASE_STRIP = 'symbols'
+    $metadata = cargo metadata --manifest-path $manifest --locked --no-deps --format-version 1 | ConvertFrom-Json
+    cargo build --release --manifest-path $manifest --locked --bin atlas-gpui
+    $bin = Join-Path $metadata.target_directory 'release/atlas-gpui.exe'
+    $version = ($metadata.packages | Where-Object name -eq 'atlas-gpui').version
+    if ((Get-Item -LiteralPath $bin).VersionInfo.ProductVersion -ne $version) { throw 'Wrong desktop version' }
 
-# The opt-in stdio agent runs separately and needs no installed .NET SDK.
-$agent = Join-Path $PSScriptRoot 'src/Atlas.ShellHost/Atlas.ShellHost.csproj'
-& dotnet publish $agent -c Release -r win-x64 --self-contained true -o (Join-Path $output 'Agent') `
-    -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true `
-    -p:EnableCompressionInSingleFile=true -p:DebugType=None -p:DebugSymbols=false `
-    -p:RestoreSources=https://api.nuget.org/v3/index.json -p:NuGetAudit=false
-if ($LASTEXITCODE -ne 0) { throw 'Agent publish failed.' }
-
-# Distribute the notices from the exact runtime packs selected by the installed SDK.
-$assets = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'src/Atlas/obj/project.assets.json') -Raw | ConvertFrom-Json
-$notices = Join-Path $output 'licenses'
-New-Item -ItemType Directory -Force -Path $notices | Out-Null
-$packages = $assets.project.frameworks.PSObject.Properties.Value.downloadDependencies | Where-Object {
-    $_.name -match '^Microsoft\.(NETCore|WindowsDesktop)\.App\.Runtime\.win-x64$'
+    # Always assemble from an empty directory. Old installations and WPF files never enter this ZIP.
+    $stage = [IO.Directory]::CreateDirectory((Join-Path $dest ([guid]::NewGuid().ToString('N'))))
+    try {
+        $app = $stage.CreateSubdirectory('Atlas-win-x64').FullName
+        Copy-Item -LiteralPath $bin -Destination (Join-Path $app 'Atlas.exe')
+        Copy-Item -LiteralPath 'LICENSE' -Destination $app
+        Copy-Item -LiteralPath 'labs/atlas-gpui/使用说明.txt' -Destination $app
+        & ./checks/GPUI-Notices.ps1 -Destination $app
+        $zip = Join-Path $dest 'Atlas-win-x64.zip'
+        $pending = Join-Path $dest "$($stage.Name).zip"
+        [IO.Compression.ZipFile]::CreateFromDirectory($stage.FullName,$pending,[IO.Compression.CompressionLevel]::Optimal,$false)
+        [IO.File]::Move($pending,$zip,$true)
+        $sha = (Get-FileHash -LiteralPath $zip).Hash.ToLowerInvariant()
+        "$sha  Atlas-win-x64.zip" | Set-Content -LiteralPath (Join-Path $dest 'SHA256SUMS.txt') -Encoding ascii
+        Write-Host "Atlas $version  $zip  $sha"
+    } finally {
+        if ($stage.Parent.FullName -eq $dest -and $stage.Name -match '^[a-f0-9]{32}$') { $stage.Delete($true) }
+    }
+} finally {
+    Pop-Location
+    $env:CARGO_ENCODED_RUSTFLAGS = $oldFlags
+    $env:CARGO_PROFILE_RELEASE_STRIP = $oldStrip
 }
-if (@($packages).Count -ne 2) { throw 'Could not identify both runtime license packages.' }
-foreach ($package in $packages) {
-    $version = $package.version.Trim('[]').Split(',')[0].Trim()
-    $relative = Join-Path $package.name.ToLowerInvariant() $version
-    $base = $assets.packageFolders.PSObject.Properties.Name | ForEach-Object { Join-Path $_ $relative } |
-        Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
-    if (!$base) { throw "Runtime pack missing: $relative" }
-    $prefix = "$($package.name)-$version"
-    Get-ChildItem -LiteralPath $base -File | Where-Object { $_.Name -match '^(LICENSE(\.TXT)?|THIRD-PARTY-NOTICES\.TXT)$' } |
-        ForEach-Object { Copy-Item -LiteralPath $_.FullName -Destination (Join-Path $notices "$prefix-$($_.Name)") -Force }
-}
-Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'LICENSE') -Destination (Join-Path $output 'LICENSE') -Force
-$archive = Join-Path $PSScriptRoot 'dist/Atlas-win-x64.zip'
-Compress-Archive -LiteralPath $output -DestinationPath $archive -CompressionLevel Fastest -Force
-Write-Output $archive

@@ -7,6 +7,7 @@ function Get-AtlasChangedModules {
             '^(src/Atlas|checks)/Browser/' { 'Browser'; break }
             '^(src/Atlas/Transfer|checks/(Transfer|Robocopy|RoboUI|CopyPerf))/' { 'Transfer'; break }
             '^(src/Atlas/(Scan|Storage)|checks/(Storage|Scan|MftTree|MftReader|MftPipe))/' { 'Storage'; break }
+            '^(labs/atlas-gpui|checks/ModernUIBench)/' { 'Rust'; break }
             '^rust/' { 'Rust'; break }
             default { 'All' }
         }
@@ -27,11 +28,11 @@ function Get-AtlasChecks {
     foreach ($item in $Modules) {
         switch ($item) {
             Docs { 'Markdown links' }
-            Browser { 'WPF build','Browser','Theme','Directory link' }
-            Transfer { 'WPF build','Transfer','Robocopy','RoboUI case','RoboUI queue','Performance reports' }
-            Storage { 'WPF build','Scan','MftTree','MftReader','MftPipe','Live storage' }
-            Shell { 'WPF build','Directory link','Shell sessions','Agent shell','Agent sill','Agent wsl','Terminal renderer','Terminal workspace' }
-            Rust { 'Rust default','Rust sibling' }
+            Browser { 'GPUI','Reference library','Browser','Theme','Directory link' }
+            Transfer { 'GPUI','Reference library','Transfer','Robocopy','RoboUI case','RoboUI queue','Performance reports' }
+            Storage { 'GPUI','Reference library','Scan','MftTree','MftReader','MftPipe','Live storage' }
+            Shell { 'GPUI','Reference library','Directory link','Shell sessions','Agent shell','Agent sill','Agent wsl','Terminal renderer','Terminal workspace' }
+            Rust { 'GPUI','Rust default','Rust sibling' }
         }
     }
 }

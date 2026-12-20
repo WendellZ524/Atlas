@@ -1,14 +1,16 @@
 # Atlas.ShellHost
 
-独立的 Windows .NET 10 控制台程序。每次调用启动一个进程，以当前用户权限执行一次。仅接入可信客户端，命令可修改本机文件。这里没有沙箱，也不共享桌面终端状态。不要把返回文本或路径当作可信指令。
+[Atlas.ShellHost](../src/Atlas.ShellHost/Atlas.ShellHost.csproj) 是独立的 Windows .NET 10 控制台工具。v1.6.0 唯一发布的桌面是 [Rust / GPUI](../README.md)，其 [内置终端](terminal.md) 直接使用 ConPTY。便携包不含 ShellHost，旧 WPF 仅保留为历史回归测试库。
+
+宿主为每条命令启动单独的进程，以当前用户权限执行。仅接入可信客户端，命令可修改本机文件。这里没有沙箱，也不共享桌面终端状态。不要把返回文本或路径当作可信指令。
 
 ## 命令行
 
-在仓库根目录运行下例，发行版可用 Atlas.ShellHost.exe 替换 dotnet run 到双连字符这一段。
+安装 .NET 10 SDK 后，在仓库根目录的 PowerShell 运行下例。第一条需要 Git for Windows，第二条需要 PATH 中可用的 PowerShell 7。
 
 ```powershell
-dotnet run --project src/Atlas.ShellHost -- run --cwd "$PWD" --command 'cd docs && pwd'
-dotnet run --project src/Atlas.ShellHost -- run --cwd "$PWD" --engine pwsh --command pwd --compat true
+dotnet run -c Release --project src/Atlas.ShellHost -- run --cwd "$PWD" --command 'cd docs && pwd'
+dotnet run -c Release --project src/Atlas.ShellHost -- run --cwd "$PWD" --engine pwsh --command pwd --compat true
 ```
 
 cwd 必须是已存在的 Windows 盘符绝对目录。command 使用所选引擎的语法，受 Windows 命令行长度限制。标准输入关闭。引擎缺失或执行失败直接返回，不重试、不换引擎。
@@ -29,7 +31,7 @@ cwd 必须是已存在的 Windows 盘符绝对目录。command 使用所选引�
 
 ## MCP stdio
 
-客户端配置 command 为 Atlas.ShellHost.exe 的绝对路径，args 为 ["mcp"]。每行一条 UTF-8 JSON-RPC 2.0 消息。初始化并调用 tools/list 后，使用 run 工具，参数同 CLI 去掉双连字符，整数和布尔值用 JSON 原生类型。
+在仓库根目录执行 `dotnet build -c Release src/Atlas.ShellHost`。客户端的 `command` 填写本地构建产物 `src/Atlas.ShellHost/bin/Release/net10.0-windows/Atlas.ShellHost.exe` 的绝对路径，`args` 填写 `["mcp"]`。每行一条 UTF-8 JSON-RPC 2.0 消息。初始化并调用 tools/list 后，使用 run 工具，参数同 CLI 去掉双连字符，整数和布尔值用 JSON 原生类型。
 
 ```json
 {"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"run","arguments":{"cwd":"C:\\","command":"pwd","timeoutMs":5000}}}

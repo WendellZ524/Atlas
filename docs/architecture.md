@@ -1,3 +1,5 @@
+> 本文记录早期 WPF 架构。1.6 起请参阅 [GPUI 模块入口](../labs/atlas-gpui/) 和[迁移记录](gpui-migration.md)。
+
 # 实现与模块接口
 
 1.1 增加系统 Robocopy 传输后端，以及独立的卷、物理设备与 USB 盘芯信息视图。下面的逐文件提交流程适用于 Atlas 安全复制。系统后端的批次、续传和直接写入语义见[系统集成](windows-integration.md)。
