@@ -1,0 +1,98 @@
+{
+  "rounds": 4,
+  "directoryItems": 100000,
+  "delayAfterReadyMs": 750,
+  "terminal": "Git Bash",
+  "sha256": [
+    {
+      "name": "WPF",
+      "sha256": "9CDC4A0ADF61434B2038EC361B13B72F345EFD98CBD59569C5905D44021E587C"
+    },
+    {
+      "name": "GPUI",
+      "sha256": "4A671FB24CB62C45D2D1603A7C2FA779B836B6848F0076BF6FE072CE87FF6D94"
+    }
+  ],
+  "runs": [
+    {
+      "round": 0,
+      "product": "WPF",
+      "privateMiB": 435.18,
+      "workingSetMiB": 662.38,
+      "processes": 9,
+      "webViews": 6
+    },
+    {
+      "round": 0,
+      "product": "GPUI",
+      "privateMiB": 127.49,
+      "workingSetMiB": 114.96,
+      "processes": 3,
+      "webViews": 0
+    },
+    {
+      "round": 1,
+      "product": "GPUI",
+      "privateMiB": 127.39,
+      "workingSetMiB": 114.89,
+      "processes": 3,
+      "webViews": 0
+    },
+    {
+      "round": 1,
+      "product": "WPF",
+      "privateMiB": 437.88,
+      "workingSetMiB": 663.61,
+      "processes": 9,
+      "webViews": 6
+    },
+    {
+      "round": 2,
+      "product": "WPF",
+      "privateMiB": 436.05,
+      "workingSetMiB": 662.55,
+      "processes": 9,
+      "webViews": 6
+    },
+    {
+      "round": 2,
+      "product": "GPUI",
+      "privateMiB": 126.93,
+      "workingSetMiB": 114.72,
+      "processes": 3,
+      "webViews": 0
+    },
+    {
+      "round": 3,
+      "product": "GPUI",
+      "privateMiB": 127.59,
+      "workingSetMiB": 114.99,
+      "processes": 3,
+      "webViews": 0
+    },
+    {
+      "round": 3,
+      "product": "WPF",
+      "privateMiB": 440.24,
+      "workingSetMiB": 671.34,
+      "processes": 9,
+      "webViews": 6
+    },
+    {
+      "round": 4,
+      "product": "WPF",
+      "privateMiB": 438.38,
+      "workingSetMiB": 662.78,
+      "processes": 9,
+      "webViews": 6
+    },
+    {
+      "round": 4,
+      "product": "GPUI",
+      "privateMiB": 127.18,
+      "workingSetMiB": 114.62,
+      "processes": 3,
+      "webViews": 0
+    }
+  ]
+}

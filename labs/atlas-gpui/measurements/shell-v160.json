@@ -1,0 +1,98 @@
+{
+  "rounds": 4,
+  "directoryItems": 100000,
+  "delayAfterReadyMs": 750,
+  "terminal": "Git Bash",
+  "sha256": [
+    {
+      "name": "WPF",
+      "sha256": "9CDC4A0ADF61434B2038EC361B13B72F345EFD98CBD59569C5905D44021E587C"
+    },
+    {
+      "name": "GPUI",
+      "sha256": "93E75A147DA77DF27FD8F7AEF0CA5CC00DFAB08C69103EF7F530A4993139BF8F"
+    }
+  ],
+  "runs": [
+    {
+      "round": 0,
+      "product": "WPF",
+      "privateMiB": 444.69,
+      "workingSetMiB": 696.82,
+      "processes": 9,
+      "webViews": 6
+    },
+    {
+      "round": 0,
+      "product": "GPUI",
+      "privateMiB": 128.89,
+      "workingSetMiB": 118.67,
+      "processes": 3,
+      "webViews": 0
+    },
+    {
+      "round": 1,
+      "product": "GPUI",
+      "privateMiB": 128.83,
+      "workingSetMiB": 118.8,
+      "processes": 3,
+      "webViews": 0
+    },
+    {
+      "round": 1,
+      "product": "WPF",
+      "privateMiB": 438.58,
+      "workingSetMiB": 689.5,
+      "processes": 9,
+      "webViews": 6
+    },
+    {
+      "round": 2,
+      "product": "WPF",
+      "privateMiB": 435.14,
+      "workingSetMiB": 687.64,
+      "processes": 9,
+      "webViews": 6
+    },
+    {
+      "round": 2,
+      "product": "GPUI",
+      "privateMiB": 127.96,
+      "workingSetMiB": 118.3,
+      "processes": 3,
+      "webViews": 0
+    },
+    {
+      "round": 3,
+      "product": "GPUI",
+      "privateMiB": 129.52,
+      "workingSetMiB": 119.11,
+      "processes": 3,
+      "webViews": 0
+    },
+    {
+      "round": 3,
+      "product": "WPF",
+      "privateMiB": 443.48,
+      "workingSetMiB": 694.59,
+      "processes": 9,
+      "webViews": 6
+    },
+    {
+      "round": 4,
+      "product": "WPF",
+      "privateMiB": 441.04,
+      "workingSetMiB": 690.95,
+      "processes": 9,
+      "webViews": 6
+    },
+    {
+      "round": 4,
+      "product": "GPUI",
+      "privateMiB": 128.27,
+      "workingSetMiB": 118.34,
+      "processes": 3,
+      "webViews": 0
+    }
+  ]
+}

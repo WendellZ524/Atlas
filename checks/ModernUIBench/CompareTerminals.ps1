@@ -46,10 +46,19 @@ function Measure-AtlasWpfTree([int]$round) {
    $app.Refresh()
    if ($app.HasExited -or $clock.Elapsed.TotalSeconds -gt 20){throw 'Missing WPF window'}
   }until ($app.MainWindowHandle -ne 0)
-  $ui=[System.Windows.Automation.AutomationElement]::FromHandle($app.MainWindowHandle)
+  # WPF may briefly expose an intermediate HWND. Reacquire the root until
+  # the real terminal button exists on the current desktop window.
   do{
    Start-Sleep -Milliseconds 75
-   $btn=Find-Control $ui 'TerminalButton'
+   $app.Refresh()
+   if($app.HasExited){throw "WPF exited before showing the terminal"}
+   $btn=$null
+   if($app.MainWindowHandle -ne 0){
+     try {
+       $ui=[System.Windows.Automation.AutomationElement]::FromHandle($app.MainWindowHandle)
+       $btn=Find-Control $ui 'TerminalButton'
+     } catch [System.Windows.Automation.ElementNotAvailableException] { $btn=$null }
+   }
    if($clock.Elapsed.TotalSeconds -gt 25){throw 'No WPF terminal'}
   } until($btn -and $btn.Current.IsEnabled)
   $btn.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
