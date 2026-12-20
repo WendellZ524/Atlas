@@ -2,7 +2,16 @@
 
 Atlas 是独立运行的中文 Windows 文件管理器。可以在多个标签间整理文件，在后台复制目录，或从空间分布图定位到需要处理的文件。
 
-## 主线体验版 1.5.0 · Windows x64
+## Atlas 1.5.0 · Windows x64
+
+| 下载 | 适用场景 | 解压后启动 |
+|---|---|---|
+| [Atlas 正式版](https://github.com/WendellZ524/Atlas/releases/download/v1.5.0/Atlas-win-x64.zip) | 双栏和多标签、批量复制、Robocopy、空间分析与多种 Shell。自带 .NET 运行时，内置终端需要 WebView2 Runtime。 | `Atlas.exe` |
+| [GPUI 实验版](https://github.com/WendellZ524/Atlas/releases/download/v1.5.0/Atlas-gpui-lab-win-x64.zip) | Rust 原生界面、程序图标、磁盘用量、空间分布图和最大文件定位。需要 Microsoft Visual C++ x64 运行库。终端使用本机 Git for Windows，无需 WebView2。 | `atlas-gpui.exe` 只读浏览，`Atlas-Terminal.cmd` 启用 Git Bash 和单文件复制 |
+
+两个便携包可分别解压到新目录，都不会自动接管 Win + E。可以用 PowerShell 的 `Get-FileHash` 核对 [SHA-256 校验值](https://github.com/WendellZ524/Atlas/releases/download/v1.5.0/SHA256SUMS.txt)。[发行说明](https://github.com/WendellZ524/Atlas/releases/tag/v1.5.0) · [发布前验证](docs/verification.md)
+
+### 正式版的新功能
 
 - 在列表或空格预览里按 Ctrl 并滚动鼠标，或按 Ctrl 加号、减号缩放。Ctrl + 0 还原。文件浏览按详情 → 列表 → 小图标 → 大图标 → 超大图标切换。列表由上向下排列，图标视图横向铺开。右下角显示当前模式，点模式名回到详情。每个标签独立。图片预览默认适应窗口，放大后可滚动查看；文本预览调整字号。
 - 文件夹在各档缩放下复用矢量图标。本地文件按需读取 Windows 缩略图，缺少提供程序时显示文件图标。大图标下，常见文本和代码文件会显示开头最多 384 个字符。网络路径、脱机文件和重解析点等不主动加载缩略图。
@@ -10,21 +19,28 @@ Atlas 是独立运行的中文 Windows 文件管理器。可以在多个标签�
 - 在文件列表按 Ctrl+C 复制选中的文件。在终端按 Ctrl+C 中断命令或取消当前输入，选中文字时也一样。要复制终端文字，选中后点右键或按 Ctrl+Shift+C。
 - 在文件列表选中一项后按空格快速预览，Esc 关闭。常用文本最多显示 32,768 个字符。PNG 和 JPEG 限 12 MiB、1,600 万像素。其他项目显示基本信息。
 - Ctrl + L 或 Alt + D 编辑地址，Ctrl + F 筛选当前目录，筛选框内按 Esc 清除。鼠标侧键可后退、前进，地址栏左侧的文件夹图标可跳转到任意上级目录。
+- 修复 Git Bash 调整终端尺寸后偶尔丢失命令首字符的问题。
 - 右上角切换浅色和深色，偏好保存在当前用户的 `%LOCALAPPDATA%\Atlas\theme.txt`。后台复制时点顶部进度可查看详情。终端工具栏可最大化或还原当前会话。
 
-当前源码包含内置终端和独立的 Agent 命令行工具。运行 `./build.ps1` 后，将 `dist/Atlas-win-x64.zip` 解压到新目录，双击 `Atlas.exe`。终端需要 WebView2 Runtime 和本机已有的 Shell。[发布前验证](docs/verification.md)
+### GPUI 实验版的空间分析
 
-## 已发布版本 1.4.0
+在左侧“此电脑”查看卷标、已用比例和剩余空间。点盘符旁的图表按钮分析整盘，点文件区的“分析空间”扫描当前目录。支持的本地 NTFS 卷根优先读取 MFT，需要时单独请求管理员授权。点击矩形进入目录，在“最大文件”中双击文件即可回到文件列表定位。
+
+[GPUI 实验版](labs/atlas-gpui/README.md)启用终端后可以粘贴 Atlas 窗口内复制的单个本地普通文件。同名跳过。退出窗口将结束 Shell 及其子进程，请先保存工作。[终端操作与限制](docs/gpui-terminal.md)
+
+## 历史版本
+
+### 1.4.0
 
 [下载 Atlas 1.4.0 · Windows x64 ZIP](https://github.com/WendellZ524/Atlas/releases/download/v1.4.0/Atlas-win-x64.zip)。此版本尚未包含上方 1.5.0 的界面改动。
 
-### 历史版本 1.3.1
+### 1.3.1
 
 下载便携包，解压后双击 `Atlas.exe`。包内自带 .NET 桌面运行时，适用于 Windows x64。常用时可将程序固定到任务栏。[下载 Atlas 1.3.1 · Windows x64 ZIP](https://github.com/WendellZ524/Atlas/releases/download/v1.3.1/Atlas-win-x64.zip)
 
 在终端执行 `Atlas.exe "D:\项目"` 会直接打开目录，传入文件路径会在所属目录中选中它。
 
-## 1.3.1 常用操作
+## 常用操作
 
 | 目的 | 在 Atlas 中操作 |
 |---|---|
@@ -48,15 +64,15 @@ Atlas 是独立运行的中文 Windows 文件管理器。可以在多个标签�
 
 空间分析默认对本地 NTFS 整盘直接读取主文件表（MFT）。普通权限窗口按次向 Windows 申请管理员授权。选择“普通目录扫描”可用当前账户枚举整盘，扫描文件夹、共享和 exFAT 时也会采用目录枚举。两种方式都按逻辑大小汇总，硬链接按路径计数，并提供全树前 100 个大文件。[MFT 使用与统计口径](docs/ntfs-mft.md) · [普通目录扫描与 WizTree 的实测](docs/directory-scan-1.3.1.md)
 
-## 1.4.0 新功能 · 内置终端
+## 正式版内置终端
 
-在 1.4.0 中，在文件浏览右上角点“终端”或按 Ctrl + 反引号。终端输入 `cd` 后文件列表会跟随，双击文件夹时空闲终端也会切换目录。支持每个文件标签多会话、路径拖入及联动开关。启动或反向同步时紧接着输入的 `cd` 也会更新文件列表。已发布的 1.3.1 下载包不包含此功能。
+在文件浏览右上角点“终端”或按 Ctrl + 反引号。终端输入 `cd` 后文件列表会跟随，双击文件夹时空闲终端也会切换目录。支持每个文件标签多会话、路径拖入及联动开关。启动或反向同步时紧接着输入的 `cd` 也会更新文件列表。已发布的 1.3.1 下载包不包含此功能。
 
 [终端使用说明](docs/terminal.md) · [Agent 命令行与 MCP](docs/shell-host.md)
 
 ## 同一主线上的 Rust 候选与交互原型
 
-正式下载使用上面的 WPF 版。`main` 同时收录独立构建的 Rust / Win32 桌面程序和使用模拟文件的界面原型。
+正式下载使用上面的 WPF 版。GPUI 实验版单独打包。`main` 同时收录独立构建的 Rust / Win32 桌面程序和使用模拟文件的界面原型。
 
 | 入口 | 如何使用 |
 |---|---|
@@ -88,4 +104,4 @@ dotnet run -c Release --project src/Atlas/Atlas.csproj
 
 ## 许可证
 
-Atlas 原创代码使用 MIT 许可证。扫描与树图模块包含改编的 DriveVisualizer 代码，其版权与许可声明随包保留。WPF 包的 `licenses/` 收录 .NET 运行时许可及第三方声明，Rust 包的同名目录按依赖名称和版本收录 Cargo 依赖的许可文件。[MIT 许可证](LICENSE) · [第三方代码声明](THIRD-PARTY-NOTICES.txt)
+Atlas 原创代码使用 MIT 许可证。扫描与树图模块包含改编的 DriveVisualizer 代码，其版权与许可声明随包保留。WPF 包的 `licenses/` 收录 .NET 运行时许可及第三方声明，Rust 桌面包的同名目录收录 Cargo 依赖的许可文件。GPUI 实验包在 `licenses/` 中附有依赖许可汇总和 Rust 标准库声明。[MIT 许可证](LICENSE) · [第三方代码声明](THIRD-PARTY-NOTICES.txt)

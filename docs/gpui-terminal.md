@@ -2,12 +2,14 @@
 
 2026-12-16 · [启动方式](../labs/atlas-gpui/README.md) · [浏览实验](gpui-validation.md) · [复测脚本](../checks/ModernUIBench/README.md)
 
-**GPUI 实验版已移除 WebView2 和 xterm.js。** 在同一台机器、同一个 10 万文件目录中，两版都打开 Git Bash 时，进程树专用内存中位数从 318.40 MiB 降至 126.44 MiB，减少约 60%。正式 WPF 窗口及 Win+E 入口保持原样。
+**GPUI 实验版已移除 WebView2 和 xterm.js。** 在同一台机器、同一个 10 万文件目录中，两版都打开 Git Bash 时，进程树专用内存中位数从 318.40 MiB 降至 126.44 MiB，减少约 60%。便携包不自动更改 Win + E 快捷键。
 
 ## 试用
 
+解压 [GPUI 实验包](https://github.com/WendellZ524/Atlas/releases/download/v1.5.0/Atlas-gpui-lab-win-x64.zip)，双击 `Atlas-Terminal.cmd`，也可以在解压目录的 PowerShell 中执行以下命令。
+
 ```powershell
-& '.\artifacts\atlas-gpui-terminal\atlas-gpui.exe' $HOME --terminal-lab
+& '.\atlas-gpui.exe' $HOME --terminal-lab
 ```
 
 仓库新检出时请按[构建说明](../labs/atlas-gpui/README.md)运行编译出的程序。本机需要 Git for Windows。省略实验参数会进入默认只读浏览。启用终端时，Shell 以当前用户权限运行，单文件复制会写入真实文件。
