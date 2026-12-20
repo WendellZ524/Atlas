@@ -49,10 +49,8 @@ internal sealed class ConPty : IDisposable
     private static int Size(int columns, int rows) =>
         Math.Clamp(columns, 1, 1000) | (Math.Clamp(rows, 1, 1000) << 16);
 
-    internal void Resize(int columns, int rows)
-    {
-        if (console != 0) ResizePseudoConsole(console, Size(columns, rows));
-    }
+    internal bool Resize(int columns, int rows) =>
+        console != 0 && ResizePseudoConsole(console, Size(columns, rows)) >= 0;
 
     internal int Wait()
     {

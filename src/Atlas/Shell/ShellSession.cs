@@ -39,8 +39,10 @@ internal sealed class ShellSession(string engine, string directory) : IDisposabl
 
     internal event Action<string>? Output, DirectoryChanged;
     internal event Action<int>? Exited;
-    private readonly System.Threading.Channels.Channel<string> inputQueue =
-        System.Threading.Channels.Channel.CreateUnbounded<string>();
+    private readonly record struct Input(string? Text, int Columns = 0, int Rows = 0);
+    private readonly System.Threading.Channels.Channel<Input> inputQueue =
+        System.Threading.Channels.Channel.CreateUnbounded<Input>();
+    private volatile bool win32Input;
     private readonly ConPty pty = new();
     private readonly object sync = new();
     private bool started, stopped, idle;
@@ -116,8 +118,20 @@ internal sealed class ShellSession(string engine, string directory) : IDisposabl
         {
             using var reader = new StreamReader(pty.Output, Encoding.UTF8, false, 4096, true);
             var buffer = new char[4096];
+            // Only the initial ConPTY greeting opts in. It can span several reads.
+            const string greeting = "\u001b[?9001h";
+            int matched = 0;
             while (reader.Read(buffer, 0, buffer.Length) is int n && n > 0)
+            {
+                if (engine == Git && matched >= 0 && !win32Input)
+                {
+                    int take = Math.Min(n, greeting.Length - matched);
+                    matched = buffer.AsSpan(0, take).SequenceEqual(greeting.AsSpan(matched, take))
+                        ? matched + take : -1;
+                    win32Input = matched == greeting.Length;
+                }
                 Output?.Invoke(new string(buffer, 0, n));
+            }
         }
         catch (IOException) { }
         catch (ObjectDisposedException) { }
@@ -224,7 +238,12 @@ internal sealed class ShellSession(string engine, string directory) : IDisposabl
 
     internal void Resize(int columns, int rows)
     {
-        lock (sync) if (!stopped && started) pty.Resize(columns, rows);
+        lock (sync)
+        {
+            if (stopped || !started) return;
+            if (engine == Git) inputQueue.Writer.TryWrite(new Input(null, columns, rows));
+            else pty.Resize(columns, rows);
+        }
     }
 
     internal void Write(string input)
@@ -237,7 +256,7 @@ internal sealed class ShellSession(string engine, string directory) : IDisposabl
             // They belong to the terminal protocol and never edit the command line.
             if (input is "\u001b[I" or "\u001b[O")
             {
-                inputQueue.Writer.TryWrite(input);
+                inputQueue.Writer.TryWrite(new Input(input));
                 return;
             }
             int submit = input.LastIndexOfAny(['\r', '\n', '\x03']);
@@ -255,7 +274,7 @@ internal sealed class ShellSession(string engine, string directory) : IDisposabl
             if (submit >= 0) atPrompt = false;
             editing = submit != input.Length - 1;
             idle = false;
-            inputQueue.Writer.TryWrite(input);
+            inputQueue.Writer.TryWrite(new Input(input));
         }
     }
 
@@ -264,7 +283,21 @@ internal sealed class ShellSession(string engine, string directory) : IDisposabl
         try
         {
             await foreach (var input in inputQueue.Reader.ReadAllAsync())
-                pty.Input.Write(Encoding.UTF8.GetBytes(input));
+            {
+                if (input.Text is { } text)
+                {
+                    pty.Input.Write(Encoding.UTF8.GetBytes(text));
+                    continue;
+                }
+                // Git Bash can swallow the next input record after a resize. Keep the
+                // resize and a character-free key release ahead of any typed text.
+                lock (sync)
+                {
+                    if (stopped) return;
+                    if (!pty.Resize(input.Columns, input.Rows) || !win32Input) continue;
+                }
+                pty.Input.Write("\u001b[0;0;0;0;0;1_"u8);
+            }
         }
         catch (IOException) { Dispose(); }
         catch (ObjectDisposedException) { }

@@ -54,6 +54,20 @@ try
             session.Write("\u001b[O");
             session.Write("\u001b[I");
             if (!session.IsIdle) throw new Exception("focus notifications changed prompt state");
+            if (engine == "Git Bash")
+            {
+                // Do not match the echoed input or a resize repaint of the last command.
+                for (int turn = 0; turn < 12; turn++)
+                {
+                    session.Resize(120, turn % 2 == 0 ? 20 : 30);
+                    await Task.Delay(50);
+                    session.Write($"printf 'ATLAS_RESIZE_%s\\n' '{turn:D2}'\r");
+                    Until(() => session.IsIdle);
+                    var marker = $"ATLAS_RESIZE_{turn:D2}";
+                    if (!SpinWait.SpinUntil(() => string.Concat(output).Contains(marker), 1000))
+                        throw new Exception($"Git Bash lost input after resize at turn {turn}");
+                }
+            }
             Pass("startup");
             using (var queued = new ShellSession(engine, root))
             {
