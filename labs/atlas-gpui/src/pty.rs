@@ -258,9 +258,11 @@ fn run(
     let reports = Reports::create()?;
     let (console, mut stdin, stdout) = Console::open()?;
     let tx = events.clone();
+    let win32_input = Arc::new(AtomicBool::new(false));
+    let advertised = Arc::clone(&win32_input);
     let reader = thread::Builder::new()
         .name("atlas-output".into())
-        .spawn(move || read_output(stdout, &tx))?;
+        .spawn(move || read_output(stdout, &tx, &advertised))?;
     let process = Process::start(
         &console,
         cwd,
@@ -279,12 +281,23 @@ fn run(
                 match input.recv_timeout(Duration::from_millis(30)) {
                     Ok(text) => {
                         let dimensions = size.swap(0, Ordering::AcqRel);
-                        if dimensions != 0
-                            && let Err(e) =
-                                sizer.resize((dimensions >> 16) as u16, dimensions as u16)
-                        {
-                            let _ = errors.send(Event::Error(e.to_string()));
-                            break;
+                        if dimensions != 0 {
+                            let resized =
+                                sizer.resize((dimensions >> 16) as u16, dimensions as u16);
+                            if let Err(e) = resized {
+                                let _ = errors.send(Event::Error(e.to_string()));
+                                break;
+                            }
+                            // Git Bash can consume the first input record after a resize.
+                            // Only on a host that advertised Win32 input, follow the resize
+                            // with a key-up record with no virtual key, scan code or text.
+                            // This goes down this session's pipe, never to the desktop.
+                            if win32_input.load(Ordering::Acquire)
+                                && let Err(e) = stdin.write_all(b"\x1b[0;0;0;0;0;1_")
+                            {
+                                let _ = errors.send(Event::Error(e.to_string()));
+                                break;
+                            }
                         }
                         if stdin.write_all(text.as_bytes()).is_err() {
                             break;
@@ -313,7 +326,9 @@ fn run(
     Ok(code)
 }
 
-fn read_output(mut stream: impl Read, tx: &SyncSender<Event>) {
+fn read_output(mut stream: impl Read, tx: &SyncSender<Event>, win32_input: &AtomicBool) {
+    // Only the initial ConPTY greeting opts in. Ignore later child output.
+    let mut greeting = b"\x1b[?9001h".as_slice();
     let mut buf = [0; 8192];
     let mut pending = 0;
     loop {
@@ -323,6 +338,17 @@ fn read_output(mut stream: impl Read, tx: &SyncSender<Event>) {
             Err(error) if error.kind() == io::ErrorKind::Interrupted => continue,
             Err(_) => break,
         };
+        if !greeting.is_empty() {
+            let count = greeting.len().min(n);
+            if buf[pending..pending + count] == greeting[..count] {
+                greeting = &greeting[count..];
+                if greeting.is_empty() {
+                    win32_input.store(true, Ordering::Release);
+                }
+            } else {
+                greeting = &[];
+            }
+        }
         let len = pending + n;
         let mut bytes = &buf[..len];
         let mut text = String::with_capacity(len);
@@ -360,11 +386,29 @@ fn read_output(mut stream: impl Read, tx: &SyncSender<Event>) {
 mod tests {
     use super::*;
     #[test]
+    fn only_the_conpty_greeting_enables_win32_input_even_across_reads() {
+        for (output, expected) in [
+            ("\x1b[?9001h\x1b[?1004h", true),
+            ("\x1b[?9001l", false),
+            ("\x1b[?9001", false),
+            ("text\x1b[?9001h", false),
+        ] {
+            for i in 1..output.len() {
+                let (tx, _rx) = mpsc::sync_channel(8);
+                let mode = AtomicBool::new(false);
+                let bytes = output.as_bytes();
+                read_output(bytes[..i].chain(&bytes[i..]), &tx, &mode);
+                assert_eq!(mode.load(Ordering::Acquire), expected, "split at {i}");
+            }
+        }
+    }
+
+    #[test]
     fn terminal_output_keeps_utf8_across_pipe_reads() {
         let bytes = "目录📁".as_bytes();
         for i in 1..bytes.len() {
             let (tx, rx) = mpsc::sync_channel(8);
-            read_output(bytes[..i].chain(&bytes[i..]), &tx);
+            read_output(bytes[..i].chain(&bytes[i..]), &tx, &AtomicBool::new(false));
             drop(tx);
             let text: String = rx
                 .into_iter()

@@ -560,12 +560,28 @@ impl Render for Browser {
                         String::new()
                     })
             );
-            let caption = if self.dock.as_ref().is_some_and(|dock| dock.read(cx).check) {
-                let index = self.selected.map(|i| i.to_string()).unwrap_or_default();
-                format!("{caption} | selected={index}")
-            } else {
-                caption
-            };
+            let caption =
+                if let Some(dock) = self.dock.as_ref().map(|d| d.read(cx)).filter(|d| d.check) {
+                    let index = self.selected.map(|i| i.to_string()).unwrap_or_default();
+                    if self.system_clipboard_check {
+                        format!(
+                            "{caption} | pubseq={} | rejected={} | selected={index}",
+                            dock.published_sequence,
+                            self.error.is_some()
+                        )
+                    } else {
+                        let ime = if dock.is_composing() {
+                            "terminal"
+                        } else if self.filter.read(cx).is_composing() {
+                            "filter"
+                        } else {
+                            "none"
+                        };
+                        format!("{caption} | selected={index} | ime={ime}")
+                    }
+                } else {
+                    caption
+                };
             let handle = self.scroll.clone();
             let (decoded, failed) = (self.thumbs.decoded, self.thumbs.failed);
             let height = if self.grid { 148. } else { 39. };

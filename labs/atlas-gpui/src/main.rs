@@ -56,6 +56,34 @@ struct Browser {
     notice: Option<String>,
     copying: bool,
     terminal_lab: bool,
+    system_clipboard_check: bool,
+}
+
+// The filter and the terminal share one HWND. Switching GPUI focus alone
+// leaves the old IME candidate list attached to the newly focused editor.
+fn cancel_composition(window: &Window) {
+    use windows_sys::Win32::UI::Input::{
+        Ime::{CPS_CANCEL, ImmGetContext, ImmNotifyIME, ImmReleaseContext, NI_COMPOSITIONSTR},
+        KeyboardAndMouse::GetFocus,
+    };
+    // GPUI delivers blur after painting the frame. Redraw the old editor
+    // even when no new keystroke or PTY output follows the focus change.
+    window.on_next_frame(|window, _| window.refresh());
+    let Ok(handle) = terminal::native_handle(window) else {
+        return;
+    };
+    let hwnd = handle as _;
+    // Only cancel Atlas's own active input context. A thread can have other windows.
+    unsafe {
+        if GetFocus() != hwnd {
+            return;
+        }
+        let context = ImmGetContext(hwnd);
+        if !context.is_null() {
+            ImmNotifyIME(context, NI_COMPOSITIONSTR, CPS_CANCEL, 0);
+            ImmReleaseContext(hwnd, context);
+        }
+    }
 }
 
 fn profile() -> PathBuf {
@@ -66,7 +94,7 @@ fn profile() -> PathBuf {
 
 impl Browser {
     fn new(path: PathBuf, window: &mut Window, cx: &mut Context<Self>) -> Self {
-        let filter = cx.new(Filter::new);
+        let filter = cx.new(|cx| Filter::new(window, cx));
         cx.subscribe(&filter, |this, field, _: &filter::Changed, cx| {
             let text = field.read(cx).text().to_owned();
             this.search(text, cx);
@@ -99,6 +127,7 @@ impl Browser {
             notice: None,
             copying: false,
             terminal_lab: false,
+            system_clipboard_check: false,
             probe: std::env::var_os("ATLAS_GPUI_PROBE").as_deref() == Some("1".as_ref()),
         };
         if view.probe && std::env::var_os("ATLAS_GPUI_PROBE_FIND").as_deref() == Some("1".as_ref())
@@ -118,7 +147,13 @@ impl Browser {
                 .any(|arg| arg == "--terminal-lab")
         {
             view.terminal_lab = true;
-            if view.probe {
+            if check {
+                cx.observe(&view.filter, |_, _, cx| cx.notify()).detach();
+                view.system_clipboard_check = std::env::var_os("ATLAS_GPUI_SYSTEM_CLIPBOARD")
+                    .as_deref()
+                    == Some("1".as_ref());
+            }
+            if view.probe && !view.system_clipboard_check {
                 file_keys::use_private_clipboard();
             }
             let browser = cx.weak_entity();
@@ -291,7 +326,8 @@ impl Browser {
             .dock
             .as_ref()
             .is_some_and(|d| d.read(cx).focus.is_focused(window))
-            || self.filter.read(cx).is_composing()
+            || (self.filter.read(cx).is_composing()
+                && self.filter.focus_handle(cx).is_focused(window))
         {
             return;
         }

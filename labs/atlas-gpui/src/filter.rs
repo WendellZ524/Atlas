@@ -81,6 +81,15 @@ impl Edit {
         }
     }
 
+    fn cancel_composition(&mut self) -> bool {
+        if self.marked.take().is_none() {
+            return false;
+        }
+        self.display.clone_from(&self.committed);
+        (self.anchor, self.caret) = self.before_composition;
+        true
+    }
+
     fn replace(
         &mut self,
         native_range: Option<Range<usize>>,
@@ -90,10 +99,7 @@ impl Edit {
     ) {
         // An empty Windows composition cancels preedit. Restore any selection it displaced.
         if text.is_empty() && (composing || (native_range.is_none() && self.marked.is_some())) {
-            if self.marked.take().is_some() {
-                self.display.clone_from(&self.committed);
-                (self.anchor, self.caret) = self.before_composition;
-            }
+            self.cancel_composition();
             return;
         }
         if composing && self.marked.is_none() {
@@ -125,9 +131,18 @@ impl Edit {
 }
 
 impl Filter {
-    pub fn new(cx: &mut Context<Self>) -> Self {
+    pub fn new(window: &mut Window, cx: &mut Context<Self>) -> Self {
+        let focus = cx.focus_handle();
+        cx.on_blur(&focus, window, |this, window, cx| {
+            if this.edit.cancel_composition() {
+                this.layout = None;
+                crate::cancel_composition(window);
+                cx.notify();
+            }
+        })
+        .detach();
         Self {
-            focus: cx.focus_handle(),
+            focus,
             edit: Edit::default(),
             layout: None,
             scroll: px(0.),
@@ -293,6 +308,15 @@ impl Filter {
                 ));
             }
         });
+        if focused
+            && self.is_composing()
+            && self
+                .layout
+                .as_ref()
+                .is_none_or(|(_, prior)| *prior != origin)
+        {
+            window.invalidate_character_coordinates();
+        }
         self.layout = Some((line, origin));
     }
 }
@@ -398,6 +422,9 @@ impl EntityInputHandler for Filter {
         window: &mut Window,
         cx: &mut Context<Self>,
     ) {
+        if !self.focus.is_focused(window) {
+            return;
+        }
         self.edit.replace(range, text, false, None);
         window.notify_text_input_changed(&self.focus);
         self.changed(cx);
@@ -411,6 +438,9 @@ impl EntityInputHandler for Filter {
         window: &mut Window,
         cx: &mut Context<Self>,
     ) {
+        if !self.focus.is_focused(window) {
+            return;
+        }
         self.edit.replace(range, text, true, selection);
         window.notify_text_input_changed(&self.focus);
         self.changed(cx);
@@ -478,6 +508,21 @@ mod tests {
         assert_eq!(edit.display, "文档");
         assert_eq!((edit.anchor, edit.caret), ("文档".len(), 0));
         assert!(edit.marked.is_none());
+    }
+
+    #[test]
+    fn focus_loss_discards_incomplete_pinyin_but_preserves_committed_query() {
+        let mut edit = Edit::default();
+        edit.replace(None, "你好.txt", false, None);
+        assert!(edit.commit_if_ready());
+        edit.anchor = 6;
+        edit.caret = 10;
+        edit.replace(None, "ni'hao", true, None);
+        assert!(edit.cancel_composition());
+        assert!(!edit.commit_if_ready());
+        assert_eq!(edit.display, "你好.txt");
+        assert_eq!(edit.selection(), 6..10);
+        assert!(!edit.cancel_composition());
     }
 
     #[test]

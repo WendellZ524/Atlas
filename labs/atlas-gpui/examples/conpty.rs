@@ -97,6 +97,68 @@ impl Probe {
     }
 }
 
+// Compare the same command with and without a resize. This deliberately skips
+// window messages, input methods and GPUI. No user input or startup scripts.
+fn check_resize_input(probe: &mut Probe, root: &Path) {
+    // Split markers in the input so that echoed commands cannot satisfy the check.
+    // If the first 'e' disappears, "cho" is a local function with a distinct result.
+    probe.send("function cho { echo ATLAS_\"MISSING_$2\"; }; echo ATLAS_\"READY\"\r");
+    probe.wait_output("ATLAS_READY");
+    probe.prompt(root);
+    const ROUNDS: usize = 16;
+    let mut failures = 0;
+    for resize in [false, true] {
+        let mut missing = 0;
+        let mut other = 0;
+        for round in 0..ROUNDS {
+            thread::sleep(Duration::from_millis(200));
+            if resize {
+                probe
+                    .session
+                    .resize(122, if round % 2 == 0 { 20 } else { 12 });
+            }
+            thread::sleep(Duration::from_millis(225));
+            probe.output.clear();
+            // ConPTY may redraw the entire scrollback after a resize.
+            // Old markers must never count as results for this round.
+            let id = round + usize::from(resize) * ROUNDS;
+            probe.send(&format!(
+                "echo ATLAS_\"FIRST_{id:02}\" {id:02}; echo ATLAS_\"END_{id:02}\"\r"
+            ));
+            probe.wait_output(&format!("ATLAS_END_{id:02}"));
+            probe.prompt(root);
+            if probe.output.contains(&format!("ATLAS_MISSING_{id:02}")) {
+                missing += 1;
+            } else if !probe.output.contains(&format!("ATLAS_FIRST_{id:02}")) {
+                other += 1;
+            }
+        }
+        println!("resize={resize} rounds={ROUNDS} missing_first={missing} other={other}");
+        failures += missing + other;
+    }
+    // Neither a pending input line nor a running reader should see extra text.
+    probe.send("echo ATLAS_\"PEND");
+    probe.wait_output("PEND");
+    probe.session.resize(110, 16);
+    thread::sleep(Duration::from_millis(100));
+    probe.send("ING\"\r");
+    probe.wait_output("ATLAS_PENDING");
+    probe.prompt(root);
+    probe.send(
+        "echo ATLAS_\"READ\"; IFS= read -r v && [[ $v == '中文 ok' ]] && echo ATLAS_\"EXACT\"\r",
+    );
+    probe.wait_output("ATLAS_READ");
+    probe.session.resize(120, 18);
+    thread::sleep(Duration::from_millis(100));
+    probe.send("中文 ok\r");
+    probe.wait_output("ATLAS_EXACT");
+    probe.prompt(root);
+    println!("PASS resize preserves a pending command and exact Unicode input");
+    probe.send("exit 0\r");
+    probe.expect_exit(0);
+    assert_eq!(failures, 0, "Git Bash input changed");
+}
+
 fn main() {
     let workspace = Workspace::create();
     let root = &workspace.0;
@@ -105,6 +167,12 @@ fn main() {
         session: Session::start(root).unwrap(),
         output: String::new(),
     };
+    if env::args().nth(1).as_deref() == Some("--resize-input") {
+        probe.session.resize(122, 12);
+        probe.prompt(root);
+        check_resize_input(&mut probe, root);
+        return;
+    }
     probe.prompt(root);
     probe.send("cd '中文 dir'\r");
     probe.prompt(&child);

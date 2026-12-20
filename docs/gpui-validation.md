@@ -32,7 +32,7 @@
 
 初版虚拟列表在测量第一行高度时触发了图片访问，滚到末页后损坏图仍占据缓存。修复后只有实际绘制的行请求解码。首次到末页时缓存中有 128 张成功图片，返回首屏后重新解码 34 张并记录 1 项失败，再次往返没有新增解码。下一步可以把解码任务调度与重绘频率分开测试，保留可见范围、并发和容量限制。
 
-**中文与编辑。** [Ctrl+F](../labs/atlas-gpui/measurements/keyboard.json) 和[点击](../labs/atlas-gpui/measurements/click.json)各通过 12 个检查点。内部派发快捷键，向独立测试窗口投递字符，验证中文、表情、Delete、退格和 Esc。组合文本提交、取消和 UTF-16 边界另有单元测试。未实测系统输入法候选窗、选词或跨屏 DPI。
+**中文与编辑。** [Ctrl+F](../labs/atlas-gpui/measurements/keyboard.json) 和[点击](../labs/atlas-gpui/measurements/click.json)各通过 12 个检查点。内部派发快捷键，向独立测试窗口投递字符，验证中文、表情、Delete、退格和 Esc。组合文本提交、取消和 UTF-16 边界另有单元测试。第一轮未覆盖系统输入法和跨屏 DPI。后续[已用微软拼音验证选词、取消及终端切换](gpui-terminal.md)。
 
 **终端。** [独立 Rust ConPTY 程序](../labs/atlas-gpui/examples/conpty.rs)在 Git Bash 中验证含空格的中文路径、独立工作目录报告、96×25 到 120×32 调整、Ctrl+C 中断前台命令后复用会话、正常和强制关闭后无活动子进程。未将终端嵌入 GPUI，也未覆盖 PowerShell。现有 [WPF 终端](terminal.md)还负责 WebView2、xterm.js、键盘焦点与目录联动。
 

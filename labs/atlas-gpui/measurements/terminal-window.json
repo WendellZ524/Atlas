@@ -1,0 +1,80 @@
+{
+  "exe": "atlas-gpui.exe",
+  "sha256": "E9080B127D2D1861F557D6E4C1AC11D37F61D0BE81315EC3FE036422A2560455",
+  "suites": [
+    {
+      "name": "Input",
+      "method": "Optional in-app GPUI Ctrl+F. Targeted WM_CHAR, WM_KEYDOWN/UP and click. No OS IME.",
+      "startedUtc": "2026-12-20T08:22:55.3274616Z",
+      "passed": true,
+      "steps": [
+        "opened",
+        "GPUI Ctrl+F + WM_CHAR",
+        "Chinese",
+        "surrogate pair",
+        "left + delete",
+        "backspace",
+        "backspace clear",
+        "refilter",
+        "Esc clears query",
+        "Esc leaves filter",
+        "click after Esc",
+        "Esc after click"
+      ]
+    },
+    {
+      "name": "Click",
+      "method": "Optional in-app GPUI Ctrl+F. Targeted WM_CHAR, WM_KEYDOWN/UP and click. No OS IME.",
+      "startedUtc": "2026-12-20T08:22:57.6593166Z",
+      "passed": true,
+      "steps": [
+        "opened",
+        "click + WM_CHAR",
+        "Chinese",
+        "surrogate pair",
+        "left + delete",
+        "backspace",
+        "backspace clear",
+        "refilter",
+        "Esc clears query",
+        "Esc leaves filter",
+        "click after Esc",
+        "Esc after click"
+      ]
+    },
+    {
+      "name": "Terminal",
+      "method": "Native GPUI, ConPTY, Git Bash, private clipboard, targeted window messages",
+      "startedUtc": "2026-12-20T08:23:00.3085106Z",
+      "passed": true,
+      "steps": [
+        "start",
+        "linked",
+        "Delete edits terminal text",
+        "Bash ready after interrupt",
+        "Ctrl+C cancels input",
+        "native drag selection",
+        "right click copies",
+        "text paste",
+        "foreground command",
+        "native drag selection",
+        "Bash ready after interrupt",
+        "interrupt with selection",
+        "returned to parent",
+        "collapse",
+        "reopen",
+        "narrow window",
+        "restore window",
+        "destination",
+        "filter destination",
+        "paste preserves filter and selection",
+        "expanded terminal",
+        "return focus to terminal",
+        "enlarge",
+        "request end",
+        "stop",
+        "new terminal after full stop"
+      ]
+    }
+  ]
+}

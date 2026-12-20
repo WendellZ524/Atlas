@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-20",
+  "platform": "Windows x64",
+  "conhost": "10.0.26100.9949 (WinBuild.160101.0800)",
+  "git": "git version 2.53.0.windows.2",
+  "method": "Six independent concurrent sessions. In each, 16 commands at 122x12, then 16 alternating 122x20 and 122x12. Every result has a unique ID per session. Same example before extra partial-line and read checks.",
+  "variants": [
+    {
+      "afterResize": "No record",
+      "exampleSha256": "5476D2670B7460EC68A687F9AECCE8AC9EE8C2E24CB76DDA17E225C200DC6C36",
+      "sessions": [
+        {
+          "session": 1,
+          "fixed": {
+            "rounds": 16,
+            "missingFirst": 0,
+            "other": 0
+          },
+          "resized": {
+            "rounds": 16,
+            "missingFirst": 3,
+            "other": 0
+          }
+        },
+        {
+          "session": 2,
+          "fixed": {
+            "rounds": 16,
+            "missingFirst": 0,
+            "other": 0
+          },
+          "resized": {
+            "rounds": 16,
+            "missingFirst": 5,
+            "other": 0
+          }
+        },
+        {
+          "session": 3,
+          "fixed": {
+            "rounds": 16,
+            "missingFirst": 0,
+            "other": 0
+          },
+          "resized": {
+            "rounds": 16,
+            "missingFirst": 1,
+            "other": 0
+          }
+        }
+      ]
+    },
+    {
+      "afterResize": "Win32 key-up with all key and character fields zero if announced",
+      "exampleSha256": "01994FB85E3671A894F51165A1A3E6AF24CA2C923A498D1D0FB59BBDEA207CB8",
+      "sessions": [
+        {
+          "session": 1,
+          "fixed": {
+            "rounds": 16,
+            "missingFirst": 0,
+            "other": 0
+          },
+          "resized": {
+            "rounds": 16,
+            "missingFirst": 0,
+            "other": 0
+          }
+        },
+        {
+          "session": 2,
+          "fixed": {
+            "rounds": 16,
+            "missingFirst": 0,
+            "other": 0
+          },
+          "resized": {
+            "rounds": 16,
+            "missingFirst": 0,
+            "other": 0
+          }
+        },
+        {
+          "session": 3,
+          "fixed": {
+            "rounds": 16,
+            "missingFirst": 0,
+            "other": 0
+          },
+          "resized": {
+            "rounds": 16,
+            "missingFirst": 0,
+            "other": 0
+          }
+        }
+      ]
+    }
+  ]
+}

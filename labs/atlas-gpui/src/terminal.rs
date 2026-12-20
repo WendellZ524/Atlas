@@ -44,6 +44,7 @@ pub struct Dock {
     scroll_delta: f32,
     warning: Option<String>,
     probe_clipboard: Option<String>,
+    pub published_sequence: u32,
 }
 
 struct HeaderChanged;
@@ -62,8 +63,11 @@ pub(super) fn native_handle(window: &Window) -> Result<isize, String> {
 impl Dock {
     fn open(browser: &Browser, check: bool, window: &mut Window, cx: &mut Context<Self>) -> Self {
         let focus = cx.focus_handle();
-        cx.on_blur(&focus, window, |this, _, cx| {
-            this.input.clear();
+        cx.on_blur(&focus, window, |this, window, cx| {
+            if this.input.is_composing() {
+                this.input.clear();
+                crate::cancel_composition(window);
+            }
             this.dragging = false;
             cx.notify();
         })
@@ -94,7 +98,9 @@ impl Dock {
             dragging: false,
             scroll_delta: 0.,
             warning: None,
-            probe_clipboard: browser.probe.then(String::new),
+            published_sequence: 0,
+            probe_clipboard: (browser.probe && !(check && browser.system_clipboard_check))
+                .then(String::new),
         }
     }
 
@@ -143,8 +149,16 @@ impl Dock {
         if let Some(clipboard) = &mut self.probe_clipboard {
             file_keys::use_private_clipboard();
             *clipboard = text;
-        } else {
+        } else if !self.check || text == "ATLAS_SELECTED" {
             cx.write_to_clipboard(ClipboardItem::new_string(text));
+            self.note_publication();
+        }
+    }
+
+    pub fn note_publication(&mut self) {
+        if self.check && self.probe_clipboard.is_none() {
+            self.published_sequence =
+                unsafe { windows_sys::Win32::System::DataExchange::GetClipboardSequenceNumber() };
         }
     }
 
@@ -154,6 +168,10 @@ impl Dock {
             .clone()
             .or_else(|| cx.read_from_clipboard().and_then(|x| x.text()));
         if let Some(text) = data {
+            // A concurrent clipboard owner must never inject commands into the live check.
+            if self.check && self.probe_clipboard.is_none() && text != "ATLAS_中文📁" {
+                return;
+            }
             match self.screen.paste(&text) {
                 Ok(data) => self.send(&data),
                 Err(e) => self.warning = Some(e.into()),
@@ -177,6 +195,7 @@ impl Dock {
                 return;
             }
             self.input.clear();
+            crate::cancel_composition(window);
         }
         match command {
             Command::Input(text) => self.send(&text),
@@ -267,14 +286,18 @@ impl Dock {
             }
         }
         let focused = self.focus.is_focused(window);
+        let previous = self.caret;
         self.caret = paint::paint(
             &self.screen.term,
             bounds,
             focused,
-            self.input.text(),
+            &mut self.input,
             window,
             cx,
         );
+        if focused && self.input.is_composing() && self.caret != previous {
+            window.invalidate_character_coordinates();
+        }
     }
 
     // Limit work per frame even when a command produces unbounded output.
@@ -314,6 +337,10 @@ impl Dock {
             }
         }
         Ok(target)
+    }
+
+    pub fn is_composing(&self) -> bool {
+        self.input.is_composing()
     }
 
     pub fn probe(&self, window: &Window) -> String {

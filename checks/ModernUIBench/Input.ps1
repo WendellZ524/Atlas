@@ -112,6 +112,7 @@ function Invoke-GpuiProbe([string]$exe, [string]$fixture, [hashtable]$settings, 
     if ($settings.ContainsKey('terminalCheck')) { $start.ArgumentList.Add('--terminal-check') }
     if ($settings.grid) { $start.ArgumentList.Add('--grid') }
     $start.Environment['ATLAS_GPUI_PROBE'] = '1'
+    $start.Environment['ATLAS_GPUI_SYSTEM_CLIPBOARD'] = if ($settings.ContainsKey('systemClipboard') -and $settings.systemClipboard) { '1' } else { '0' }
     $start.Environment['ATLAS_GPUI_PROBE_FIND'] = if ($settings.find) { '1' } else { '0' }
     $steps = [Collections.Generic.List[object]]::new()
     $report = [ordered]@{

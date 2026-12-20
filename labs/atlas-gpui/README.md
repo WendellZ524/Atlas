@@ -58,3 +58,9 @@ cargo run --manifest-path $lab --target-dir $target --locked --release --example
 cargo run --manifest-path $lab --target-dir $target --locked --release --example conpty -- --early-close
 cargo run --manifest-path $lab --target-dir $target --locked --release --example conpty -- --drop
 ```
+
+追加 `--resize-input` 可独立检查调整高度后是否漏掉第一个字符。先固定尺寸，再交替调整高度，每组 16 次。每轮比对带编号的实际输出，随后检查缩放前后续写同一条命令和读取中文。任一轮丢字会以非零状态结束。窗口中的真实微软拼音和跨程序剪贴板另见[交互检查说明](../../checks/ModernUIBench/README.md)。
+
+```powershell
+cargo run --manifest-path $lab --target-dir $target --locked --release --example conpty -- --resize-input
+```

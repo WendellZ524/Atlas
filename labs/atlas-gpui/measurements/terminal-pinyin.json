@@ -1,0 +1,111 @@
+{
+  "exe": "atlas-gpui.exe",
+  "sha256": "42DE50183E914A007C48E1C83896A1C629C7DF1D196968EE1697258D54B1FE98",
+  "fixture": "fixture",
+  "settings": {
+    "terminalCheck": true,
+    "method": "Windows Microsoft Pinyin with foreground input. Fixed test keys only.",
+    "find": false,
+    "grid": false
+  },
+  "startedUtc": "2026-12-20T08:02:46.6582359Z",
+  "passed": true,
+  "steps": [
+    {
+      "step": "initial terminal",
+      "elapsedMs": 1714
+    },
+    {
+      "step": "filter ignores uncommitted syllables",
+      "elapsedMs": 2634
+    },
+    {
+      "step": "Esc cancels filtering",
+      "elapsedMs": 2991
+    },
+    {
+      "step": "filter composition",
+      "elapsedMs": 3615
+    },
+    {
+      "step": "Space commits 你好 once",
+      "elapsedMs": 3940
+    },
+    {
+      "step": "terminal focus",
+      "elapsedMs": 4173
+    },
+    {
+      "step": "read exact Chinese text",
+      "elapsedMs": 4421
+    },
+    {
+      "step": "terminal composition",
+      "elapsedMs": 5058
+    },
+    {
+      "step": "terminal composition ended",
+      "elapsedMs": 5383
+    },
+    {
+      "step": "Git Bash received only 你好",
+      "elapsedMs": 5615
+    },
+    {
+      "step": "read after focus switch",
+      "elapsedMs": 5848
+    },
+    {
+      "step": "filter has pending input",
+      "elapsedMs": 6702
+    },
+    {
+      "step": "filter loses preedit on blur",
+      "elapsedMs": 6949
+    },
+    {
+      "step": "Bash received a space without stale candidates",
+      "elapsedMs": 7507
+    },
+    {
+      "step": "wait for input during resize",
+      "elapsedMs": 7739
+    },
+    {
+      "step": "terminal has pending input",
+      "elapsedMs": 8360
+    },
+    {
+      "step": "terminal loses preedit on blur",
+      "elapsedMs": 8591
+    },
+    {
+      "step": "space in filter did not select stale terminal candidate",
+      "elapsedMs": 8917
+    },
+    {
+      "step": "enlarged",
+      "elapsedMs": 9150
+    },
+    {
+      "step": "back to terminal",
+      "elapsedMs": 9383
+    },
+    {
+      "step": "read after panel resize",
+      "elapsedMs": 9384
+    },
+    {
+      "step": "composition in enlarged terminal",
+      "elapsedMs": 10248
+    },
+    {
+      "step": "Esc cancels terminal composition",
+      "elapsedMs": 10588
+    },
+    {
+      "step": "no uncommitted characters sent",
+      "elapsedMs": 10821
+    }
+  ]
+}

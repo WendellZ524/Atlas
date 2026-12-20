@@ -30,7 +30,7 @@ thread_local! {
     static CLIPBOARD: RefCell<Clipboard> = RefCell::new(Clipboard::default());
 }
 
-/// Probes must never read or overwrite a user's clipboard.
+/// Default window tests use a private clipboard, including the IME checks.
 pub fn use_private_clipboard() {
     CLIPBOARD.with_borrow_mut(|c| {
         *c = Clipboard {
@@ -259,6 +259,11 @@ impl Browser {
                 };
                 let file = self.listing.entry(self.visible[i]);
                 copy(&self.path.join(&file.name), hwnd)?;
+                if self.system_clipboard_check
+                    && let Some(dock) = &self.dock
+                {
+                    dock.update(cx, |d, _| d.note_publication());
+                }
                 self.notice = Some(format!(
                     "已复制到剪贴板  ·  {}",
                     file.name.to_string_lossy()

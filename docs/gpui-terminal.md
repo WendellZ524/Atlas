@@ -27,7 +27,7 @@
 
 ## 同机对照
 
-[两版终端逐轮记录](../labs/atlas-gpui/measurements/terminal-renderers.json)使用先前提交 `db0bf6b` 的 GPUI 实验版和当前原生版。两者都启动一个 Git Bash 会话。原版每个样本都有 6 个 WebView2 进程，原生版每个样本均为 0 个。
+[两版终端逐轮记录](../labs/atlas-gpui/measurements/terminal-renderers.json)使用先前提交 `db0bf6b` 的 GPUI 实验版和原生版 `93e51c1`。两者都启动一个 Git Bash 会话。原版每个样本都有 6 个 WebView2 进程，原生版每个样本均为 0 个。
 
 | 指标中位数 | WebView2 版 | 原生版 | 原生减旧版的配对中位数 |
 |---|---:|---:|---:|
@@ -45,7 +45,7 @@
 
 本机 Windows x64、100% 缩放、C 盘 NVMe、10 万个空文件。每组先预热一对，随后 4 轮交替顺序，各次使用独立进程，不清系统缓存。每轮先相减再取中位数。就绪判定为列表项数正确，带终端时还要求收到 Shell 提示符的目录报告。该值不代表首帧时间。就绪 750 ms 后取进程树快照，工作集相加会重复统计共享页，未计显存。两组共 20 次关闭，按 PID 和创建时间复核，采样进程均已退出。以上数据仅适用于这两版 GPUI，未与 WPF 横比。
 
-## 交互验证
+## 2026-12-16 交互验证
 
 [原生窗口记录](../labs/atlas-gpui/measurements/terminal-native.json)来自同一原生可执行程序。独立窗口联测连续三次通过，每次 26 个检查点。测试向指定窗口投递字符、键盘和鼠标消息，组合键通过 GPUI 派发，使用进程内剪贴板替身。脚本从终端网格读取命令输出标记，校验操作结果。
 
@@ -53,4 +53,27 @@
 2. 收起并重新打开面板。缩窄、恢复窗口和展开面板后，在同一 Bash 中用 `stty size` 核实 102×12、122×12 和 122×20 三种网格尺寸。
 3. 保持面板可见，在文件区复制单个文件，进入子目录，筛选 .txt 后粘贴。筛选结果从 1/3 变为 2/4，原选中项从首行移至第二行。脚本核对来源、目标及原有文件内容，再切回终端、确认结束并启动新会话。
 
-尚未实测真实中文输入法候选窗、跨屏 DPI、实体键鼠与跨程序剪贴板。PowerShell、终端程序的鼠标协议和多标签会话未纳入本轮。旧版的[交互记录](../labs/atlas-gpui/measurements/terminal.json)和[开关终端记录](../labs/atlas-gpui/measurements/terminal-memory.json)仅供追溯。
+尚未实测跨屏 DPI、实体键鼠与跨程序剪贴板。PowerShell、终端程序的鼠标协议和多标签会话未纳入本轮。旧版的[交互记录](../labs/atlas-gpui/measurements/terminal.json)和[开关终端记录](../labs/atlas-gpui/measurements/terminal-memory.json)仅供追溯。
+
+## 2026-12-20 中文输入与面板缩放
+
+### 微软拼音
+
+在 `93e51c1` 的筛选框输入 `nihao`，未选词就点击终端并按空格，Git Bash 收到了“你好”。筛选框和终端共享一个 Windows 窗口，切换 GPUI 焦点后，输入法还保留着原来的候选词。现在失焦时会取消该窗口未确认的拼音并重绘，保留已经提交的筛选词与原选区。候选窗定位使用当前绘制位置和输入法请求的 UTF-16 范围。
+
+[微软拼音实测记录](../labs/atlas-gpui/measurements/terminal-pinyin.json)包含 24 个检查点。Windows x64、100% 缩放，脚本向专用前台窗口发送实际按键。确认前筛选结果保持 2 项，空格选词后只剩“你好.txt”。Git Bash 的 `read -r` 收到恰好一次“你好”。双向切换后再按空格，只有空格进入新区域。放大面板后取消拼音，原有的英文输入保持完整。另用三张本机截图目视核对筛选框、普通终端和放大终端的候选位置。没有修改系统输入法设置。
+
+这次前台实测在下述 ConPTY 修正之前完成，摘要以记录中的 SHA-256 为准。最终构建再次运行时 Windows 拒绝前台激活，未重新验证真实选词。[最终构建的窗口记录](../labs/atlas-gpui/measurements/terminal-window.json)包括两组筛选检查（各 12 项）及原生终端联测（26 项），全部通过。独立缩放检查也已通过。
+
+普通窗口联测继续使用进程内剪贴板。另有[跨程序剪贴板检查](../checks/ModernUIBench/Clipboard.ps1)。本轮检测到已有内容，保护条件触发，未执行系统剪贴板写入。右键复制和粘贴的进程内测试无法覆盖整个跨程序路径。
+
+### 调整面板高度后偶发漏掉首字母
+
+真实窗口里出现过 `echo` 变为 `cho`。使用[独立 ConPTY 检查](../labs/atlas-gpui/examples/conpty.rs)也能复现，无需 GPUI 和输入法。在 Git for Windows 2.53.0.windows.2 上用 6 个独立会话并行对照，每版各 3 个。每个会话先保持 122×12 输入 16 次，再交替调整到 122×20 和 122×12，各轮输入相同格式的命令。每条命令都有唯一编号，防止重绘旧输出时重复计数。
+
+| [逐轮记录](../labs/atlas-gpui/measurements/terminal-resize.json) | 固定尺寸漏字 | 调整高度后漏字 |
+|---|---:|---:|
+| 修正前 | 0/48 | 9/48 |
+| 修正后 | 0/48 | 0/48 |
+
+仅在 ConPTY 启动时声明支持 Win32 输入模式的会话中，调整大小成功后通过该会话的输入管道发送一条无键码、无字符的松键记录。编码依据微软的 [Win32 输入解析实现](https://github.com/microsoft/terminal/blob/main/src/terminal/parser/InputStateMachineEngine.cpp)。没有向桌面发送按键，没有改动用户的 Bash 配置。最终版本另测了中途缩放后续写命令、读取带空格的中文、Ctrl+C 中断及会话回收。上表记录本机复现结果，无法保证其他 Windows 版本和直接读取控制台原始事件的应用行为相同。

@@ -131,6 +131,7 @@ fn control_code(name: &str) -> Option<char> {
 pub(super) struct Composition {
     text: String,
     selection: Range<usize>,
+    layout: Option<(gpui::ShapedLine, Point<Pixels>)>,
 }
 
 impl Composition {
@@ -145,6 +146,29 @@ impl Composition {
     pub(super) fn clear(&mut self) {
         self.text.clear();
         self.selection = 0..0;
+        self.layout = None;
+    }
+
+    pub(super) fn set_layout(&mut self, line: gpui::ShapedLine, origin: Point<Pixels>) -> Pixels {
+        // The IME can move the caret within an uncommitted syllable.
+        let end = self.selection.end;
+        let offset = self.span(end..end).0.start;
+        let x = origin.x + line.x_for_index(offset);
+        self.layout = Some((line, origin));
+        x
+    }
+
+    fn bounds(&self, range: Range<usize>, caret: Bounds<Pixels>) -> Bounds<Pixels> {
+        let Some((line, origin)) = &self.layout else {
+            return caret;
+        };
+        let span = self.span(range).0;
+        let start = line.x_for_index(span.start);
+        let width = (line.x_for_index(span.end) - start).max(gpui::px(1.));
+        Bounds::new(
+            gpui::point(origin.x + start, origin.y),
+            gpui::size(width, caret.size.height),
+        )
     }
 
     fn len(&self) -> usize {
@@ -253,12 +277,12 @@ impl EntityInputHandler for Dock {
 
     fn bounds_for_range(
         &mut self,
-        _: Range<usize>,
+        range: Range<usize>,
         _: Bounds<Pixels>,
         _: &mut Window,
         _: &mut Context<Self>,
     ) -> Option<Bounds<Pixels>> {
-        Some(self.caret)
+        Some(self.input.bounds(range, self.caret))
     }
 
     fn character_index_for_point(

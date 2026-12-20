@@ -261,7 +261,7 @@ fn spans(
 }
 
 fn preedit_bounds(
-    text: &str,
+    input: &mut super::input::Composition,
     cursor: Bounds<Pixels>,
     bounds: Bounds<Pixels>,
     window: &mut Window,
@@ -269,7 +269,7 @@ fn preedit_bounds(
 ) -> Bounds<Pixels> {
     // Composition is an overlay. Shape it naturally since it is not part of
     // the terminal grid until the IME commits it.
-    let text = text.replace(char::is_control, " ");
+    let text = input.text().replace(char::is_control, " ");
     let run = TextRun {
         len: text.len(),
         font: font("Consolas"),
@@ -296,7 +296,7 @@ fn preedit_bounds(
     let underline = Bounds::new(point(x, cursor.bottom() - px(1.)), size(line.width, px(1.)));
     window.paint_quad(fill(underline, rgb(0x8af1d6)));
     Bounds::new(
-        point(x + line.width, cursor.top()),
+        point(input.set_layout(line, origin), cursor.top()),
         size(px(1.5), cursor.size.height),
     )
 }
@@ -305,13 +305,13 @@ pub(super) fn paint<T: EventListener>(
     term: &Term<T>,
     bounds: Bounds<Pixels>,
     focused: bool,
-    preedit: &str,
+    preedit: &mut super::input::Composition,
     window: &mut Window,
     cx: &mut App,
 ) -> Bounds<Pixels> {
     let content = term.renderable_content();
     let cursor = rgb(resolve(content.colors, Color::Named(NamedColor::Cursor)));
-    let composing = focused && !preedit.is_empty();
+    let composing = focused && preedit.is_composing();
     let shape = match content.cursor.shape {
         _ if composing => CursorShape::Beam,
         CursorShape::Hidden => CursorShape::Hidden,
