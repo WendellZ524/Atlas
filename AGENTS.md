@@ -1,6 +1,6 @@
 # Atlas
 
-在 `main` 维护一条开发主线。正式入口为 WPF，Rust 桌面和同目录实验分别验收。涉及发行或默认行为时先读 [主线决策](docs/adr/0002-single-main.md)。
+在 `main` 维护一条开发主线。唯一正式桌面为 WPF。GitHub Release 只发布 Atlas-win-x64.zip 和 SHA256SUMS.txt。Rust 引擎和同目录实验分别验收。涉及发行或默认行为时先读 [主线决策](docs/adr/0002-single-main.md)。
 
 ## 代码与验证入口
 

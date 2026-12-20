@@ -2,7 +2,7 @@
 
 在 `main` 的 `rust/` 目录维护独立运行的桌面候选，正式发行基线是 [Atlas 1.3.1（C# / WPF）](../README.md)。Rust 版支持多标签文件管理、安全复制、Robocopy、空间分析和磁盘识别，运行时无需另装 .NET。[主线决策](adr/0002-single-main.md)
 
-另有独立的 [GPUI 只读浏览实验](gpui-validation.md)，用于验证现代 Rust 界面。下文的操作与打包说明适用于 Win32 候选。
+下文仅供开发者验证 Win32 候选。GPUI 实验已归档，可查阅[历史测量](gpui-validation.md)。用户下载见[项目首页](../README.md)。
 
 ## 实现与验收
 
