@@ -6,6 +6,7 @@ mod model;
 mod places;
 mod pty;
 mod scrollbar;
+mod space;
 mod terminal;
 mod thumbs;
 mod view;
@@ -26,6 +27,7 @@ use thumbs::Thumbnails;
 #[derive(Clone)]
 enum Action {
     Go(PathBuf),
+    Reveal(PathBuf),
     Back,
     Forward,
     Up,
@@ -49,6 +51,7 @@ struct Browser {
     grid: bool,
     columns: usize,
     shortcuts: Vec<places::Place>,
+    space: Option<space::Space>,
     bar: scrollbar::Bar,
     thumbs: Thumbnails,
     probe: bool,
@@ -87,6 +90,22 @@ fn cancel_composition(window: &Window) {
     }
 }
 
+#[cfg(test)]
+fn test_directory() -> PathBuf {
+    use std::sync::atomic::AtomicUsize;
+    use std::time::{SystemTime, UNIX_EPOCH};
+    // Concurrent tests can observe the same Windows clock tick.
+    static NEXT: AtomicUsize = AtomicUsize::new(0);
+    let nonce = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .unwrap()
+        .as_nanos();
+    let id = NEXT.fetch_add(1, Ordering::Relaxed);
+    let root = std::env::temp_dir().join(format!("atlas-gpui-{}-{nonce}-{id}", std::process::id()));
+    std::fs::create_dir(&root).unwrap();
+    root
+}
+
 fn profile() -> PathBuf {
     std::env::var_os("USERPROFILE")
         .map(PathBuf::from)
@@ -110,6 +129,7 @@ impl Browser {
             filter,
             path,
             shortcuts,
+            space: None,
             back: vec![],
             forward: vec![],
             listing: Default::default(),
@@ -179,7 +199,9 @@ impl Browser {
 
     fn act(&mut self, action: Action, window: &mut Window, cx: &mut Context<Self>) {
         let reload = matches!(action, Action::Reload);
-        if !reload {
+        if reload {
+            self.refresh_drives(cx);
+        } else {
             window.focus(&self.focus, cx);
         }
         let target = match &action {
@@ -191,6 +213,7 @@ impl Browser {
                 return;
             }
             Action::Go(path) => Some(path.clone()),
+            Action::Reveal(path) => path.parent().map(PathBuf::from),
             Action::Back => self.back.last().cloned(),
             Action::Forward => self.forward.last().cloned(),
             Action::Up => self.path.parent().map(PathBuf::from),
@@ -250,6 +273,18 @@ impl Browser {
                         if !reload {
                             this.reset(rows);
                             this.filter.update(cx, |f, cx| f.clear(cx));
+                            if let Action::Reveal(item) = &action {
+                                this.selected = this.visible.iter().position(|&i| {
+                                    item.file_name() == Some(this.listing.entry(i).name.as_os_str())
+                                });
+                                if let Some(i) = this.selected {
+                                    this.scroll
+                                        .scroll_to_item(i / this.columns, ScrollStrategy::Nearest);
+                                } else {
+                                    this.error =
+                                        Some(format!("未找到或已隐藏 · {}", item.display()));
+                                }
+                            }
                         } else if this.filter.read(cx).text() != query {
                             // The user typed during enumeration. Search the new snapshot.
                             let latest = this.filter.read(cx).text().to_owned();
@@ -320,6 +355,10 @@ impl Browser {
     }
 
     fn key_down(&mut self, event: &KeyDownEvent, window: &mut Window, cx: &mut Context<Self>) {
+        if self.space.is_some() {
+            self.space_key(event, window, cx);
+            return;
+        }
         let stroke = &event.keystroke;
         let key = stroke.key.as_str();
         let mods = &stroke.modifiers;
@@ -424,10 +463,16 @@ impl Browser {
 }
 
 fn main() {
-    let path = std::env::args_os()
-        .nth(1)
-        .map(PathBuf::from)
-        .unwrap_or_else(profile);
+    // The MFT broker relaunches this same executable. A worker never opens a browser.
+    let mut args = std::env::args_os().skip(1);
+    let path = args.next();
+    if path.as_deref() == Some(std::ffi::OsStr::new("--mft-helper")) {
+        if atlas_rust::mft::helper(&args.collect::<Vec<_>>()).is_err() {
+            std::process::exit(1);
+        }
+        return;
+    }
+    let path = path.map(PathBuf::from).unwrap_or_else(profile);
     let path = std::path::absolute(&path).unwrap_or(path);
     let platform = gpui_platform_windows::WindowsPlatform::new(false).expect("D3D11 platform");
     Application::with_platform(Rc::new(platform)).run(move |cx| {

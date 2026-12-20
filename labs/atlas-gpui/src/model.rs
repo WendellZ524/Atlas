@@ -78,22 +78,10 @@ mod tests {
     use std::ffi::OsString;
     use std::fs;
     use std::os::windows::ffi::OsStringExt;
-    use std::path::PathBuf;
-    use std::time::{SystemTime, UNIX_EPOCH};
-
-    fn fixture() -> PathBuf {
-        let nonce = SystemTime::now()
-            .duration_since(UNIX_EPOCH)
-            .unwrap()
-            .as_nanos();
-        let path = std::env::temp_dir().join(format!("atlas-gpui-{}-{nonce}", std::process::id()));
-        fs::create_dir(&path).unwrap();
-        path
-    }
 
     #[test]
     fn filters_preserve_folder_first_natural_order_and_stable_indices() {
-        let path = fixture();
+        let path = crate::test_directory();
         fs::create_dir(path.join("z")).unwrap();
         fs::write(path.join("测试10.txt"), b"abcdefgh").unwrap();
         fs::write(path.join("测试2.TxT"), b"abc").unwrap();
@@ -118,7 +106,7 @@ mod tests {
 
     #[test]
     fn keeps_native_names_and_distinguishes_missing_cancelled_and_empty() {
-        let path = fixture();
+        let path = crate::test_directory();
         assert!(load_cancellable(&path, &AtomicBool::new(true)).is_err());
         assert_eq!(load(&path).unwrap().len(), 0);
         let native = OsString::from_wide(&[0x41, 0xd800, 0x42]);

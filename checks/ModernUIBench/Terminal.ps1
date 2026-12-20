@@ -148,4 +148,8 @@ Invoke-GpuiProbe $Gpui $folder @{grid=$false;find=$false;terminalCheck=$true;met
     Confirm-Probe 'stop' 'shell=closed'
     [AtlasGpuiProbe]::Click($hwnd,$app.Id,145,98)
     Confirm-Probe 'new terminal after full stop' 'shell=ready .*hidden=false'
+    [AtlasGpuiProbe]::Click($hwnd,$app.Id,243,98)
+    Confirm-Probe 'analysis with terminal open' 'analysis=ready .*method=目录扫描'
+    Send-Key 0x1b 0x01
+    Confirm-Probe 'return from analysis with shell alive' 'shell=ready .*hidden=false'
 }

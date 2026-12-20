@@ -311,18 +311,10 @@ impl Browser {
 mod tests {
     use super::*;
     use std::fs;
-    use std::time::{SystemTime, UNIX_EPOCH};
 
     fn fixture() -> PathBuf {
         use_private_clipboard();
-        let nonce = SystemTime::now()
-            .duration_since(UNIX_EPOCH)
-            .unwrap()
-            .as_nanos();
-        let root =
-            std::env::temp_dir().join(format!("atlas-file-keys-{}-{nonce}", std::process::id()));
-        fs::create_dir(&root).unwrap();
-        root
+        crate::test_directory()
     }
 
     #[test]

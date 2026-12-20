@@ -25,7 +25,16 @@ $exe = "$target/release/atlas-gpui.exe"
 
 - 双击文件夹或按 Enter 进入，Backspace 或 Alt+↑ 返回上级，Alt+← 和 Alt+→ 遍历历史，F5 刷新。侧边栏使用系统已知文件夹和当前逻辑驱动器。
 - 使用方向键、Home、End、PageUp 和 PageDown 移动，或拖动滚动条。Ctrl+F 筛选当前目录，Esc 清空并把焦点交还列表。
-- 右上角切换详情和网格。选中文件时底栏显示信息。当前路径只供查看。默认只读模式未提供文件打开、编辑、复制、删除、空间扫描或内嵌终端。
+- 右上角切换详情和网格。选中文件时底栏显示信息。当前路径只供查看。默认只读模式未提供文件打开、编辑、复制、删除或内嵌终端。
+
+## 磁盘用量与空间分析
+
+“此电脑”显示本地盘卷标、已用比例、可用容量和总容量。把指针放在容量条上可查看已用量，按 F5 刷新。无介质的盘显示状态，网络盘和光驱不自动查询容量。
+
+- 点击盘符浏览文件，点击盘符右侧的图表按钮分析整盘。标题栏的“分析空间”扫描当前目录，包括筛选后不可见的项目。
+- [扫描任务](src/space.rs)对符合条件的本地 NTFS 卷根优先使用 [MFT](../../docs/ntfs-mft.md)。需要提权时仅启动独立读取进程。授权未完成或 MFT 读取失败会显示原因并改用普通目录扫描。按 Esc 或点击“取消扫描”结束本次分析。
+- [分析页](src/view/analysis.rs)显示按路径汇总的逻辑大小。硬链接、压缩、稀疏文件、跳过和读取错误可能使它与卷的已用容量不同。点击矩形进入目录或选中文件，按退格键返回上一级。每层最多画 64 块，超出的条目合并显示，完整列表仍可滚动。
+- “最大文件”展示整个扫描范围内最大的 100 个文件。双击文件回到所在目录并选中它。按 F5 重扫，按 Esc 返回原文件列表。分析时已打开的终端会话继续运行。
 
 ## 实现与边界
 
@@ -47,6 +56,7 @@ cargo test --manifest-path $lab --target-dir $target --locked --release
 ./checks/ModernUIBench/Input.ps1 -Gpui $exe -ClickOnly
 ./checks/ModernUIBench/Thumbnails.ps1 -Gpui $exe
 ./checks/ModernUIBench/Icons.ps1 -Gpui $exe
+./checks/ModernUIBench/Space.ps1 -Gpui $exe
 ./checks/ModernUIBench/Run.ps1 -Rounds 6 -Gpui $exe
 ./checks/ModernUIBench/LargeDirectory.ps1 -Gpui $exe
 ./checks/ModernUIBench/Terminal.ps1 -Gpui $exe

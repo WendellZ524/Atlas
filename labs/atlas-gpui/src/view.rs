@@ -1,3 +1,4 @@
+mod analysis;
 use super::{Action, Browser};
 use gpui::{prelude::*, *};
 use std::path::Path;
@@ -107,6 +108,22 @@ impl Browser {
     }
 
     fn sidebar(&self, cx: &mut Context<Self>) -> impl IntoElement {
+        struct AnalyzeHint(SharedString);
+
+        impl Render for AnalyzeHint {
+            fn render(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement {
+                label(self.0.clone(), 12., INK)
+                    .bg(rgb(0xffffff))
+                    .border_1()
+                    .border_color(rgb(LINE))
+                    .rounded(px(5.))
+                    .px(px(8.))
+                    .py(px(4.))
+                    .shadow_sm()
+            }
+        }
+
+        let current = self.space.as_ref().map_or(&self.path, |page| &page.root);
         let mut rail = div()
             .id("places")
             .overflow_y_scroll()
@@ -122,6 +139,7 @@ impl Browser {
             .child(
                 row()
                     .h(px(69.))
+                    .flex_none()
                     .px(px(10.))
                     .gap(px(11.))
                     .child(
@@ -140,41 +158,118 @@ impl Browser {
                             .child("Atlas"),
                     ),
             );
-        for (i, crate::places::Place { icon, name, path }) in self.shortcuts.iter().enumerate() {
+        for (i, place) in self.shortcuts.iter().enumerate() {
             if i == 0 || i == 5 {
                 rail = rail.child(
                     label(if i == 0 { "快速访问" } else { "此电脑" }, 12., MUTED)
+                        .flex_none()
+                        .line_height(px(17.))
                         .ml(px(12.))
-                        .mt(px(if i == 0 { 11. } else { 26. }))
-                        .mb(px(9.)),
+                        .mt(px(if i == 0 { 11. } else { 15. }))
+                        .mb(px(if i == 0 { 9. } else { 5. })),
                 );
             }
-            let active = path == &self.path;
-            let target = path.clone();
+            let active = &place.path == current;
+            let target = place.path.clone();
+            let icon = glyph(place.icon, 16., if active { TEAL } else { 0x526e75 });
+            let entry = row()
+                .id(("shortcut", i))
+                .mb(px(3.))
+                .flex_none()
+                .rounded(px(7.))
+                .cursor_pointer()
+                .hover(|s| s.bg(rgb(0xe5efed)))
+                .when(active, |s| s.bg(rgb(SELECT)))
+                .on_click(cx.listener(move |this, _, window, cx| {
+                    this.close_space(cx);
+                    this.act(Action::Go(target.clone()), window, cx)
+                }));
+            let Some(drive) = &place.drive else {
+                rail = rail.child(
+                    entry
+                        .px(px(13.))
+                        .h(px(37.))
+                        .gap(px(13.))
+                        .child(icon)
+                        .child(place.name.clone()),
+                );
+                continue;
+            };
+            let usage = drive.used_fraction();
+            let title = row()
+                .w_full()
+                .h(px(22.))
+                .gap(px(8.))
+                .child(icon)
+                .child(label(place.name.clone(), 13., INK).flex_1().min_w_0())
+                .when(usage.is_some(), |s| {
+                    let path = place.path.clone();
+                    let hint = SharedString::from(format!("分析 {} 盘空间", drive.letter));
+                    s.child(
+                        row()
+                            .id(("drive-analysis", i))
+                            .aria_label(hint.clone())
+                            .tooltip(move |_, cx| cx.new(|_| AnalyzeHint(hint.clone())).into())
+                            .size(px(22.))
+                            .flex_none()
+                            .justify_center()
+                            .rounded(px(5.))
+                            .cursor_pointer()
+                            .hover(|s| s.bg(rgb(0xffffff)))
+                            .child(glyph("\u{eca5}", 14., TEAL))
+                            .on_click(cx.listener(move |this, _, window, cx| {
+                                cx.stop_propagation();
+                                this.analyze(path.clone(), window, cx)
+                            })),
+                    )
+                });
+            let mut drive_row = entry
+                .h(px(56.))
+                .px(px(10.))
+                .flex_col()
+                .justify_center()
+                .gap(px(3.))
+                .child(title);
+            if let Some(fraction) = usage {
+                let (free, total) = drive.capacity().unwrap();
+                let hint = SharedString::from(format!(
+                    "已用 {}（{:.1}%）  ·  可用 {}  ·  总计 {}",
+                    crate::places::bytes(total - free),
+                    fraction * 100.,
+                    crate::places::bytes(free),
+                    crate::places::bytes(total)
+                ));
+                drive_row = drive_row.child(
+                    div()
+                        .id(("capacity", i))
+                        .tooltip(move |_, cx| cx.new(|_| AnalyzeHint(hint.clone())).into())
+                        .w_full()
+                        .h(px(4.))
+                        .rounded(px(2.))
+                        .bg(rgb(0xd6e2e3))
+                        .child(
+                            div()
+                                .h_full()
+                                .w(relative(fraction))
+                                .rounded(px(2.))
+                                .bg(rgb(if fraction >= 0.9 { 0xc4523b } else { TEAL })),
+                        ),
+                );
+            }
             rail = rail.child(
-                row()
-                    .id(("shortcut", i))
-                    .px(px(13.))
-                    .mb(px(3.))
-                    .h(px(37.))
-                    .flex_none()
-                    .gap(px(13.))
-                    .rounded(px(7.))
-                    .cursor_pointer()
-                    .hover(|s| s.bg(rgb(0xe5efed)))
-                    .when(active, |s| s.bg(rgb(SELECT)))
-                    .on_click(cx.listener(move |this, _, window, cx| {
-                        this.act(Action::Go(target.clone()), window, cx)
-                    }))
-                    .child(glyph(icon, 16., if active { TEAL } else { 0x526e75 }))
-                    .child(name.clone()),
+                drive_row.child(
+                    label(drive.caption.clone(), 11., MUTED)
+                        .w_full()
+                        .line_height(px(15.)),
+                ),
             );
         }
         rail.child(div().flex_1()).child(
             row()
                 .px(px(11.))
                 .gap(px(9.))
-                .h(px(51.))
+                .h(px(42.))
+                .flex_none()
                 .child(glyph("\u{e72e}", 14., MUTED))
                 .child(label(
                     if self.terminal_lab {
@@ -247,7 +342,11 @@ impl Browser {
             .h(px(64.))
             .flex_none()
             .gap(px(13.))
-            .child(label(title, 23., INK).font_weight(FontWeight::SEMIBOLD))
+            .child(
+                label(title, 23., INK)
+                    .min_w_0()
+                    .font_weight(FontWeight::SEMIBOLD),
+            )
             .child(
                 label(format!("{} 项", self.visible.len()), 12., TEAL)
                     .flex_none()
@@ -257,6 +356,23 @@ impl Browser {
                     .bg(rgb(0xe3f4ef)),
             )
             .child(div().flex_1())
+            .child(
+                row()
+                    .id("analyze")
+                    .flex_none()
+                    .cursor_pointer()
+                    .rounded(px(7.))
+                    .px(px(12.))
+                    .h(px(34.))
+                    .gap(px(8.))
+                    .bg(rgb(0xe3f4ef))
+                    .hover(|s| s.bg(rgb(SELECT)))
+                    .child(glyph("\u{eca5}", 16., TEAL))
+                    .child(label("分析空间", 13., TEAL))
+                    .on_click(cx.listener(|this, _, window, cx| {
+                        this.analyze(this.path.clone(), window, cx)
+                    })),
+            )
             .when(self.terminal_lab, |s| {
                 s.child(
                     row()
@@ -543,8 +659,36 @@ impl Browser {
     }
 }
 
+impl Browser {
+    fn frame(&self, cx: &mut Context<Self>) -> Div {
+        div()
+            .size_full()
+            .flex()
+            .bg(rgb(0xffffff))
+            .text_color(rgb(INK))
+            .font_family("Microsoft YaHei UI")
+            .text_size(px(14.))
+            .track_focus(&self.focus)
+            .on_key_down(cx.listener(Self::key_down))
+            .on_mouse_move(cx.listener(|this, event: &MouseMoveEvent, _, cx| {
+                if let Some(space) = &this.space {
+                    space.bar.mouse_move(event, cx);
+                } else {
+                    this.bar.mouse_move(event, cx);
+                }
+            }))
+            .child(self.sidebar(cx))
+    }
+}
+
 impl Render for Browser {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        if let Some(space) = &self.space {
+            if self.probe {
+                window.set_window_title(&space.report());
+            }
+            return self.frame(cx).child(self.analysis_view(window, cx));
+        }
         if self.probe {
             let caption = format!(
                 "Atlas GPUI | {}/{} | {} | thumbs={}",
@@ -591,7 +735,16 @@ impl Render for Browser {
             let icons = if self.terminal_lab {
                 String::new()
             } else {
-                self.thumbs.icon_report()
+                let volumes = self
+                    .shortcuts
+                    .iter()
+                    .filter_map(|p| p.drive.as_ref()?.capacity())
+                    .count();
+                format!(
+                    "{} | volumes={volumes} | picked={}",
+                    self.thumbs.icon_report(),
+                    self.selected.is_some()
+                )
             };
             let height = if self.grid { 148. } else { 39. };
             window.on_next_frame(move |window, _| {
@@ -664,43 +817,30 @@ impl Render for Browser {
             .size_full()
             .into_any_element()
         };
-        div()
-            .size_full()
-            .flex()
-            .bg(rgb(0xffffff))
-            .text_color(rgb(INK))
-            .font_family("Microsoft YaHei UI")
-            .text_size(px(14.))
-            .track_focus(&self.focus)
-            .on_key_down(cx.listener(Self::key_down))
-            .on_mouse_move(
-                cx.listener(|this, event: &MouseMoveEvent, _, cx| this.bar.mouse_move(event, cx)),
-            )
-            .child(self.sidebar(cx))
-            .child(
-                div()
-                    .flex()
-                    .flex_col()
-                    .flex_1()
-                    .min_w_0()
-                    .h_full()
-                    .px(px(23.))
-                    .child(self.toolbar(cx))
-                    .child(self.heading(cx))
-                    .when(!self.grid, |s| s.child(self.header(wide)))
-                    .child(
-                        div()
-                            .flex_1()
-                            .min_h_0()
-                            .overflow_hidden()
-                            .pt(px(4.))
-                            .child(content),
-                    )
-                    .child(self.status())
-                    .when(
-                        self.dock.as_ref().is_some_and(|d| d.read(cx).visible),
-                        |s| s.child(self.dock_view(window, cx)),
-                    ),
-            )
+        self.frame(cx).child(
+            div()
+                .flex()
+                .flex_col()
+                .flex_1()
+                .min_w_0()
+                .h_full()
+                .px(px(23.))
+                .child(self.toolbar(cx))
+                .child(self.heading(cx))
+                .when(!self.grid, |s| s.child(self.header(wide)))
+                .child(
+                    div()
+                        .flex_1()
+                        .min_h_0()
+                        .overflow_hidden()
+                        .pt(px(4.))
+                        .child(content),
+                )
+                .child(self.status())
+                .when(
+                    self.dock.as_ref().is_some_and(|d| d.read(cx).visible),
+                    |s| s.child(self.dock_view(window, cx)),
+                ),
+        )
     }
 }

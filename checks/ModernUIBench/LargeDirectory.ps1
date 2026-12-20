@@ -8,7 +8,7 @@ param(
 $listing = (Resolve-Path -LiteralPath (Join-Path $Directory 'fixtures/100000')).Path
 if (!(Test-Path -LiteralPath (Join-Path $listing '99999-AtlasLast-末行.txt'))) { throw 'Run the window benchmark first.' }
 $folder = New-ProbeFolder 'largecheck'
-Invoke-GpuiProbe $Gpui $folder @{grid=$false; find=$false; method='End, Home and filter the large fixture'; source=$listing} {
+Invoke-GpuiProbe $Gpui $folder @{grid=$false; find=$false; method='End, Home, filter, cancel, rescan and rank the large fixture'; source=$listing} {
     param($app, $hwnd, $clock, $steps)
     function Confirm-View([string]$step, [string]$pattern) {
         $deadline = $clock.ElapsedMilliseconds + 6000
@@ -38,4 +38,15 @@ Invoke-GpuiProbe $Gpui $folder @{grid=$false; find=$false; method='End, Home and
     Confirm-View 'filter' '\| 1/100000 \| 末行 \|'
     [AtlasGpuiProbe]::Key($hwnd, $app.Id, 0x1b, 0x01)
     Confirm-View 'clear' $start
+    [AtlasGpuiProbe]::Click($hwnd, $app.Id, 161, 98)
+    Confirm-View 'start analysis' 'analysis=(scanning|ready)'
+    [AtlasGpuiProbe]::Key($hwnd, $app.Id, 0x1b, 0x01)
+    Confirm-View 'dismiss analysis' $start
+    [AtlasGpuiProbe]::Click($hwnd, $app.Id, 161, 98)
+    Confirm-View 'new analysis' 'analysis=ready .*files=100000 .*rows=100000 .*largest=false'
+    Start-Sleep -Milliseconds 100
+    [AtlasGpuiProbe]::Click($hwnd, $app.Id, 100, 190)
+    Confirm-View 'largest 100' 'analysis=ready .*rows=100 .*largest=true'
+    [AtlasGpuiProbe]::Key($hwnd, $app.Id, 0x1b, 0x01)
+    Confirm-View 'return to files' $start
 }
