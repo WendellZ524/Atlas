@@ -38,7 +38,8 @@ Invoke-GpuiProbe $Gpui $fixture @{
             $title = [AtlasGpuiProbe]::Caption($hwnd, $app.Id)
             if ($title -match $pattern) {
                 $steps.Add([ordered]@{step=$step; title=$title; elapsedMs=$clock.ElapsedMilliseconds})
-                Write-Host "$step -> $title"
+                # The verification runner reserves lines starting with SKIP for skipped checks.
+                Write-Host "[Transfer] $step -> $title"
                 Start-Sleep -Milliseconds 100
                 return
             }
