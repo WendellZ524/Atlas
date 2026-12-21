@@ -1,8 +1,13 @@
 //! Window-owned clipboard and background transfers for the browser panes.
+mod actions;
 mod bar;
 mod cut;
+mod import;
+mod plan;
 use atlas_rust::transfer::{self, Engine, Existing, Progress, Report, TransferOptions};
 pub(crate) use cut::PendingMove;
+use import::clipboard_batch;
+use plan::{Decision, Outcome, Policy};
 use std::{
     cell::RefCell,
     fs::File,
@@ -29,6 +34,7 @@ use windows_sys::Win32::System::DataExchange::{
 #[derive(Default)]
 struct Clipboard {
     private: bool,
+    blocked_sequence: Option<u32>,
     selected: Option<Selection>,
 }
 
@@ -41,6 +47,7 @@ pub fn use_private_clipboard() {
     CLIPBOARD.with_borrow_mut(|c| {
         *c = Clipboard {
             private: true,
+            blocked_sequence: None,
             selected: None,
         }
     });
@@ -51,8 +58,7 @@ fn sequence(hwnd: isize, private: bool) -> Result<u32, String> {
         return Ok(1);
     }
     const CF_HDROP: u32 = 15;
-    // The app publishes a shell file list but deliberately consumes only its own
-    // current selection. Never interpret arbitrary external moves or lists.
+    // Check the expected Windows owner, sequence and CF_HDROP format together.
     unsafe {
         let seq = GetClipboardSequenceNumber();
         if seq != 0
@@ -173,6 +179,7 @@ fn pin_directory(path: &Path) -> Result<(Vec<File>, Stamp), String> {
 struct Batch {
     paths: Vec<PathBuf>,
     stamps: Vec<Stamp>,
+    parent: Stamp,
 }
 
 impl Batch {
@@ -182,7 +189,7 @@ impl Batch {
             .first()
             .and_then(|p| p.parent())
             .ok_or("请选择文件或子目录。")?;
-        let (mut guard, _) = pin_directory(parent)?;
+        let (mut guard, parent_stamp) = pin_directory(parent)?;
         let mut stamps = Vec::with_capacity(paths.len());
         for (path, directory) in paths.iter().zip(kinds) {
             let name = path.file_name().ok_or("请选择文件或子目录。")?;
@@ -195,11 +202,21 @@ impl Batch {
             guard.push(handle);
             stamps.push(stamp);
         }
-        Ok((Self { paths, stamps }, guard))
+        Ok((
+            Self {
+                paths,
+                stamps,
+                parent: parent_stamp,
+            },
+            guard,
+        ))
     }
 
     fn lock(&self, cancel: &AtomicBool) -> Result<Option<Vec<File>>, String> {
-        let (mut guard, _) = pin_directory(self.paths[0].parent().unwrap())?;
+        let (mut guard, parent) = pin_directory(self.paths[0].parent().unwrap())?;
+        if parent != self.parent {
+            return Err("来源目录已更换，请重新复制。".into());
+        }
         for (path, expected) in self.paths.iter().zip(&self.stamps) {
             if cancel.load(Ordering::Relaxed) {
                 return Ok(None);
@@ -219,6 +236,7 @@ impl Batch {
 fn begin_copy() -> bool {
     CLIPBOARD.with_borrow_mut(|c| {
         c.selected = None;
+        c.blocked_sequence = (!c.private).then(|| unsafe { GetClipboardSequenceNumber() });
         c.private
     })
 }
@@ -252,26 +270,11 @@ fn paste(directory: &Path, hwnd: isize) -> Result<PendingCopy, String> {
     PendingCopy::new(clipboard_batch(hwnd)?, directory)
 }
 
-fn clipboard_batch(hwnd: isize) -> Result<Arc<Batch>, String> {
-    CLIPBOARD.with_borrow(|c| -> Result<_, String> {
-        let seq = sequence(hwnd, c.private)?;
-        let Some(selection) = &c.selected else {
-            return Err("请先在本窗口复制文件或文件夹。".into());
-        };
-        if selection.owner != hwnd || selection.sequence != seq {
-            return Err("剪贴板已更改，请重新复制。".into());
-        }
-        if selection.cut {
-            return Err("此选区已剪切，请用 Ctrl+V 确认移动。".into());
-        }
-        Ok(selection.batch.clone())
-    })
-}
-
 struct PendingCopy {
     batch: Arc<Batch>,
     directory: PathBuf,
     destination: Stamp,
+    across: bool,
 }
 
 impl PendingCopy {
@@ -281,38 +284,25 @@ impl PendingCopy {
             batch,
             directory: directory.to_owned(),
             destination,
+            across: false,
         })
     }
 
     fn still_selected(&self, hwnd: isize, path: &Path) -> bool {
-        self.directory == path
-            && clipboard_batch(hwnd).is_ok_and(|batch| Arc::ptr_eq(&batch, &self.batch))
+        self.directory == path && import::still_selected(hwnd, &self.batch)
     }
 
+    #[cfg(test)]
     fn run(
         self,
         options: &TransferOptions,
         cancel: &AtomicBool,
         update: impl Fn(Progress) + Sync,
     ) -> Result<Report, String> {
-        let (_destination_guard, current) = pin_directory(&self.directory)?;
-        if current != self.destination {
-            return Err("目标目录已更换，请重新粘贴。".into());
+        match self.execute(options, Policy::Advanced, cancel, update)? {
+            Outcome::Finished(report) => Ok(report),
+            Outcome::Choose(..) => unreachable!(),
         }
-        // Reject a replaced root before the engine writes any of the batch.
-        let Some(_source_guard) = self.batch.lock(cancel)? else {
-            return Ok(Report {
-                canceled: true,
-                ..Default::default()
-            });
-        };
-        Ok(transfer::run(
-            &self.batch.paths,
-            &self.directory,
-            options,
-            cancel,
-            update,
-        ))
     }
 }
 
@@ -321,6 +311,7 @@ use gpui::{AppContext, Context, Task, Window};
 use std::time::Duration;
 
 struct Running {
+    started: std::time::Instant,
     stop: Arc<AtomicBool>,
     progress: Arc<Mutex<Progress>>,
     _refresh: Task<()>,
@@ -334,7 +325,9 @@ impl Drop for Running {
 
 #[derive(Default)]
 pub(super) struct TransferState {
-    expanded: bool,
+    show_details: bool,
+    decision: Option<Decision>,
+    ask: bool,
     options: TransferOptions,
     running: Option<Running>,
     summary: String,
@@ -367,6 +360,30 @@ fn describe(report: &Report, engine: Engine) -> String {
     }
 }
 
+fn brief_result(report: &Report, engine: Engine, in_place: bool) -> String {
+    if engine != Engine::Safe || report.errors != 0 || report.canceled {
+        return describe(report, engine);
+    }
+    if report.skipped > 0 {
+        return if report.changed {
+            format!("复制完成，跳过 {} 项", report.skipped)
+        } else {
+            format!("已跳过 {} 项，目标未改变", report.skipped)
+        };
+    }
+    if in_place && report.changed {
+        return "已在原目录创建副本".into();
+    }
+    if report.files == 0 {
+        return "复制完成".into();
+    }
+    format!(
+        "已复制 {} 个文件  ·  {}",
+        report.files,
+        crate::places::bytes(report.bytes)
+    )
+}
+
 impl Browser {
     fn ready_for_copy(&mut self, cx: &mut Context<Self>) -> bool {
         if self.copying || self.pending.is_some() || self.file_busy || self.editor.is_some() {
@@ -391,6 +408,7 @@ impl Browser {
         if !self.ready_for_copy(cx) {
             return;
         }
+        self.dismiss_transfer();
         let result = (|| -> Result<(), String> {
             let hwnd = native_handle(window)?;
             if let Some(private) = publication {
@@ -414,7 +432,7 @@ impl Browser {
                 self.confirm_move(task, window, cx);
             } else {
                 let task = paste(&self.path, hwnd)?;
-                self.start_copy(task, self.transfer.options.clone(), window, cx);
+                self.start_copy(task, TransferOptions::default(), Policy::Ask, window, cx);
             }
             Ok(())
         })();
@@ -434,10 +452,14 @@ impl Browser {
         if !self.ready_for_copy(cx) {
             return;
         }
+        self.dismiss_transfer();
         let task = Batch::capture(self.selected_entries())
             .and_then(|(batch, _guard)| PendingCopy::new(Arc::new(batch), &destination));
         match task {
-            Ok(task) => self.start_copy(task, self.transfer.options.clone(), window, cx),
+            Ok(mut task) => {
+                task.across = true;
+                self.start_copy(task, TransferOptions::default(), Policy::Ask, window, cx);
+            }
             Err(message) => self.error = Some(message),
         }
         cx.notify();
@@ -447,6 +469,7 @@ impl Browser {
         &mut self,
         task: PendingCopy,
         options: TransferOptions,
+        policy: Policy,
         window: &mut Window,
         cx: &mut Context<Self>,
     ) {
@@ -456,8 +479,10 @@ impl Browser {
             task.batch.paths.len(),
             task.directory.display()
         ));
-        self.transfer.details.clear();
-        self.transfer.summary.clear();
+        self.transfer = TransferState {
+            options: options.clone(),
+            ..Default::default()
+        };
         let stop = Arc::new(AtomicBool::new(false));
         let progress = Arc::new(Mutex::new(Progress::default()));
         let executor = cx.background_executor().clone();
@@ -470,26 +495,47 @@ impl Browser {
             }
         });
         self.transfer.running = Some(Running {
+            started: std::time::Instant::now(),
             stop: stop.clone(),
             progress: progress.clone(),
             _refresh: refresh,
         });
         let engine = options.engine;
+        let in_place = task.batch.parent == task.destination;
         let worker = cx.background_spawn(async move {
-            task.run(&options, &stop, |update| *progress.lock().unwrap() = update)
+            task.execute(&options, policy, &stop, |update| {
+                *progress.lock().unwrap() = update
+            })
         });
         cx.spawn_in(window, async move |this, cx| {
             let result = worker.await;
             let _ = cx.update(|window, cx| {
                 let _ = this.update(cx, |this, cx| {
                     this.copying = false;
-                    this.transfer.running = None;
+                    let stopped = this
+                        .transfer
+                        .running
+                        .take()
+                        .is_some_and(|run| run.stop.load(Ordering::Relaxed));
                     match result {
-                        Ok(report) => {
+                        Ok(Outcome::Choose(task, conflicts)) => {
+                            this.notice = None;
+                            if stopped {
+                                this.notice = Some("已取消复制".into());
+                            } else if this.can_paste_here(&task, window, cx) {
+                                this.transfer.decision = Some(Decision::Conflicts(task, conflicts));
+                            } else {
+                                this.error = Some("来源或目标已改变，请重新粘贴。".into());
+                            }
+                            cx.notify();
+                            return;
+                        }
+                        Ok(Outcome::Finished(report)) => {
                             if report.changed {
                                 this.refresh_file_views(window, cx);
                             }
                             this.transfer.summary = describe(&report, engine);
+                            this.notice = Some(brief_result(&report, engine, in_place));
                             this.transfer.failed = report.errors != 0;
                             this.transfer.details = report.notes;
                         }
@@ -499,11 +545,18 @@ impl Browser {
                         }
                     }
                     if this.transfer.failed {
-                        this.error = Some(this.transfer.summary.clone());
-                        this.transfer.expanded = true;
+                        this.error = Some(
+                            this.transfer
+                                .details
+                                .first()
+                                .map(|line| {
+                                    line.split_once(" · ")
+                                        .map_or(line.as_str(), |(_, msg)| msg)
+                                        .to_owned()
+                                })
+                                .unwrap_or_else(|| this.transfer.summary.clone()),
+                        );
                         this.notice = None;
-                    } else {
-                        this.notice = Some(this.transfer.summary.clone());
                     }
                     cx.notify();
                 });
@@ -532,6 +585,98 @@ mod tests {
     }
     fn transfer(task: PendingCopy) -> Result<Report, String> {
         task.run(&TransferOptions::default(), &AtomicBool::new(false), |_| {})
+    }
+
+    fn ordinary(task: PendingCopy, policy: Policy) -> Result<Outcome, String> {
+        task.execute(
+            &TransferOptions::default(),
+            policy,
+            &AtomicBool::new(false),
+            |_| {},
+        )
+    }
+
+    #[test]
+    fn ordinary_paste_never_extends_confirmation_to_a_changed_or_new_target() {
+        let root = fixture();
+        let dst = root.join("target");
+        fs::create_dir(&dst).unwrap();
+        for name in ["one", "two"] {
+            fs::write(root.join(name), b"original").unwrap();
+        }
+        fs::write(dst.join("one"), b"old").unwrap();
+        copy_entries(
+            vec![(root.join("one"), false), (root.join("two"), false)],
+            1,
+        )
+        .unwrap();
+        for changed in ["one", "two"] {
+            let Outcome::Choose(task, conflicts) =
+                ordinary(paste(&dst, 1).unwrap(), Policy::Ask).unwrap()
+            else {
+                panic!("expected a decision before the first write")
+            };
+            assert_eq!(conflicts.len(), 1);
+            assert!(!dst.join("two").exists());
+            fs::write(dst.join(changed), b"changed after prompt").unwrap();
+            assert!(ordinary(task, Policy::Replace(conflicts)).is_err());
+            assert_eq!(fs::read(dst.join("one")).unwrap(), b"changed after prompt");
+        }
+        assert_eq!(fs::read(dst.join("two")).unwrap(), b"changed after prompt");
+        fs::remove_dir_all(root).unwrap();
+    }
+
+    #[test]
+    fn a_file_and_folder_with_the_same_name_can_be_kept_or_skipped_but_not_replaced() {
+        let root = fixture();
+        let dst = root.join("target");
+        fs::create_dir_all(dst.join("item.txt")).unwrap();
+        let src = root.join("item.txt");
+        fs::write(&src, b"sentinel").unwrap();
+        copy(&src, 1).unwrap();
+        for skip in [true, false] {
+            let Outcome::Choose(task, conflicts) =
+                ordinary(paste(&dst, 1).unwrap(), Policy::Ask).unwrap()
+            else {
+                panic!("expected file/folder conflict")
+            };
+            assert!(!conflicts[0].compatible(&task));
+            let policy = if skip {
+                Policy::Skip(conflicts)
+            } else {
+                Policy::KeepBoth
+            };
+            let Outcome::Finished(report) = ordinary(task, policy).unwrap() else {
+                panic!()
+            };
+            assert_eq!(
+                (report.errors, report.skipped, report.changed),
+                (0, u64::from(skip), !skip)
+            );
+        }
+        assert!(dst.join("item.txt").is_dir());
+        assert_eq!(fs::read(dst.join("item - 副本.txt")).unwrap(), b"sentinel");
+        fs::remove_dir_all(root).unwrap();
+    }
+
+    #[test]
+    fn a_folder_can_be_duplicated_but_never_pasted_into_itself() {
+        let root = fixture();
+        let folder = root.join("winget");
+        fs::create_dir(&folder).unwrap();
+        copy_entries(vec![(folder.clone(), true)], 1).unwrap();
+        assert!(matches!(ordinary(paste(&folder, 1).unwrap(), Policy::Ask),
+            Err(message) if message.contains("子文件夹")));
+        let Outcome::Finished(report) = ordinary(paste(&root, 1).unwrap(), Policy::Ask).unwrap()
+        else {
+            panic!("an in-place duplicate should not prompt")
+        };
+        assert_eq!(
+            brief_result(&report, Engine::Safe, true),
+            "已在原目录创建副本"
+        );
+        assert!(root.join("winget - 副本").is_dir());
+        fs::remove_dir_all(root).unwrap();
     }
 
     #[test]

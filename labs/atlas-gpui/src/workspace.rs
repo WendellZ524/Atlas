@@ -292,6 +292,33 @@ impl Render for Workspace {
 }
 
 impl Browser {
+    pub(super) fn other_pane_matches(
+        &self,
+        destination: &std::path::Path,
+        cx: &Context<Self>,
+    ) -> bool {
+        self.owner.upgrade().is_some_and(|ws| {
+            let ws = ws.read(cx);
+            let Some(right) = ws.right else { return false };
+            let here = cx.entity_id();
+            let other = if ws.tabs[ws.left].entity_id() == here {
+                right
+            } else if ws.tabs[right].entity_id() == here {
+                ws.left
+            } else {
+                return false;
+            };
+            let pane = ws.tabs[other].read(cx);
+            pane.path == destination
+                && pane.pending.is_none()
+                && pane.editor.is_none()
+                && !pane.copying
+                && !pane.file_busy
+                && pane.space.is_none()
+                && pane.storage.is_none()
+        })
+    }
+
     pub fn workspace_probe(&self, cx: &App) -> String {
         self.owner
             .upgrade()

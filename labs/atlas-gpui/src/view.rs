@@ -74,7 +74,7 @@ fn pictogram(path: &Path, directory: bool, scale: f32) -> Div {
     glyph(symbol, sz, color)
 }
 
-struct Hint(SharedString);
+pub(crate) struct Hint(pub(crate) SharedString);
 
 impl Render for Hint {
     fn render(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement {
@@ -426,7 +426,7 @@ impl Browser {
                         command("复制到另一栏", "\u{e8c8}")
                             .id("copy-across")
                             .tooltip(|_, cx| {
-                                cx.new(|_| Hint("复制到另一栏，跳过同名项".into())).into()
+                                cx.new(|_| Hint("复制到另一栏，同名时询问".into())).into()
                             })
                             .aria_label("复制到另一栏")
                             .on_click(cx.listener(|this, _, w, cx| {
@@ -435,11 +435,11 @@ impl Browser {
                     )
                 })
                 .child(
-                    command("传输", "\u{e896}")
+                    command("高级复制", "\u{e896}")
                         .id("transfers")
-                        .tooltip(|_, cx| cx.new(|_| Hint("传输设置与进度".into())).into())
-                        .aria_label("传输设置")
-                        .on_click(cx.listener(|this, _, _, cx| this.toggle_transfer(cx))),
+                        .tooltip(|_, cx| cx.new(|_| Hint("高级复制  Ctrl+Shift+V".into())).into())
+                        .aria_label("高级复制 Ctrl+Shift+V")
+                        .on_click(cx.listener(|this, _, w, cx| this.toggle_transfer(w, cx))),
                 )
             })
             .child(
@@ -571,14 +571,7 @@ impl Browser {
             }));
         let icon = match self.thumbs.preview(id, self.grid) {
             Some((data, is_icon)) => {
-                let (width, height) = match (self.zoom, is_icon) {
-                    (0 | 1, _) => (18., 18.),
-                    (2, _) => (48., 48.),
-                    (4, true) => (128., 128.),
-                    (4, false) => (170., 142.),
-                    (_, true) => (72., 72.),
-                    (_, false) => (114., 91.),
-                };
+                let (width, height) = crate::thumbs::slot(self.zoom, is_icon);
                 img(data)
                     .w(px(width))
                     .h(px(height))
@@ -838,6 +831,14 @@ impl Browser {
                 )
                 .flex_1(),
             )
+            .when(self.has_transfer_details(), |s| {
+                s.child(
+                    label("复制详情", 12., TEAL)
+                        .id("transfer-details")
+                        .cursor_pointer()
+                        .on_click(cx.listener(|this, _, _, cx| this.toggle_details(cx))),
+                )
+            })
             .child(
                 label(
                     ["详情", "列表", "小图标", "大图标", "超大图标"][self.zoom as usize],
@@ -985,11 +986,13 @@ impl Render for Browser {
             }
         }
         let count = self.visible.len().div_ceil(columns);
+        self.thumbs.prepare_zoom(self.zoom, window, cx);
+        let scale = window.scale_factor();
         let content = if count == 0 {
             let msg = if self.pending.is_some() {
                 "正在读取目录…"
-            } else if self.error.is_some() {
-                "目录不可用"
+            } else if let Some(error) = &self.error {
+                error.as_str()
             } else if self.filter.read(cx).text().is_empty() {
                 "此文件夹为空"
             } else {
@@ -998,7 +1001,7 @@ impl Render for Browser {
             row()
                 .justify_center()
                 .flex_1()
-                .child(label(msg, 15., MUTED))
+                .child(label(msg.to_owned(), 15., MUTED))
                 .into_any_element()
         } else {
             uniform_list(
@@ -1015,7 +1018,7 @@ impl Render for Browser {
                                 .on_children_prepainted(move |_, _, cx| {
                                     let _ = browser.update(cx, |this, cx| {
                                         for i in r * columns..end {
-                                            this.request_thumbnail(this.visible[i], cx);
+                                            this.request_thumbnail(this.visible[i], scale, cx);
                                         }
                                     });
                                 })

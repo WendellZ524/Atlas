@@ -13,12 +13,24 @@ try {
         throw 'Atlas requires Windows x64 and the Rust MSVC toolchain.'
     }
     $manifest = 'labs/atlas-gpui/Cargo.toml'
-    $flags = @("--remap-path-prefix=$HOME=/build", "--remap-path-prefix=$($HOME.Replace('\','/'))=/build")
+    # rustc uses the last matching prefix. A local Cargo cache can live inside
+    # the checkout, and the checkout can itself live inside the user profile.
+    $prefixes = @(
+        @{ Path = $HOME; Alias = '/build' }
+        @{ Path = $PSScriptRoot; Alias = '/src' }
+        if ($env:CARGO_HOME) { @{ Path = $env:CARGO_HOME; Alias = '/cargo' } }
+        if ($env:CARGO_TARGET_DIR) { @{ Path = $env:CARGO_TARGET_DIR; Alias = '/target' } }
+    )
+    $flags = foreach ($prefix in $prefixes) {
+        $path = [IO.Path]::GetFullPath($prefix.Path, $PSScriptRoot)
+        "--remap-path-prefix=$path=$($prefix.Alias)"
+        "--remap-path-prefix=$($path.Replace('\','/'))=$($prefix.Alias)"
+    }
     if ($oldFlags) { $flags = @($oldFlags) + $flags }
     $env:CARGO_ENCODED_RUSTFLAGS = $flags -join [char]31
     $env:CARGO_PROFILE_RELEASE_STRIP = 'symbols'
     $metadata = cargo metadata --manifest-path $manifest --locked --no-deps --format-version 1 | ConvertFrom-Json
-    cargo build --release --manifest-path $manifest --locked --bin atlas-gpui
+    cargo build --release --manifest-path $manifest --locked --bin atlas-gpui --config labs/atlas-gpui/package.toml
     $bin = Join-Path $metadata.target_directory 'release/atlas-gpui.exe'
     $version = ($metadata.packages | Where-Object name -eq 'atlas-gpui').version
     if ((Get-Item -LiteralPath $bin).VersionInfo.ProductVersion -ne $version) { throw 'Wrong desktop version' }
@@ -33,7 +45,7 @@ try {
         & ./checks/GPUI-Notices.ps1 -Destination $app
         $zip = Join-Path $dest 'Atlas-win-x64.zip'
         $pending = Join-Path $dest "$($stage.Name).zip"
-        [IO.Compression.ZipFile]::CreateFromDirectory($stage.FullName,$pending,[IO.Compression.CompressionLevel]::Optimal,$false)
+        [IO.Compression.ZipFile]::CreateFromDirectory($stage.FullName,$pending,[IO.Compression.CompressionLevel]::SmallestSize,$false)
         [IO.File]::Move($pending,$zip,$true)
         $sha = (Get-FileHash -LiteralPath $zip).Hash.ToLowerInvariant()
         "$sha  Atlas-win-x64.zip" | Set-Content -LiteralPath (Join-Path $dest 'SHA256SUMS.txt') -Encoding ascii

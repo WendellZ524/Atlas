@@ -28,8 +28,12 @@ impl PendingMove {
             let Some(selection) = clipboard.selected.as_ref().filter(|s| s.cut) else {
                 return Ok(None);
             };
-            if selection.owner != owner || sequence(owner, clipboard.private)? != selection.sequence
-            {
+            // A newer external file copy supersedes an unclaimed Atlas cut.
+            // Only a live, owned cut can reach the move confirmation.
+            if sequence(selection.owner, clipboard.private).ok() != Some(selection.sequence) {
+                return Ok(None);
+            }
+            if selection.owner != owner {
                 return Err(CHANGED.into());
             }
             let (_, destination) = pin_directory(target)?;
@@ -196,6 +200,23 @@ mod tests {
         assert!(next.claim(1, &root, false).is_err());
         assert!(paste(&root, 1).is_err());
         assert_eq!(fs::read(&source).unwrap(), b"original");
+        fs::remove_dir_all(root).unwrap();
+    }
+
+    #[test]
+    fn a_superseded_cut_yields_to_the_copy_path_and_cannot_be_claimed() {
+        use_private_clipboard();
+        let root = crate::test_directory();
+        let source = root.join("original");
+        fs::write(&source, b"keep").unwrap();
+        let task = cut(&source, &root);
+        // Private clipboard revisions are always 1. Invalidate the old cut
+        // as if Windows had published a new list in another application.
+        super::CLIPBOARD.with_borrow_mut(|c| c.selected.as_mut().unwrap().sequence = 0);
+        assert!(PendingMove::from_clipboard(1, &root).unwrap().is_none());
+        assert!(task.claim(1, &root, false).is_err());
+        assert!(paste(&root, 1).is_err());
+        assert_eq!(fs::read(&source).unwrap(), b"keep");
         fs::remove_dir_all(root).unwrap();
     }
 

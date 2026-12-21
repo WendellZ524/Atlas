@@ -118,3 +118,34 @@ Invoke-GpuiProbe $Gpui $folder $gridSettings {
         }
     }
 }
+
+# A small first page fits entirely in the CPU zoom budget. The first enlarged
+# frame must use the original tiles without dropping or re-reading any of them.
+$zoomFolder = New-ProbeFolder 'zoomcheck'
+foreach ($i in 1..6) {
+    $ext = if ($i % 2) { 'jpg' } else { 'png' }
+    Copy-Item -LiteralPath (Join-Path $folder ('{0:D3}.{1}' -f $i, $ext)) -Destination $zoomFolder
+}
+Invoke-GpuiProbe $Gpui $zoomFolder @{grid=$true;desktopCheck=$true;find=$false} {
+    param($app, $hwnd, $clock, $steps)
+    foreach ($stage in 'launch','enlarge','restore','repeat') {
+        $target = if ($stage -in 'enlarge','repeat') { 4 } else { 3 }
+        $start = $clock.ElapsedMilliseconds
+        if ($target -eq 4) { [AtlasGpuiProbe]::Key($hwnd, $app.Id, 0x70, 0x3b) }
+        if ($stage -eq 'restore') { [AtlasGpuiProbe]::Click($hwnd, $app.Id, 42, 98) }
+        $ready = $null
+        do {
+            if ($app.HasExited) { throw "Atlas exited during $stage" }
+            $title = [AtlasGpuiProbe]::Caption($hwnd, $app.Id)
+            $elapsed = $clock.ElapsedMilliseconds - $start
+            if ($elapsed -gt 10000) { throw "Zoom timeout during $stage. $title" }
+            if ($title -match '\| 6/6 \|  \| thumbs=6 .*\| decoded=6 \| failed=0 .*zoom=(\d+)$') {
+                if ([int]$Matches[1] -eq $target -and $null -eq $ready) { $ready = $elapsed }
+            } elseif ($stage -ne 'launch' -or $null -ne $ready) {
+                throw "Unexpected cache change during $stage. $title"
+            }
+            Start-Sleep -Milliseconds 12
+        } while ($null -eq $ready -or $elapsed - $ready -lt 450)
+        $steps.Add([ordered]@{stage=$stage; zoom=$target; readyMs=$ready; title=$title})
+    }
+}

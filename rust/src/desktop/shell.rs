@@ -103,7 +103,7 @@ impl Drop for Clipboard {
     }
 }
 
-fn write_block(format: u32, data: &[u8]) -> Result<(), String> {
+fn make_block(data: &[u8]) -> Result<HGLOBAL, String> {
     unsafe {
         let mem = GlobalAlloc(GMEM_MOVEABLE, data.len());
         if mem.is_null() {
@@ -116,6 +116,13 @@ fn write_block(format: u32, data: &[u8]) -> Result<(), String> {
         }
         std::ptr::copy_nonoverlapping(data.as_ptr(), dest.cast(), data.len());
         GlobalUnlock(mem);
+        Ok(mem)
+    }
+}
+
+fn write_block(format: u32, data: &[u8]) -> Result<(), String> {
+    let mem = make_block(data)?;
+    unsafe {
         if SetClipboardData(format, mem).is_null() {
             GlobalFree(mem);
             return Err("无法写入剪贴板。".into());
@@ -124,7 +131,7 @@ fn write_block(format: u32, data: &[u8]) -> Result<(), String> {
     Ok(())
 }
 
-pub fn copy(hwnd: HWND, paths: &[PathBuf], cut: bool) -> Result<(), String> {
+fn drop_data(paths: &[PathBuf]) -> Result<Vec<u8>, String> {
     let names = multi(paths)?;
     let header = std::mem::size_of::<DROPFILES>();
     let mut data = vec![0; header];
@@ -133,6 +140,11 @@ pub fn copy(hwnd: HWND, paths: &[PathBuf], cut: bool) -> Result<(), String> {
     for unit in names {
         data.extend_from_slice(&unit.to_le_bytes());
     }
+    Ok(data)
+}
+
+pub fn copy(hwnd: HWND, paths: &[PathBuf], cut: bool) -> Result<(), String> {
+    let data = drop_data(paths)?;
     let _open = Clipboard::open(hwnd)?;
     unsafe {
         if EmptyClipboard() == 0 {
@@ -202,5 +214,211 @@ pub fn paste(hwnd: HWND, completed: Option<u32>) -> Result<Paste, String> {
         } else {
             Ok(Paste::Copy(paths))
         }
+    }
+}
+
+const BAD_DROP: &str = "剪贴板文件列表不完整或无效，请重新复制。";
+
+// Only HGLOBAL-backed formats. The caller must keep the clipboard open or
+// own this memory. Never retain the pointer or free the producer's memory.
+unsafe fn read_block<T>(
+    mem: HGLOBAL,
+    limit: usize,
+    parse: impl FnOnce(&[u8]) -> Result<T, String>,
+) -> Result<T, String> {
+    unsafe {
+        if mem.is_null() {
+            return Err(BAD_DROP.into());
+        }
+        let len = GlobalSize(mem);
+        if len == 0 || len > limit {
+            return Err(BAD_DROP.into());
+        }
+        let ptr = GlobalLock(mem);
+        if ptr.is_null() {
+            return Err(BAD_DROP.into());
+        }
+        let result = parse(std::slice::from_raw_parts(ptr.cast(), len));
+        GlobalUnlock(mem);
+        result
+    }
+}
+
+impl Clipboard {
+    fn copies(&self) -> Result<Vec<PathBuf>, String> {
+        if unsafe { IsClipboardFormatAvailable(HDROP_FORMAT) } == 0 {
+            return Err("剪贴板中没有可粘贴的文件。".into());
+        }
+        let format = unsafe { RegisterClipboardFormatW(wide("Preferred DropEffect").as_ptr()) };
+        if format == 0 {
+            return Err(BAD_DROP.into());
+        }
+        let effect = if unsafe { IsClipboardFormatAvailable(format) } != 0 {
+            unsafe { read_block(GetClipboardData(format), 4096, dword)? }
+        } else {
+            1 // A plain file drop list can only be copied.
+        };
+        require_copy(effect)?;
+        unsafe { read_block(GetClipboardData(HDROP_FORMAT), 32 * 1024 * 1024, parse_drop) }
+    }
+}
+
+fn require_copy(effect: u32) -> Result<(), String> {
+    match effect {
+        // Explorer may offer COPY | LINK. Only copy the files, never create links.
+        1 | 5 => Ok(()),
+        2 => Err("不支持从其他应用剪切，请用 Ctrl+C 复制。".into()),
+        _ => Err("不支持此剪贴板操作，请使用 Ctrl+C 复制文件。".into()),
+    }
+}
+
+fn dword(bytes: &[u8]) -> Result<u32, String> {
+    Ok(u32::from_le_bytes(
+        bytes.first_chunk().copied().ok_or(BAD_DROP)?,
+    ))
+}
+
+// Decode the entire double-NUL-terminated list in one bounded pass. A malformed
+// element must abort the whole selection, never leave a partial batch.
+fn parse_drop(data: &[u8]) -> Result<Vec<PathBuf>, String> {
+    let offset = dword(data)? as usize;
+    if offset < std::mem::size_of::<DROPFILES>() || offset >= data.len() {
+        return Err(BAD_DROP.into());
+    }
+    let names = &data[offset..];
+    let wide = if dword(&data[16..])? != 0 {
+        if !offset.is_multiple_of(2) {
+            return Err(BAD_DROP.into());
+        }
+        names
+            .as_chunks::<2>()
+            .0
+            .iter()
+            .copied()
+            .map(u16::from_le_bytes)
+            .collect::<Vec<_>>()
+    } else {
+        use windows_sys::Win32::Globalization::{
+            CP_ACP, MB_ERR_INVALID_CHARS, MultiByteToWideChar,
+        };
+        let len = names.windows(2).position(|w| w == [0, 0]).ok_or(BAD_DROP)? + 2;
+        let mut buf = vec![0u16; len];
+        // Both buffers have len elements, bounded by the input block limit.
+        let n = unsafe {
+            MultiByteToWideChar(
+                CP_ACP,
+                MB_ERR_INVALID_CHARS,
+                names.as_ptr(),
+                len as i32,
+                buf.as_mut_ptr(),
+                len as i32,
+            )
+        };
+        if n == 0 {
+            return Err(BAD_DROP.into());
+        }
+        buf.truncate(n as usize);
+        buf
+    };
+    let mut paths = Vec::new();
+    let mut rest = wide.as_slice();
+    while let Some(end) = rest.iter().position(|u| *u == 0) {
+        if end == 0 {
+            break;
+        }
+        if end >= 32768 || paths.len() >= 100_000 {
+            return Err(BAD_DROP.into());
+        }
+        let path = PathBuf::from(OsString::from_wide(&rest[..end]));
+        if !path.is_absolute() || path.file_name().is_none() {
+            return Err(BAD_DROP.into());
+        }
+        paths.push(path);
+        rest = &rest[end + 1..];
+    }
+    if paths.is_empty() || rest.first() != Some(&0) {
+        return Err(BAD_DROP.into());
+    }
+    Ok(paths)
+}
+
+/// Read-only import for GPUI. Never hand a foreign cut to the move path.
+pub fn copied_files(
+    hwnd: isize,
+    owner: isize,
+    sequence: u32,
+) -> Result<(Vec<PathBuf>, u32), String> {
+    let open = Clipboard::open(hwnd as _)?;
+    if owner == hwnd
+        || sequence == 0
+        || unsafe {
+            GetClipboardOwner() as isize != owner || GetClipboardSequenceNumber() != sequence
+        }
+    {
+        return Err("剪贴板已更改，请重新粘贴。".into());
+    }
+    let paths = open.copies()?;
+    // Delayed rendering can advance the sequence while the clipboard is open.
+    Ok((paths, unsafe { GetClipboardSequenceNumber() }))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn windows_file_lists_round_trip_without_the_system_clipboard() {
+        let paths = vec![
+            PathBuf::from(r"C:\目录\📂.txt"),
+            PathBuf::from(r"C:\目录\sub"),
+        ];
+        let data = drop_data(&paths).unwrap();
+        assert_eq!(parse_drop(&data).unwrap(), paths);
+        let mut ansi = data[..20].to_vec();
+        ansi[16] = 0;
+        ansi.extend_from_slice(b"C:\\notes.txt\0\0");
+        assert_eq!(parse_drop(&ansi).unwrap(), [PathBuf::from(r"C:\notes.txt")]);
+        for truncated in 0..data.len() {
+            assert!(parse_drop(&data[..truncated]).is_err());
+        }
+        for offset in [0u32, 19, 21, u32::MAX] {
+            let mut invalid = data.clone();
+            invalid[..4].copy_from_slice(&offset.to_le_bytes());
+            assert!(parse_drop(&invalid).is_err());
+        }
+    }
+
+    #[test]
+    fn private_hdrop_is_read_identically_by_windows_and_atlas() {
+        let paths = [
+            PathBuf::from(r"C:\测试\文件 📝.txt"),
+            PathBuf::from(r"C:\测试\子目录"),
+        ];
+        let data = drop_data(&paths).unwrap();
+        let mem = make_block(&data).unwrap();
+        // Real native HGLOBAL owned by this test. No clipboard access.
+        unsafe {
+            assert_eq!(DragQueryFileW(mem, u32::MAX, null_mut(), 0), 2);
+            let decoded = read_block(mem, 4096, parse_drop).unwrap();
+            assert_eq!(decoded, paths);
+            for (i, path) in decoded.iter().enumerate() {
+                let mut buf = [0; 260];
+                let n = DragQueryFileW(mem, i as _, buf.as_mut_ptr(), buf.len() as _);
+                assert_eq!(path.as_os_str(), OsString::from_wide(&buf[..n as usize]));
+            }
+            assert!(read_block(mem, 8, parse_drop).is_err());
+            assert!(GlobalFree(mem).is_null());
+        }
+    }
+
+    #[test]
+    fn only_copy_effects_expose_files_for_external_paste() {
+        for effect in [1, 5] {
+            assert!(require_copy(effect).is_ok());
+        }
+        for effect in [0, 2, 3, 4, 6, 7, u32::MAX] {
+            assert!(require_copy(effect).is_err());
+        }
+        assert!(dword(&[1, 0, 0]).is_err());
     }
 }

@@ -1,7 +1,6 @@
 //! Read icon resources on preview workers. Never launch a target or ask the
 //! shell to resolve a missing shortcut (which can search disks or the network).
-use gpui::RenderImage;
-use image::{Frame, RgbaImage};
+use image::RgbaImage;
 use std::{
     ffi::OsString,
     fs,
@@ -33,7 +32,7 @@ use windows::{
     core::{HSTRING, Interface, PCWSTR, w},
 };
 
-const EDGE: u32 = 128;
+pub(super) const EDGE: u32 = 128;
 const MAX_LINK: u64 = 1024 * 1024;
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -74,7 +73,7 @@ impl Drop for Icon {
     }
 }
 
-pub fn load(path: &Path, kind: Kind) -> Option<RenderImage> {
+pub fn load(path: &Path, kind: Kind) -> Option<RgbaImage> {
     let length = local_file(path)?;
     if kind != Kind::Program && length > MAX_LINK {
         return None;
@@ -134,7 +133,7 @@ fn local_file(path: &Path) -> Option<u64> {
     length
 }
 
-fn referenced_icon(link: &Path, value: &[u16], index: i32) -> Option<RenderImage> {
+fn referenced_icon(link: &Path, value: &[u16], index: i32) -> Option<RgbaImage> {
     let end = value.iter().position(|c| *c == 0)?;
     let mut value = &value[..end];
     if matches!(value, [34, .., 34]) {
@@ -171,7 +170,7 @@ fn referenced_icon(link: &Path, value: &[u16], index: i32) -> Option<RenderImage
     extract(&path, index)
 }
 
-fn shortcut(path: &Path) -> Option<RenderImage> {
+fn shortcut(path: &Path) -> Option<RgbaImage> {
     let link: IShellLinkW =
         unsafe { CoCreateInstance(&ShellLink, None, CLSCTX_INPROC_SERVER) }.ok()?;
     let file: IPersistFile = link.cast().ok()?;
@@ -188,7 +187,7 @@ fn shortcut(path: &Path) -> Option<RenderImage> {
     referenced_icon(path, &buffer, 0)
 }
 
-fn internet_shortcut(path: &Path) -> Option<RenderImage> {
+fn internet_shortcut(path: &Path) -> Option<RgbaImage> {
     // Read only local icon metadata. Do not hand the URL to a browser or a URL handler.
     let filename = HSTRING::from(path.as_os_str());
     let read = |key: PCWSTR, buf: &mut [u16]| unsafe {
@@ -214,7 +213,7 @@ fn internet_shortcut(path: &Path) -> Option<RenderImage> {
     referenced_icon(path, &file, index)
 }
 
-fn extract(path: &Path, index: i32) -> Option<RenderImage> {
+fn extract(path: &Path, index: i32) -> Option<RgbaImage> {
     let mut handle = HICON::default();
     // The shell indexes a resource in an EXE/DLL or reads an ICO. No code is run.
     let hr = unsafe {
@@ -247,7 +246,7 @@ fn extract(path: &Path, index: i32) -> Option<RenderImage> {
     if !pixels.pixels().any(|p| p[3] != 0) {
         return None;
     }
-    Some(RenderImage::new([Frame::new(pixels)]))
+    Some(pixels)
 }
 
 #[cfg(test)]
@@ -278,7 +277,7 @@ mod tests {
         assert!(init.is_ok());
         let _apartment = Apartment;
         let icon = referenced_icon(&link, &value, -4).unwrap();
-        let bytes = icon.as_bytes(0).unwrap();
+        let bytes = icon.as_raw();
         assert!(bytes.len() <= (EDGE * EDGE * 4) as usize);
         assert!(bytes.as_chunks::<4>().0.iter().any(|p| p[3] == 0));
         assert!(bytes.as_chunks::<4>().0.iter().any(|p| p[3] != 0));

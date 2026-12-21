@@ -1,0 +1,330 @@
+{
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "settings": {
+    "sizes": {
+      "edges": 100,
+      "files": 8192,
+      "fragmented": 8192
+    },
+    "passes": 256,
+    "rounds": 6
+  },
+  "options": {
+    "o3": [
+      "-C",
+      "opt-level=3"
+    ],
+    "mixed": [
+      "-C",
+      "opt-level=z",
+      "-C",
+      "lto=fat",
+      "-C",
+      "codegen-units=1"
+    ],
+    "z": [
+      "-C",
+      "opt-level=z",
+      "-C",
+      "lto=fat",
+      "-C",
+      "codegen-units=1"
+    ]
+  },
+  "trials_including_warmup": [
+    {
+      "round": 0,
+      "mode": "o3",
+      "input": "fragmented",
+      "ns": 286821600,
+      "mib_s": 7140.326948876933
+    },
+    {
+      "round": 0,
+      "mode": "mixed",
+      "input": "fragmented",
+      "ns": 291305000,
+      "mib_s": 7030.432021420847
+    },
+    {
+      "round": 0,
+      "mode": "z",
+      "input": "fragmented",
+      "ns": 374877100,
+      "mib_s": 5463.123781100526
+    },
+    {
+      "round": 0,
+      "mode": "mixed",
+      "input": "files",
+      "ns": 638720900,
+      "mib_s": 3206.4083076035245
+    },
+    {
+      "round": 0,
+      "mode": "z",
+      "input": "files",
+      "ns": 662639300,
+      "mib_s": 3090.6708974248886
+    },
+    {
+      "round": 0,
+      "mode": "o3",
+      "input": "files",
+      "ns": 605508800,
+      "mib_s": 3382.279497837191
+    },
+    {
+      "round": 1,
+      "mode": "z",
+      "input": "files",
+      "ns": 636170200,
+      "mib_s": 3219.264278647444
+    },
+    {
+      "round": 1,
+      "mode": "o3",
+      "input": "files",
+      "ns": 597535700,
+      "mib_s": 3427.410278582518
+    },
+    {
+      "round": 1,
+      "mode": "mixed",
+      "input": "files",
+      "ns": 626223700,
+      "mib_s": 3270.396824649083
+    },
+    {
+      "round": 1,
+      "mode": "mixed",
+      "input": "fragmented",
+      "ns": 284376600,
+      "mib_s": 7201.717722203585
+    },
+    {
+      "round": 1,
+      "mode": "z",
+      "input": "fragmented",
+      "ns": 330763500,
+      "mib_s": 6191.735182388625
+    },
+    {
+      "round": 1,
+      "mode": "o3",
+      "input": "fragmented",
+      "ns": 278752500,
+      "mib_s": 7347.019309243863
+    },
+    {
+      "round": 2,
+      "mode": "z",
+      "input": "fragmented",
+      "ns": 337747100,
+      "mib_s": 6063.708615114682
+    },
+    {
+      "round": 2,
+      "mode": "o3",
+      "input": "fragmented",
+      "ns": 286633500,
+      "mib_s": 7145.01270786562
+    },
+    {
+      "round": 2,
+      "mode": "mixed",
+      "input": "fragmented",
+      "ns": 277441600,
+      "mib_s": 7381.733669356001
+    },
+    {
+      "round": 2,
+      "mode": "z",
+      "input": "files",
+      "ns": 669032800,
+      "mib_s": 3061.1354181738175
+    },
+    {
+      "round": 2,
+      "mode": "mixed",
+      "input": "files",
+      "ns": 587441300,
+      "mib_s": 3486.3057806797037
+    },
+    {
+      "round": 2,
+      "mode": "o3",
+      "input": "files",
+      "ns": 577648400,
+      "mib_s": 3545.4092835711135
+    },
+    {
+      "round": 3,
+      "mode": "mixed",
+      "input": "files",
+      "ns": 674152400,
+      "mib_s": 3037.888762244264
+    },
+    {
+      "round": 3,
+      "mode": "o3",
+      "input": "files",
+      "ns": 616287400,
+      "mib_s": 3323.1248927042807
+    },
+    {
+      "round": 3,
+      "mode": "z",
+      "input": "files",
+      "ns": 638344600,
+      "mib_s": 3208.2984644970757
+    },
+    {
+      "round": 3,
+      "mode": "z",
+      "input": "fragmented",
+      "ns": 351105800,
+      "mib_s": 5832.999625753832
+    },
+    {
+      "round": 3,
+      "mode": "mixed",
+      "input": "fragmented",
+      "ns": 281684200,
+      "mib_s": 7270.553335969856
+    },
+    {
+      "round": 3,
+      "mode": "o3",
+      "input": "fragmented",
+      "ns": 276620400,
+      "mib_s": 7403.64774253815
+    },
+    {
+      "round": 4,
+      "mode": "mixed",
+      "input": "fragmented",
+      "ns": 274743000,
+      "mib_s": 7454.239052496333
+    },
+    {
+      "round": 4,
+      "mode": "o3",
+      "input": "fragmented",
+      "ns": 283413200,
+      "mib_s": 7226.198356322147
+    },
+    {
+      "round": 4,
+      "mode": "z",
+      "input": "fragmented",
+      "ns": 362654400,
+      "mib_s": 5647.249833450249
+    },
+    {
+      "round": 4,
+      "mode": "o3",
+      "input": "files",
+      "ns": 593499600,
+      "mib_s": 3450.7184166594216
+    },
+    {
+      "round": 4,
+      "mode": "z",
+      "input": "files",
+      "ns": 640447400,
+      "mib_s": 3197.7645627103802
+    },
+    {
+      "round": 4,
+      "mode": "mixed",
+      "input": "files",
+      "ns": 638463000,
+      "mib_s": 3207.70350043777
+    },
+    {
+      "round": 5,
+      "mode": "o3",
+      "input": "files",
+      "ns": 611025000,
+      "mib_s": 3351.7450186162596
+    },
+    {
+      "round": 5,
+      "mode": "mixed",
+      "input": "files",
+      "ns": 604963200,
+      "mib_s": 3385.3298845285135
+    },
+    {
+      "round": 5,
+      "mode": "z",
+      "input": "files",
+      "ns": 692743600,
+      "mib_s": 2956.3607660900802
+    },
+    {
+      "round": 5,
+      "mode": "o3",
+      "input": "fragmented",
+      "ns": 270760000,
+      "mib_s": 7563.894223666716
+    },
+    {
+      "round": 5,
+      "mode": "z",
+      "input": "fragmented",
+      "ns": 334752200,
+      "mib_s": 6117.958298705729
+    },
+    {
+      "round": 5,
+      "mode": "mixed",
+      "input": "fragmented",
+      "ns": 333203300,
+      "mib_s": 6146.397709746572
+    },
+    {
+      "round": 6,
+      "mode": "o3",
+      "input": "fragmented",
+      "ns": 284737900,
+      "mib_s": 7192.579561765399
+    },
+    {
+      "round": 6,
+      "mode": "mixed",
+      "input": "fragmented",
+      "ns": 273011500,
+      "mib_s": 7501.515503925659
+    },
+    {
+      "round": 6,
+      "mode": "z",
+      "input": "fragmented",
+      "ns": 316738200,
+      "mib_s": 6465.907806510235
+    },
+    {
+      "round": 6,
+      "mode": "mixed",
+      "input": "files",
+      "ns": 671809700,
+      "mib_s": 3048.4823306361905
+    },
+    {
+      "round": 6,
+      "mode": "z",
+      "input": "files",
+      "ns": 684908300,
+      "mib_s": 2990.181313323258
+    },
+    {
+      "round": 6,
+      "mode": "o3",
+      "input": "files",
+      "ns": 608311700,
+      "mib_s": 3366.6950676766533
+    }
+  ]
+}

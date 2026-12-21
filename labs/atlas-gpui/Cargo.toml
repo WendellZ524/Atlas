@@ -1,9 +1,13 @@
 [package]
 name = "atlas-gpui"
-version = "1.6.0"
+version = "1.7.0"
 edition = "2024"
 publish = false
 license = "MIT"
+
+[patch.crates-io]
+# Only the initial glyph texture allocation differs. See vendor/gpui_renderer_d3d11/ATLAS.md.
+gpui_renderer_d3d11 = { path = "vendor/gpui_renderer_d3d11" }
 
 [dependencies]
 atlas-rust = { path = "../../rust" }

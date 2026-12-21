@@ -1,0 +1,9 @@
+# Loaded only by build.ps1. Keep normal edits and cargo test off the fat LTO path.
+[profile.release]
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+
+# Favour throughput for the MFT parser, directory enumeration and transfer engine.
+[profile.release.package.atlas-rust]
+opt-level = 3

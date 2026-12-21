@@ -14,18 +14,27 @@ use windows_sys::Win32::UI::Shell::StrCmpLogicalW;
 
 pub struct Entry {
     pub name: OsString,
-    wide: Vec<u16>,
     pub directory: bool,
     pub bytes: u64,
     modified: u64,
-    kind: String,
 }
 
 impl Entry {
+    fn kind(&self) -> String {
+        if self.directory {
+            return "文件夹".into();
+        }
+        Path::new(&self.name)
+            .extension()
+            .filter(|e| !e.is_empty())
+            .map(|e| format!("{} 文件", e.to_string_lossy().to_uppercase()))
+            .unwrap_or_else(|| "文件".into())
+    }
+
     pub fn cell(&self, col: i32) -> OsString {
         match col {
             0 => self.name.clone(),
-            1 => self.kind.as_str().into(),
+            1 => self.kind().into(),
             2 if !self.directory => super::size(self.bytes).into(),
             3 => local_date(self.modified).into(),
             _ => OsString::new(),
@@ -84,23 +93,11 @@ pub fn read(
         if !show_hidden && attributes & 6 != 0 && !reveal.contains(&name) {
             continue;
         }
-        let kind = if directory {
-            "文件夹".into()
-        } else {
-            Path::new(&name)
-                .extension()
-                .filter(|e| !e.is_empty())
-                .map(|e| format!("{} 文件", e.to_string_lossy().to_uppercase()))
-                .unwrap_or_else(|| "文件".into())
-        };
-        let wide = name.encode_wide().chain([0]).collect();
         result.push(Entry {
             name,
-            wide,
             directory,
             bytes: meta.file_size(),
             modified: meta.last_write_time(),
-            kind,
         });
     }
     Ok(Listing {
@@ -121,15 +118,38 @@ pub fn order(entries: &[Entry], filter: &OsStr, column: i32, reverse: bool) -> V
                     .contains(&query)
         })
         .collect();
-    ids.sort_unstable_by(|a, b| {
-        let (a, b) = (&entries[*a], &entries[*b]);
+    if ids.len() < 2 {
+        return ids;
+    }
+    // Keep the original OsString for file operations. Only sorting needs
+    // nul-terminated UTF-16, so use one temporary buffer for all matches.
+    let mut offsets = vec![0; entries.len()];
+    let mut wide = Vec::with_capacity(ids.iter().map(|&i| entries[i].name.len() + 1).sum());
+    for &i in &ids {
+        offsets[i] = wide.len();
+        wide.extend(entries[i].name.encode_wide());
+        wide.push(0);
+    }
+    let kinds = (column == 1).then(|| entries.iter().map(Entry::kind).collect::<Vec<_>>());
+    ids.sort_unstable_by(|&left, &right| {
+        let (a, b) = (&entries[left], &entries[right]);
         let by_name = || {
-            unsafe { StrCmpLogicalW(a.wide.as_ptr(), b.wide.as_ptr()) }
-                .cmp(&0)
-                .then_with(|| a.name.cmp(&b.name))
+            // Each offset above starts a terminated string. The buffer is
+            // immutable throughout sorting, including calls into the shell.
+            unsafe {
+                StrCmpLogicalW(
+                    wide[offsets[left]..].as_ptr(),
+                    wide[offsets[right]..].as_ptr(),
+                )
+            }
+            .cmp(&0)
+            .then_with(|| a.name.cmp(&b.name))
         };
         let field = match column {
-            1 => a.kind.cmp(&b.kind),
+            1 => {
+                let kinds = kinds.as_ref().unwrap();
+                kinds[left].cmp(&kinds[right])
+            }
             2 => a.bytes.cmp(&b.bytes),
             3 => a.modified.cmp(&b.modified),
             _ => Ordering::Equal,
@@ -227,6 +247,40 @@ mod tests {
     use super::*;
     use std::os::windows::ffi::OsStringExt;
     use std::time::{SystemTime, UNIX_EPOCH};
+
+    #[test]
+    fn transient_keys_preserve_native_order_and_type_labels() {
+        let entries = [
+            "测试10.tXt",
+            "plain",
+            "folder.zip",
+            "测试2.TXT",
+            "测试1.bin",
+            "trailing.",
+        ]
+        .into_iter()
+        .enumerate()
+        .map(|(i, name)| Entry {
+            name: name.into(),
+            directory: i == 2,
+            bytes: if i == 4 { 1 } else { 5 },
+            modified: if i == 0 { 1 } else { 5 },
+        })
+        .collect::<Vec<_>>();
+        let sorted = |q: &str, col, rev| order(&entries, OsStr::new(q), col, rev);
+        assert_eq!(entries[2].cell(1), "文件夹");
+        assert_eq!(entries[5].cell(1), "文件");
+        assert_eq!(entries[0].cell(1), "TXT 文件");
+        assert_eq!(sorted("测试", 0, false), [4, 3, 0]);
+        assert_eq!(sorted(".txt", 0, true), [0, 3]);
+        assert_eq!(sorted("", 1, false), [2, 4, 3, 0, 1, 5]);
+        assert_eq!(sorted("测试", 1, true), [0, 3, 4]);
+        assert_eq!(sorted("测试", 2, false), [4, 3, 0]);
+        assert_eq!(sorted("测试", 3, false), [0, 4, 3]);
+        assert_eq!(sorted("", 2, true)[0], 2);
+        assert_eq!(sorted("bin", 1, true), [4]);
+        assert!(sorted("missing", 1, false).is_empty());
+    }
 
     #[test]
     fn directory_worker_preserves_native_names_and_honors_cancellation() {

@@ -131,6 +131,7 @@ impl Browser {
         {
             return;
         }
+        self.dismiss_transfer();
         let field = match &kind {
             EditKind::Address => {
                 let initial = self.path.to_string_lossy();

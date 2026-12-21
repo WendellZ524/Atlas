@@ -1,0 +1,330 @@
+{
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "settings": {
+    "sizes": {
+      "edges": 100,
+      "files": 8192,
+      "fragmented": 8192
+    },
+    "passes": 256,
+    "rounds": 6
+  },
+  "options": {
+    "o3": [
+      "-C",
+      "opt-level=3"
+    ],
+    "fat": [
+      "-C",
+      "opt-level=3",
+      "-C",
+      "lto=fat",
+      "-C",
+      "codegen-units=1"
+    ],
+    "thin": [
+      "-C",
+      "opt-level=3",
+      "-C",
+      "lto=thin",
+      "-C",
+      "codegen-units=1"
+    ]
+  },
+  "trials_including_warmup": [
+    {
+      "round": 0,
+      "mode": "o3",
+      "input": "fragmented",
+      "ns": 280794500,
+      "mib_s": 7293.590152228765
+    },
+    {
+      "round": 0,
+      "mode": "fat",
+      "input": "fragmented",
+      "ns": 286895900,
+      "mib_s": 7138.477754474707
+    },
+    {
+      "round": 0,
+      "mode": "thin",
+      "input": "fragmented",
+      "ns": 257876000,
+      "mib_s": 7941.801485985512
+    },
+    {
+      "round": 0,
+      "mode": "fat",
+      "input": "files",
+      "ns": 593464000,
+      "mib_s": 3450.9254141784504
+    },
+    {
+      "round": 0,
+      "mode": "thin",
+      "input": "files",
+      "ns": 520204300,
+      "mib_s": 3936.9147852103492
+    },
+    {
+      "round": 0,
+      "mode": "o3",
+      "input": "files",
+      "ns": 621938800,
+      "mib_s": 3292.9285003604855
+    },
+    {
+      "round": 1,
+      "mode": "thin",
+      "input": "files",
+      "ns": 522152500,
+      "mib_s": 3922.225786527882
+    },
+    {
+      "round": 1,
+      "mode": "o3",
+      "input": "files",
+      "ns": 616524800,
+      "mib_s": 3321.8452850558483
+    },
+    {
+      "round": 1,
+      "mode": "fat",
+      "input": "files",
+      "ns": 505301800,
+      "mib_s": 4053.0233614841663
+    },
+    {
+      "round": 1,
+      "mode": "fat",
+      "input": "fragmented",
+      "ns": 256181700,
+      "mib_s": 7994.325902279515
+    },
+    {
+      "round": 1,
+      "mode": "thin",
+      "input": "fragmented",
+      "ns": 255875200,
+      "mib_s": 8003.901902177311
+    },
+    {
+      "round": 1,
+      "mode": "o3",
+      "input": "fragmented",
+      "ns": 276053000,
+      "mib_s": 7418.865217911053
+    },
+    {
+      "round": 2,
+      "mode": "thin",
+      "input": "fragmented",
+      "ns": 251748000,
+      "mib_s": 8135.119246230357
+    },
+    {
+      "round": 2,
+      "mode": "o3",
+      "input": "fragmented",
+      "ns": 296380800,
+      "mib_s": 6910.029259655146
+    },
+    {
+      "round": 2,
+      "mode": "fat",
+      "input": "fragmented",
+      "ns": 259649600,
+      "mib_s": 7887.553071524085
+    },
+    {
+      "round": 2,
+      "mode": "thin",
+      "input": "files",
+      "ns": 558997300,
+      "mib_s": 3663.7028479386217
+    },
+    {
+      "round": 2,
+      "mode": "fat",
+      "input": "files",
+      "ns": 576488700,
+      "mib_s": 3552.541446172319
+    },
+    {
+      "round": 2,
+      "mode": "o3",
+      "input": "files",
+      "ns": 601506700,
+      "mib_s": 3404.783354865374
+    },
+    {
+      "round": 3,
+      "mode": "fat",
+      "input": "files",
+      "ns": 505446000,
+      "mib_s": 4051.86706393957
+    },
+    {
+      "round": 3,
+      "mode": "o3",
+      "input": "files",
+      "ns": 633913400,
+      "mib_s": 3230.72520631367
+    },
+    {
+      "round": 3,
+      "mode": "thin",
+      "input": "files",
+      "ns": 548542700,
+      "mib_s": 3733.5288574617803
+    },
+    {
+      "round": 3,
+      "mode": "thin",
+      "input": "fragmented",
+      "ns": 254271000,
+      "mib_s": 8054.398653405226
+    },
+    {
+      "round": 3,
+      "mode": "fat",
+      "input": "fragmented",
+      "ns": 257600000,
+      "mib_s": 7950.310559006211
+    },
+    {
+      "round": 3,
+      "mode": "o3",
+      "input": "fragmented",
+      "ns": 287605400,
+      "mib_s": 7120.867688854242
+    },
+    {
+      "round": 4,
+      "mode": "fat",
+      "input": "fragmented",
+      "ns": 263579000,
+      "mib_s": 7769.966499607328
+    },
+    {
+      "round": 4,
+      "mode": "o3",
+      "input": "fragmented",
+      "ns": 270590100,
+      "mib_s": 7568.643494348094
+    },
+    {
+      "round": 4,
+      "mode": "thin",
+      "input": "fragmented",
+      "ns": 243670200,
+      "mib_s": 8404.80288521124
+    },
+    {
+      "round": 4,
+      "mode": "o3",
+      "input": "files",
+      "ns": 657064000,
+      "mib_s": 3116.8957666224296
+    },
+    {
+      "round": 4,
+      "mode": "thin",
+      "input": "files",
+      "ns": 484799100,
+      "mib_s": 4224.4302846271785
+    },
+    {
+      "round": 4,
+      "mode": "fat",
+      "input": "files",
+      "ns": 525052900,
+      "mib_s": 3900.5593531623194
+    },
+    {
+      "round": 5,
+      "mode": "o3",
+      "input": "files",
+      "ns": 652604500,
+      "mib_s": 3138.1947259021354
+    },
+    {
+      "round": 5,
+      "mode": "fat",
+      "input": "files",
+      "ns": 559089400,
+      "mib_s": 3663.099318284339
+    },
+    {
+      "round": 5,
+      "mode": "thin",
+      "input": "files",
+      "ns": 510906900,
+      "mib_s": 4008.558114991205
+    },
+    {
+      "round": 5,
+      "mode": "o3",
+      "input": "fragmented",
+      "ns": 291704000,
+      "mib_s": 7020.815621314758
+    },
+    {
+      "round": 5,
+      "mode": "thin",
+      "input": "fragmented",
+      "ns": 246499700,
+      "mib_s": 8308.326541573884
+    },
+    {
+      "round": 5,
+      "mode": "fat",
+      "input": "fragmented",
+      "ns": 248919600,
+      "mib_s": 8227.556206903755
+    },
+    {
+      "round": 6,
+      "mode": "o3",
+      "input": "fragmented",
+      "ns": 292933300,
+      "mib_s": 6991.352638979591
+    },
+    {
+      "round": 6,
+      "mode": "fat",
+      "input": "fragmented",
+      "ns": 246537600,
+      "mib_s": 8307.049310125514
+    },
+    {
+      "round": 6,
+      "mode": "thin",
+      "input": "fragmented",
+      "ns": 272669500,
+      "mib_s": 7510.924397484867
+    },
+    {
+      "round": 6,
+      "mode": "fat",
+      "input": "files",
+      "ns": 549118700,
+      "mib_s": 3729.612559178917
+    },
+    {
+      "round": 6,
+      "mode": "thin",
+      "input": "files",
+      "ns": 558012100,
+      "mib_s": 3670.171309905287
+    },
+    {
+      "round": 6,
+      "mode": "o3",
+      "input": "files",
+      "ns": 561605800,
+      "mib_s": 3646.6859850806386
+    }
+  ]
+}

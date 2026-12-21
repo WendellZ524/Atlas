@@ -4,7 +4,35 @@
 
 发布包测试时将两个版本解压到独立目录。浏览使用 Run.ps1，加 -SkipPaging。打开 Git Bash 后的进程树比较运行 CompareTerminals.ps1，传入相同的 -Wpf 和 -Gpui 路径。请先用 Run.ps1 创建 10 万文件夹具。
 
-## 复跑
+## 比较两个 GPUI 包
+
+在 Windows x64 的 100% 缩放桌面用 PowerShell 7 运行。准备两个独立目录下的解压程序，均使用默认详情视图和 Git Bash。脚本只向本轮启动的进程发送窗口消息，复用下方的夹具和工具链。
+
+```powershell
+$old = 'artifacts/baseline/Atlas-win-x64/Atlas.exe'
+$new = 'artifacts/candidate/Atlas-win-x64/Atlas.exe'
+./checks/ModernUIBench/CompareGpui.ps1 -Baseline $old -Candidate $new -Rounds 4
+./checks/ModernUIBench/AssetMemory.ps1 -Gpui $old
+./checks/ModernUIBench/AssetMemory.ps1 -Gpui $new
+```
+
+[CompareGpui.ps1](CompareGpui.ps1) 先测两个目录的首行和主进程内存，再测 Git Bash 就绪后的进程树。第 0 轮预热，其余轮次交替先后次序。浏览和终端记录分别保存在 `.scratch/modern-ui/bench/<标签>.json` 和 `<标签>-terminal.json`。检查各轮均完成、首行截图正确和哈希一致。每次给 `-Tag` 新名字，或用默认时间戳。
+
+[AssetMemory.ps1](AssetMemory.ps1) 自建三个 128 项的目录，轮换测试 TXT、Shell 图标、图片缩略图。TXT 与图片内容相同。程序和快捷方式只用于取图标，不会运行。默认各跑 3 轮，翻到最后一页并等待 750 ms，结果写入 `.scratch/modern-ui/asset-memory/<本轮目录>/summary.json`。计入进程内的解码和渲染分配，未计显存。若窗口大小、网格或布局变动，应重新校准每页数量与末页位置。
+
+### 缩放、翻页和中文文件名
+
+```powershell
+./checks/ModernUIBench/CompareThumbnails.ps1 -Baseline $old -Candidate $new -Rounds 4
+./checks/ModernUIBench/GlyphMemory.ps1 -Baseline $old -Candidate $new -Rounds 4
+./checks/ModernUIBench/Thumbnails.ps1 -Gpui $new
+```
+
+[图片对照](CompareThumbnails.ps1)和[中文目录对照](GlyphMemory.ps1)会按组生成夹具，先预热一轮，再按轮次交替启动两个程序。各轮数据和中位数在命令输出指向的 summary.json 中。使用 100% 缩放、默认窗口大小，保持窗口可见，计时期间不要同时编译或操作窗口。响应时间按窗口标题首次反映新行号计，无法据此推算显示帧率。
+
+图片对照区分翻页响应、可见图片加载完成、短距离回看及全程重复解码。中文目录对照记录浏览到底再返回时的中位数和每轮 P95。[缩略图验收](Thumbnails.ps1)另测失败缓存、容量与淘汰，以及有高清缓存时的首次放大和重复放大。
+
+## 复跑历史 WPF 和 GPUI 对照
 
 在 Windows x64 的交互式桌面上，从仓库根目录用 PowerShell 7 运行。需要 .NET 10 SDK、带 x64 C++ 工具的 Visual Studio、支持 C++/WinRT 的 Windows SDK，以及支持 D3D11 和窗口捕获的显卡环境。
 

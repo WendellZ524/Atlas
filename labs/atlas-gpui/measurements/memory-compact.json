@@ -1,0 +1,1179 @@
+{
+  "startUtc": "2026-12-21T23:41:27.6813103+08:00",
+  "endUtc": "2026-12-21T23:43:43.3778931+08:00",
+  "os": "Microsoft Windows 10.0.26300",
+  "rounds": 4,
+  "hash": {
+    "Baseline": "93E75A147DA77DF27FD8F7AEF0CA5CC00DFAB08C69103EF7F530A4993139BF8F",
+    "Compact": "1292CC78911879B23C412AE0E8D0ADB0980E1707DF6A358EBA6AF12E485093D1",
+    "Final": "B8F828515BD0D2608FFE3D5EFBDA552A310A68D724842260BA7456A5F8410A04"
+  },
+  "terminal": [
+    {
+      "round": 0,
+      "variant": "Baseline",
+      "terminal": true,
+      "readyMs": 547,
+      "sampleMs": 1297,
+      "treePrivateMiB": 99.48,
+      "treeWorkingSetMiB": 91.3,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "Atlas.exe",
+          "privateBytes": 93282304,
+          "workingSet": 72749056
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "name": "conhost.exe",
+          "privateBytes": 1568768,
+          "workingSet": 9388032
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "name": "bash.exe",
+          "privateBytes": 9457664,
+          "workingSet": 13594624
+        }
+      ],
+      "size": 16
+    },
+    {
+      "round": 0,
+      "variant": "Compact",
+      "terminal": true,
+      "readyMs": 602,
+      "sampleMs": 1352,
+      "treePrivateMiB": 99.41,
+      "treeWorkingSetMiB": 89.99,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "Atlas.exe",
+          "privateBytes": 93200384,
+          "workingSet": 71360512
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "name": "conhost.exe",
+          "privateBytes": 1581056,
+          "workingSet": 9400320
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "name": "bash.exe",
+          "privateBytes": 9461760,
+          "workingSet": 13598720
+        }
+      ],
+      "size": 16
+    },
+    {
+      "round": 0,
+      "variant": "Final",
+      "terminal": true,
+      "readyMs": 560,
+      "sampleMs": 1310,
+      "treePrivateMiB": 99.52,
+      "treeWorkingSetMiB": 89.64,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "Atlas.exe",
+          "privateBytes": 93306880,
+          "workingSet": 71020544
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "name": "conhost.exe",
+          "privateBytes": 1581056,
+          "workingSet": 9404416
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "name": "bash.exe",
+          "privateBytes": 9469952,
+          "workingSet": 13565952
+        }
+      ],
+      "size": 16
+    },
+    {
+      "round": 1,
+      "variant": "Baseline",
+      "terminal": true,
+      "readyMs": 524,
+      "sampleMs": 1273,
+      "treePrivateMiB": 100.14,
+      "treeWorkingSetMiB": 91.29,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "Atlas.exe",
+          "privateBytes": 93970432,
+          "workingSet": 72744960
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "name": "conhost.exe",
+          "privateBytes": 1572864,
+          "workingSet": 9392128
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "name": "bash.exe",
+          "privateBytes": 9461760,
+          "workingSet": 13586432
+        }
+      ],
+      "size": 16
+    },
+    {
+      "round": 1,
+      "variant": "Compact",
+      "terminal": true,
+      "readyMs": 503,
+      "sampleMs": 1253,
+      "treePrivateMiB": 99.78,
+      "treeWorkingSetMiB": 90.1,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "Atlas.exe",
+          "privateBytes": 93589504,
+          "workingSet": 71483392
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "name": "conhost.exe",
+          "privateBytes": 1576960,
+          "workingSet": 9396224
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "name": "bash.exe",
+          "privateBytes": 9461760,
+          "workingSet": 13598720
+        }
+      ],
+      "size": 16
+    },
+    {
+      "round": 1,
+      "variant": "Final",
+      "terminal": true,
+      "readyMs": 585,
+      "sampleMs": 1336,
+      "treePrivateMiB": 99.7,
+      "treeWorkingSetMiB": 89.84,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "Atlas.exe",
+          "privateBytes": 93507584,
+          "workingSet": 71217152
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "name": "conhost.exe",
+          "privateBytes": 1572864,
+          "workingSet": 9396224
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "name": "bash.exe",
+          "privateBytes": 9461760,
+          "workingSet": 13594624
+        }
+      ],
+      "size": 16
+    },
+    {
+      "round": 2,
+      "variant": "Final",
+      "terminal": true,
+      "readyMs": 555,
+      "sampleMs": 1305,
+      "treePrivateMiB": 99.19,
+      "treeWorkingSetMiB": 89.78,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "Atlas.exe",
+          "privateBytes": 92966912,
+          "workingSet": 71147520
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "name": "conhost.exe",
+          "privateBytes": 1576960,
+          "workingSet": 9400320
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "name": "bash.exe",
+          "privateBytes": 9461760,
+          "workingSet": 13590528
+        }
+      ],
+      "size": 16
+    },
+    {
+      "round": 2,
+      "variant": "Compact",
+      "terminal": true,
+      "readyMs": 496,
+      "sampleMs": 1246,
+      "treePrivateMiB": 99.96,
+      "treeWorkingSetMiB": 90.0,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "Atlas.exe",
+          "privateBytes": 93765632,
+          "workingSet": 71393280
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "name": "conhost.exe",
+          "privateBytes": 1581056,
+          "workingSet": 9388032
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "name": "bash.exe",
+          "privateBytes": 9469952,
+          "workingSet": 13586432
+        }
+      ],
+      "size": 16
+    },
+    {
+      "round": 2,
+      "variant": "Baseline",
+      "terminal": true,
+      "readyMs": 588,
+      "sampleMs": 1338,
+      "treePrivateMiB": 99.66,
+      "treeWorkingSetMiB": 91.02,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "Atlas.exe",
+          "privateBytes": 93470720,
+          "workingSet": 72462336
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "name": "conhost.exe",
+          "privateBytes": 1576960,
+          "workingSet": 9392128
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "name": "bash.exe",
+          "privateBytes": 9457664,
+          "workingSet": 13590528
+        }
+      ],
+      "size": 16
+    },
+    {
+      "round": 3,
+      "variant": "Baseline",
+      "terminal": true,
+      "readyMs": 556,
+      "sampleMs": 1307,
+      "treePrivateMiB": 100.15,
+      "treeWorkingSetMiB": 91.18,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "Atlas.exe",
+          "privateBytes": 93978624,
+          "workingSet": 72613888
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "name": "conhost.exe",
+          "privateBytes": 1576960,
+          "workingSet": 9396224
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "name": "bash.exe",
+          "privateBytes": 9461760,
+          "workingSet": 13602816
+        }
+      ],
+      "size": 16
+    },
+    {
+      "round": 3,
+      "variant": "Compact",
+      "terminal": true,
+      "readyMs": 505,
+      "sampleMs": 1255,
+      "treePrivateMiB": 100.09,
+      "treeWorkingSetMiB": 90.09,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "Atlas.exe",
+          "privateBytes": 93913088,
+          "workingSet": 71479296
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "name": "conhost.exe",
+          "privateBytes": 1581056,
+          "workingSet": 9400320
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "name": "bash.exe",
+          "privateBytes": 9457664,
+          "workingSet": 13590528
+        }
+      ],
+      "size": 16
+    },
+    {
+      "round": 3,
+      "variant": "Final",
+      "terminal": true,
+      "readyMs": 565,
+      "sampleMs": 1316,
+      "treePrivateMiB": 99.66,
+      "treeWorkingSetMiB": 89.79,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "Atlas.exe",
+          "privateBytes": 93470720,
+          "workingSet": 71163904
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "name": "conhost.exe",
+          "privateBytes": 1568768,
+          "workingSet": 9392128
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "name": "bash.exe",
+          "privateBytes": 9461760,
+          "workingSet": 13598720
+        }
+      ],
+      "size": 16
+    },
+    {
+      "round": 4,
+      "variant": "Final",
+      "terminal": true,
+      "readyMs": 538,
+      "sampleMs": 1289,
+      "treePrivateMiB": 99.82,
+      "treeWorkingSetMiB": 89.98,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "Atlas.exe",
+          "privateBytes": 93626368,
+          "workingSet": 71368704
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "name": "conhost.exe",
+          "privateBytes": 1581056,
+          "workingSet": 9400320
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "name": "bash.exe",
+          "privateBytes": 9461760,
+          "workingSet": 13586432
+        }
+      ],
+      "size": 16
+    },
+    {
+      "round": 4,
+      "variant": "Compact",
+      "terminal": true,
+      "readyMs": 534,
+      "sampleMs": 1284,
+      "treePrivateMiB": 99.27,
+      "treeWorkingSetMiB": 89.83,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "Atlas.exe",
+          "privateBytes": 93044736,
+          "workingSet": 71196672
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "name": "conhost.exe",
+          "privateBytes": 1581056,
+          "workingSet": 9404416
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "name": "bash.exe",
+          "privateBytes": 9465856,
+          "workingSet": 13590528
+        }
+      ],
+      "size": 16
+    },
+    {
+      "round": 4,
+      "variant": "Baseline",
+      "terminal": true,
+      "readyMs": 528,
+      "sampleMs": 1279,
+      "treePrivateMiB": 99.56,
+      "treeWorkingSetMiB": 91.18,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "Atlas.exe",
+          "privateBytes": 93372416,
+          "workingSet": 72622080
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "name": "conhost.exe",
+          "privateBytes": 1568768,
+          "workingSet": 9388032
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "name": "bash.exe",
+          "privateBytes": 9453568,
+          "workingSet": 13594624
+        }
+      ],
+      "size": 16
+    },
+    {
+      "round": 0,
+      "variant": "Baseline",
+      "terminal": true,
+      "readyMs": 541,
+      "sampleMs": 1291,
+      "treePrivateMiB": 126.91,
+      "treeWorkingSetMiB": 115.36,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "Atlas.exe",
+          "privateBytes": 122056704,
+          "workingSet": 97976320
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "name": "conhost.exe",
+          "privateBytes": 1568768,
+          "workingSet": 9392128
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "name": "bash.exe",
+          "privateBytes": 9453568,
+          "workingSet": 13598720
+        }
+      ],
+      "size": 100000
+    },
+    {
+      "round": 0,
+      "variant": "Compact",
+      "terminal": true,
+      "readyMs": 548,
+      "sampleMs": 1298,
+      "treePrivateMiB": 128.0,
+      "treeWorkingSetMiB": 115.04,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "Atlas.exe",
+          "privateBytes": 123187200,
+          "workingSet": 97640448
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "name": "conhost.exe",
+          "privateBytes": 1572864,
+          "workingSet": 9392128
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "name": "bash.exe",
+          "privateBytes": 9457664,
+          "workingSet": 13594624
+        }
+      ],
+      "size": 100000
+    },
+    {
+      "round": 0,
+      "variant": "Final",
+      "terminal": true,
+      "readyMs": 564,
+      "sampleMs": 1315,
+      "treePrivateMiB": 113.69,
+      "treeWorkingSetMiB": 101.96,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "Atlas.exe",
+          "privateBytes": 108154880,
+          "workingSet": 83898368
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "name": "conhost.exe",
+          "privateBytes": 1593344,
+          "workingSet": 9404416
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "name": "bash.exe",
+          "privateBytes": 9465856,
+          "workingSet": 13606912
+        }
+      ],
+      "size": 100000
+    },
+    {
+      "round": 1,
+      "variant": "Baseline",
+      "terminal": true,
+      "readyMs": 529,
+      "sampleMs": 1279,
+      "treePrivateMiB": 127.57,
+      "treeWorkingSetMiB": 115.94,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "Atlas.exe",
+          "privateBytes": 122728448,
+          "workingSet": 98586624
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "name": "conhost.exe",
+          "privateBytes": 1576960,
+          "workingSet": 9392128
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "name": "bash.exe",
+          "privateBytes": 9461760,
+          "workingSet": 13590528
+        }
+      ],
+      "size": 100000
+    },
+    {
+      "round": 1,
+      "variant": "Compact",
+      "terminal": true,
+      "readyMs": 528,
+      "sampleMs": 1278,
+      "treePrivateMiB": 127.49,
+      "treeWorkingSetMiB": 114.58,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "Atlas.exe",
+          "privateBytes": 122646528,
+          "workingSet": 97153024
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "name": "conhost.exe",
+          "privateBytes": 1572864,
+          "workingSet": 9396224
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "name": "bash.exe",
+          "privateBytes": 9461760,
+          "workingSet": 13594624
+        }
+      ],
+      "size": 100000
+    },
+    {
+      "round": 1,
+      "variant": "Final",
+      "terminal": true,
+      "readyMs": 569,
+      "sampleMs": 1319,
+      "treePrivateMiB": 113.43,
+      "treeWorkingSetMiB": 101.79,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "Atlas.exe",
+          "privateBytes": 107896832,
+          "workingSet": 83742720
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "name": "conhost.exe",
+          "privateBytes": 1581056,
+          "workingSet": 9400320
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "name": "bash.exe",
+          "privateBytes": 9457664,
+          "workingSet": 13586432
+        }
+      ],
+      "size": 100000
+    },
+    {
+      "round": 2,
+      "variant": "Final",
+      "terminal": true,
+      "readyMs": 627,
+      "sampleMs": 1378,
+      "treePrivateMiB": 113.39,
+      "treeWorkingSetMiB": 101.57,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "Atlas.exe",
+          "privateBytes": 107859968,
+          "workingSet": 83517440
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "name": "conhost.exe",
+          "privateBytes": 1572864,
+          "workingSet": 9392128
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "name": "bash.exe",
+          "privateBytes": 9465856,
+          "workingSet": 13590528
+        }
+      ],
+      "size": 100000
+    },
+    {
+      "round": 2,
+      "variant": "Compact",
+      "terminal": true,
+      "readyMs": 535,
+      "sampleMs": 1286,
+      "treePrivateMiB": 127.73,
+      "treeWorkingSetMiB": 114.75,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "Atlas.exe",
+          "privateBytes": 122888192,
+          "workingSet": 97325056
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "name": "conhost.exe",
+          "privateBytes": 1581056,
+          "workingSet": 9392128
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "name": "bash.exe",
+          "privateBytes": 9461760,
+          "workingSet": 13606912
+        }
+      ],
+      "size": 100000
+    },
+    {
+      "round": 2,
+      "variant": "Baseline",
+      "terminal": true,
+      "readyMs": 582,
+      "sampleMs": 1331,
+      "treePrivateMiB": 128.2,
+      "treeWorkingSetMiB": 116.07,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "Atlas.exe",
+          "privateBytes": 123383808,
+          "workingSet": 98729984
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "name": "conhost.exe",
+          "privateBytes": 1572864,
+          "workingSet": 9392128
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "name": "bash.exe",
+          "privateBytes": 9465856,
+          "workingSet": 13586432
+        }
+      ],
+      "size": 100000
+    },
+    {
+      "round": 3,
+      "variant": "Baseline",
+      "terminal": true,
+      "readyMs": 633,
+      "sampleMs": 1383,
+      "treePrivateMiB": 127.71,
+      "treeWorkingSetMiB": 115.93,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "Atlas.exe",
+          "privateBytes": 122888192,
+          "workingSet": 98566144
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "name": "conhost.exe",
+          "privateBytes": 1560576,
+          "workingSet": 9392128
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "name": "bash.exe",
+          "privateBytes": 9465856,
+          "workingSet": 13598720
+        }
+      ],
+      "size": 100000
+    },
+    {
+      "round": 3,
+      "variant": "Compact",
+      "terminal": true,
+      "readyMs": 564,
+      "sampleMs": 1314,
+      "treePrivateMiB": 127.04,
+      "treeWorkingSetMiB": 114.82,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "Atlas.exe",
+          "privateBytes": 122179584,
+          "workingSet": 97415168
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "name": "conhost.exe",
+          "privateBytes": 1568768,
+          "workingSet": 9392128
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "name": "bash.exe",
+          "privateBytes": 9465856,
+          "workingSet": 13586432
+        }
+      ],
+      "size": 100000
+    },
+    {
+      "round": 3,
+      "variant": "Final",
+      "terminal": true,
+      "readyMs": 561,
+      "sampleMs": 1312,
+      "treePrivateMiB": 112.87,
+      "treeWorkingSetMiB": 101.68,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "Atlas.exe",
+          "privateBytes": 107319296,
+          "workingSet": 83640320
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "name": "conhost.exe",
+          "privateBytes": 1568768,
+          "workingSet": 9388032
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "name": "bash.exe",
+          "privateBytes": 9465856,
+          "workingSet": 13594624
+        }
+      ],
+      "size": 100000
+    },
+    {
+      "round": 4,
+      "variant": "Final",
+      "terminal": true,
+      "readyMs": 531,
+      "sampleMs": 1281,
+      "treePrivateMiB": 113.0,
+      "treeWorkingSetMiB": 101.34,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "Atlas.exe",
+          "privateBytes": 107454464,
+          "workingSet": 83279872
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "name": "conhost.exe",
+          "privateBytes": 1572864,
+          "workingSet": 9396224
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "name": "bash.exe",
+          "privateBytes": 9457664,
+          "workingSet": 13586432
+        }
+      ],
+      "size": 100000
+    },
+    {
+      "round": 4,
+      "variant": "Compact",
+      "terminal": true,
+      "readyMs": 555,
+      "sampleMs": 1305,
+      "treePrivateMiB": 127.7,
+      "treeWorkingSetMiB": 114.89,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "Atlas.exe",
+          "privateBytes": 122863616,
+          "workingSet": 97492992
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "name": "conhost.exe",
+          "privateBytes": 1581056,
+          "workingSet": 9396224
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "name": "bash.exe",
+          "privateBytes": 9453568,
+          "workingSet": 13586432
+        }
+      ],
+      "size": 100000
+    },
+    {
+      "round": 4,
+      "variant": "Baseline",
+      "terminal": true,
+      "readyMs": 556,
+      "sampleMs": 1307,
+      "treePrivateMiB": 127.71,
+      "treeWorkingSetMiB": 115.83,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "Atlas.exe",
+          "privateBytes": 122884096,
+          "workingSet": 98471936
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "name": "conhost.exe",
+          "privateBytes": 1568768,
+          "workingSet": 9388032
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "name": "bash.exe",
+          "privateBytes": 9465856,
+          "workingSet": 13598720
+        }
+      ],
+      "size": 100000
+    }
+  ],
+  "assets": {
+    "Baseline": [
+      {
+        "round": 1,
+        "type": "txt",
+        "privateBytes": 88465408,
+        "workingSet": 67780608,
+        "title": "Atlas GPUI | 128/128 |  | thumbs=0 | top=14 | decoded=0 | failed=0 | icons=0 | iconfailed=0 | unique=0 | volumes=6 | picked=true"
+      },
+      {
+        "round": 1,
+        "type": "ico",
+        "privateBytes": 111644672,
+        "workingSet": 89124864,
+        "title": "Atlas GPUI | 128/128 |  | thumbs=0 | top=14 | decoded=0 | failed=0 | icons=126 | iconfailed=2 | unique=108 | volumes=6 | picked=true"
+      },
+      {
+        "round": 1,
+        "type": "img",
+        "privateBytes": 122925056,
+        "workingSet": 83341312,
+        "title": "Atlas GPUI | 128/128 |  | thumbs=128 | top=14 | decoded=128 | failed=0 | icons=0 | iconfailed=0 | unique=0 | volumes=6 | picked=true"
+      },
+      {
+        "round": 2,
+        "type": "ico",
+        "privateBytes": 111161344,
+        "workingSet": 89198592,
+        "title": "Atlas GPUI | 128/128 |  | thumbs=0 | top=14 | decoded=0 | failed=0 | icons=126 | iconfailed=2 | unique=108 | volumes=6 | picked=true"
+      },
+      {
+        "round": 2,
+        "type": "img",
+        "privateBytes": 122830848,
+        "workingSet": 83333120,
+        "title": "Atlas GPUI | 128/128 |  | thumbs=128 | top=14 | decoded=128 | failed=0 | icons=0 | iconfailed=0 | unique=0 | volumes=6 | picked=true"
+      },
+      {
+        "round": 2,
+        "type": "txt",
+        "privateBytes": 89214976,
+        "workingSet": 68112384,
+        "title": "Atlas GPUI | 128/128 |  | thumbs=0 | top=14 | decoded=0 | failed=0 | icons=0 | iconfailed=0 | unique=0 | volumes=6 | picked=true"
+      },
+      {
+        "round": 3,
+        "type": "img",
+        "privateBytes": 123326464,
+        "workingSet": 83701760,
+        "title": "Atlas GPUI | 128/128 |  | thumbs=128 | top=14 | decoded=128 | failed=0 | icons=0 | iconfailed=0 | unique=0 | volumes=6 | picked=true"
+      },
+      {
+        "round": 3,
+        "type": "txt",
+        "privateBytes": 88563712,
+        "workingSet": 67854336,
+        "title": "Atlas GPUI | 128/128 |  | thumbs=0 | top=14 | decoded=0 | failed=0 | icons=0 | iconfailed=0 | unique=0 | volumes=6 | picked=true"
+      },
+      {
+        "round": 3,
+        "type": "ico",
+        "privateBytes": 113180672,
+        "workingSet": 90034176,
+        "title": "Atlas GPUI | 128/128 |  | thumbs=0 | top=14 | decoded=0 | failed=0 | icons=126 | iconfailed=2 | unique=108 | volumes=6 | picked=true"
+      }
+    ],
+    "Final": [
+      {
+        "round": 1,
+        "type": "txt",
+        "privateBytes": 88195072,
+        "workingSet": 66596864,
+        "title": "Atlas GPUI | 128/128 |  | thumbs=0 | top=14 | decoded=0 | failed=0 | icons=0 | iconfailed=0 | unique=0 | volumes=6 | picked=true"
+      },
+      {
+        "round": 1,
+        "type": "ico",
+        "privateBytes": 111968256,
+        "workingSet": 88006656,
+        "title": "Atlas GPUI | 128/128 |  | thumbs=0 | top=14 | decoded=0 | failed=0 | icons=126 | iconfailed=2 | unique=108 | volumes=6 | picked=true"
+      },
+      {
+        "round": 1,
+        "type": "img",
+        "privateBytes": 124551168,
+        "workingSet": 84037632,
+        "title": "Atlas GPUI | 128/128 |  | thumbs=128 | top=14 | decoded=128 | failed=0 | icons=0 | iconfailed=0 | unique=0 | volumes=6 | picked=true"
+      },
+      {
+        "round": 2,
+        "type": "ico",
+        "privateBytes": 112132096,
+        "workingSet": 88231936,
+        "title": "Atlas GPUI | 128/128 |  | thumbs=0 | top=14 | decoded=0 | failed=0 | icons=126 | iconfailed=2 | unique=108 | volumes=6 | picked=true"
+      },
+      {
+        "round": 2,
+        "type": "img",
+        "privateBytes": 123736064,
+        "workingSet": 83206144,
+        "title": "Atlas GPUI | 128/128 |  | thumbs=128 | top=14 | decoded=128 | failed=0 | icons=0 | iconfailed=0 | unique=0 | volumes=6 | picked=true"
+      },
+      {
+        "round": 2,
+        "type": "txt",
+        "privateBytes": 87846912,
+        "workingSet": 66781184,
+        "title": "Atlas GPUI | 128/128 |  | thumbs=0 | top=14 | decoded=0 | failed=0 | icons=0 | iconfailed=0 | unique=0 | volumes=6 | picked=true"
+      },
+      {
+        "round": 3,
+        "type": "img",
+        "privateBytes": 123334656,
+        "workingSet": 83001344,
+        "title": "Atlas GPUI | 128/128 |  | thumbs=128 | top=14 | decoded=128 | failed=0 | icons=0 | iconfailed=0 | unique=0 | volumes=6 | picked=true"
+      },
+      {
+        "round": 3,
+        "type": "txt",
+        "privateBytes": 88219648,
+        "workingSet": 66891776,
+        "title": "Atlas GPUI | 128/128 |  | thumbs=0 | top=14 | decoded=0 | failed=0 | icons=0 | iconfailed=0 | unique=0 | volumes=6 | picked=true"
+      },
+      {
+        "round": 3,
+        "type": "ico",
+        "privateBytes": 112078848,
+        "workingSet": 88141824,
+        "title": "Atlas GPUI | 128/128 |  | thumbs=0 | top=14 | decoded=0 | failed=0 | icons=126 | iconfailed=2 | unique=108 | volumes=6 | picked=true"
+      }
+    ]
+  },
+  "builds": {
+    "Baseline": {
+      "exeBytes": 17357824,
+      "zipBytes": 6924350,
+      "unpackedBytes": 19404130.0,
+      "exeSha256": "93E75A147DA77DF27FD8F7AEF0CA5CC00DFAB08C69103EF7F530A4993139BF8F",
+      "zipSha256": "E0186EA410062EB3EC4094227C29C5AF913B5E9ACF3C2B588106421449FAB4AA"
+    },
+    "size-s": {
+      "exeBytes": 10484224,
+      "zipBytes": 4501777,
+      "unpackedBytes": 12530530.0,
+      "exeSha256": "CECA6F32A6FE3F9DE1B41CED2A75A06967347C5ECAFE61F638F1919E439365B1",
+      "zipSha256": "9C8F5D1B0BC924D76051FD61480F245823F65CB2E8FEC37F17CF6E7B34D9F614"
+    },
+    "Compact": {
+      "exeBytes": 9443840,
+      "zipBytes": 4046090,
+      "unpackedBytes": 11490146.0,
+      "exeSha256": "1292CC78911879B23C412AE0E8D0ADB0980E1707DF6A358EBA6AF12E485093D1",
+      "zipSha256": "446DC3CB6F0C8F6EF55B2BF7DBB246B628D2C2BB38D04F2B9932B035ADAB82D1"
+    },
+    "reduced-z": {
+      "exeBytes": 9444352,
+      "zipBytes": 3809135,
+      "unpackedBytes": 11490634.0,
+      "exeSha256": "E4427F138D00FB371148A46865B7D67BE530B0A2BC07BCD245AADF5A584403E7",
+      "zipSha256": "C73DA2FC9CA26DFA4DB649D77BB3B71E493093BBC40A2A7F0A8F76B3B8138A93"
+    },
+    "lld": {
+      "exeBytes": 9442304,
+      "zipBytes": 3807649,
+      "unpackedBytes": 11488586.0,
+      "exeSha256": "B8B0ACB32F9529041CD2D877D62D6D4C90EE2AC7E40347504CB2B5C506718755",
+      "zipSha256": "461F96A7ADEABF6BD3DEE19B847F42DB316CF82104588FE543670BA3566C02AE"
+    },
+    "Final": {
+      "exeBytes": 9572864,
+      "zipBytes": 3867908,
+      "unpackedBytes": 11619146.0,
+      "exeSha256": "B8F828515BD0D2608FFE3D5EFBDA552A310A68D724842260BA7456A5F8410A04",
+      "zipSha256": "D861912B46381C28E947ECB58C10EF8B4625EFA303C6760570BB46C6DCDCB316"
+    }
+  }
+}

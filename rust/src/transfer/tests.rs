@@ -60,6 +60,172 @@ fn stream(path: &Path) -> PathBuf {
     p.into()
 }
 
+fn paste(paths: &[PathBuf], destination: &Path, keep_both: bool) -> Report {
+    run_paste(
+        paths,
+        destination,
+        &TransferOptions::default(),
+        keep_both,
+        &AtomicBool::new(false),
+        |_| {},
+    )
+}
+
+#[test]
+fn paste_in_place_creates_numbered_siblings_without_modifying_sources() {
+    let f = Fixture::new();
+    let file = f.source.join("笔记.tar.gz");
+    let folder = f.source.join("winget.v1");
+    let hidden = f.source.join(".env");
+    fs::write(&file, "file").unwrap();
+    fs::write(&hidden, "hidden").unwrap();
+    fs::create_dir(&folder).unwrap();
+    fs::write(folder.join("item"), "child").unwrap();
+    fs::create_dir(folder.join("empty")).unwrap();
+    let paths = [file.clone(), folder, hidden];
+    let verbatim = fs::canonicalize(&f.source).unwrap();
+    for (suffix, destination) in [(" - 副本", &f.source), (" - 副本 (2)", &verbatim)] {
+        let report = paste(&paths, destination, false);
+        assert_eq!((report.errors, report.files), (0, 3), "{report:?}");
+        let text = |name: &str| fs::read_to_string(f.source.join(name)).unwrap();
+        assert_eq!(text(&format!("笔记.tar{suffix}.gz")), "file");
+        assert_eq!(text(&format!(".env{suffix}")), "hidden");
+        assert_eq!(text(&format!("winget.v1{suffix}/item")), "child");
+        assert!(f.source.join(format!("winget.v1{suffix}/empty")).is_dir());
+    }
+    assert_eq!(fs::read_to_string(&file).unwrap(), "file");
+    // Non-interactive transfer commands must still reject self-copies.
+    let opt = TransferOptions::default();
+    let report = run(&paths, &f.source, &opt, &AtomicBool::new(false), |_| {});
+    assert_eq!((report.errors, report.changed), (1, false));
+}
+
+#[test]
+fn keep_both_reserves_all_normal_names_before_choosing_alternates() {
+    let f = Fixture::new();
+    let paths = ["a.txt", "a - 副本.txt", "folder"].map(|name| f.source.join(name));
+    fs::write(&paths[0], "new").unwrap();
+    fs::write(&paths[1], "regular").unwrap();
+    fs::create_dir(&paths[2]).unwrap();
+    fs::write(paths[2].join("child"), "item").unwrap();
+    fs::write(f.target.join("a.txt"), "old").unwrap();
+    fs::create_dir(f.target.join("folder")).unwrap();
+    let report = paste(&paths, &f.target, true);
+    assert_eq!((report.errors, report.files), (0, 3), "{report:?}");
+    let text = |name: &str| fs::read_to_string(f.target.join(name)).unwrap();
+    assert_eq!(text("a.txt"), "old");
+    assert_eq!(text("a - 副本.txt"), "regular");
+    assert_eq!(text("a - 副本 (2).txt"), "new");
+    assert_eq!(text("folder - 副本/child"), "item");
+    assert!(!f.target.join("folder/child").exists());
+}
+
+#[test]
+fn paste_rejects_recursion_hard_links_cross_source_overlap_and_robocopy() {
+    let f = Fixture::new();
+    let file = f.source.join("a");
+    let duplicate = f.target.join("a");
+    let folder = f.source.join("folder");
+    fs::write(&file, "data").unwrap();
+    fs::create_dir(&folder).unwrap();
+    let recursive = paste(&[file.clone(), f.source.clone()], &folder, true);
+    assert_eq!((recursive.errors, recursive.changed), (1, false));
+    assert!(recursive.notes[0].contains("子目录"));
+    assert_eq!(fs::read_dir(&folder).unwrap().count(), 0);
+    fs::write(&duplicate, "keep").unwrap();
+    let crossed = paste(&[file.clone(), duplicate.clone()], &f.target, true);
+    assert_eq!((crossed.errors, crossed.changed), (1, false));
+    fs::remove_file(&duplicate).unwrap();
+    fs::hard_link(&file, &duplicate).unwrap();
+    let hard = paste(std::slice::from_ref(&file), &f.target, true);
+    assert_eq!((hard.errors, hard.changed), (1, false));
+    let robo = TransferOptions {
+        engine: Engine::Robocopy,
+        ..Default::default()
+    };
+    let refused = run_paste(
+        &[file],
+        &f.source,
+        &robo,
+        false,
+        &AtomicBool::new(false),
+        |_| {},
+    );
+    assert_eq!((refused.errors, refused.changed), (1, false));
+}
+
+#[test]
+fn confirmation_cannot_authorize_an_unrelated_collision() {
+    let f = Fixture::new();
+    let paths = ["old", "new"].map(|name| f.source.join(name));
+    let old = f.target.join("old");
+    let new = f.target.join("new");
+    fs::write(&paths[0], "replacement").unwrap();
+    fs::write(&paths[1], "fresh").unwrap();
+    fs::write(&old, "original").unwrap();
+    let confirmed = |indices: &[usize]| {
+        run_confirmed_paste(
+            &paths,
+            &f.target,
+            &TransferOptions {
+                existing: Existing::Overwrite,
+                ..Default::default()
+            },
+            indices,
+            &AtomicBool::new(false),
+            |_| {},
+        )
+    };
+    fs::write(&new, "unexpected").unwrap();
+    for invalid in [&[0][..], &[], &[1, 0], &[0, 1, 2]] {
+        let report = confirmed(invalid);
+        assert_eq!((report.errors, report.changed), (1, false), "{report:?}");
+    }
+    assert_eq!(fs::read_to_string(&old).unwrap(), "original");
+    assert_eq!(fs::read_to_string(&new).unwrap(), "unexpected");
+    fs::remove_file(&new).unwrap();
+    assert_eq!(confirmed(&[0, 1]).errors, 1);
+    let result = confirmed(&[0]);
+    assert_eq!((result.errors, result.files), (0, 2), "{result:?}");
+    assert_eq!(fs::read_to_string(old).unwrap(), "replacement");
+    assert_eq!(fs::read_to_string(new).unwrap(), "fresh");
+}
+
+#[test]
+fn paste_never_replaces_or_merges_concurrently_created_siblings() {
+    let f = Fixture::new();
+    let folder = f.source.join("folder");
+    fs::create_dir(&folder).unwrap();
+    fs::write(folder.join("child"), "inside").unwrap();
+    let file = f.source.join("a");
+    fs::write(&file, "data").unwrap();
+    let other_folder = f.source.join("folder - 副本");
+    let other_file = f.source.join("a - 副本");
+    let options = TransferOptions {
+        verify: true,
+        existing: Existing::Overwrite,
+        ..Default::default()
+    };
+    let result = run_paste(
+        &[folder, file],
+        &f.source,
+        &options,
+        false,
+        &AtomicBool::new(false),
+        |p| {
+            if p.phase == "枚举中" && !other_folder.exists() {
+                fs::create_dir(&other_folder).unwrap();
+            }
+            if p.phase == "校验中" && !other_file.exists() {
+                fs::write(&other_file, "competitor").unwrap();
+            }
+        },
+    );
+    assert_eq!((result.errors, result.changed), (2, false), "{result:?}");
+    assert_eq!(fs::read_to_string(&other_file).unwrap(), "competitor");
+    assert_eq!(fs::read_dir(&other_folder).unwrap().count(), 0);
+}
+
 #[cfg(feature = "sibling-copy-lab")]
 #[test]
 fn sibling_verified_copy_publishes_complete_contents() {
@@ -167,6 +333,7 @@ fn hdd_and_unknown_media_fall_back_with_a_reason() {
             &AtomicBool::new(false),
             |_| {},
             Staging::Sibling(lookup),
+            Naming::Original,
         );
         assert_eq!(
             (report.native_files, report.sibling_files, report.errors),
@@ -202,6 +369,7 @@ fn sibling_job_counts_only_published_files_and_uses_native_for_replacement() {
             &AtomicBool::new(false),
             |_| {},
             Staging::Sibling(confirmed_ssd),
+            Naming::Original,
         )
     };
     let report = copy(&options);
@@ -261,6 +429,7 @@ fn sibling_job_cancellation_during_verify_cleans_staged_file() {
             }
         },
         Staging::Sibling(confirmed_ssd),
+        Naming::Original,
     );
     assert!(report.canceled, "{report:?}");
     assert_eq!(
@@ -310,6 +479,7 @@ fn sibling_job_routes_a_sparse_named_stream_to_native_copy() {
         &AtomicBool::new(false),
         |_| {},
         Staging::Sibling(confirmed_ssd),
+        Naming::Original,
     );
     assert_eq!(
         r.routing_reasons.get("文件属性或数据流需要原生复制"),

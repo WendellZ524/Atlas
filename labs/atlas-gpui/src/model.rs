@@ -12,7 +12,7 @@ pub struct Listing {
     entries: Vec<Entry>,
     by_name: Vec<usize>,
     pub skipped: usize,
-    search_names: OnceLock<Vec<String>>,
+    search_names: OnceLock<String>,
 }
 
 #[derive(Default, Clone, Copy)]
@@ -67,16 +67,21 @@ impl Listing {
             return (0..self.len()).collect();
         }
 
-        // Defer text conversion until the first search. Path operations always use Entry.name.
+        // NUL cannot occur in Windows file names. Store one folded string in
+        // display order rather than keeping a String and allocation per row.
+        // File operations always use the original native name.
         let names = self.search_names.get_or_init(|| {
-            self.by_name
-                .iter()
-                .map(|&i| self.entries[i].name.to_string_lossy().to_lowercase())
-                .collect()
+            let capacity = self.entries.iter().map(|entry| entry.name.len() + 1).sum();
+            let mut names = String::with_capacity(capacity);
+            for &i in &self.by_name {
+                names.push_str(&self.entries[i].name.to_string_lossy().to_lowercase());
+                names.push('\0');
+            }
+            names
         });
         let needle = query.to_lowercase();
         names
-            .iter()
+            .split_terminator('\0')
             .enumerate()
             .filter_map(|(i, name)| name.contains(&needle).then_some(i))
             .collect()
@@ -107,6 +112,9 @@ mod tests {
         assert!(files.search_names.get().is_none());
         assert_eq!(files.filter(".TXT"), [1, 2]);
         assert_eq!(files.filter("测试1"), [2]);
+        assert_eq!(files.filter("txt"), [1, 2]);
+        assert!(files.filter("txt测试").is_empty());
+        assert!(files.filter("txt\0测试").is_empty());
         assert!(files.filter("missing").is_empty());
         assert_eq!(files.filter(""), [0, 1, 2]);
         let reverse = load_cancellable(
@@ -133,6 +141,7 @@ mod tests {
         let path = crate::test_directory();
         assert!(load_cancellable(&path, &AtomicBool::new(true), ViewOptions::default()).is_err());
         assert_eq!(load(&path).unwrap().len(), 0);
+        assert!(load(&path).unwrap().filter("a").is_empty());
         let native = OsString::from_wide(&[0x41, 0xd800, 0x42]);
         fs::write(path.join(&native), b"Atlas").unwrap();
         let files = load(&path).unwrap();

@@ -312,6 +312,7 @@ impl Browser {
                                     this.forward.clear();
                                 }
                             }
+                            this.dismiss_transfer();
                             this.path = path;
                         }
                         this.query_id += 1;
@@ -399,6 +400,7 @@ impl Browser {
     }
 
     fn select(&mut self, index: usize, open: bool, window: &mut Window, cx: &mut Context<Self>) {
+        self.dismiss_transfer();
         self.multi.clear();
         self.anchor = Some(index);
         self.editor = None;
@@ -450,6 +452,7 @@ impl Browser {
         if i >= self.visible.len() {
             return;
         }
+        self.dismiss_transfer();
         window.focus(&self.focus, cx);
         self.editor = None;
         if !self.copying {
@@ -480,6 +483,7 @@ impl Browser {
     fn desktop_probe_key(&self, event: &KeyDownEvent, window: &mut Window) -> bool {
         let shortcut = match event.keystroke.key.as_str() {
             "f13" => "ctrl-x",
+            "f14" => "ctrl-shift-v",
             "f1" => "ctrl-=",
             "f10" => "ctrl-4",
             "f11" => "ctrl-a",
@@ -530,6 +534,10 @@ impl Browser {
             return;
         }
         if self.focus.is_focused(window) {
+            if self.terminal_lab && self.transfer_key(event, window, cx) {
+                cx.stop_propagation();
+                return;
+            }
             let op = match (mods.control, key) {
                 (true, "t") => Some(Command::NewTab),
                 (true, "w") => Some(Command::Close),
@@ -566,6 +574,7 @@ impl Browser {
                     return;
                 }
                 if key == "a" {
+                    self.dismiss_transfer();
                     self.multi = (0..self.visible.len()).collect();
                     self.selected = self.multi.first().copied();
                     self.anchor = self.selected;

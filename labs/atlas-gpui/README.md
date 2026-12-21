@@ -16,4 +16,4 @@ cargo run --release --locked --manifest-path labs/atlas-gpui/Cargo.toml -- $HOME
 - [磁盘信息](src/storage.rs) · [空间分析](src/space.rs) · [终端使用说明](../../docs/gpui-terminal.md)
 - [迁移与实测](../../docs/gpui-migration.md) · [窗口测试](../../checks/ModernUIBench/) · [统一验收](../../docs/verification.md)
 
-`measurements/` 保留早期原型原始样本，请以各组记录中的二进制版本和测量方法为准。
+打包时 [build.ps1](../../build.ps1) 单独加载 [package.toml](package.toml)。日常 `cargo run` 和 `cargo test` 仍沿用普通 release 配置。对比包体和内存请使用解压后的程序，见[完整包实验](../../docs/atlas-size-memory.md)。`measurements/` 保留各组原始样本。

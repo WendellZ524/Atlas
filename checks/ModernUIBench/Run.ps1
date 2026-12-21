@@ -10,7 +10,8 @@ param(
     [int] $WpfY = 281,
     [int] $GpuiX = 257,
     [int] $GpuiY = 207,
-    [switch] $SkipPaging
+    [switch] $SkipPaging,
+    [switch] $BuildOnly
 )
 $ErrorActionPreference = 'Stop'
 $project = Join-Path $PSScriptRoot 'ModernUIBench.csproj'
@@ -31,6 +32,7 @@ try {
     Pop-Location
 }
 
+if ($BuildOnly) { return }
 $wpfMode = if ($SkipPaging) { 'none' } else { 'uia' }
 $gpuiMode = if ($SkipPaging) { 'none' } else { 'keys' }
 & (Join-Path $bin 'ModernUIBench.exe') run $Directory $Rounds $Report WPF $Wpf $WpfX $WpfY $wpfMode GPUI $Gpui $GpuiX $GpuiY $gpuiMode

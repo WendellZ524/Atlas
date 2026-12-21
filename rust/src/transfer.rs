@@ -1,6 +1,7 @@
 //! Windows file transfer. Safe copies publish a staged file with a same-volume rename.
 //! Robocopy reports native batch results and may leave resumable partial files.
 mod native;
+mod paste;
 mod robo;
 mod safe;
 #[cfg(feature = "sibling-copy-lab")]
@@ -196,9 +197,23 @@ struct Root {
     target: PathBuf,
     directory: bool,
     shared_target: bool,
+    create_only: bool,
 }
 
-fn roots(job: &Job<'_>, sources: &[PathBuf], destination: &Path) -> io::Result<Vec<Root>> {
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Naming<'a> {
+    Original,
+    Paste,
+    KeepBoth,
+    Confirmed(&'a [usize]),
+}
+
+fn roots(
+    job: &Job<'_>,
+    sources: &[PathBuf],
+    destination: &Path,
+    naming: Naming<'_>,
+) -> io::Result<Vec<Root>> {
     if sources.is_empty() {
         return Err(invalid("请选择至少一个来源"));
     }
@@ -207,7 +222,7 @@ fn roots(job: &Job<'_>, sources: &[PathBuf], destination: &Path) -> io::Result<V
     let mut canonical_inputs = HashSet::new();
     let mut targets = BTreeMap::new();
     let mut parents = Anchor::default();
-    for input in sources {
+    for (index, input) in sources.iter().enumerate() {
         job.check()?;
         let mut prepare_source = || -> io::Result<_> {
             native::check_path(input)?;
@@ -243,7 +258,17 @@ fn roots(job: &Job<'_>, sources: &[PathBuf], destination: &Path) -> io::Result<V
             continue;
         }
         sources_seen.insert(Key::new(source.as_os_str()));
-        let actual_target = match existing(&target)? {
+        let target_meta = existing(&target)?;
+        // The UI confirmed those exact top-level names. A new collision in
+        // another row must never inherit the batch's replacement permission.
+        if let Naming::Confirmed(indices) = naming
+            && (indices.binary_search(&index).is_ok() != target_meta.is_some()
+                || input.file_name() != target.file_name())
+        {
+            return Err(invalid("同名项目已变化，未替换任何文件。请重新粘贴。"));
+        }
+        let create_only = naming != Naming::Original && target_meta.is_none();
+        let actual_target = match target_meta {
             Some(meta) => {
                 if native::linked(&meta) {
                     return Err(invalid(format!("目标是重解析点 {}", target.display())));
@@ -255,9 +280,12 @@ fn roots(job: &Job<'_>, sources: &[PathBuf], destination: &Path) -> io::Result<V
             }
             None => target.clone(),
         };
-        let previous = targets.insert(Key::new(actual_target.as_os_str()), roots.len());
-        if let Some(index) = previous {
-            let prior = &mut roots[index].0;
+        let first = *targets
+            .entry(Key::new(actual_target.as_os_str()))
+            .or_insert(roots.len());
+        let shared = first != roots.len();
+        if shared {
+            let prior = &mut roots[first].0;
             if job.options.engine == Engine::Robocopy {
                 return Err(invalid(format!(
                     "多个来源具有同一目标，均未写入：{}、{} → {}",
@@ -273,22 +301,40 @@ fn roots(job: &Job<'_>, sources: &[PathBuf], destination: &Path) -> io::Result<V
                 source,
                 target,
                 directory,
-                shared_target: previous.is_some(),
+                shared_target: shared,
+                create_only,
             },
             actual_target,
         ));
     }
+    // Check the original graph before assigning any alternate names. Only an
+    // exact self-edge is allowed, and only paste will rename that edge.
+    if let Some(parent) = destination
+        .ancestors()
+        .find(|p| sources_seen.contains(&Key::new(p.as_os_str())))
+    {
+        return Err(invalid(format!(
+            "不能将文件夹复制到自身或其子目录：{}",
+            parent.display()
+        )));
+    }
     for (root, target) in &roots {
+        let same = naming != Naming::Original && root.source == *target;
         if target
             .ancestors()
+            .skip(usize::from(same))
             .any(|p| sources_seen.contains(&Key::new(p.as_os_str())))
             || root
                 .source
                 .ancestors()
+                .skip(usize::from(same))
                 .any(|p| targets.contains_key(&Key::new(p.as_os_str())))
         {
             return Err(invalid(format!("复制目标与来源重叠 {}", target.display())));
         }
+    }
+    if naming != Naming::Original {
+        paste::allocate(job, &mut roots, targets, naming == Naming::KeepBoth)?;
     }
     Ok(roots.into_iter().map(|(r, _)| r).collect())
 }
@@ -307,6 +353,53 @@ pub fn run(
         cancel,
         progress,
         Staging::Native,
+        Naming::Original,
+    )
+}
+
+/// Interactive safe paste. Pasting into the original directory always creates
+/// a new sibling. Keep-both applies that rule to other top-level conflicts too.
+pub fn run_paste(
+    sources: &[PathBuf],
+    destination: &Path,
+    options: &TransferOptions,
+    keep_both: bool,
+    cancel: &AtomicBool,
+    progress: impl Fn(Progress) + Sync,
+) -> Report {
+    run_inner(
+        sources,
+        destination,
+        options,
+        cancel,
+        progress,
+        Staging::Native,
+        if keep_both {
+            Naming::KeepBoth
+        } else {
+            Naming::Paste
+        },
+    )
+}
+
+/// Apply one explicit replacement decision to the listed top-level conflicts.
+/// Indices are zero-based, strictly increasing and refer to the supplied sources.
+pub fn run_confirmed_paste(
+    sources: &[PathBuf],
+    destination: &Path,
+    options: &TransferOptions,
+    confirmed_indices: &[usize],
+    cancel: &AtomicBool,
+    progress: impl Fn(Progress) + Sync,
+) -> Report {
+    run_inner(
+        sources,
+        destination,
+        options,
+        cancel,
+        progress,
+        Staging::Native,
+        Naming::Confirmed(confirmed_indices),
     )
 }
 
@@ -326,6 +419,7 @@ pub fn run_with_sibling(
         cancel,
         progress,
         Staging::Sibling(crate::storage::copy_medium),
+        Naming::Original,
     )
 }
 
@@ -336,6 +430,7 @@ fn run_inner(
     cancel: &AtomicBool,
     progress: impl Fn(Progress) + Sync,
     staging: Staging,
+    naming: Naming<'_>,
 ) -> Report {
     let job = Job {
         options,
@@ -346,7 +441,17 @@ fn run_inner(
     };
     let perform = || -> io::Result<()> {
         job.check()?;
+        if let Naming::Confirmed(indices) = naming
+            && (options.existing != Existing::Overwrite
+                || indices.last().is_none_or(|i| *i >= sources.len())
+                || !indices.is_sorted_by(|a, b| a < b))
+        {
+            return Err(invalid("请选择需要替换的同名项目。"));
+        }
         match options.engine {
+            Engine::Robocopy if naming != Naming::Original => {
+                return Err(invalid("创建副本需要使用安全复制"));
+            }
             Engine::Robocopy if !(1..=128).contains(&options.workers) || options.retries > 5 => {
                 return Err(invalid("Robocopy 允许 1–128 个线程和 0–5 次重试"));
             }
@@ -368,7 +473,7 @@ fn run_inner(
         let mut anchor = Anchor::default();
         anchor.hold(destination)?;
         let dest = fs::canonicalize(destination)?;
-        let roots = roots(&job, sources, &dest)?;
+        let roots = roots(&job, sources, &dest, naming)?;
         match options.engine {
             Engine::Safe => safe::run(&job, &roots),
             Engine::Robocopy => robo::run(&job, &roots),

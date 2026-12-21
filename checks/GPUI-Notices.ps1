@@ -29,7 +29,8 @@ while($q.Count){
         $q.Enqueue($edge.pkg)
     }
 }
-$deps = @($meta.packages | Where-Object { $seen.Contains($_.id) -and $_.source } | Sort-Object name,version)
+# The locally patched renderer is still a third-party dependency.
+$deps = @($meta.packages | Where-Object { $seen.Contains($_.id) -and ($_.source -or $_.name -eq 'gpui_renderer_d3d11') } | Sort-Object name,version)
 if($deps.Count -lt 1){throw 'No Cargo dependency data'}
 $doc = [Text.StringBuilder]::new()
 $textEntries = [Collections.Generic.List[string]]::new()
@@ -104,6 +105,9 @@ foreach ($p in $deps) {
     if($choice -match 'Unicode-3.0' -and !(($files.Name -join ' ') -match 'LICENSE(-UNICODE)?\b')){throw "No Unicode texts for $crate"}
     [void]$doc.AppendLine('')
     [void]$doc.AppendLine("$($p.name) $($p.version)  |  https://crates.io/crates/$($p.name)/$($p.version)")
+    if ($p.name -eq 'gpui_renderer_d3d11' -and !$p.source) {
+        [void]$doc.AppendLine('  Modified by Atlas. Smaller initial glyph texture pages in directx_atlas.rs.')
+    }
     [void]$doc.AppendLine("  Declared  $($p.license)  |  Selected  $choice")
     [void]$doc.AppendLine('  '+($refs -join '  |  '))
 }

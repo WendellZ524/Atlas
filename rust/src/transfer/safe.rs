@@ -13,17 +13,25 @@ struct Entry {
     directory: bool,
     length: u64,
     shared_target: bool,
+    create_only: bool,
 }
 
 fn plan(job: &Job<'_>, roots: &[Root]) -> io::Result<Vec<Entry>> {
     let mut pending: Vec<_> = roots
         .iter()
         .rev()
-        .map(|r| (r.source.clone(), r.target.clone(), r.shared_target))
+        .map(|r| {
+            (
+                r.source.clone(),
+                r.target.clone(),
+                r.shared_target,
+                r.create_only,
+            )
+        })
         .collect();
     let mut entries = Vec::new();
     let mut anchor = Anchor::default();
-    while let Some((source, target, shared_target)) = pending.pop() {
+    while let Some((source, target, shared_target, create_only)) = pending.pop() {
         job.check()?;
         let mut inspect = || -> io::Result<()> {
             anchor.hold(source.parent().ok_or_else(|| invalid("来源没有父目录"))?)?;
@@ -40,6 +48,7 @@ fn plan(job: &Job<'_>, roots: &[Root]) -> io::Result<Vec<Entry>> {
                 directory,
                 length,
                 shared_target,
+                create_only,
             });
             job.status.lock().unwrap().total += length;
             job.pulse("枚举中", &source, false);
@@ -52,6 +61,7 @@ fn plan(job: &Job<'_>, roots: &[Root]) -> io::Result<Vec<Entry>> {
                             child.path(),
                             target.join(child.file_name()),
                             shared_target,
+                            create_only,
                         )),
                         Err(e) => job.problem(&source, e),
                     }
@@ -144,7 +154,10 @@ fn finish_file(
     result: io::Result<()>,
 ) -> io::Result<()> {
     if let Err(e) = result {
-        if job.options.existing == Existing::Skip && e.kind() == io::ErrorKind::AlreadyExists {
+        if !entry.create_only
+            && job.options.existing == Existing::Skip
+            && e.kind() == io::ErrorKind::AlreadyExists
+        {
             job.note(
                 &entry.source,
                 format!("已跳过同名文件 → {}", entry.target.display()),
@@ -193,6 +206,12 @@ fn copy_file(
     job.check()?;
     let target = existing(&entry.target)?;
     if let Some(target) = &target {
+        if entry.create_only {
+            return Err(invalid(format!(
+                "新目标已被占用，请重新粘贴：{}",
+                entry.target.display()
+            )));
+        }
         if native::linked(target) {
             job.note(&entry.target, "已跳过目标重解析点", false, true);
             return Ok(());
@@ -306,8 +325,11 @@ fn copy_file(
     )
 }
 
-fn directory(job: &Job<'_>, path: &Path) -> io::Result<bool> {
+fn directory(job: &Job<'_>, path: &Path, create_only: bool) -> io::Result<bool> {
     match existing(path)? {
+        Some(_) if create_only => {
+            return Err(invalid("新目标已被占用，未合并文件夹。请重新粘贴。"));
+        }
         Some(m) if native::linked(&m) => {
             job.note(path, "已跳过目标重解析点", false, true);
             return Ok(false);
@@ -416,7 +438,7 @@ pub(super) fn run(job: &Job<'_>, roots: &[Root]) -> io::Result<()> {
             continue;
         }
         if e.directory {
-            i = match directory(job, &e.target) {
+            i = match directory(job, &e.target, e.create_only) {
                 Ok(true) => i + 1,
                 Ok(false) => after_subtree(job, &entries, i),
                 Err(err) => {

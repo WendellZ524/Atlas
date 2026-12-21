@@ -39,7 +39,7 @@ function Assert-AtlasTerminalProcesses([string[]]$names, [string]$variant) {
     }
 }
 
-function Measure-AtlasGpuiTree([int]$round, [ValidateSet('browser','native','webview2')][string]$variant) {
+function Measure-AtlasGpuiTree([int]$round, [ValidateSet('browser','native','webview2')][string]$variant, [ValidateSet(16,100000)][int]$fixtureSize = 100000) {
     $terminal = $variant -ne 'browser'
     $binary = if ($variant -eq 'webview2') { $baselineExe } else { $exe }
     $start = [Diagnostics.ProcessStartInfo]::new($binary)
@@ -48,7 +48,7 @@ function Measure-AtlasGpuiTree([int]$round, [ValidateSet('browser','native','web
     if ($terminal) { $start.ArgumentList.Add('--terminal-lab') }
     $start.Environment['ATLAS_GPUI_PROBE'] = '1'
     $start.Environment['ATLAS_GPUI_PROBE_FIND'] = '0'
-    $expected = '^Atlas GPUI \| 100000/100000 \|'
+    $expected = '^Atlas GPUI \| ' + $fixtureSize + '/' + $fixtureSize + ' \|'
     if ($terminal) { $expected += '.* \| shell=ready(?: \||$)' }
     $tree = @()
     $clock = [Diagnostics.Stopwatch]::StartNew()

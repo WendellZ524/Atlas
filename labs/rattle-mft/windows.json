@@ -1,0 +1,266 @@
+{
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "settings": {
+    "sizes": {
+      "edges": 100,
+      "files": 8192,
+      "fragmented": 8192
+    },
+    "passes": 256,
+    "rounds": 8
+  },
+  "trials_including_warmup": [
+    {
+      "round": 0,
+      "mode": "main",
+      "input": "fragmented",
+      "ns": 260472000,
+      "mib_s": 7862.64934426733
+    },
+    {
+      "round": 0,
+      "mode": "native",
+      "input": "fragmented",
+      "ns": 276876900,
+      "mib_s": 7396.788970116322
+    },
+    {
+      "round": 0,
+      "mode": "native",
+      "input": "files",
+      "ns": 548074600,
+      "mib_s": 3736.7175928240426
+    },
+    {
+      "round": 0,
+      "mode": "main",
+      "input": "files",
+      "ns": 356589600,
+      "mib_s": 5743.297056335911
+    },
+    {
+      "round": 1,
+      "mode": "main",
+      "input": "files",
+      "ns": 380207400,
+      "mib_s": 5386.53377077879
+    },
+    {
+      "round": 1,
+      "mode": "native",
+      "input": "files",
+      "ns": 585493600,
+      "mib_s": 3497.903307568178
+    },
+    {
+      "round": 1,
+      "mode": "native",
+      "input": "fragmented",
+      "ns": 278440600,
+      "mib_s": 7355.2491985723345
+    },
+    {
+      "round": 1,
+      "mode": "main",
+      "input": "fragmented",
+      "ns": 266416500,
+      "mib_s": 7687.211565349744
+    },
+    {
+      "round": 2,
+      "mode": "main",
+      "input": "fragmented",
+      "ns": 254331900,
+      "mib_s": 8052.470020473248
+    },
+    {
+      "round": 2,
+      "mode": "native",
+      "input": "fragmented",
+      "ns": 251612200,
+      "mib_s": 8139.509928373903
+    },
+    {
+      "round": 2,
+      "mode": "native",
+      "input": "files",
+      "ns": 564106400,
+      "mib_s": 3630.520767004239
+    },
+    {
+      "round": 2,
+      "mode": "main",
+      "input": "files",
+      "ns": 398919800,
+      "mib_s": 5133.863999731274
+    },
+    {
+      "round": 3,
+      "mode": "main",
+      "input": "files",
+      "ns": 362968500,
+      "mib_s": 5642.362904769973
+    },
+    {
+      "round": 3,
+      "mode": "native",
+      "input": "files",
+      "ns": 555138200,
+      "mib_s": 3689.171453162474
+    },
+    {
+      "round": 3,
+      "mode": "native",
+      "input": "fragmented",
+      "ns": 271442600,
+      "mib_s": 7544.873207079508
+    },
+    {
+      "round": 3,
+      "mode": "main",
+      "input": "fragmented",
+      "ns": 285949900,
+      "mib_s": 7162.093779364846
+    },
+    {
+      "round": 4,
+      "mode": "main",
+      "input": "fragmented",
+      "ns": 274640200,
+      "mib_s": 7457.02923315669
+    },
+    {
+      "round": 4,
+      "mode": "native",
+      "input": "fragmented",
+      "ns": 261086800,
+      "mib_s": 7844.134594318824
+    },
+    {
+      "round": 4,
+      "mode": "native",
+      "input": "files",
+      "ns": 568662900,
+      "mib_s": 3601.430654259316
+    },
+    {
+      "round": 4,
+      "mode": "main",
+      "input": "files",
+      "ns": 343459800,
+      "mib_s": 5962.852130001823
+    },
+    {
+      "round": 5,
+      "mode": "main",
+      "input": "files",
+      "ns": 355572300,
+      "mib_s": 5759.728752774049
+    },
+    {
+      "round": 5,
+      "mode": "native",
+      "input": "files",
+      "ns": 530934400,
+      "mib_s": 3857.350361927952
+    },
+    {
+      "round": 5,
+      "mode": "native",
+      "input": "fragmented",
+      "ns": 253402900,
+      "mib_s": 8081.991169003985
+    },
+    {
+      "round": 5,
+      "mode": "main",
+      "input": "fragmented",
+      "ns": 260196600,
+      "mib_s": 7870.971411617215
+    },
+    {
+      "round": 6,
+      "mode": "main",
+      "input": "fragmented",
+      "ns": 258208200,
+      "mib_s": 7931.583892378321
+    },
+    {
+      "round": 6,
+      "mode": "native",
+      "input": "fragmented",
+      "ns": 264249700,
+      "mib_s": 7750.245317213226
+    },
+    {
+      "round": 6,
+      "mode": "native",
+      "input": "files",
+      "ns": 553202900,
+      "mib_s": 3702.077483686365
+    },
+    {
+      "round": 6,
+      "mode": "main",
+      "input": "files",
+      "ns": 378694200,
+      "mib_s": 5408.057477510878
+    },
+    {
+      "round": 7,
+      "mode": "main",
+      "input": "files",
+      "ns": 359487700,
+      "mib_s": 5696.996030740412
+    },
+    {
+      "round": 7,
+      "mode": "native",
+      "input": "files",
+      "ns": 568841200,
+      "mib_s": 3600.3018065498773
+    },
+    {
+      "round": 7,
+      "mode": "native",
+      "input": "fragmented",
+      "ns": 259168800,
+      "mib_s": 7902.185756927532
+    },
+    {
+      "round": 7,
+      "mode": "main",
+      "input": "fragmented",
+      "ns": 268183300,
+      "mib_s": 7636.567974217634
+    },
+    {
+      "round": 8,
+      "mode": "main",
+      "input": "fragmented",
+      "ns": 274732900,
+      "mib_s": 7454.513092534604
+    },
+    {
+      "round": 8,
+      "mode": "native",
+      "input": "fragmented",
+      "ns": 266579400,
+      "mib_s": 7682.514102740121
+    },
+    {
+      "round": 8,
+      "mode": "native",
+      "input": "files",
+      "ns": 554379400,
+      "mib_s": 3694.220961312776
+    },
+    {
+      "round": 8,
+      "mode": "main",
+      "input": "files",
+      "ns": 374831500,
+      "mib_s": 5463.78839558575
+    }
+  ]
+}

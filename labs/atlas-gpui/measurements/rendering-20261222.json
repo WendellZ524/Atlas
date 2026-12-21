@@ -1,0 +1,3094 @@
+{
+  "environment": "Windows 11 10.0.26300 x64, 96 DPI, GPUI 0.3.0, natural cache",
+  "baseline": {
+    "exeSha256": "B8F828515BD0D2608FFE3D5EFBDA552A310A68D724842260BA7456A5F8410A04",
+    "zipSha256": "D861912B46381C28E947ECB58C10EF8B4625EFA303C6760570BB46C6DCDCB316",
+    "zipBytes": 3867908
+  },
+  "candidate": {
+    "exeSha256": "573C6A18A99D8B53F3462E0D9141D24B5E15000945C9B9760EBE931C38CA2A52",
+    "zipSha256": "C872083409281247683CFEAB338CB2FB602FD4E78984F1945374F27A297B0BA9",
+    "zipBytes": 3871579
+  },
+  "desktop": {
+    "startedUtc": "2026-12-22T00:24:40.3249318+08:00",
+    "updatedUtc": "2026-12-22T00:25:23.7939394+08:00",
+    "os": "Microsoft Windows 10.0.26300",
+    "rounds": 4,
+    "products": [
+      {
+        "name": "Baseline",
+        "sha256": "B8F828515BD0D2608FFE3D5EFBDA552A310A68D724842260BA7456A5F8410A04",
+        "version": "1.6.0",
+        "pagingMethod": "none",
+        "crop": {
+          "x": 257,
+          "y": 207,
+          "width": 168,
+          "height": 24
+        }
+      },
+      {
+        "name": "Candidate",
+        "sha256": "573C6A18A99D8B53F3462E0D9141D24B5E15000945C9B9760EBE931C38CA2A52",
+        "version": "1.6.0",
+        "pagingMethod": "none",
+        "crop": {
+          "x": 257,
+          "y": 207,
+          "width": 168,
+          "height": 24
+        }
+      }
+    ],
+    "marker": "00000-AtlasFirst-首行.txt",
+    "cache": "One unscored calibration per product and size, no cache purge, fresh process each run.",
+    "method": "QPC launch to first Windows.Graphics.Capture filename patch with normalized correlation >=0.95 to the calibrated patch. Poll every 4 ms plus capture. Process memory 750 ms later. Alternating page down/up via the indicated input path on the large directory only.",
+    "runs": [
+      {
+        "product": "Baseline",
+        "size": 16,
+        "round": 0,
+        "visibleMs": 286.3406,
+        "firstFrameMs": null,
+        "rowMs": null,
+        "priorPollMs": null,
+        "polls": 1,
+        "similarity": 1,
+        "workingSet": 66588672,
+        "privateBytes": 86454272,
+        "peakWorkingSet": 68726784,
+        "pageMs": [],
+        "pageError": null
+      },
+      {
+        "product": "Candidate",
+        "size": 16,
+        "round": 0,
+        "visibleMs": 270.9388,
+        "firstFrameMs": null,
+        "rowMs": null,
+        "priorPollMs": null,
+        "polls": 1,
+        "similarity": 1,
+        "workingSet": 66564096,
+        "privateBytes": 83636224,
+        "peakWorkingSet": 69177344,
+        "pageMs": [],
+        "pageError": null
+      },
+      {
+        "product": "Baseline",
+        "size": 16,
+        "round": 1,
+        "visibleMs": 300.7174,
+        "firstFrameMs": 399.0642,
+        "rowMs": 399.0901,
+        "priorPollMs": 392.5415,
+        "polls": 3,
+        "similarity": 1,
+        "workingSet": 66932736,
+        "privateBytes": 86982656,
+        "peakWorkingSet": 69152768,
+        "pageMs": [],
+        "pageError": null
+      },
+      {
+        "product": "Candidate",
+        "size": 16,
+        "round": 1,
+        "visibleMs": 271.7269,
+        "firstFrameMs": 351.4913,
+        "rowMs": 351.5114,
+        "priorPollMs": 345.273,
+        "polls": 3,
+        "similarity": 1,
+        "workingSet": 66936832,
+        "privateBytes": 83976192,
+        "peakWorkingSet": 69009408,
+        "pageMs": [],
+        "pageError": null
+      },
+      {
+        "product": "Candidate",
+        "size": 16,
+        "round": 2,
+        "visibleMs": 288.879,
+        "firstFrameMs": 388.2996,
+        "rowMs": 388.317,
+        "priorPollMs": 382.4633,
+        "polls": 5,
+        "similarity": 1,
+        "workingSet": 67264512,
+        "privateBytes": 84299776,
+        "peakWorkingSet": 69222400,
+        "pageMs": [],
+        "pageError": null
+      },
+      {
+        "product": "Baseline",
+        "size": 16,
+        "round": 2,
+        "visibleMs": 291.562,
+        "firstFrameMs": 392.4311,
+        "rowMs": 392.4427,
+        "priorPollMs": 387.0696,
+        "polls": 4,
+        "similarity": 1,
+        "workingSet": 67100672,
+        "privateBytes": 87306240,
+        "peakWorkingSet": 69169152,
+        "pageMs": [],
+        "pageError": null
+      },
+      {
+        "product": "Baseline",
+        "size": 16,
+        "round": 3,
+        "visibleMs": 287.7486,
+        "firstFrameMs": 368.975,
+        "rowMs": 368.9962,
+        "priorPollMs": 362.5025,
+        "polls": 3,
+        "similarity": 1,
+        "workingSet": 67350528,
+        "privateBytes": 87265280,
+        "peakWorkingSet": 69079040,
+        "pageMs": [],
+        "pageError": null
+      },
+      {
+        "product": "Candidate",
+        "size": 16,
+        "round": 3,
+        "visibleMs": 298.5922,
+        "firstFrameMs": 394.4259,
+        "rowMs": 394.4445,
+        "priorPollMs": 388.2459,
+        "polls": 3,
+        "similarity": 1,
+        "workingSet": 67112960,
+        "privateBytes": 84250624,
+        "peakWorkingSet": 69144576,
+        "pageMs": [],
+        "pageError": null
+      },
+      {
+        "product": "Candidate",
+        "size": 16,
+        "round": 4,
+        "visibleMs": 276.0877,
+        "firstFrameMs": 352.9306,
+        "rowMs": 352.9431,
+        "priorPollMs": 346.7257,
+        "polls": 3,
+        "similarity": 1,
+        "workingSet": 67305472,
+        "privateBytes": 84119552,
+        "peakWorkingSet": 69459968,
+        "pageMs": [],
+        "pageError": null
+      },
+      {
+        "product": "Baseline",
+        "size": 16,
+        "round": 4,
+        "visibleMs": 271.0543,
+        "firstFrameMs": 346.52,
+        "rowMs": 346.5399,
+        "priorPollMs": 339.8067,
+        "polls": 4,
+        "similarity": 1,
+        "workingSet": 67231744,
+        "privateBytes": 87322624,
+        "peakWorkingSet": 69406720,
+        "pageMs": [],
+        "pageError": null
+      },
+      {
+        "product": "Baseline",
+        "size": 100000,
+        "round": 0,
+        "visibleMs": 300.8435,
+        "firstFrameMs": null,
+        "rowMs": null,
+        "priorPollMs": null,
+        "polls": 1,
+        "similarity": 1,
+        "workingSet": 80019456,
+        "privateBytes": 101294080,
+        "peakWorkingSet": 86892544,
+        "pageMs": [],
+        "pageError": null
+      },
+      {
+        "product": "Candidate",
+        "size": 100000,
+        "round": 0,
+        "visibleMs": 284.3991,
+        "firstFrameMs": null,
+        "rowMs": null,
+        "priorPollMs": null,
+        "polls": 1,
+        "similarity": 1,
+        "workingSet": 79081472,
+        "privateBytes": 97570816,
+        "peakWorkingSet": 86806528,
+        "pageMs": [],
+        "pageError": null
+      },
+      {
+        "product": "Baseline",
+        "size": 100000,
+        "round": 1,
+        "visibleMs": 258.834,
+        "firstFrameMs": 372.5033,
+        "rowMs": 421.8146,
+        "priorPollMs": 416.5088,
+        "polls": 15,
+        "similarity": 1,
+        "workingSet": 79671296,
+        "privateBytes": 101445632,
+        "peakWorkingSet": 86777856,
+        "pageMs": [],
+        "pageError": null
+      },
+      {
+        "product": "Candidate",
+        "size": 100000,
+        "round": 1,
+        "visibleMs": 295.8011,
+        "firstFrameMs": 378.6228,
+        "rowMs": 434.5372,
+        "priorPollMs": 429.691,
+        "polls": 16,
+        "similarity": 1,
+        "workingSet": 79896576,
+        "privateBytes": 98582528,
+        "peakWorkingSet": 86650880,
+        "pageMs": [],
+        "pageError": null
+      },
+      {
+        "product": "Candidate",
+        "size": 100000,
+        "round": 2,
+        "visibleMs": 275.0197,
+        "firstFrameMs": 360.9004,
+        "rowMs": 417.4137,
+        "priorPollMs": 412.9698,
+        "polls": 15,
+        "similarity": 1,
+        "workingSet": 79441920,
+        "privateBytes": 98140160,
+        "peakWorkingSet": 86200320,
+        "pageMs": [],
+        "pageError": null
+      },
+      {
+        "product": "Baseline",
+        "size": 100000,
+        "round": 2,
+        "visibleMs": 265.0531,
+        "firstFrameMs": 361.7817,
+        "rowMs": 418.9401,
+        "priorPollMs": 413.7043,
+        "polls": 15,
+        "similarity": 1,
+        "workingSet": 79577088,
+        "privateBytes": 100900864,
+        "peakWorkingSet": 85970944,
+        "pageMs": [],
+        "pageError": null
+      },
+      {
+        "product": "Baseline",
+        "size": 100000,
+        "round": 3,
+        "visibleMs": 234.2431,
+        "firstFrameMs": 315.5537,
+        "rowMs": 372.2373,
+        "priorPollMs": 367.7421,
+        "polls": 16,
+        "similarity": 1,
+        "workingSet": 80044032,
+        "privateBytes": 101777408,
+        "peakWorkingSet": 87158784,
+        "pageMs": [],
+        "pageError": null
+      },
+      {
+        "product": "Candidate",
+        "size": 100000,
+        "round": 3,
+        "visibleMs": 239.2984,
+        "firstFrameMs": 325.0345,
+        "rowMs": 383.1503,
+        "priorPollMs": 377.8746,
+        "polls": 15,
+        "similarity": 1,
+        "workingSet": 80015360,
+        "privateBytes": 98365440,
+        "peakWorkingSet": 86491136,
+        "pageMs": [],
+        "pageError": null
+      },
+      {
+        "product": "Candidate",
+        "size": 100000,
+        "round": 4,
+        "visibleMs": 258.2638,
+        "firstFrameMs": 365.2438,
+        "rowMs": 414.3255,
+        "priorPollMs": 409.0563,
+        "polls": 14,
+        "similarity": 1,
+        "workingSet": 79683584,
+        "privateBytes": 97865728,
+        "peakWorkingSet": 86409216,
+        "pageMs": [],
+        "pageError": null
+      },
+      {
+        "product": "Baseline",
+        "size": 100000,
+        "round": 4,
+        "visibleMs": 254.9029,
+        "firstFrameMs": 353.6499,
+        "rowMs": 407.5037,
+        "priorPollMs": 402.2163,
+        "polls": 14,
+        "similarity": 1,
+        "workingSet": 80093184,
+        "privateBytes": 101912576,
+        "peakWorkingSet": 86945792,
+        "pageMs": [],
+        "pageError": null
+      }
+    ],
+    "failures": []
+  },
+  "terminal": [
+    {
+      "round": 0,
+      "variant": "Baseline",
+      "terminal": true,
+      "readyMs": 577,
+      "sampleMs": 1332,
+      "treePrivateMiB": 99.88,
+      "treeWorkingSetMiB": 89.93,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "Atlas.exe",
+          "privateBytes": 93679616,
+          "workingSet": 71290880
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "name": "conhost.exe",
+          "privateBytes": 1581056,
+          "workingSet": 9404416
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "name": "bash.exe",
+          "privateBytes": 9465856,
+          "workingSet": 13602816
+        }
+      ],
+      "size": 16
+    },
+    {
+      "round": 0,
+      "variant": "Candidate",
+      "terminal": true,
+      "readyMs": 555,
+      "sampleMs": 1305,
+      "treePrivateMiB": 97.01,
+      "treeWorkingSetMiB": 89.91,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "Atlas.exe",
+          "privateBytes": 90685440,
+          "workingSet": 71278592
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "name": "conhost.exe",
+          "privateBytes": 1576960,
+          "workingSet": 9400320
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "name": "bash.exe",
+          "privateBytes": 9457664,
+          "workingSet": 13594624
+        }
+      ],
+      "size": 16
+    },
+    {
+      "round": 1,
+      "variant": "Baseline",
+      "terminal": true,
+      "readyMs": 558,
+      "sampleMs": 1309,
+      "treePrivateMiB": 99.12,
+      "treeWorkingSetMiB": 89.79,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "Atlas.exe",
+          "privateBytes": 92897280,
+          "workingSet": 71159808
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "name": "conhost.exe",
+          "privateBytes": 1581056,
+          "workingSet": 9392128
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "name": "bash.exe",
+          "privateBytes": 9461760,
+          "workingSet": 13598720
+        }
+      ],
+      "size": 16
+    },
+    {
+      "round": 1,
+      "variant": "Candidate",
+      "terminal": true,
+      "readyMs": 563,
+      "sampleMs": 1314,
+      "treePrivateMiB": 96.54,
+      "treeWorkingSetMiB": 89.8,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "Atlas.exe",
+          "privateBytes": 90185728,
+          "workingSet": 71172096
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "name": "conhost.exe",
+          "privateBytes": 1585152,
+          "workingSet": 9392128
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "name": "bash.exe",
+          "privateBytes": 9461760,
+          "workingSet": 13602816
+        }
+      ],
+      "size": 16
+    },
+    {
+      "round": 2,
+      "variant": "Candidate",
+      "terminal": true,
+      "readyMs": 686,
+      "sampleMs": 1436,
+      "treePrivateMiB": 97.04,
+      "treeWorkingSetMiB": 90.11,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "Atlas.exe",
+          "privateBytes": 90710016,
+          "workingSet": 71499776
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "name": "conhost.exe",
+          "privateBytes": 1576960,
+          "workingSet": 9379840
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "name": "bash.exe",
+          "privateBytes": 9461760,
+          "workingSet": 13602816
+        }
+      ],
+      "size": 16
+    },
+    {
+      "round": 2,
+      "variant": "Baseline",
+      "terminal": true,
+      "readyMs": 598,
+      "sampleMs": 1348,
+      "treePrivateMiB": 100.05,
+      "treeWorkingSetMiB": 89.91,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "Atlas.exe",
+          "privateBytes": 93868032,
+          "workingSet": 71282688
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "name": "conhost.exe",
+          "privateBytes": 1576960,
+          "workingSet": 9396224
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "name": "bash.exe",
+          "privateBytes": 9465856,
+          "workingSet": 13598720
+        }
+      ],
+      "size": 16
+    },
+    {
+      "round": 3,
+      "variant": "Baseline",
+      "terminal": true,
+      "readyMs": 536,
+      "sampleMs": 1286,
+      "treePrivateMiB": 100.36,
+      "treeWorkingSetMiB": 90.23,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "Atlas.exe",
+          "privateBytes": 94158848,
+          "workingSet": 71606272
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "name": "conhost.exe",
+          "privateBytes": 1613824,
+          "workingSet": 9408512
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "name": "bash.exe",
+          "privateBytes": 9461760,
+          "workingSet": 13598720
+        }
+      ],
+      "size": 16
+    },
+    {
+      "round": 3,
+      "variant": "Candidate",
+      "terminal": true,
+      "readyMs": 561,
+      "sampleMs": 1312,
+      "treePrivateMiB": 96.74,
+      "treeWorkingSetMiB": 89.86,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "Atlas.exe",
+          "privateBytes": 90411008,
+          "workingSet": 71233536
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "name": "conhost.exe",
+          "privateBytes": 1568768,
+          "workingSet": 9388032
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "name": "bash.exe",
+          "privateBytes": 9461760,
+          "workingSet": 13598720
+        }
+      ],
+      "size": 16
+    },
+    {
+      "round": 4,
+      "variant": "Candidate",
+      "terminal": true,
+      "readyMs": 596,
+      "sampleMs": 1346,
+      "treePrivateMiB": 96.43,
+      "treeWorkingSetMiB": 89.94,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "Atlas.exe",
+          "privateBytes": 90066944,
+          "workingSet": 71307264
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "name": "conhost.exe",
+          "privateBytes": 1581056,
+          "workingSet": 9400320
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "name": "bash.exe",
+          "privateBytes": 9465856,
+          "workingSet": 13598720
+        }
+      ],
+      "size": 16
+    },
+    {
+      "round": 4,
+      "variant": "Baseline",
+      "terminal": true,
+      "readyMs": 593,
+      "sampleMs": 1343,
+      "treePrivateMiB": 99.99,
+      "treeWorkingSetMiB": 90.11,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "Atlas.exe",
+          "privateBytes": 93810688,
+          "workingSet": 71479296
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "name": "conhost.exe",
+          "privateBytes": 1572864,
+          "workingSet": 9396224
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "name": "bash.exe",
+          "privateBytes": 9461760,
+          "workingSet": 13606912
+        }
+      ],
+      "size": 16
+    },
+    {
+      "round": 0,
+      "variant": "Baseline",
+      "terminal": true,
+      "readyMs": 685,
+      "sampleMs": 1436,
+      "treePrivateMiB": 114.07,
+      "treeWorkingSetMiB": 102.21,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "Atlas.exe",
+          "privateBytes": 108564480,
+          "workingSet": 84176896
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "name": "conhost.exe",
+          "privateBytes": 1585152,
+          "workingSet": 9396224
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "name": "bash.exe",
+          "privateBytes": 9465856,
+          "workingSet": 13598720
+        }
+      ],
+      "size": 100000
+    },
+    {
+      "round": 0,
+      "variant": "Candidate",
+      "terminal": true,
+      "readyMs": 562,
+      "sampleMs": 1312,
+      "treePrivateMiB": 110.9,
+      "treeWorkingSetMiB": 101.93,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "Atlas.exe",
+          "privateBytes": 105246720,
+          "workingSet": 83918848
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "name": "conhost.exe",
+          "privateBytes": 1576960,
+          "workingSet": 9400320
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "name": "bash.exe",
+          "privateBytes": 9461760,
+          "workingSet": 13565952
+        }
+      ],
+      "size": 100000
+    },
+    {
+      "round": 1,
+      "variant": "Baseline",
+      "terminal": true,
+      "readyMs": 562,
+      "sampleMs": 1314,
+      "treePrivateMiB": 113.59,
+      "treeWorkingSetMiB": 101.73,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "Atlas.exe",
+          "privateBytes": 108068864,
+          "workingSet": 83677184
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "name": "conhost.exe",
+          "privateBytes": 1572864,
+          "workingSet": 9396224
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "name": "bash.exe",
+          "privateBytes": 9465856,
+          "workingSet": 13598720
+        }
+      ],
+      "size": 100000
+    },
+    {
+      "round": 1,
+      "variant": "Candidate",
+      "terminal": true,
+      "readyMs": 647,
+      "sampleMs": 1397,
+      "treePrivateMiB": 110.62,
+      "treeWorkingSetMiB": 102.2,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "Atlas.exe",
+          "privateBytes": 104951808,
+          "workingSet": 84176896
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "name": "conhost.exe",
+          "privateBytes": 1581056,
+          "workingSet": 9400320
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "name": "bash.exe",
+          "privateBytes": 9461760,
+          "workingSet": 13590528
+        }
+      ],
+      "size": 100000
+    },
+    {
+      "round": 2,
+      "variant": "Candidate",
+      "terminal": true,
+      "readyMs": 574,
+      "sampleMs": 1324,
+      "treePrivateMiB": 111.0,
+      "treeWorkingSetMiB": 102.3,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "Atlas.exe",
+          "privateBytes": 105340928,
+          "workingSet": 84275200
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "name": "conhost.exe",
+          "privateBytes": 1589248,
+          "workingSet": 9400320
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "name": "bash.exe",
+          "privateBytes": 9457664,
+          "workingSet": 13598720
+        }
+      ],
+      "size": 100000
+    },
+    {
+      "round": 2,
+      "variant": "Baseline",
+      "terminal": true,
+      "readyMs": 598,
+      "sampleMs": 1347,
+      "treePrivateMiB": 113.61,
+      "treeWorkingSetMiB": 101.74,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "Atlas.exe",
+          "privateBytes": 108081152,
+          "workingSet": 83693568
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "name": "conhost.exe",
+          "privateBytes": 1576960,
+          "workingSet": 9392128
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "name": "bash.exe",
+          "privateBytes": 9465856,
+          "workingSet": 13598720
+        }
+      ],
+      "size": 100000
+    },
+    {
+      "round": 3,
+      "variant": "Baseline",
+      "terminal": true,
+      "readyMs": 616,
+      "sampleMs": 1367,
+      "treePrivateMiB": 113.76,
+      "treeWorkingSetMiB": 102.09,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "Atlas.exe",
+          "privateBytes": 108224512,
+          "workingSet": 84021248
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "name": "conhost.exe",
+          "privateBytes": 1581056,
+          "workingSet": 9404416
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "name": "bash.exe",
+          "privateBytes": 9482240,
+          "workingSet": 13619200
+        }
+      ],
+      "size": 100000
+    },
+    {
+      "round": 3,
+      "variant": "Candidate",
+      "terminal": true,
+      "readyMs": 591,
+      "sampleMs": 1342,
+      "treePrivateMiB": 110.62,
+      "treeWorkingSetMiB": 101.82,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "Atlas.exe",
+          "privateBytes": 104951808,
+          "workingSet": 83763200
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "name": "conhost.exe",
+          "privateBytes": 1572864,
+          "workingSet": 9396224
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "name": "bash.exe",
+          "privateBytes": 9465856,
+          "workingSet": 13602816
+        }
+      ],
+      "size": 100000
+    },
+    {
+      "round": 4,
+      "variant": "Candidate",
+      "terminal": true,
+      "readyMs": 557,
+      "sampleMs": 1307,
+      "treePrivateMiB": 110.63,
+      "treeWorkingSetMiB": 101.95,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "Atlas.exe",
+          "privateBytes": 104968192,
+          "workingSet": 83902464
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "name": "conhost.exe",
+          "privateBytes": 1572864,
+          "workingSet": 9400320
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "name": "bash.exe",
+          "privateBytes": 9465856,
+          "workingSet": 13594624
+        }
+      ],
+      "size": 100000
+    },
+    {
+      "round": 4,
+      "variant": "Baseline",
+      "terminal": true,
+      "readyMs": 565,
+      "sampleMs": 1315,
+      "treePrivateMiB": 113.55,
+      "treeWorkingSetMiB": 101.98,
+      "nodes": [
+        {
+          "id": 0,
+          "parent": null,
+          "name": "Atlas.exe",
+          "privateBytes": 108015616,
+          "workingSet": 83931136
+        },
+        {
+          "id": 1,
+          "parent": 0,
+          "name": "conhost.exe",
+          "privateBytes": 1581056,
+          "workingSet": 9400320
+        },
+        {
+          "id": 2,
+          "parent": 0,
+          "name": "bash.exe",
+          "privateBytes": 9465856,
+          "workingSet": 13602816
+        }
+      ],
+      "size": 100000
+    }
+  ],
+  "photos": {
+    "startedUtc": "2026-12-22T00:23:10.5767465+08:00",
+    "sha256": {
+      "baseline": "B8F828515BD0D2608FFE3D5EFBDA552A310A68D724842260BA7456A5F8410A04",
+      "candidate": "573C6A18A99D8B53F3462E0D9141D24B5E15000945C9B9760EBE931C38CA2A52"
+    },
+    "rounds": 4,
+    "fixture": "64 PNG + 64 JPEG, 512x320. Grid at 96 DPI.",
+    "method": "Fresh process, one warmup pair (0), alternating order, natural system cache. Poll title every ~4 ms. Row response and completed thumbnails are title observations, not frame times. Launch measured from Process.Start, subsequent steps from key dispatch. Main process memory 750 ms after full grid. GPU memory excluded.",
+    "runs": [
+      {
+        "round": 0,
+        "variant": "candidate",
+        "launchReadyMs": 972.0443,
+        "pageResponseMs": 15.859,
+        "slowestPageMs": 24.239900000000034,
+        "pageCompleteMs": 496.4,
+        "freshElapsedMs": 1691.6566999999998,
+        "homeResponseMs": 28.932000000000016,
+        "revisitResponseMs": 9.979800000000068,
+        "revisitDecodes": 0,
+        "extraDecodes": 0,
+        "privateMiB": 102.12890625,
+        "workingMiB": 74.1796875,
+        "steps": [
+          {
+            "key": "Launch",
+            "top": 0,
+            "thumbs": 35,
+            "decoded": 35,
+            "newDecodes": 35,
+            "rowMs": 371.9086,
+            "completeMs": 972.0443,
+            "sampledMs": 1277.1956,
+            "privateBytes": 95956992,
+            "workingSet": 72704000
+          },
+          {
+            "key": "PageDown",
+            "top": 4,
+            "thumbs": 63,
+            "decoded": 63,
+            "newDecodes": 28,
+            "rowMs": 12.06880000000001,
+            "completeMs": 510.13879999999995,
+            "sampledMs": 510.13879999999995,
+            "privateBytes": 102457344,
+            "workingSet": 78663680
+          },
+          {
+            "key": "Home",
+            "top": 0,
+            "thumbs": 63,
+            "decoded": 63,
+            "newDecodes": 0,
+            "rowMs": 28.932000000000016,
+            "completeMs": 28.932000000000016,
+            "sampledMs": 329.22339999999986,
+            "privateBytes": 102457344,
+            "workingSet": 78663680
+          },
+          {
+            "key": "PageDown",
+            "top": 4,
+            "thumbs": 63,
+            "decoded": 63,
+            "newDecodes": 0,
+            "rowMs": 9.979800000000068,
+            "completeMs": 9.979800000000068,
+            "sampledMs": 311.41470000000027,
+            "privateBytes": 98906112,
+            "workingSet": 75366400
+          },
+          {
+            "key": "PageDown",
+            "top": 8,
+            "thumbs": 91,
+            "decoded": 91,
+            "newDecodes": 28,
+            "rowMs": 10.263200000000325,
+            "completeMs": 509.8787000000002,
+            "sampledMs": 509.8787000000002,
+            "privateBytes": 101724160,
+            "workingSet": 78192640
+          },
+          {
+            "key": "PageDown",
+            "top": 12,
+            "thumbs": 119,
+            "decoded": 119,
+            "newDecodes": 28,
+            "rowMs": 19.64989999999989,
+            "completeMs": 482.9208999999996,
+            "sampledMs": 482.9208999999996,
+            "privateBytes": 108503040,
+            "workingSet": 79048704
+          },
+          {
+            "key": "PageDown",
+            "top": 14,
+            "thumbs": 128,
+            "decoded": 128,
+            "newDecodes": 9,
+            "rowMs": 24.239900000000034,
+            "completeMs": 188.7183,
+            "sampledMs": 939.0250000000001,
+            "privateBytes": 107089920,
+            "workingSet": 77783040
+          }
+        ]
+      },
+      {
+        "round": 0,
+        "variant": "baseline",
+        "launchReadyMs": 932.5194,
+        "pageResponseMs": 14.045,
+        "slowestPageMs": 23.00610000000006,
+        "pageCompleteMs": 497.398,
+        "freshElapsedMs": 1697.9880999999996,
+        "homeResponseMs": 24.41560000000004,
+        "revisitResponseMs": 10.514599999999973,
+        "revisitDecodes": 0,
+        "extraDecodes": 0,
+        "privateMiB": 117.33984375,
+        "workingMiB": 78.90625,
+        "steps": [
+          {
+            "key": "Launch",
+            "top": 0,
+            "thumbs": 35,
+            "decoded": 35,
+            "newDecodes": 35,
+            "rowMs": 334.0646,
+            "completeMs": 932.5194,
+            "sampledMs": 1236.744,
+            "privateBytes": 98799616,
+            "workingSet": 72994816
+          },
+          {
+            "key": "PageDown",
+            "top": 4,
+            "thumbs": 63,
+            "decoded": 63,
+            "newDecodes": 28,
+            "rowMs": 9.33439999999996,
+            "completeMs": 517.7844,
+            "sampledMs": 517.7844,
+            "privateBytes": 112443392,
+            "workingSet": 80117760
+          },
+          {
+            "key": "Home",
+            "top": 0,
+            "thumbs": 63,
+            "decoded": 63,
+            "newDecodes": 0,
+            "rowMs": 24.41560000000004,
+            "completeMs": 24.41560000000004,
+            "sampledMs": 325.23429999999985,
+            "privateBytes": 107540480,
+            "workingSet": 75497472
+          },
+          {
+            "key": "PageDown",
+            "top": 4,
+            "thumbs": 63,
+            "decoded": 63,
+            "newDecodes": 0,
+            "rowMs": 10.514599999999973,
+            "completeMs": 10.514599999999973,
+            "sampledMs": 314.38239999999996,
+            "privateBytes": 107626496,
+            "workingSet": 75571200
+          },
+          {
+            "key": "PageDown",
+            "top": 8,
+            "thumbs": 91,
+            "decoded": 91,
+            "newDecodes": 28,
+            "rowMs": 4.53899999999976,
+            "completeMs": 503.9953999999998,
+            "sampledMs": 503.9953999999998,
+            "privateBytes": 117964800,
+            "workingSet": 81625088
+          },
+          {
+            "key": "PageDown",
+            "top": 12,
+            "thumbs": 119,
+            "decoded": 119,
+            "newDecodes": 28,
+            "rowMs": 23.00610000000006,
+            "completeMs": 490.8004000000001,
+            "sampledMs": 490.8004000000001,
+            "privateBytes": 120643584,
+            "workingSet": 84299776
+          },
+          {
+            "key": "PageDown",
+            "top": 14,
+            "thumbs": 128,
+            "decoded": 128,
+            "newDecodes": 9,
+            "rowMs": 18.755299999999806,
+            "completeMs": 185.4078999999997,
+            "sampledMs": 938.4989,
+            "privateBytes": 123039744,
+            "workingSet": 82739200
+          }
+        ]
+      },
+      {
+        "round": 1,
+        "variant": "baseline",
+        "launchReadyMs": 929.5694,
+        "pageResponseMs": 15.042,
+        "slowestPageMs": 19.99409999999989,
+        "pageCompleteMs": 485.836,
+        "freshElapsedMs": 1666.4281999999996,
+        "homeResponseMs": 22.749399999999923,
+        "revisitResponseMs": 10.347999999999956,
+        "revisitDecodes": 0,
+        "extraDecodes": 0,
+        "privateMiB": 117.625,
+        "workingMiB": 79.71484375,
+        "steps": [
+          {
+            "key": "Launch",
+            "top": 0,
+            "thumbs": 35,
+            "decoded": 35,
+            "newDecodes": 35,
+            "rowMs": 329.0451,
+            "completeMs": 929.5694,
+            "sampledMs": 1232.4047,
+            "privateBytes": 98119680,
+            "workingSet": 72499200
+          },
+          {
+            "key": "PageDown",
+            "top": 4,
+            "thumbs": 63,
+            "decoded": 63,
+            "newDecodes": 28,
+            "rowMs": 9.341899999999896,
+            "completeMs": 505.0292999999999,
+            "sampledMs": 505.0292999999999,
+            "privateBytes": 112050176,
+            "workingSet": 79888384
+          },
+          {
+            "key": "Home",
+            "top": 0,
+            "thumbs": 63,
+            "decoded": 63,
+            "newDecodes": 0,
+            "rowMs": 22.749399999999923,
+            "completeMs": 22.749399999999923,
+            "sampledMs": 325.2185000000002,
+            "privateBytes": 106668032,
+            "workingSet": 75173888
+          },
+          {
+            "key": "PageDown",
+            "top": 4,
+            "thumbs": 63,
+            "decoded": 63,
+            "newDecodes": 0,
+            "rowMs": 10.347999999999956,
+            "completeMs": 10.347999999999956,
+            "sampledMs": 310.45159999999987,
+            "privateBytes": 106741760,
+            "workingSet": 75239424
+          },
+          {
+            "key": "PageDown",
+            "top": 8,
+            "thumbs": 91,
+            "decoded": 91,
+            "newDecodes": 28,
+            "rowMs": 10.208099999999831,
+            "completeMs": 486.6731,
+            "sampledMs": 486.6731,
+            "privateBytes": 117489664,
+            "workingSet": 81719296
+          },
+          {
+            "key": "PageDown",
+            "top": 12,
+            "thumbs": 119,
+            "decoded": 119,
+            "newDecodes": 28,
+            "rowMs": 19.87609999999995,
+            "completeMs": 484.9994999999999,
+            "sampledMs": 484.9994999999999,
+            "privateBytes": 120201216,
+            "workingSet": 84422656
+          },
+          {
+            "key": "PageDown",
+            "top": 14,
+            "thumbs": 128,
+            "decoded": 128,
+            "newDecodes": 9,
+            "rowMs": 19.99409999999989,
+            "completeMs": 189.7262999999998,
+            "sampledMs": 940.7137000000002,
+            "privateBytes": 123338752,
+            "workingSet": 83587072
+          }
+        ]
+      },
+      {
+        "round": 1,
+        "variant": "candidate",
+        "launchReadyMs": 932.3872,
+        "pageResponseMs": 15.772,
+        "slowestPageMs": 25.91229999999996,
+        "pageCompleteMs": 505.507,
+        "freshElapsedMs": 1714.9755999999998,
+        "homeResponseMs": 14.964400000000069,
+        "revisitResponseMs": 9.5929000000001,
+        "revisitDecodes": 0,
+        "extraDecodes": 0,
+        "privateMiB": 101.24609375,
+        "workingMiB": 74.296875,
+        "steps": [
+          {
+            "key": "Launch",
+            "top": 0,
+            "thumbs": 35,
+            "decoded": 35,
+            "newDecodes": 35,
+            "rowMs": 314.1721,
+            "completeMs": 932.3872,
+            "sampledMs": 1237.1742,
+            "privateBytes": 95150080,
+            "workingSet": 72867840
+          },
+          {
+            "key": "PageDown",
+            "top": 4,
+            "thumbs": 63,
+            "decoded": 63,
+            "newDecodes": 28,
+            "rowMs": 4.878600000000006,
+            "completeMs": 507.93859999999995,
+            "sampledMs": 507.93859999999995,
+            "privateBytes": 102481920,
+            "workingSet": 79556608
+          },
+          {
+            "key": "Home",
+            "top": 0,
+            "thumbs": 63,
+            "decoded": 63,
+            "newDecodes": 0,
+            "rowMs": 14.964400000000069,
+            "completeMs": 14.964400000000069,
+            "sampledMs": 317.8117000000002,
+            "privateBytes": 102494208,
+            "workingSet": 79568896
+          },
+          {
+            "key": "PageDown",
+            "top": 4,
+            "thumbs": 63,
+            "decoded": 63,
+            "newDecodes": 0,
+            "rowMs": 9.5929000000001,
+            "completeMs": 9.5929000000001,
+            "sampledMs": 311.808,
+            "privateBytes": 98045952,
+            "workingSet": 75583488
+          },
+          {
+            "key": "PageDown",
+            "top": 8,
+            "thumbs": 91,
+            "decoded": 91,
+            "newDecodes": 28,
+            "rowMs": 9.713900000000194,
+            "completeMs": 514.6833000000001,
+            "sampledMs": 514.6833000000001,
+            "privateBytes": 101437440,
+            "workingSet": 78917632
+          },
+          {
+            "key": "PageDown",
+            "top": 12,
+            "thumbs": 119,
+            "decoded": 119,
+            "newDecodes": 28,
+            "rowMs": 21.829899999999725,
+            "completeMs": 503.0757999999996,
+            "sampledMs": 503.0757999999996,
+            "privateBytes": 108457984,
+            "workingSet": 79974400
+          },
+          {
+            "key": "PageDown",
+            "top": 14,
+            "thumbs": 128,
+            "decoded": 128,
+            "newDecodes": 9,
+            "rowMs": 25.91229999999996,
+            "completeMs": 189.27790000000005,
+            "sampledMs": 941.4431999999997,
+            "privateBytes": 106164224,
+            "workingSet": 77905920
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "variant": "candidate",
+        "launchReadyMs": 918.7098,
+        "pageResponseMs": 7.927,
+        "slowestPageMs": 9.808800000000247,
+        "pageCompleteMs": 127.021,
+        "freshElapsedMs": 816.1148000000007,
+        "homeResponseMs": 21.32309999999984,
+        "revisitResponseMs": 11.98030000000017,
+        "revisitDecodes": 0,
+        "extraDecodes": 0,
+        "privateMiB": 101.5546875,
+        "workingMiB": 74.47265625,
+        "steps": [
+          {
+            "key": "Launch",
+            "top": 0,
+            "thumbs": 35,
+            "decoded": 35,
+            "newDecodes": 35,
+            "rowMs": 317.2495,
+            "completeMs": 918.7098,
+            "sampledMs": 1219.4594,
+            "privateBytes": 95780864,
+            "workingSet": 73502720
+          },
+          {
+            "key": "PageDown",
+            "top": 4,
+            "thumbs": 63,
+            "decoded": 63,
+            "newDecodes": 28,
+            "rowMs": 6.379900000000134,
+            "completeMs": 508.67340000000013,
+            "sampledMs": 508.67340000000013,
+            "privateBytes": 103481344,
+            "workingSet": 80633856
+          },
+          {
+            "key": "Home",
+            "top": 0,
+            "thumbs": 63,
+            "decoded": 63,
+            "newDecodes": 0,
+            "rowMs": 21.32309999999984,
+            "completeMs": 21.32309999999984,
+            "sampledMs": 325.6417999999999,
+            "privateBytes": 103489536,
+            "workingSet": 80642048
+          },
+          {
+            "key": "PageDown",
+            "top": 4,
+            "thumbs": 63,
+            "decoded": 63,
+            "newDecodes": 0,
+            "rowMs": 11.98030000000017,
+            "completeMs": 11.98030000000017,
+            "sampledMs": 312.47580000000016,
+            "privateBytes": 98250752,
+            "workingSet": 75706368
+          },
+          {
+            "key": "PageDown",
+            "top": 8,
+            "thumbs": 91,
+            "decoded": 91,
+            "newDecodes": 28,
+            "rowMs": 9.47440000000006,
+            "completeMs": 127.16740000000027,
+            "sampledMs": 127.16740000000027,
+            "privateBytes": 102055936,
+            "workingSet": 79450112
+          },
+          {
+            "key": "PageDown",
+            "top": 12,
+            "thumbs": 119,
+            "decoded": 119,
+            "newDecodes": 28,
+            "rowMs": 9.808800000000247,
+            "completeMs": 126.87360000000035,
+            "sampledMs": 126.87360000000035,
+            "privateBytes": 109858816,
+            "workingSet": 81244160
+          },
+          {
+            "key": "PageDown",
+            "top": 14,
+            "thumbs": 128,
+            "decoded": 128,
+            "newDecodes": 9,
+            "rowMs": 4.378500000000258,
+            "completeMs": 53.40039999999999,
+            "sampledMs": 805.2618000000002,
+            "privateBytes": 106487808,
+            "workingSet": 78090240
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "variant": "baseline",
+        "launchReadyMs": 923.5667,
+        "pageResponseMs": 14.87,
+        "slowestPageMs": 23.802099999999882,
+        "pageCompleteMs": 484.183,
+        "freshElapsedMs": 1669.3176,
+        "homeResponseMs": 19.263000000000147,
+        "revisitResponseMs": 9.262499999999818,
+        "revisitDecodes": 0,
+        "extraDecodes": 0,
+        "privateMiB": 117.265625,
+        "workingMiB": 78.8671875,
+        "steps": [
+          {
+            "key": "Launch",
+            "top": 0,
+            "thumbs": 35,
+            "decoded": 35,
+            "newDecodes": 35,
+            "rowMs": 322.4019,
+            "completeMs": 923.5667,
+            "sampledMs": 1224.8865,
+            "privateBytes": 98422784,
+            "workingSet": 72794112
+          },
+          {
+            "key": "PageDown",
+            "top": 4,
+            "thumbs": 63,
+            "decoded": 63,
+            "newDecodes": 28,
+            "rowMs": 10.004799999999932,
+            "completeMs": 484.2511999999999,
+            "sampledMs": 484.2511999999999,
+            "privateBytes": 112402432,
+            "workingSet": 80277504
+          },
+          {
+            "key": "Home",
+            "top": 0,
+            "thumbs": 63,
+            "decoded": 63,
+            "newDecodes": 0,
+            "rowMs": 19.263000000000147,
+            "completeMs": 19.263000000000147,
+            "sampledMs": 321.4086,
+            "privateBytes": 112402432,
+            "workingSet": 80277504
+          },
+          {
+            "key": "PageDown",
+            "top": 4,
+            "thumbs": 63,
+            "decoded": 63,
+            "newDecodes": 0,
+            "rowMs": 9.262499999999818,
+            "completeMs": 9.262499999999818,
+            "sampledMs": 310.29039999999986,
+            "privateBytes": 107528192,
+            "workingSet": 75640832
+          },
+          {
+            "key": "PageDown",
+            "top": 8,
+            "thumbs": 91,
+            "decoded": 91,
+            "newDecodes": 28,
+            "rowMs": 5.043999999999869,
+            "completeMs": 511.2509,
+            "sampledMs": 511.2509,
+            "privateBytes": 117911552,
+            "workingSet": 81653760
+          },
+          {
+            "key": "PageDown",
+            "top": 12,
+            "thumbs": 119,
+            "decoded": 119,
+            "newDecodes": 28,
+            "rowMs": 19.73560000000043,
+            "completeMs": 484.1144000000004,
+            "sampledMs": 484.1144000000004,
+            "privateBytes": 119758848,
+            "workingSet": 83582976
+          },
+          {
+            "key": "PageDown",
+            "top": 14,
+            "thumbs": 128,
+            "decoded": 128,
+            "newDecodes": 9,
+            "rowMs": 23.802099999999882,
+            "completeMs": 189.70109999999977,
+            "sampledMs": 941.1916000000001,
+            "privateBytes": 122961920,
+            "workingSet": 82698240
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "variant": "baseline",
+        "launchReadyMs": 957.1164,
+        "pageResponseMs": 14.707,
+        "slowestPageMs": 20.009900000000016,
+        "pageCompleteMs": 495.726,
+        "freshElapsedMs": 1692.7956999999997,
+        "homeResponseMs": 19.2962,
+        "revisitResponseMs": 5.020500000000084,
+        "revisitDecodes": 0,
+        "extraDecodes": 0,
+        "privateMiB": 117.49609375,
+        "workingMiB": 78.90234375,
+        "steps": [
+          {
+            "key": "Launch",
+            "top": 0,
+            "thumbs": 35,
+            "decoded": 35,
+            "newDecodes": 35,
+            "rowMs": 356.7003,
+            "completeMs": 957.1164,
+            "sampledMs": 1261.7776,
+            "privateBytes": 98725888,
+            "workingSet": 72773632
+          },
+          {
+            "key": "PageDown",
+            "top": 4,
+            "thumbs": 63,
+            "decoded": 63,
+            "newDecodes": 28,
+            "rowMs": 9.845299999999952,
+            "completeMs": 509.1079,
+            "sampledMs": 509.1079,
+            "privateBytes": 112173056,
+            "workingSet": 79683584
+          },
+          {
+            "key": "Home",
+            "top": 0,
+            "thumbs": 63,
+            "decoded": 63,
+            "newDecodes": 0,
+            "rowMs": 19.2962,
+            "completeMs": 19.2962,
+            "sampledMs": 319.6401999999998,
+            "privateBytes": 107741184,
+            "workingSet": 75522048
+          },
+          {
+            "key": "PageDown",
+            "top": 4,
+            "thumbs": 63,
+            "decoded": 63,
+            "newDecodes": 0,
+            "rowMs": 5.020500000000084,
+            "completeMs": 5.020500000000084,
+            "sampledMs": 305.7345,
+            "privateBytes": 107831296,
+            "workingSet": 75603968
+          },
+          {
+            "key": "PageDown",
+            "top": 8,
+            "thumbs": 91,
+            "decoded": 91,
+            "newDecodes": 28,
+            "rowMs": 4.601200000000063,
+            "completeMs": 514.0146,
+            "sampledMs": 514.0146,
+            "privateBytes": 118095872,
+            "workingSet": 81629184
+          },
+          {
+            "key": "PageDown",
+            "top": 12,
+            "thumbs": 119,
+            "decoded": 119,
+            "newDecodes": 28,
+            "rowMs": 19.568499999999858,
+            "completeMs": 482.3445999999999,
+            "sampledMs": 482.3445999999999,
+            "privateBytes": 120635392,
+            "workingSet": 84275200
+          },
+          {
+            "key": "PageDown",
+            "top": 14,
+            "thumbs": 128,
+            "decoded": 128,
+            "newDecodes": 9,
+            "rowMs": 20.009900000000016,
+            "completeMs": 187.32859999999982,
+            "sampledMs": 938.3207000000002,
+            "privateBytes": 123203584,
+            "workingSet": 82735104
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "variant": "candidate",
+        "launchReadyMs": 914.8943,
+        "pageResponseMs": 12.498,
+        "slowestPageMs": 20.516099999999824,
+        "pageCompleteMs": 495.816,
+        "freshElapsedMs": 1692.9669999999999,
+        "homeResponseMs": 19.464999999999918,
+        "revisitResponseMs": 10.587799999999788,
+        "revisitDecodes": 0,
+        "extraDecodes": 0,
+        "privateMiB": 103.8515625,
+        "workingMiB": 76.3515625,
+        "steps": [
+          {
+            "key": "Launch",
+            "top": 0,
+            "thumbs": 35,
+            "decoded": 35,
+            "newDecodes": 35,
+            "rowMs": 314.2323,
+            "completeMs": 914.8943,
+            "sampledMs": 1216.7283,
+            "privateBytes": 95862784,
+            "workingSet": 72949760
+          },
+          {
+            "key": "PageDown",
+            "top": 4,
+            "thumbs": 63,
+            "decoded": 63,
+            "newDecodes": 28,
+            "rowMs": 5.414999999999964,
+            "completeMs": 510.9161999999999,
+            "sampledMs": 510.9161999999999,
+            "privateBytes": 103301120,
+            "workingSet": 79769600
+          },
+          {
+            "key": "Home",
+            "top": 0,
+            "thumbs": 63,
+            "decoded": 63,
+            "newDecodes": 0,
+            "rowMs": 19.464999999999918,
+            "completeMs": 19.464999999999918,
+            "sampledMs": 322.5215999999998,
+            "privateBytes": 103301120,
+            "workingSet": 79769600
+          },
+          {
+            "key": "PageDown",
+            "top": 4,
+            "thumbs": 63,
+            "decoded": 63,
+            "newDecodes": 0,
+            "rowMs": 10.587799999999788,
+            "completeMs": 10.587799999999788,
+            "sampledMs": 313.05849999999964,
+            "privateBytes": 98463744,
+            "workingSet": 75526144
+          },
+          {
+            "key": "PageDown",
+            "top": 8,
+            "thumbs": 91,
+            "decoded": 91,
+            "newDecodes": 28,
+            "rowMs": 5.095600000000104,
+            "completeMs": 506.01860000000033,
+            "sampledMs": 506.01860000000033,
+            "privateBytes": 102141952,
+            "workingSet": 79118336
+          },
+          {
+            "key": "PageDown",
+            "top": 12,
+            "thumbs": 119,
+            "decoded": 119,
+            "newDecodes": 28,
+            "rowMs": 19.580399999999827,
+            "completeMs": 485.6124,
+            "sampledMs": 485.6124,
+            "privateBytes": 106262528,
+            "workingSet": 77352960
+          },
+          {
+            "key": "PageDown",
+            "top": 14,
+            "thumbs": 128,
+            "decoded": 128,
+            "newDecodes": 9,
+            "rowMs": 20.516099999999824,
+            "completeMs": 190.41979999999967,
+            "sampledMs": 940.7440999999999,
+            "privateBytes": 108896256,
+            "workingSet": 80060416
+          }
+        ]
+      },
+      {
+        "round": 4,
+        "variant": "candidate",
+        "launchReadyMs": 946.8507,
+        "pageResponseMs": 12.359,
+        "slowestPageMs": 19.666000000000167,
+        "pageCompleteMs": 478.974,
+        "freshElapsedMs": 1627.8165,
+        "homeResponseMs": 23.58459999999991,
+        "revisitResponseMs": 5.988200000000234,
+        "revisitDecodes": 0,
+        "extraDecodes": 0,
+        "privateMiB": 102.484375,
+        "workingMiB": 74.140625,
+        "steps": [
+          {
+            "key": "Launch",
+            "top": 0,
+            "thumbs": 35,
+            "decoded": 35,
+            "newDecodes": 35,
+            "rowMs": 348.363,
+            "completeMs": 946.8507,
+            "sampledMs": 1248.9818,
+            "privateBytes": 96366592,
+            "workingSet": 72818688
+          },
+          {
+            "key": "PageDown",
+            "top": 4,
+            "thumbs": 63,
+            "decoded": 63,
+            "newDecodes": 28,
+            "rowMs": 9.304699999999912,
+            "completeMs": 482.41319999999996,
+            "sampledMs": 482.41319999999996,
+            "privateBytes": 104177664,
+            "workingSet": 79949824
+          },
+          {
+            "key": "Home",
+            "top": 0,
+            "thumbs": 63,
+            "decoded": 63,
+            "newDecodes": 0,
+            "rowMs": 23.58459999999991,
+            "completeMs": 23.58459999999991,
+            "sampledMs": 327.1111999999998,
+            "privateBytes": 104177664,
+            "workingSet": 79949824
+          },
+          {
+            "key": "PageDown",
+            "top": 4,
+            "thumbs": 63,
+            "decoded": 63,
+            "newDecodes": 0,
+            "rowMs": 5.988200000000234,
+            "completeMs": 5.988200000000234,
+            "sampledMs": 310.1328000000003,
+            "privateBytes": 99295232,
+            "workingSet": 75395072
+          },
+          {
+            "key": "PageDown",
+            "top": 8,
+            "thumbs": 91,
+            "decoded": 91,
+            "newDecodes": 28,
+            "rowMs": 9.53229999999985,
+            "completeMs": 475.53549999999996,
+            "sampledMs": 475.53549999999996,
+            "privateBytes": 103104512,
+            "workingSet": 79110144
+          },
+          {
+            "key": "PageDown",
+            "top": 12,
+            "thumbs": 119,
+            "decoded": 119,
+            "newDecodes": 28,
+            "rowMs": 19.666000000000167,
+            "completeMs": 487.66769999999997,
+            "sampledMs": 487.66769999999997,
+            "privateBytes": 109465600,
+            "workingSet": 79519744
+          },
+          {
+            "key": "PageDown",
+            "top": 14,
+            "thumbs": 128,
+            "decoded": 128,
+            "newDecodes": 9,
+            "rowMs": 15.186299999999846,
+            "completeMs": 182.20010000000002,
+            "sampledMs": 932.2130999999999,
+            "privateBytes": 107462656,
+            "workingSet": 77742080
+          }
+        ]
+      },
+      {
+        "round": 4,
+        "variant": "baseline",
+        "launchReadyMs": 923.8483,
+        "pageResponseMs": 14.127,
+        "slowestPageMs": 19.302700000000186,
+        "pageCompleteMs": 484.404,
+        "freshElapsedMs": 1673.3917999999999,
+        "homeResponseMs": 19.885899999999992,
+        "revisitResponseMs": 5.024000000000342,
+        "revisitDecodes": 0,
+        "extraDecodes": 0,
+        "privateMiB": 117.6171875,
+        "workingMiB": 79.171875,
+        "steps": [
+          {
+            "key": "Launch",
+            "top": 0,
+            "thumbs": 35,
+            "decoded": 35,
+            "newDecodes": 35,
+            "rowMs": 327.9545,
+            "completeMs": 923.8483,
+            "sampledMs": 1226.5335,
+            "privateBytes": 97783808,
+            "workingSet": 71970816
+          },
+          {
+            "key": "PageDown",
+            "top": 4,
+            "thumbs": 63,
+            "decoded": 63,
+            "newDecodes": 28,
+            "rowMs": 9.307700000000068,
+            "completeMs": 515.9616000000001,
+            "sampledMs": 515.9616000000001,
+            "privateBytes": 112066560,
+            "workingSet": 79732736
+          },
+          {
+            "key": "Home",
+            "top": 0,
+            "thumbs": 63,
+            "decoded": 63,
+            "newDecodes": 0,
+            "rowMs": 19.885899999999992,
+            "completeMs": 19.885899999999992,
+            "sampledMs": 324.12609999999995,
+            "privateBytes": 112074752,
+            "workingSet": 79740928
+          },
+          {
+            "key": "PageDown",
+            "top": 4,
+            "thumbs": 63,
+            "decoded": 63,
+            "newDecodes": 0,
+            "rowMs": 5.024000000000342,
+            "completeMs": 5.024000000000342,
+            "sampledMs": 308.5792000000001,
+            "privateBytes": 107085824,
+            "workingSet": 75030528
+          },
+          {
+            "key": "PageDown",
+            "top": 8,
+            "thumbs": 91,
+            "decoded": 91,
+            "newDecodes": 28,
+            "rowMs": 9.499499999999898,
+            "completeMs": 484.5162999999998,
+            "sampledMs": 484.5162999999998,
+            "privateBytes": 117985280,
+            "workingSet": 81682432
+          },
+          {
+            "key": "PageDown",
+            "top": 12,
+            "thumbs": 119,
+            "decoded": 119,
+            "newDecodes": 28,
+            "rowMs": 19.302700000000186,
+            "completeMs": 484.29089999999997,
+            "sampledMs": 484.29089999999997,
+            "privateBytes": 120872960,
+            "workingSet": 84529152
+          },
+          {
+            "key": "PageDown",
+            "top": 14,
+            "thumbs": 128,
+            "decoded": 128,
+            "newDecodes": 9,
+            "rowMs": 18.75480000000016,
+            "completeMs": 188.62300000000005,
+            "sampledMs": 942.7716999999998,
+            "privateBytes": 123330560,
+            "workingSet": 83017728
+          }
+        ]
+      }
+    ],
+    "medians": {
+      "baseline": {
+        "launchReadyMs": 926.709,
+        "pageResponseMs": 14.788,
+        "slowestPageMs": 20.002,
+        "pageCompleteMs": 485.12,
+        "freshElapsedMs": 1671.355,
+        "homeResponseMs": 19.591,
+        "revisitResponseMs": 7.143,
+        "revisitDecodes": 0.0,
+        "extraDecodes": 0.0,
+        "privateMiB": 117.557,
+        "workingMiB": 79.037
+      },
+      "candidate": {
+        "launchReadyMs": 925.548,
+        "pageResponseMs": 12.428,
+        "slowestPageMs": 20.091,
+        "pageCompleteMs": 487.395,
+        "freshElapsedMs": 1660.392,
+        "homeResponseMs": 20.394,
+        "revisitResponseMs": 10.09,
+        "revisitDecodes": 0.0,
+        "extraDecodes": 0.0,
+        "privateMiB": 102.02,
+        "workingMiB": 74.385
+      }
+    },
+    "passed": true
+  },
+  "glyphs": {
+    "method": "Details, fresh process, alternating order, warmup round 0 excluded. Paged to bottom and back. Key to next-frame top row title, not physical presentation. Memory after 750 ms, main process only.",
+    "files": 240,
+    "distinctHan": 205,
+    "rounds": 4,
+    "hashes": {
+      "candidate": "573C6A18A99D8B53F3462E0D9141D24B5E15000945C9B9760EBE931C38CA2A52",
+      "baseline": "B8F828515BD0D2608FFE3D5EFBDA552A310A68D724842260BA7456A5F8410A04"
+    },
+    "results": {
+      "candidate": {
+        "startPrivateMiB": 81.19,
+        "startWorkingMiB": 63.73,
+        "endPrivateMiB": 82.53,
+        "endWorkingMiB": 65.18,
+        "returnPrivateMiB": 82.22,
+        "returnWorkingMiB": 64.85,
+        "downMedianMs": 33.12,
+        "downP95Ms": 38.24,
+        "upMedianMs": 32.69,
+        "upP95Ms": 41.54
+      },
+      "baseline": {
+        "startPrivateMiB": 84.11,
+        "startWorkingMiB": 63.46,
+        "endPrivateMiB": 85.61,
+        "endWorkingMiB": 64.92,
+        "returnPrivateMiB": 85.04,
+        "returnWorkingMiB": 64.65,
+        "downMedianMs": 33.12,
+        "downP95Ms": 40.95,
+        "upMedianMs": 32.91,
+        "upP95Ms": 36.89
+      }
+    },
+    "samples": [
+      {
+        "version": "candidate",
+        "round": 0,
+        "startPrivateMiB": 80.94140625,
+        "startWorkingMiB": 63.44140625,
+        "endPrivateMiB": 82.1953125,
+        "endWorkingMiB": 64.98046875,
+        "returnPrivateMiB": 81.92578125,
+        "returnWorkingMiB": 64.859375,
+        "path": "0,15,30,45,60,75,90,105,120,135,150,165,180,195,210,224,210,195,180,165,150,135,120,105,90,75,60,45,30,15,0",
+        "downMedianMs": 32.98,
+        "downP95Ms": 34.715,
+        "upMedianMs": 33.24,
+        "upP95Ms": 37.36
+      },
+      {
+        "version": "baseline",
+        "round": 0,
+        "startPrivateMiB": 83.8125,
+        "startWorkingMiB": 63.390625,
+        "endPrivateMiB": 85.32421875,
+        "endWorkingMiB": 64.87890625,
+        "returnPrivateMiB": 85.08203125,
+        "returnWorkingMiB": 64.79296875,
+        "path": "0,15,30,45,60,75,90,105,120,135,150,165,180,195,210,224,210,195,180,165,150,135,120,105,90,75,60,45,30,15,0",
+        "downMedianMs": 32.51,
+        "downP95Ms": 42.451,
+        "upMedianMs": 32.61,
+        "upP95Ms": 35.585
+      },
+      {
+        "version": "baseline",
+        "round": 1,
+        "startPrivateMiB": 84.02734375,
+        "startWorkingMiB": 63.4453125,
+        "endPrivateMiB": 85.27734375,
+        "endWorkingMiB": 64.72265625,
+        "returnPrivateMiB": 84.97265625,
+        "returnWorkingMiB": 64.56640625,
+        "path": "0,15,30,45,60,75,90,105,120,135,150,165,180,195,210,224,210,195,180,165,150,135,120,105,90,75,60,45,30,15,0",
+        "downMedianMs": 32.62,
+        "downP95Ms": 42.198,
+        "upMedianMs": 33.15,
+        "upP95Ms": 35.603
+      },
+      {
+        "version": "candidate",
+        "round": 1,
+        "startPrivateMiB": 80.9921875,
+        "startWorkingMiB": 63.34765625,
+        "endPrivateMiB": 82.734375,
+        "endWorkingMiB": 65.1015625,
+        "returnPrivateMiB": 82.21875,
+        "returnWorkingMiB": 64.734375,
+        "path": "0,15,30,45,60,75,90,105,120,135,150,165,180,195,210,224,210,195,180,165,150,135,120,105,90,75,60,45,30,15,0",
+        "downMedianMs": 32.57,
+        "downP95Ms": 38.027,
+        "upMedianMs": 32.53,
+        "upP95Ms": 43.83
+      },
+      {
+        "version": "candidate",
+        "round": 2,
+        "startPrivateMiB": 81.37890625,
+        "startWorkingMiB": 63.74609375,
+        "endPrivateMiB": 82.94921875,
+        "endWorkingMiB": 65.26171875,
+        "returnPrivateMiB": 82.52734375,
+        "returnWorkingMiB": 64.99609375,
+        "path": "0,15,30,45,60,75,90,105,120,135,150,165,180,195,210,224,210,195,180,165,150,135,120,105,90,75,60,45,30,15,0",
+        "downMedianMs": 33.47,
+        "downP95Ms": 35.452,
+        "upMedianMs": 32.66,
+        "upP95Ms": 43.901
+      },
+      {
+        "version": "baseline",
+        "round": 2,
+        "startPrivateMiB": 84.25390625,
+        "startWorkingMiB": 63.74609375,
+        "endPrivateMiB": 85.90234375,
+        "endWorkingMiB": 65.1796875,
+        "returnPrivateMiB": 85.1171875,
+        "returnWorkingMiB": 64.71484375,
+        "path": "0,15,30,45,60,75,90,105,120,135,150,165,180,195,210,224,210,195,180,165,150,135,120,105,90,75,60,45,30,15,0",
+        "downMedianMs": 33.5,
+        "downP95Ms": 37.392,
+        "upMedianMs": 33.18,
+        "upP95Ms": 35.654
+      },
+      {
+        "version": "baseline",
+        "round": 3,
+        "startPrivateMiB": 83.8828125,
+        "startWorkingMiB": 63.42578125,
+        "endPrivateMiB": 85.4765625,
+        "endWorkingMiB": 64.953125,
+        "returnPrivateMiB": 85.0859375,
+        "returnWorkingMiB": 64.78125,
+        "path": "0,15,30,45,60,75,90,105,120,135,150,165,180,195,210,224,210,195,180,165,150,135,120,105,90,75,60,45,30,15,0",
+        "downMedianMs": 33.39,
+        "downP95Ms": 40.404,
+        "upMedianMs": 32.48,
+        "upP95Ms": 41.37
+      },
+      {
+        "version": "candidate",
+        "round": 3,
+        "startPrivateMiB": 81.7265625,
+        "startWorkingMiB": 64.19140625,
+        "endPrivateMiB": 82.32421875,
+        "endWorkingMiB": 64.7421875,
+        "returnPrivateMiB": 82.23046875,
+        "returnWorkingMiB": 64.88671875,
+        "path": "0,15,30,45,60,75,90,105,120,135,150,165,180,195,210,224,210,195,180,165,150,135,120,105,90,75,60,45,30,15,0",
+        "downMedianMs": 33.03,
+        "downP95Ms": 38.449,
+        "upMedianMs": 33.03,
+        "upP95Ms": 39.248
+      },
+      {
+        "version": "candidate",
+        "round": 4,
+        "startPrivateMiB": 80.64453125,
+        "startWorkingMiB": 63.7109375,
+        "endPrivateMiB": 82.25,
+        "endWorkingMiB": 65.26953125,
+        "returnPrivateMiB": 81.64453125,
+        "returnWorkingMiB": 64.8046875,
+        "path": "0,15,30,45,60,75,90,105,120,135,150,165,180,195,210,224,210,195,180,165,150,135,120,105,90,75,60,45,30,15,0",
+        "downMedianMs": 33.22,
+        "downP95Ms": 41.427,
+        "upMedianMs": 32.72,
+        "upP95Ms": 35.678
+      },
+      {
+        "version": "baseline",
+        "round": 4,
+        "startPrivateMiB": 84.19140625,
+        "startWorkingMiB": 63.48046875,
+        "endPrivateMiB": 85.73828125,
+        "endWorkingMiB": 64.89453125,
+        "returnPrivateMiB": 84.9921875,
+        "returnWorkingMiB": 64.59375,
+        "path": "0,15,30,45,60,75,90,105,120,135,150,165,180,195,210,224,210,195,180,165,150,135,120,105,90,75,60,45,30,15,0",
+        "downMedianMs": 32.84,
+        "downP95Ms": 41.502,
+        "upMedianMs": 32.66,
+        "upP95Ms": 38.133
+      }
+    ],
+    "passed": true
+  },
+  "assets": {
+    "baseline": {
+      "sha256": "B8F828515BD0D2608FFE3D5EFBDA552A310A68D724842260BA7456A5F8410A04",
+      "rounds": 3,
+      "method": "Fresh process, rotating order, natural cache. Four PageDowns to top=14, wait 750 ms. Main process memory includes loading and rendering. GPU memory excluded.",
+      "fixtures": "128 TXT controls, 1 EXE + 63 LNK + 64 URL with local icons, 64 JPEG + 64 PNG at 512x320.",
+      "results": {
+        "txt": {
+          "privateMiB": 83.9609375,
+          "workingMiB": 64.01171875,
+          "privateDeltaMiB": 0.0
+        },
+        "ico": {
+          "privateMiB": 106.53515625,
+          "workingMiB": 82.4609375,
+          "privateDeltaMiB": 22.57421875
+        },
+        "img": {
+          "privateMiB": 117.5703125,
+          "workingMiB": 78.90234375,
+          "privateDeltaMiB": 33.609375
+        }
+      },
+      "samples": [
+        {
+          "round": 1,
+          "type": "txt",
+          "page": 4,
+          "top": 14,
+          "title": "Atlas GPUI | 128/128 |  | thumbs=0 | top=14 | decoded=0 | failed=0 | icons=0 | iconfailed=0 | unique=0 | volumes=6 | picked=true",
+          "thumbs": 0,
+          "decoded": 0,
+          "failed": 0,
+          "icons": 0,
+          "iconfailed": 0,
+          "unique": 0,
+          "privateBytes": 88006656,
+          "workingSet": 67121152
+        },
+        {
+          "round": 1,
+          "type": "ico",
+          "page": 4,
+          "top": 14,
+          "title": "Atlas GPUI | 128/128 |  | thumbs=0 | top=14 | decoded=0 | failed=0 | icons=126 | iconfailed=2 | unique=108 | volumes=6 | picked=true",
+          "thumbs": 0,
+          "decoded": 0,
+          "failed": 0,
+          "icons": 126,
+          "iconfailed": 2,
+          "unique": 108,
+          "privateBytes": 111497216,
+          "workingSet": 86282240
+        },
+        {
+          "round": 1,
+          "type": "img",
+          "page": 4,
+          "top": 14,
+          "title": "Atlas GPUI | 128/128 |  | thumbs=128 | top=14 | decoded=128 | failed=0 | icons=0 | iconfailed=0 | unique=0 | volumes=6 | picked=true",
+          "thumbs": 128,
+          "decoded": 128,
+          "failed": 0,
+          "icons": 0,
+          "iconfailed": 0,
+          "unique": 0,
+          "privateBytes": 124153856,
+          "workingSet": 83980288
+        },
+        {
+          "round": 2,
+          "type": "ico",
+          "page": 4,
+          "top": 14,
+          "title": "Atlas GPUI | 128/128 |  | thumbs=0 | top=14 | decoded=0 | failed=0 | icons=126 | iconfailed=2 | unique=108 | volumes=6 | picked=true",
+          "thumbs": 0,
+          "decoded": 0,
+          "failed": 0,
+          "icons": 126,
+          "iconfailed": 2,
+          "unique": 108,
+          "privateBytes": 111710208,
+          "workingSet": 86466560
+        },
+        {
+          "round": 2,
+          "type": "img",
+          "page": 4,
+          "top": 14,
+          "title": "Atlas GPUI | 128/128 |  | thumbs=128 | top=14 | decoded=128 | failed=0 | icons=0 | iconfailed=0 | unique=0 | volumes=6 | picked=true",
+          "thumbs": 128,
+          "decoded": 128,
+          "failed": 0,
+          "icons": 0,
+          "iconfailed": 0,
+          "unique": 0,
+          "privateBytes": 122163200,
+          "workingSet": 81911808
+        },
+        {
+          "round": 2,
+          "type": "txt",
+          "page": 4,
+          "top": 14,
+          "title": "Atlas GPUI | 128/128 |  | thumbs=0 | top=14 | decoded=0 | failed=0 | icons=0 | iconfailed=0 | unique=0 | volumes=6 | picked=true",
+          "thumbs": 0,
+          "decoded": 0,
+          "failed": 0,
+          "icons": 0,
+          "iconfailed": 0,
+          "unique": 0,
+          "privateBytes": 88756224,
+          "workingSet": 67235840
+        },
+        {
+          "round": 3,
+          "type": "img",
+          "page": 4,
+          "top": 14,
+          "title": "Atlas GPUI | 128/128 |  | thumbs=128 | top=14 | decoded=128 | failed=0 | icons=0 | iconfailed=0 | unique=0 | volumes=6 | picked=true",
+          "thumbs": 128,
+          "decoded": 128,
+          "failed": 0,
+          "icons": 0,
+          "iconfailed": 0,
+          "unique": 0,
+          "privateBytes": 123281408,
+          "workingSet": 82735104
+        },
+        {
+          "round": 3,
+          "type": "txt",
+          "page": 4,
+          "top": 14,
+          "title": "Atlas GPUI | 128/128 |  | thumbs=0 | top=14 | decoded=0 | failed=0 | icons=0 | iconfailed=0 | unique=0 | volumes=6 | picked=true",
+          "thumbs": 0,
+          "decoded": 0,
+          "failed": 0,
+          "icons": 0,
+          "iconfailed": 0,
+          "unique": 0,
+          "privateBytes": 88039424,
+          "workingSet": 66744320
+        },
+        {
+          "round": 3,
+          "type": "ico",
+          "page": 4,
+          "top": 14,
+          "title": "Atlas GPUI | 128/128 |  | thumbs=0 | top=14 | decoded=0 | failed=0 | icons=126 | iconfailed=2 | unique=108 | volumes=6 | picked=true",
+          "thumbs": 0,
+          "decoded": 0,
+          "failed": 0,
+          "icons": 126,
+          "iconfailed": 2,
+          "unique": 108,
+          "privateBytes": 112041984,
+          "workingSet": 86900736
+        }
+      ],
+      "passed": true
+    },
+    "candidate": {
+      "sha256": "573C6A18A99D8B53F3462E0D9141D24B5E15000945C9B9760EBE931C38CA2A52",
+      "rounds": 3,
+      "method": "Fresh process, rotating order, natural cache. Four PageDowns to top=14, wait 750 ms. Main process memory includes loading and rendering. GPU memory excluded.",
+      "fixtures": "128 TXT controls, 1 EXE + 63 LNK + 64 URL with local icons, 64 JPEG + 64 PNG at 512x320.",
+      "results": {
+        "txt": {
+          "privateMiB": 81.41015625,
+          "workingMiB": 63.80078125,
+          "privateDeltaMiB": 0.0
+        },
+        "ico": {
+          "privateMiB": 95.1953125,
+          "workingMiB": 79.9609375,
+          "privateDeltaMiB": 13.78515625
+        },
+        "img": {
+          "privateMiB": 102.19140625,
+          "workingMiB": 74.2265625,
+          "privateDeltaMiB": 20.78125
+        }
+      },
+      "samples": [
+        {
+          "round": 1,
+          "type": "txt",
+          "page": 4,
+          "top": 14,
+          "title": "Atlas GPUI | 128/128 |  | thumbs=0 | top=14 | decoded=0 | failed=0 | icons=0 | iconfailed=0 | unique=0 | volumes=6 | picked=true",
+          "thumbs": 0,
+          "decoded": 0,
+          "failed": 0,
+          "icons": 0,
+          "iconfailed": 0,
+          "unique": 0,
+          "privateBytes": 85364736,
+          "workingSet": 66899968
+        },
+        {
+          "round": 1,
+          "type": "ico",
+          "page": 4,
+          "top": 14,
+          "title": "Atlas GPUI | 128/128 |  | thumbs=0 | top=14 | decoded=0 | failed=0 | icons=126 | iconfailed=2 | unique=108 | volumes=6 | picked=true",
+          "thumbs": 0,
+          "decoded": 0,
+          "failed": 0,
+          "icons": 126,
+          "iconfailed": 2,
+          "unique": 108,
+          "privateBytes": 99201024,
+          "workingSet": 83791872
+        },
+        {
+          "round": 1,
+          "type": "img",
+          "page": 4,
+          "top": 14,
+          "title": "Atlas GPUI | 128/128 |  | thumbs=128 | top=14 | decoded=128 | failed=0 | icons=0 | iconfailed=0 | unique=0 | volumes=6 | picked=true",
+          "thumbs": 128,
+          "decoded": 128,
+          "failed": 0,
+          "icons": 0,
+          "iconfailed": 0,
+          "unique": 0,
+          "privateBytes": 107155456,
+          "workingSet": 77832192
+        },
+        {
+          "round": 2,
+          "type": "ico",
+          "page": 4,
+          "top": 14,
+          "title": "Atlas GPUI | 128/128 |  | thumbs=0 | top=14 | decoded=0 | failed=0 | icons=126 | iconfailed=2 | unique=108 | volumes=6 | picked=true",
+          "thumbs": 0,
+          "decoded": 0,
+          "failed": 0,
+          "icons": 126,
+          "iconfailed": 2,
+          "unique": 108,
+          "privateBytes": 100114432,
+          "workingSet": 83845120
+        },
+        {
+          "round": 2,
+          "type": "img",
+          "page": 4,
+          "top": 14,
+          "title": "Atlas GPUI | 128/128 |  | thumbs=128 | top=14 | decoded=128 | failed=0 | icons=0 | iconfailed=0 | unique=0 | volumes=6 | picked=true",
+          "thumbs": 128,
+          "decoded": 128,
+          "failed": 0,
+          "icons": 0,
+          "iconfailed": 0,
+          "unique": 0,
+          "privateBytes": 107094016,
+          "workingSet": 77590528
+        },
+        {
+          "round": 2,
+          "type": "txt",
+          "page": 4,
+          "top": 14,
+          "title": "Atlas GPUI | 128/128 |  | thumbs=0 | top=14 | decoded=0 | failed=0 | icons=0 | iconfailed=0 | unique=0 | volumes=6 | picked=true",
+          "thumbs": 0,
+          "decoded": 0,
+          "failed": 0,
+          "icons": 0,
+          "iconfailed": 0,
+          "unique": 0,
+          "privateBytes": 85340160,
+          "workingSet": 67035136
+        },
+        {
+          "round": 3,
+          "type": "img",
+          "page": 4,
+          "top": 14,
+          "title": "Atlas GPUI | 128/128 |  | thumbs=128 | top=14 | decoded=128 | failed=0 | icons=0 | iconfailed=0 | unique=0 | volumes=6 | picked=true",
+          "thumbs": 128,
+          "decoded": 128,
+          "failed": 0,
+          "icons": 0,
+          "iconfailed": 0,
+          "unique": 0,
+          "privateBytes": 107352064,
+          "workingSet": 77930496
+        },
+        {
+          "round": 3,
+          "type": "txt",
+          "page": 4,
+          "top": 14,
+          "title": "Atlas GPUI | 128/128 |  | thumbs=0 | top=14 | decoded=0 | failed=0 | icons=0 | iconfailed=0 | unique=0 | volumes=6 | picked=true",
+          "thumbs": 0,
+          "decoded": 0,
+          "failed": 0,
+          "icons": 0,
+          "iconfailed": 0,
+          "unique": 0,
+          "privateBytes": 85446656,
+          "workingSet": 66748416
+        },
+        {
+          "round": 3,
+          "type": "ico",
+          "page": 4,
+          "top": 14,
+          "title": "Atlas GPUI | 128/128 |  | thumbs=0 | top=14 | decoded=0 | failed=0 | icons=126 | iconfailed=2 | unique=108 | volumes=6 | picked=true",
+          "thumbs": 0,
+          "decoded": 0,
+          "failed": 0,
+          "icons": 126,
+          "iconfailed": 2,
+          "unique": 108,
+          "privateBytes": 99819520,
+          "workingSet": 83959808
+        }
+      ],
+      "passed": true
+    }
+  },
+  "zoom": [
+    {
+      "variant": "baseline",
+      "stage": "Launch",
+      "zoom": 3,
+      "layoutMs": 365.62,
+      "lastDecodeMs": 968.16,
+      "minAfterLaunch": 35,
+      "thumbs": 35,
+      "decoded": 35,
+      "added": 35,
+      "privateMiB": 93.43,
+      "sampledMs": 1819.04
+    },
+    {
+      "variant": "baseline",
+      "stage": "First",
+      "zoom": 4,
+      "layoutMs": 42.73,
+      "lastDecodeMs": null,
+      "minAfterLaunch": 35,
+      "thumbs": 35,
+      "decoded": 35,
+      "added": 0,
+      "privateMiB": 93.5,
+      "sampledMs": 894.7
+    },
+    {
+      "variant": "baseline",
+      "stage": "Grid",
+      "zoom": 3,
+      "layoutMs": 38.07,
+      "lastDecodeMs": null,
+      "minAfterLaunch": 35,
+      "thumbs": 35,
+      "decoded": 35,
+      "added": 0,
+      "privateMiB": 92.38,
+      "sampledMs": 890.67
+    },
+    {
+      "variant": "baseline",
+      "stage": "Repeat",
+      "zoom": 4,
+      "layoutMs": 49.42,
+      "lastDecodeMs": null,
+      "minAfterLaunch": 35,
+      "thumbs": 35,
+      "decoded": 35,
+      "added": 0,
+      "privateMiB": 91.98,
+      "sampledMs": 899.61
+    },
+    {
+      "variant": "candidate",
+      "stage": "Launch",
+      "zoom": 3,
+      "layoutMs": 323.49,
+      "lastDecodeMs": 924.5,
+      "minAfterLaunch": 35,
+      "thumbs": 35,
+      "decoded": 35,
+      "added": 35,
+      "privateMiB": 91.68,
+      "sampledMs": 1775.81
+    },
+    {
+      "variant": "candidate",
+      "stage": "First",
+      "zoom": 4,
+      "layoutMs": 48.85,
+      "lastDecodeMs": null,
+      "minAfterLaunch": 35,
+      "thumbs": 35,
+      "decoded": 35,
+      "added": 0,
+      "privateMiB": 90.83,
+      "sampledMs": 900.83
+    },
+    {
+      "variant": "candidate",
+      "stage": "Grid",
+      "zoom": 3,
+      "layoutMs": 45.26,
+      "lastDecodeMs": null,
+      "minAfterLaunch": 35,
+      "thumbs": 35,
+      "decoded": 35,
+      "added": 0,
+      "privateMiB": 92.54,
+      "sampledMs": 896.49
+    },
+    {
+      "variant": "candidate",
+      "stage": "Repeat",
+      "zoom": 4,
+      "layoutMs": 48.47,
+      "lastDecodeMs": null,
+      "minAfterLaunch": 35,
+      "thumbs": 35,
+      "decoded": 35,
+      "added": 0,
+      "privateMiB": 92.43,
+      "sampledMs": 900.65
+    }
+  ],
+  "pixelChecks": [
+    {
+      "zoom": "3",
+      "sample": "01-square.png",
+      "dx": "0",
+      "dy": "0",
+      "dw": "0",
+      "dh": "0",
+      "pixelDiff": "439",
+      "maxRgbDelta": "1",
+      "rgbMae": "0.03438",
+      "beforeDb": "22.1448",
+      "afterDb": "22.1405",
+      "textDeltaDb": "-0.0041",
+      "lineDeltaDb": "-0.0047",
+      "gradientDeltaMae": "0.0214"
+    },
+    {
+      "zoom": "3",
+      "sample": "02-square.jpg",
+      "dx": "0",
+      "dy": "0",
+      "dw": "0",
+      "dh": "0",
+      "pixelDiff": "369",
+      "maxRgbDelta": "1",
+      "rgbMae": "0.02975",
+      "beforeDb": "22.1502",
+      "afterDb": "22.153",
+      "textDeltaDb": "-0.0012",
+      "lineDeltaDb": "0.0035",
+      "gradientDeltaMae": "0.012"
+    },
+    {
+      "zoom": "3",
+      "sample": "03-wide.png",
+      "dx": "0",
+      "dy": "0",
+      "dw": "0",
+      "dh": "0",
+      "pixelDiff": "412",
+      "maxRgbDelta": "1",
+      "rgbMae": "0.04935",
+      "beforeDb": "23.3686",
+      "afterDb": "23.3419",
+      "textDeltaDb": "-0.0089",
+      "lineDeltaDb": "-0.0291",
+      "gradientDeltaMae": "-0.0004"
+    },
+    {
+      "zoom": "3",
+      "sample": "04-wide.jpg",
+      "dx": "0",
+      "dy": "0",
+      "dw": "0",
+      "dh": "0",
+      "pixelDiff": "451",
+      "maxRgbDelta": "1",
+      "rgbMae": "0.05376",
+      "beforeDb": "23.3728",
+      "afterDb": "23.3491",
+      "textDeltaDb": "-0.0136",
+      "lineDeltaDb": "-0.0252",
+      "gradientDeltaMae": "0.0116"
+    },
+    {
+      "zoom": "3",
+      "sample": "05-tall.png",
+      "dx": "0",
+      "dy": "0",
+      "dw": "0",
+      "dh": "0",
+      "pixelDiff": "162",
+      "maxRgbDelta": "1",
+      "rgbMae": "0.01641",
+      "beforeDb": "21.767",
+      "afterDb": "21.765",
+      "textDeltaDb": "-0.0121",
+      "lineDeltaDb": "-0.0002",
+      "gradientDeltaMae": "0.0155"
+    },
+    {
+      "zoom": "3",
+      "sample": "06-tall.jpg",
+      "dx": "0",
+      "dy": "0",
+      "dw": "0",
+      "dh": "0",
+      "pixelDiff": "77",
+      "maxRgbDelta": "1",
+      "rgbMae": "0.00909",
+      "beforeDb": "21.774",
+      "afterDb": "21.7712",
+      "textDeltaDb": "-0.0159",
+      "lineDeltaDb": "-0.0005",
+      "gradientDeltaMae": "0"
+    },
+    {
+      "zoom": "4",
+      "sample": "01-square.png",
+      "dx": "0",
+      "dy": "0",
+      "dw": "0",
+      "dh": "0",
+      "pixelDiff": "0",
+      "maxRgbDelta": "0",
+      "rgbMae": "0",
+      "beforeDb": "25.411",
+      "afterDb": "25.411",
+      "textDeltaDb": "0",
+      "lineDeltaDb": "0",
+      "gradientDeltaMae": "0"
+    },
+    {
+      "zoom": "4",
+      "sample": "02-square.jpg",
+      "dx": "0",
+      "dy": "0",
+      "dw": "0",
+      "dh": "0",
+      "pixelDiff": "0",
+      "maxRgbDelta": "0",
+      "rgbMae": "0",
+      "beforeDb": "25.4244",
+      "afterDb": "25.4244",
+      "textDeltaDb": "0",
+      "lineDeltaDb": "0",
+      "gradientDeltaMae": "0"
+    },
+    {
+      "zoom": "4",
+      "sample": "03-wide.png",
+      "dx": "0",
+      "dy": "0",
+      "dw": "0",
+      "dh": "0",
+      "pixelDiff": "0",
+      "maxRgbDelta": "0",
+      "rgbMae": "0",
+      "beforeDb": "24.4539",
+      "afterDb": "24.4539",
+      "textDeltaDb": "0",
+      "lineDeltaDb": "0",
+      "gradientDeltaMae": "0"
+    },
+    {
+      "zoom": "4",
+      "sample": "04-wide.jpg",
+      "dx": "0",
+      "dy": "0",
+      "dw": "0",
+      "dh": "0",
+      "pixelDiff": "0",
+      "maxRgbDelta": "0",
+      "rgbMae": "0",
+      "beforeDb": "24.455",
+      "afterDb": "24.455",
+      "textDeltaDb": "0",
+      "lineDeltaDb": "0",
+      "gradientDeltaMae": "0"
+    },
+    {
+      "zoom": "4",
+      "sample": "05-tall.png",
+      "dx": "0",
+      "dy": "0",
+      "dw": "0",
+      "dh": "0",
+      "pixelDiff": "0",
+      "maxRgbDelta": "0",
+      "rgbMae": "0",
+      "beforeDb": "25.8806",
+      "afterDb": "25.8806",
+      "textDeltaDb": "0",
+      "lineDeltaDb": "0",
+      "gradientDeltaMae": "0"
+    },
+    {
+      "zoom": "4",
+      "sample": "06-tall.jpg",
+      "dx": "0",
+      "dy": "0",
+      "dw": "0",
+      "dh": "0",
+      "pixelDiff": "0",
+      "maxRgbDelta": "0",
+      "rgbMae": "0",
+      "beforeDb": "25.8919",
+      "afterDb": "25.8919",
+      "textDeltaDb": "0",
+      "lineDeltaDb": "0",
+      "gradientDeltaMae": "0"
+    }
+  ],
+  "probe": [
+    {
+      "mode": "default",
+      "stage": "gpu",
+      "n": 3,
+      "privateMiB": 62.027,
+      "dPrivate": 55.652,
+      "wsMiB": 44.051,
+      "dWS": 27.855,
+      "minPrivate": 61.918,
+      "maxPrivate": 62.098,
+      "minWS": 43.926,
+      "maxWS": 44.078
+    },
+    {
+      "mode": "default",
+      "stage": "idle",
+      "n": 3,
+      "privateMiB": 80.781,
+      "dPrivate": -1.738,
+      "wsMiB": 59.172,
+      "dWS": -1.711,
+      "minPrivate": 80.473,
+      "maxPrivate": 80.828,
+      "minWS": 58.723,
+      "maxWS": 59.285
+    },
+    {
+      "mode": "default",
+      "stage": "resume",
+      "n": 3,
+      "privateMiB": 81.246,
+      "dPrivate": 0.496,
+      "wsMiB": 59.695,
+      "dWS": 0.609,
+      "minPrivate": 80.969,
+      "maxPrivate": 82.199,
+      "minWS": 59.332,
+      "maxWS": 64.199
+    },
+    {
+      "mode": "small",
+      "stage": "gpu",
+      "n": 3,
+      "privateMiB": 62.004,
+      "dPrivate": 55.602,
+      "wsMiB": 44.0,
+      "dWS": 27.797,
+      "minPrivate": 61.969,
+      "maxPrivate": 62.012,
+      "minWS": 43.941,
+      "maxWS": 44.027
+    },
+    {
+      "mode": "small",
+      "stage": "idle",
+      "n": 3,
+      "privateMiB": 77.781,
+      "dPrivate": -1.645,
+      "wsMiB": 59.074,
+      "dWS": -1.586,
+      "minPrivate": 77.617,
+      "maxPrivate": 77.961,
+      "minWS": 58.895,
+      "maxWS": 59.133
+    },
+    {
+      "mode": "small",
+      "stage": "resume",
+      "n": 3,
+      "privateMiB": 78.254,
+      "dPrivate": 0.473,
+      "wsMiB": 59.66,
+      "dWS": 0.559,
+      "minPrivate": 78.082,
+      "maxPrivate": 78.574,
+      "minWS": 59.453,
+      "maxWS": 59.691
+    },
+    {
+      "mode": "trim",
+      "stage": "gpu",
+      "n": 3,
+      "privateMiB": 61.648,
+      "dPrivate": 55.254,
+      "wsMiB": 43.914,
+      "dWS": 27.719,
+      "minPrivate": 61.449,
+      "maxPrivate": 61.887,
+      "minWS": 43.91,
+      "maxWS": 43.941
+    },
+    {
+      "mode": "trim",
+      "stage": "idle",
+      "n": 3,
+      "privateMiB": 79.414,
+      "dPrivate": -2.297,
+      "wsMiB": 58.527,
+      "dWS": -2.059,
+      "minPrivate": 79.27,
+      "maxPrivate": 79.949,
+      "minWS": 58.43,
+      "maxWS": 58.543
+    },
+    {
+      "mode": "trim",
+      "stage": "resume",
+      "n": 3,
+      "privateMiB": 80.23,
+      "dPrivate": 0.758,
+      "wsMiB": 59.223,
+      "dWS": 0.691,
+      "minPrivate": 80.027,
+      "maxPrivate": 80.703,
+      "minWS": 59.121,
+      "maxWS": 59.285
+    },
+    {
+      "mode": "eco",
+      "stage": "gpu",
+      "n": 3,
+      "privateMiB": 28.348,
+      "dPrivate": 21.953,
+      "wsMiB": 38.586,
+      "dWS": 22.387,
+      "minPrivate": 28.285,
+      "maxPrivate": 28.359,
+      "minWS": 38.516,
+      "maxWS": 38.59
+    },
+    {
+      "mode": "eco",
+      "stage": "idle",
+      "n": 3,
+      "privateMiB": 134.938,
+      "dPrivate": 0.0,
+      "wsMiB": 89.352,
+      "dWS": 0.0,
+      "minPrivate": 134.406,
+      "maxPrivate": 135.836,
+      "minWS": 89.262,
+      "maxWS": 89.355
+    },
+    {
+      "mode": "eco",
+      "stage": "resume",
+      "n": 3,
+      "privateMiB": 135.406,
+      "dPrivate": 0.465,
+      "wsMiB": 89.742,
+      "dWS": 0.391,
+      "minPrivate": 134.871,
+      "maxPrivate": 136.289,
+      "minWS": 89.645,
+      "maxWS": 89.746
+    },
+    {
+      "mode": "ecotrim",
+      "stage": "gpu",
+      "n": 3,
+      "privateMiB": 28.383,
+      "dPrivate": 21.996,
+      "wsMiB": 38.637,
+      "dWS": 22.445,
+      "minPrivate": 28.371,
+      "maxPrivate": 28.406,
+      "minWS": 38.617,
+      "maxWS": 38.637
+    },
+    {
+      "mode": "ecotrim",
+      "stage": "idle",
+      "n": 3,
+      "privateMiB": 134.219,
+      "dPrivate": -0.711,
+      "wsMiB": 89.02,
+      "dWS": -0.148,
+      "minPrivate": 133.906,
+      "maxPrivate": 135.156,
+      "minWS": 88.984,
+      "maxWS": 89.121
+    },
+    {
+      "mode": "ecotrim",
+      "stage": "resume",
+      "n": 3,
+      "privateMiB": 134.746,
+      "dPrivate": 0.52,
+      "wsMiB": 89.516,
+      "dWS": 0.496,
+      "minPrivate": 134.418,
+      "maxPrivate": 135.676,
+      "minWS": 89.477,
+      "maxWS": 89.625
+    }
+  ]
+}
