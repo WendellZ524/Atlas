@@ -54,4 +54,4 @@ rustup component add rust-docs
 
 - [需求](docs/spec.md) · [领域词汇](GLOSSARY.md) · [工单](docs/issues) · [架构决策](docs/adr/)
 - [候选项目比较](research/README.md) · [Rust 重写评估](docs/rust-rewrite-assessment.md) · [复制实测](docs/media-benchmarks.md) · [同目录安全复制实验](docs/desktop-safe-copy-acceptance.md)
-- [MIT 许可](LICENSE) · 第三方依赖说明随包提供
+- [MITNC-1.0（MIT + NO CLAUDE）](LICENSE) · 第三方依赖说明随包提供
